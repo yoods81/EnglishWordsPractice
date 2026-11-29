@@ -8868,13 +8868,26 @@ html body .sp-start-row .qz-dd-btn[aria-expanded="true"]::after { margin-top: -2
 .wl-toolbar { margin-bottom: 12px; }
 
 /* --- Mastery filter chips ---------------------------------------------------- */
+.wl-chips-wrap { position: relative; margin: 0 0 12px; }
 .wl-filter-chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  margin: 0 0 12px;
-  padding-right: calc(var(--wl-sb, 0px) + 2px);
+  margin: 0;
+  padding: 2px calc(var(--wl-sb, 0px) + 2px) 2px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: 40px;
 }
+.wl-filter-chips::-webkit-scrollbar { display: none; }
+.wl-chip { flex: 0 0 auto; white-space: nowrap; }
+.wl-chips-wrap.can-right .wl-filter-chips { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+.wl-chips-wrap.can-left .wl-filter-chips { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px); mask-image: linear-gradient(90deg, transparent, #000 34px); }
+.wl-chips-wrap.can-left.can-right .wl-filter-chips { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
+.wl-chips-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: #fff; color: var(--accent-dark, #16a085); font-size: 1.4rem; font-weight: 800; line-height: 1; cursor: pointer; box-shadow: 0 1px 5px rgba(10, 60, 50, .35); }
+.wl-chips-nav[hidden] { display: none; }
+.wl-chips-nav.prev { left: 0; } .wl-chips-nav.next { right: 0; }
+html[data-theme="dark"] .wl-chips-nav { background: var(--card, #1f2a28); color: var(--accent); }
 .wl-chip {
   min-height: 32px;
   padding: 0 14px;
@@ -8890,7 +8903,7 @@ html body .sp-start-row .qz-dd-btn[aria-expanded="true"]::after { margin-top: -2
   -webkit-tap-highlight-color: transparent;
 }
 @media (max-width: 480px) {
-  /* Four chips must fit on one row at phone widths. */
+  /* Five chips: one row; whatever doesn't fit scrolls sideways with the ‹ › arrows. */
   .wl-filter-chips { gap: 6px; }
   .wl-chip { padding: 0 10px; font-size: 0.78rem; }
 }

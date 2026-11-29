@@ -1978,12 +1978,18 @@ to Flip!</span></div>
           <input type="text" class="wordlist-search" id="wordlist-search" data-i18n-placeholder="wordlistSearchPlaceholder" placeholder="🔍 Search words..." />
           <select id="wordlist-level" class="wordlist-level-select" aria-label="Level" data-i18n-aria-label="wordlistLevelAria"></select>
         </div>
-        <!-- Mastery filter: All / Needs review (amber, 50% or below) / Mastered (100%) / Incorrect (marked wrong in Spelling). -->
+        <!-- Filter: All / My words (words this account added) / Needs review (amber, 50% or below) / Mastered (100%) / Incorrect (marked wrong in Spelling). -->
+        <!-- One row only: when the chips don't fit (phones), it scrolls sideways with ‹ › arrows. -->
+        <div class="wl-chips-wrap" id="wordlist-chips-wrap">
+        <button type="button" class="wl-chips-nav prev" data-wlnav="-1" data-i18n-aria-label="wlScrollLeft" aria-label="Scroll left" hidden>‹</button>
         <div class="wl-filter-chips" id="wordlist-filter-chips" role="group" data-i18n-aria-label="wlFilterGroup" aria-label="Filter by mastery">
           <button type="button" class="wl-chip is-active" data-filter="all" aria-pressed="true" data-i18n="wlFilterAll">All</button>
+          <button type="button" class="wl-chip" data-filter="mine" aria-pressed="false" data-i18n="wlFilterMine">My words</button>
           <button type="button" class="wl-chip" data-filter="review" aria-pressed="false" data-i18n="wlFilterReview">Needs review</button>
           <button type="button" class="wl-chip" data-filter="mastered" aria-pressed="false" data-i18n="wlFilterMastered">Mastered</button>
           <button type="button" class="wl-chip" data-filter="wrong" aria-pressed="false" data-i18n="wlFilterWrong">Incorrect</button>
+        </div>
+        <button type="button" class="wl-chips-nav next" data-wlnav="1" data-i18n-aria-label="wlScrollRight" aria-label="Scroll right" hidden>›</button>
         </div>
         <!-- Same column grid as the rows below (checkbox | text), so the select-all
              checkbox sits exactly above the per-word checkboxes. The total count

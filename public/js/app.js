@@ -591,6 +591,10 @@ const TRANSLATIONS = {
     wordlistSelectedChip: (n) => `${n} selected`,
     wlFilterGroup: "Filter by mastery",
     wlFilterAll: "All",
+    wlFilterMine: "My words",
+    wlScrollLeft: "Scroll left",
+    wlScrollRight: "Scroll right",
+    wlMineEmpty: "You haven't added any words yet. Add some in ➕ Add Word!",
     wlFilterReview: "Needs review",
     wlFilterMastered: "Mastered",
     wlFilterWrong: "Incorrect",
@@ -1579,6 +1583,10 @@ const TRANSLATIONS = {
     wordlistSelectedChip: (n) => `${n}개 선택됨`,
     wlFilterGroup: "숙달도로 걸러보기",
     wlFilterAll: "전체",
+    wlFilterMine: "내 단어",
+    wlScrollLeft: "왼쪽으로",
+    wlScrollRight: "오른쪽으로",
+    wlMineEmpty: "아직 추가한 단어가 없어요. ➕ 단어 추가에서 넣어 보세요!",
     wlFilterReview: "복습 필요",
     wlFilterMastered: "숙달",
     wlFilterWrong: "틀린 문제",
@@ -12774,6 +12782,26 @@ function syncWordlistFilterChips() {
   });
 }
 
+// Filter chips stay on one row; when they overflow, ‹ › arrows (and an edge fade) appear.
+const wordlistChipsWrap = document.getElementById("wordlist-chips-wrap");
+function updateWordlistChipArrows() {
+  const strip = wordlistFilterChips;
+  const max = strip.scrollWidth - strip.clientWidth;
+  const l = strip.scrollLeft > 2, r = strip.scrollLeft < max - 2;
+  wordlistChipsWrap.querySelector(".wl-chips-nav.prev").hidden = !l;
+  wordlistChipsWrap.querySelector(".wl-chips-nav.next").hidden = !r;
+  wordlistChipsWrap.classList.toggle("can-left", l);
+  wordlistChipsWrap.classList.toggle("can-right", r);
+}
+wordlistFilterChips.addEventListener("scroll", updateWordlistChipArrows, { passive: true });
+window.addEventListener("resize", updateWordlistChipArrows);
+wordlistChipsWrap.querySelectorAll("[data-wlnav]").forEach((b) => {
+  b.addEventListener("click", () => {
+    const strip = wordlistFilterChips;
+    strip.scrollBy({ left: Number(b.dataset.wlnav) * Math.max(120, strip.clientWidth * 0.7), behavior: "smooth" });
+  });
+});
+
 function updateWordlistSelectionButtons() {
   const none = selectedWordlistWords.size === 0;
   wordlistAddDeckBtn.disabled = none;
@@ -12945,7 +12973,19 @@ function renderWordList() {
   const levels = spanAllLevels ? currentSystem().levels.map((lv) => lv.id) : [wordlistLevelSelect.value];
 
   let words = [];
-  levels.forEach((level) => {
+  if (wordlistMasteryFilter === "mine") {
+    // "My words": only the words this account (or this device, signed out) added itself.
+    const levelSet = new Set(levels);
+    myCustomWords().forEach((w) => {
+      const level = cwLevel(w);
+      if (!levelSet.has(level)) return;
+      if (!w.word.toLowerCase().includes(query)) return;
+      if (words.some((seen) => seen.word === w.word)) return;
+      const row = { word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "" };
+      words.push(spanAllLevels ? { ...row, level } : row);
+    });
+    words.sort((a, b) => a.word.localeCompare(b.word));
+  } else levels.forEach((level) => {
     getAllWordsForLevel(level).forEach((w) => {
       if (!w.word.toLowerCase().includes(query)) return;
       if (words.some((seen) => seen.word === w.word)) return;
@@ -12956,18 +12996,19 @@ function renderWordList() {
 
   // One chip per tag colour: review = amber (50% or below), mastered = 100%,
   // wrong = the "Incorrect" tag (marked wrong in Spelling).
-  if (wordlistMasteryFilter !== "all") {
+  if (wordlistMasteryFilter !== "all" && wordlistMasteryFilter !== "mine") {
     const toneFor = { review: "progress", mastered: "done", wrong: "wrong" }[wordlistMasteryFilter];
     words = words.filter((w) => masteryLabel(w.word).tone === toneFor);
   }
 
   wordlistLastTotal = words.length;
   updateWordlistCountLabel();
+  requestAnimationFrame(updateWordlistChipArrows);
   wordlistAddDeckBtn.disabled = selectedWordlistWords.size === 0;
   if (words.length === 0) {
     const p = document.createElement("p");
     p.className = "muted";
-    p.textContent = t(wordlistMasteryFilter === "all" ? "wordlistEmpty" : "wlFilterEmpty");
+    p.textContent = t(wordlistMasteryFilter === "all" ? "wordlistEmpty" : wordlistMasteryFilter === "mine" && !query ? "wlMineEmpty" : "wlFilterEmpty");
     wordlistGrid.appendChild(p);
     updateSelectAllCheckboxState(wordlistSelectAllCheckbox, wordlistGrid);
     requestAnimationFrame(syncWordlistScrollbarGap);
@@ -12985,7 +13026,10 @@ wordlistFilterChips.addEventListener("click", (e) => {
   const chip = e.target.closest(".wl-chip");
   if (!chip || chip.dataset.filter === wordlistMasteryFilter) return;
   wordlistMasteryFilter = chip.dataset.filter;
+  // "My words": start from every level, so a word filed under another level isn't hidden.
+  if (wordlistMasteryFilter === "mine" && wordlistLevelSelect.querySelector('option[value=""]')) wordlistLevelSelect.value = "";
   syncWordlistFilterChips();
+  chip.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
   renderWordList();
 });
 
