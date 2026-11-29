@@ -641,6 +641,9 @@ const TRANSLATIONS = {
     bulkPreviewDone: (added, updated) => `Saved ${added} new word${added === 1 ? "" : "s"}${updated ? ` and updated ${updated}` : ""}. Type the next ones!`,
     bulkPreviewDoneFailed: (ok, failed) => `Saved ${ok}, but ${failed} could not be sent to the server — they are kept here; try Upload again.`,
     manualSavedStatus: (w) => `✅ "${w}" saved — add the next one!`,
+    manualAutoLooking: (w) => `🔎 Looking up "${w}"…`,
+    manualAutoFilled: "✨ Filled in for you — check it, then press Save word.",
+    manualAutoMissing: (w) => `🤔 Couldn't find a meaning for "${w}" — please type it in.`,
     scopeTitle: "Words from",
     scopeAll: "🌏 All",
     scopeMine: "⭐ My words",
@@ -662,7 +665,7 @@ const TRANSLATIONS = {
       `Saved ${saved} word${saved === 1 ? "" : "s"}, but ${failed} couldn't reach the server — check your connection and try adding them again.`,
     duplicateWordFound: (word) => `"${word}" is already in your word list — use Edit to update it instead.`,
     labelWord: "Word *",
-    labelMeaning: "Meaning *",
+    labelMeaning: "Meaning (fills in automatically)",
     labelExample: "Example sentence",
     labelLevel: "Level",
     labelPos: "Part of speech",
@@ -1643,6 +1646,9 @@ const TRANSLATIONS = {
     bulkPreviewDone: (added, updated) => `새 단어 ${added}개를 저장했어요${updated ? `, ${updated}개는 업데이트했어요` : ""}. 다음 단어를 입력하세요!`,
     bulkPreviewDoneFailed: (ok, failed) => `${ok}개는 저장했지만 ${failed}개는 서버로 보내지 못했어요. 이 기기에는 남아 있으니 다시 업로드해 주세요.`,
     manualSavedStatus: (w) => `✅ "${w}" 저장했어요 — 다음 단어를 추가하세요!`,
+    manualAutoLooking: (w) => `🔎 "${w}" 찾는 중…`,
+    manualAutoFilled: "✨ 자동으로 채웠어요 — 확인하고 '단어 저장'을 누르세요.",
+    manualAutoMissing: (w) => `🤔 "${w}"의 뜻을 찾지 못했어요 — 직접 입력해 주세요.`,
     scopeTitle: "출제 범위",
     scopeAll: "🌏 전체",
     scopeMine: "⭐ 내 단어",
@@ -1663,7 +1669,7 @@ const TRANSLATIONS = {
       `${saved}개는 저장했지만 ${failed}개는 서버에 저장하지 못했어요 — 인터넷 연결을 확인하고 다시 추가해주세요.`,
     duplicateWordFound: (word) => `"${word}"은(는) 이미 내 단어 목록에 있어요 — 수정하려면 Edit을 눌러주세요.`,
     labelWord: "단어 *",
-    labelMeaning: "뜻 *",
+    labelMeaning: "뜻 (자동으로 채워져요)",
     labelExample: "예문",
     labelLevel: "레벨",
     labelPos: "품사",
@@ -4221,6 +4227,7 @@ function goToTab(view, opts) {
   if (previousView === "timestable" && view !== "timestable") pauseTimesTable();
   if (previousView === "quiz" && view !== "quiz") stopQuizTimer();
 
+  try { sessionStorage.setItem(VIEW_KEY, view); } catch (e) { /* private mode: reload opens Home */ }
   tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   syncTabGroupActiveStates(view);
   rememberMode(view);
@@ -4245,6 +4252,31 @@ function goToTab(view, opts) {
 }
 
 const adminCodesTabButton = document.querySelector('.tab-btn[data-view="admincodes"]');
+
+// Reload (F5 / the browser's refresh button) keeps you on the page you were on: goToTab()
+// remembers the open view for this tab (sessionStorage), and a reload reopens it —
+// see restoreViewAfterReload(). Read before the history entry is re-tagged below.
+var VIEW_KEY = "ywp_view_v1"; // var: goToTab() above may run before this line
+const RELOAD_VIEW = (() => {
+  try {
+    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    const type = nav ? nav.type : (performance.navigation && performance.navigation.type === 1 ? "reload" : "navigate");
+    if (type !== "reload" && type !== "back_forward") return null;
+    const v = (history.state && history.state.view) || sessionStorage.getItem(VIEW_KEY);
+    return v && v !== "landing" && document.getElementById("view-" + v) ? v : null;
+  } catch (e) { return null; }
+})();
+// Views that need the signed-in account first wait for restoreSession().
+const VIEW_NEEDS_SESSION = ["myaccount", "admincodes"];
+function restoreViewAfterReload(afterSession) {
+  const v = RELOAD_VIEW;
+  if (!v || currentViewName() === v) return;
+  if (VIEW_NEEDS_SESSION.includes(v) !== !!afterSession) return;
+  if (v === "admincodes" && !serverAdmin) return;
+  if (v === "myaccount" && !currentUser) return;
+  goToTab(v, { fromPop: true });
+  try { history.replaceState({ view: v }, ""); } catch (e) { /* ignore */ }
+}
 
 // Back/Forward support (see goToTab). A reload keeps the old history state
 // but always opens on the landing view, so re-tag the current entry first.
@@ -6676,6 +6708,7 @@ async function restoreSession() {
   updateLevelBadge();
   koalaAfterLogin();
   handleJoinLink();
+  restoreViewAfterReload(true);
 }
 
 // The /pricing page links to /?join=free or /?join=premium. Signed out: open
@@ -13785,14 +13818,27 @@ function applyBulkEdit() {
 const FREE_WORD_TRIAL = 10;
 function isFreeAccount() { return !!currentUser && currentUser.role === "free"; }
 function freeWordTrialUsed() { return customWords.filter((w) => w.volatile).length; }
-manualForm.addEventListener("submit", (e) => {
+manualForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const trialOk = isFreeAccount() && (!!manualEditId.value || freeWordTrialUsed() < FREE_WORD_TRIAL);
   if (!canUsePaidFeatures() && !trialOk) {
     promptUpgradeForFeature();
     return;
   }
+  if (manualSaveBtn.disabled) return;
   const word = manualWordInput.value.trim();
+  if (!word) { manualWordInput.focus(); return; }
+  // Only the word typed: fill in the rest first (same lookup as while typing), then save.
+  if (!manualDefinitionInput.value.trim() && !manualEditId.value) {
+    manualSaveBtn.disabled = true;
+    try { await manualAutofill(word, { force: true }); } finally { manualSaveBtn.disabled = false; }
+    if (manualWordInput.value.trim() !== word) return;   // changed while looking up
+    if (!manualDefinitionInput.value.trim()) {
+      manualAddStatus.textContent = t("manualAutoMissing", word);
+      manualDefinitionInput.focus();
+      return;
+    }
+  }
   const definition = manualDefinitionInput.value.trim();
   const example = manualExampleInput.value.trim();
   const level = manualLevelSelect.value;
@@ -13850,11 +13896,13 @@ manualForm.addEventListener("submit", (e) => {
   renderCustomWords();
   renderWordList();
   if (refreshPaidFeatureGates) refreshPaidFeatureGates();
-  pushSharedWords([newWord || editedWord].filter((w) => w && w.remote));
+  const firstPush = pushSharedWords([newWord || editedWord].filter((w) => w && w.remote));
 
   if (newWord) {
     const other = otherLang(currentLang);
-    fetchWordInfo(word).then((info) => {
+    // Wait for the first save, or a quick (cached) lookup's second save can reach the server
+    // first and then be overwritten by the older copy without the other language's meaning.
+    Promise.all([fetchWordInfoCached(word), firstPush]).then(([info]) => {
       if (!info) return;
       const val = other === "ko" ? info.definitionKo : info.definitionEn;
       if (val) {
@@ -13873,7 +13921,102 @@ manualForm.addEventListener("submit", (e) => {
 
 manualCancelBtn.addEventListener("click", resetManualForm);
 
+// ---- Auto-fill for the single-word form ----
+// Type just the word: meaning (in this screen's language), example sentence, part of speech
+// and level fill in by themselves, so "Save word" can be pressed straight away. A built-in
+// word uses the app's own child-friendly entry; any other word takes the dictionary's first
+// meaning and example (fetchWordInfo). Boxes filled this way carry data-auto="1" — typing
+// in one clears the flag so a later lookup never overwrites what the child wrote.
+const wordInfoCache = new Map();   // lower-case word -> Promise<info|null>, so save doesn't ask twice
+function fetchWordInfoCached(word) {
+  const k = word.toLowerCase();
+  if (!wordInfoCache.has(k)) {
+    const p = fetchWordInfo(word).then((info) => { if (!info) wordInfoCache.delete(k); return info; });
+    wordInfoCache.set(k, p);
+  }
+  return wordInfoCache.get(k);
+}
+function builtinEntryFor(word, lang) {
+  const w = word.toLowerCase();
+  const bank = SYSTEMS[lang].bank;
+  for (const list of [bank.vocabulary, bank.spelling, bank.synonyms]) {
+    const hit = (list || []).find((v) => v && v.word && v.word.toLowerCase() === w && v.definition);
+    if (hit) return hit;
+  }
+  return null;
+}
+async function lookupManualWord(word) {
+  const hit = builtinEntryFor(word, currentLang);
+  const rawPos = hit && (Array.isArray(hit.pos) ? hit.pos[0] : hit.pos);
+  if (hit) return { definition: hit.definition, example: hit.example || "", pos: normPos(rawPos), level: hit.level };
+  const info = await fetchWordInfoCached(word);
+  if (!info) return null;
+  const definition = currentLang === "ko" ? info.definitionKo : info.definitionEn;
+  return { definition: definition || "", example: info.example || "", pos: info.pos || null, level: guessLevelForWord(word, currentLang) };
+}
+const MANUAL_AUTO_FIELDS = [manualDefinitionInput, manualExampleInput, manualPosSelect, manualLevelSelect].filter(Boolean);
+function manualFieldFree(el) { return el.dataset.auto === "1" || (el.tagName === "SELECT" ? el.dataset.user !== "1" : !el.value.trim()); }
+function clearManualAuto() {
+  MANUAL_AUTO_FIELDS.forEach((el) => {
+    if (el.dataset.auto !== "1") return;
+    delete el.dataset.auto;
+    if (el.tagName !== "SELECT") el.value = "";
+    else if (el === manualPosSelect) el.value = "";
+  });
+}
+let manualAutoToken = 0;
+let manualAutoTimer = null;
+let manualAutoPending = null;   // { word, promise } of the lookup in flight
+function manualAutofill(word, opts) {
+  word = (word || "").trim();
+  if (!word || manualEditId.value) return Promise.resolve();
+  if (manualAutoPending && manualAutoPending.word === word) return manualAutoPending.promise;
+  if (!(opts && opts.force) && !/^[A-Za-z][A-Za-z' -]*[A-Za-z]$/.test(word)) return Promise.resolve();
+  const token = ++manualAutoToken;
+  manualAddStatus.textContent = t("manualAutoLooking", word);
+  const promise = lookupManualWord(word).catch(() => null).then((info) => {
+    if (token !== manualAutoToken || manualWordInput.value.trim() !== word) return;
+    manualAutoPending = null;
+    if (!info || !info.definition) {
+      manualAddStatus.textContent = t("manualAutoMissing", word);
+      return;
+    }
+    const put = (el, val) => { if (el && val && manualFieldFree(el)) { el.value = val; el.dataset.auto = "1"; } };
+    put(manualDefinitionInput, info.definition);
+    put(manualExampleInput, info.example);
+    if (manualPosSelect && info.pos && [...manualPosSelect.options].some((o) => o.value === info.pos)) put(manualPosSelect, info.pos);
+    if (info.level && [...manualLevelSelect.options].some((o) => o.value === info.level)) put(manualLevelSelect, info.level);
+    manualAddStatus.textContent = t("manualAutoFilled");
+  });
+  manualAutoPending = { word, promise };
+  return promise;
+}
+manualWordInput.addEventListener("input", () => {
+  if (manualEditId.value) return;
+  clearTimeout(manualAutoTimer);
+  manualAutoToken++;          // a lookup still running is for an older spelling
+  manualAutoPending = null;
+  clearManualAuto();
+  if (/^(🔎|✨|🤔)/.test(manualAddStatus.textContent)) manualAddStatus.textContent = "";
+  const word = manualWordInput.value.trim();
+  if (word.length >= 2) manualAutoTimer = setTimeout(() => manualAutofill(word), 800);
+});
+manualWordInput.addEventListener("change", () => {
+  clearTimeout(manualAutoTimer);
+  manualAutofill(manualWordInput.value);
+});
+MANUAL_AUTO_FIELDS.forEach((el) => {
+  el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+    delete el.dataset.auto;
+    if (el.tagName === "SELECT") el.dataset.user = "1";
+  });
+});
+
 function resetManualForm() {
+  clearTimeout(manualAutoTimer);
+  manualAutoToken++;
+  manualAutoPending = null;
+  MANUAL_AUTO_FIELDS.forEach((el) => { delete el.dataset.auto; delete el.dataset.user; });
   manualForm.reset();
   manualEditId.value = "";
   if (manualPosSelect) manualPosSelect.value = "";
@@ -16199,7 +16342,17 @@ async function fetchDefinition(word) {
     const meaning = entry && entry.meanings && entry.meanings[0];
     const def = meaning && meaning.definitions && meaning.definitions[0];
     if (!def) return null;
-    return { definition: def.definition, example: def.example || "", pos: normPos(meaning.partOfSpeech) };
+    // The first meaning's example; when that sense has none, the entry's first example
+    // (same meaning first, then later meanings) — so a looked-up word nearly always gets one.
+    let example = def.example || "";
+    if (!example) {
+      const all = (entry.meanings || []).slice().sort((a, b) => (a === meaning ? -1 : b === meaning ? 1 : 0));
+      for (const m of all) {
+        const d = (m.definitions || []).find((x) => x && x.example);
+        if (d) { example = d.example; break; }
+      }
+    }
+    return { definition: def.definition, example, pos: normPos(meaning.partOfSpeech) };
   } catch (e) {
     return { error: "timeout" };
   }
@@ -19530,3 +19683,6 @@ function countVisit() {
 }
 // After the saved session has had a moment to load, so a signed-in device counts as a member right away.
 setTimeout(countVisit, 2500);
+
+// Last thing on load: a reload reopens the page that was open (My Account / admin wait for the session).
+restoreViewAfterReload(false);
