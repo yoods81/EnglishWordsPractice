@@ -8,6 +8,9 @@ const STORAGE_KEY = "ywp_progress_v1";
 const CUSTOM_WORDS_KEY = "ywp_custom_words_v1";
 const SHARED_WORDS_CACHE_KEY = "ywp_shared_words_cache_v1";
 const MY_DECK_KEY = "ywp_my_deck_v1";
+// Words picked on the Word List with "Add to My words" (not typed in by the learner) — the Word List's
+// "My words" chip and the practice screens' "My words" scope show them next to the words the account added.
+const WL_MINE_KEY = "ywp_wordlist_mine_v1";
 const GOAL_MIN = 5;
 // Three tiers of question-count ceiling: signed-out visitors are capped at
 // 30 (going further nudges them to sign up), a free account at 100 (going
@@ -592,9 +595,19 @@ const TRANSLATIONS = {
     wlFilterGroup: "Filter by mastery",
     wlFilterAll: "All",
     wlFilterMine: "My words",
+    addToWordlistMineBtn: "⭐ Add to My words",
+    removeFromWordlistMineBtn: "Remove from My words",
+    addedToWordlistMine: (added, picked) =>
+      added === picked
+        ? `Added ${added} word${added === 1 ? "" : "s"} to My words.`
+        : `Added ${added} of ${picked} — the rest were already in My words.`,
+    removedFromWordlistMine: (removed, picked) =>
+      removed === picked
+        ? `Took ${removed} word${removed === 1 ? "" : "s"} out of My words.`
+        : `Took ${removed} of ${picked} out — words you typed in yourself are changed on ➕ Add Word.`,
     wlScrollLeft: "Scroll left",
     wlScrollRight: "Scroll right",
-    wlMineEmpty: "You haven't added any words yet. Add some in ➕ Add Word!",
+    wlMineEmpty: "No words here yet. Tick words in All and tap ⭐ Add to My words, or add your own in ➕ Add Word!",
     wlFilterReview: "Needs review",
     wlFilterMastered: "Mastered",
     wlFilterWrong: "Incorrect",
@@ -1584,9 +1597,19 @@ const TRANSLATIONS = {
     wlFilterGroup: "숙달도로 걸러보기",
     wlFilterAll: "전체",
     wlFilterMine: "내 단어",
+    addToWordlistMineBtn: "⭐ 내 단어에 추가",
+    removeFromWordlistMineBtn: "내 단어에서 빼기",
+    addedToWordlistMine: (added, picked) =>
+      added === picked
+        ? `${added}개를 내 단어에 추가했어요.`
+        : `${picked}개 중 ${added}개를 추가했어요 — 나머지는 이미 내 단어에 있어요.`,
+    removedFromWordlistMine: (removed, picked) =>
+      removed === picked
+        ? `${removed}개를 내 단어에서 뺐어요.`
+        : `${picked}개 중 ${removed}개를 뺐어요 — 직접 입력한 단어는 ➕ 단어 추가에서 바꿀 수 있어요.`,
     wlScrollLeft: "왼쪽으로",
     wlScrollRight: "오른쪽으로",
-    wlMineEmpty: "아직 추가한 단어가 없어요. ➕ 단어 추가에서 넣어 보세요!",
+    wlMineEmpty: "아직 내 단어가 없어요. 전체에서 단어를 골라 ⭐ 내 단어에 추가를 누르거나, ➕ 단어 추가에서 직접 넣어 보세요!",
     wlFilterReview: "복습 필요",
     wlFilterMastered: "숙달",
     wlFilterWrong: "틀린 문제",
@@ -2602,6 +2625,41 @@ function saveMyDeck() {
 }
 
 // Returns how many were actually added, skipping words already in the deck.
+// Word List "My words": { word, definition, example, level, lang } per entry, one list for both language tracks.
+function loadWordlistMine() {
+  try { const v = JSON.parse(localStorage.getItem(WL_MINE_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+}
+function saveWordlistMine() {
+  try { localStorage.setItem(WL_MINE_KEY, JSON.stringify(wordlistMine)); } catch (e) { console.warn("Could not save My words", e); }
+}
+// The saved words for the language track on screen.
+function wordlistMineHere() {
+  return wordlistMine.filter((w) => (w.lang || "en") === currentLang);
+}
+// Returns how many were actually added (words already in My words — saved here or added by the account — are skipped).
+function addToWordlistMine(entries) {
+  const have = new Set(wordlistMineHere().map((w) => w.word.toLowerCase()));
+  myCustomWords().forEach((w) => have.add(w.word.toLowerCase()));
+  let added = 0;
+  entries.forEach((e) => {
+    const word = (e.word || "").trim();
+    if (!word || have.has(word.toLowerCase())) return;
+    have.add(word.toLowerCase());
+    wordlistMine.push({ word, definition: (e.definition || "").trim(), example: (e.example || "").trim(), level: e.level || currentLevel, lang: currentLang, addedAt: Date.now() });
+    added++;
+  });
+  if (added) saveWordlistMine();
+  return added;
+}
+// Removes saved words only; words the account typed in are managed on the Add Word page.
+function removeFromWordlistMine(words) {
+  const drop = new Set(words.map((w) => w.toLowerCase()));
+  const before = wordlistMine.length;
+  wordlistMine = wordlistMine.filter((w) => (w.lang || "en") !== currentLang || !drop.has(w.word.toLowerCase()));
+  if (wordlistMine.length !== before) saveWordlistMine();
+  return before - wordlistMine.length;
+}
+
 function addToMyDeck(entries) {
   const have = new Set(myDeck.map((c) => c.word.toLowerCase()));
   let added = 0;
@@ -2690,6 +2748,7 @@ let customWords = normCustomWordLevels(migrateCustomWords(loadCustomWords()).con
   loadSharedWordsCache().filter((w) => !w.ownerId).map((w) => ({ ...w, remote: true }))
 ));
 let myDeck = loadMyDeck();
+let wordlistMine = loadWordlistMine();
 let goals = loadGoals();
 let savedLevels = loadLevels();
 let currentLang = loadLang() || "en";
@@ -3337,14 +3396,26 @@ function getTownPool() {
 }
 // Pool-only scope check (Places or My words): synonyms / homophones / antonyms have no place or own-word version.
 function isNarrowScope() { return isMineScope() || isPlacesScope(); }
+// "My words" at one level: the words the account added, then the ones saved from the Word List.
+function myWordsPool(level, custom) {
+  const own = custom || myCustomWords()
+    .filter((w) => cwLevel(w) === level)
+    .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true }));
+  const seen = new Set(own.map((w) => w.word.toLowerCase()));
+  const saved = wordlistMineHere()
+    .filter((w) => w.level === level && !seen.has(w.word.toLowerCase()))
+    .map((w) => ({ word: w.word, definition: w.definition || t("ocrNoDefFound"), example: w.example || "" }));
+  return own.concat(saved);
+}
 function getVocabPool(level, scoped) {
   if (scoped && isPlacesScope()) return getTownPool();
   const mineOnly = !!scoped && isMineScope();
   const custom = (mineOnly ? myCustomWords() : customWords)
     .filter((w) => cwLevel(w) === level)
     .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true }));
-  // "My words only" practice: just the words this account added, nothing from the built-in bank.
-  if (mineOnly) return custom;
+  // "My words only" practice: just the words this account added (plus the ones it saved from the Word List),
+  // nothing else from the built-in bank.
+  if (mineOnly) return myWordsPool(level, custom);
   // Once admin has shared at least one managed word at this level, the DB is
   // the single source of truth for it — the old hardcoded bank stops
   // contributing entirely, so a deliberate admin deletion stays deleted
@@ -3929,7 +4000,7 @@ window.addEventListener("resize", () => { if (typeof renderScopeSegs === "functi
 
 /* ---------- Practice scope line ("All words" / "My words only") ---------- */
 function scopeCounts() {
-  return { all: getVocabPool(currentLevel).length, mine: myCustomWords().filter((w) => cwLevel(w) === currentLevel).length, places: typeof TOWN_PLACES !== "undefined" ? TOWN_PLACES.length : 0 };
+  return { all: getVocabPool(currentLevel).length, mine: myWordsPool(currentLevel).length, places: typeof TOWN_PLACES !== "undefined" ? TOWN_PLACES.length : 0 };
 }
 // Fills every ".scope-seg" (first line of the Quiz / Spelling / Flashcards settings and the Typing Game card):
 // All · My words · Places, and — with Places on — the icon grid of places right under it (8 shown, the rest behind "more").
@@ -5121,7 +5192,7 @@ function closeAuthMenu() {
 // another account) sees nothing of it; it comes straight back when the same
 // account signs in again.
 function userDataKeys() {
-  return [STORAGE_KEY, MY_DECK_KEY, TYPEGAME_HIGH_SCORE_KEY, TIMESTABLE_HIGH_SCORE_KEY, SHARED_WORDS_CACHE_KEY];
+  return [STORAGE_KEY, MY_DECK_KEY, WL_MINE_KEY, TYPEGAME_HIGH_SCORE_KEY, TIMESTABLE_HIGH_SCORE_KEY, SHARED_WORDS_CACHE_KEY];
 }
 function snapshotUserData() {
   const box = {};
@@ -12974,15 +13045,15 @@ function renderWordList() {
 
   let words = [];
   if (wordlistMasteryFilter === "mine") {
-    // "My words": only the words this account (or this device, signed out) added itself.
-    const levelSet = new Set(levels);
-    myCustomWords().forEach((w) => {
-      const level = cwLevel(w);
-      if (!levelSet.has(level)) return;
-      if (!w.word.toLowerCase().includes(query)) return;
-      if (words.some((seen) => seen.word === w.word)) return;
-      const row = { word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "" };
-      words.push(spanAllLevels ? { ...row, level } : row);
+    // "My words": the words this account (or this device, signed out) added itself, plus the ones
+    // saved here with "Add to My words".
+    levels.forEach((level) => {
+      myWordsPool(level).forEach((w) => {
+        if (!w.word.toLowerCase().includes(query)) return;
+        if (words.some((seen) => seen.word === w.word)) return;
+        const row = { word: w.word, definition: w.definition, example: w.example, srcLevel: level, saved: !w.custom };
+        words.push(spanAllLevels ? { ...row, level } : row);
+      });
     });
     words.sort((a, b) => a.word.localeCompare(b.word));
   } else levels.forEach((level) => {
@@ -12990,7 +13061,7 @@ function renderWordList() {
       if (!w.word.toLowerCase().includes(query)) return;
       if (words.some((seen) => seen.word === w.word)) return;
       // The level badge only earns its place when more than one is on screen.
-      words.push(spanAllLevels ? { ...w, level } : w);
+      words.push(spanAllLevels ? { ...w, level, srcLevel: level } : { ...w, srcLevel: level });
     });
   });
 
@@ -13029,11 +13100,13 @@ wordlistFilterChips.addEventListener("click", (e) => {
   // "My words": start from every level, so a word filed under another level isn't hidden.
   if (wordlistMasteryFilter === "mine" && wordlistLevelSelect.querySelector('option[value=""]')) wordlistLevelSelect.value = "";
   syncWordlistFilterChips();
+  syncWordlistActionLabel();
   chip.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
   renderWordList();
 });
 
-// Shared by the toolbar button and the phone action bar.
+// Shared by the toolbar button and the phone action bar. On the "My words" chip the same button takes
+// the ticked saved words back out; everywhere else it saves the ticked words into "My words".
 function addWordlistSelectionToDeck() {
   if (!canUsePaidFeatures()) {
     promptUpgradeForFeature();
@@ -13041,14 +13114,25 @@ function addWordlistSelectionToDeck() {
   }
   const picked = Array.from(selectedWordlistWords.values());
   if (picked.length === 0) return;
-  const added = addToMyDeck(picked);
+  let msg;
+  if (wordlistMasteryFilter === "mine") {
+    const removed = removeFromWordlistMine(picked.filter((w) => w.saved).map((w) => w.word));
+    msg = t("removedFromWordlistMine", removed, picked.length);
+  } else {
+    const added = addToWordlistMine(picked.map((w) => ({ ...w, level: w.srcLevel })));
+    msg = t("addedToWordlistMine", added, picked.length);
+  }
   selectedWordlistWords.clear();
   renderWordList();
-  buildFlashDeck();
+  try { renderScopeSegs(); } catch (e) { /* settings not built yet */ }
   // After the re-render, so it isn't overwritten by the count.
-  const msg = t("addedToMyDeck", added, picked.length);
   wordlistCountEl.textContent = msg;
   showWordlistBarResult(msg);
+}
+// The button's wording follows the chip: "Add to My words" / on "My words" itself "Remove from My words".
+function syncWordlistActionLabel() {
+  const key = wordlistMasteryFilter === "mine" ? "removeFromWordlistMineBtn" : "addToWordlistMineBtn";
+  [wordlistAddDeckBtn, wordlistBarAddBtn].forEach((b) => { b.dataset.i18n = key; b.textContent = t(key); });
 }
 wordlistAddDeckBtn.addEventListener("click", addWordlistSelectionToDeck);
 wordlistBarAddBtn.addEventListener("click", addWordlistSelectionToDeck);
