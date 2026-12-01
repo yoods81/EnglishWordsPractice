@@ -158,13 +158,13 @@ const PhotoLand: React.FC = () => {
 
 // ---------- scene 6: end card (static, readable for 4 seconds) ----------
 const EndCard: React.FC = () => (
-  <AbsoluteFill style={{ background: "#1d3a2f", fontFamily: FONT, color: "#fff", alignItems: "center" }}>
-    <Img src={staticFile("img/koala.webp")} style={{ position: "absolute", top: 300, width: 360 }} />
-    <div style={{ position: "absolute", top: 820, fontSize: 104, fontWeight: 700, letterSpacing: -1 }}>Koala Study Mate</div>
-    <div style={{ position: "absolute", top: 960, fontSize: 92, fontWeight: 700, color: GOLD }}>First month FREE</div>
-    <div style={{ position: "absolute", top: 1070, fontSize: 70, fontWeight: 600, color: GOLD }}>No card needed</div>
-    <div style={{ position: "absolute", top: 1220, fontSize: 62, fontWeight: 600, color: "#d8efe6" }}>koalastudymate.com</div>
-    <div style={{ position: "absolute", top: 1360, fontSize: 46, fontWeight: 600, color: "#8fc7b3" }}>Snap it. Learn it. Decorate it.</div>
+  <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eaf7f2 55%, #d4f1e6 100%)", fontFamily: FONT, color: "#16312b", alignItems: "center" }}>
+    <Img src={staticFile("img/koala.webp")} style={{ position: "absolute", top: 260, width: 380 }} />
+    <div style={{ position: "absolute", top: 800, fontSize: 104, fontWeight: 700, letterSpacing: -1, color: "#16312b" }}>Koala Study Mate</div>
+    <div style={{ position: "absolute", top: 950, background: "linear-gradient(180deg, #ffbd3a 0%, #f5a623 100%)", color: "#3b2500", fontSize: 84, fontWeight: 700, padding: "18px 60px", borderRadius: 36, boxShadow: "0 10px 0 #d98a0b" }}>First month FREE</div>
+    <div style={{ position: "absolute", top: 1120, fontSize: 68, fontWeight: 700, color: "#0b7a62" }}>No card needed</div>
+    <div style={{ position: "absolute", top: 1230, fontSize: 62, fontWeight: 600, color: "#16312b" }}>koalastudymate.com</div>
+    <div style={{ position: "absolute", top: 1350, fontSize: 46, fontWeight: 600, color: "#5c6965" }}>Snap it. Learn it. Decorate it.</div>
   </AbsoluteFill>
 );
 
@@ -186,32 +186,31 @@ export const Script30: React.FC = () => {
       <Sequence from={0} durationInFrames={S2}><Hook /></Sequence>
 
       <Sequence from={S2} durationInFrames={S3 - S2}>
-        <Cut clip="extract.mp4" data={extract} from={1.0} rate={1.18} dur={150}
-          cam={[{ t: 1.0, s: 1.0, x: 540, y: 500 }, { t: 2.0, s: 1.15, x: 540, y: 560 }, { t: 3.9, s: 1.15, x: 540, y: 700 }, { t: 4.6, s: 1.0, x: 540, y: 1000 }, { t: 6.9, s: 1.06, x: 540, y: 900 }]} />
+        <Cut clip="extract.mp4" data={extract} from={1.0} rate={1.18} dur={150} />
         <PhotoLand />
         <Caption text="*Snap it* — words found!" y={1440} delay={70} />
       </Sequence>
 
       <Sequence from={S3} durationInFrames={48}>
-        <Cut clip="extract.mp4" data={extract} from={8.2} dur={48} taps="none" cam={[{ t: 8.2, s: 1.12, x: 540, y: 700 }, { t: 9.8, s: 1.18, x: 540, y: 760 }]} />
+        <Cut clip="extract.mp4" data={extract} from={8.2} dur={48} taps="none" />
       </Sequence>
       <Sequence from={S3 + 48} durationInFrames={102}>
-        <Cut clip="flash.mp4" data={flash} from={2.2} dur={102} cam={[{ t: 2.2, s: 1.1, x: 540, y: 880 }, { t: 5.6, s: 1.16, x: 540, y: 880 }]} />
+        <Cut clip="flash.mp4" data={flash} from={2.2} dur={102} />
       </Sequence>
       <Sequence from={S3} durationInFrames={S4 - S3}><Caption text="Words become *flashcards*" y={1440} delay={6} /></Sequence>
 
       {/* quiz: hold the question for a beat, then the right answer */}
       <Sequence from={qHold} durationInFrames={30}>
-        <Cut clip="quiz.mp4" data={quiz} from={2.26} rate={0.01} dur={30} taps="none" cam={[{ t: 2.2, s: 1.06, x: 540, y: 900 }]} />
+        <Cut clip="quiz.mp4" data={quiz} from={2.26} rate={0.01} dur={30} taps="none" />
       </Sequence>
       <Sequence from={qPlay} durationInFrames={58}>
-        <Cut clip="quiz.mp4" data={quiz} from={2.27} dur={58} tapFilter={(t) => t.t < 3.5} cam={[{ t: 2.27, s: 1.06, x: 540, y: 900 }, { t: 3.5, s: 1.12, x: 540, y: 1000 }]} />
+        <Cut clip="quiz.mp4" data={quiz} from={2.27} dur={58} tapFilter={(t) => t.t < 3.5} />
       </Sequence>
       <Sequence from={sp} durationInFrames={60}>
-        <Cut clip="spell.mp4" data={spell} from={2.3} rate={1.15} dur={60} cam={[{ t: 2.3, s: 1.18, x: 540, y: 700 }, { t: 4.6, s: 1.18, x: 540, y: 760 }]} />
+        <Cut clip="spell.mp4" data={spell} from={2.3} rate={1.15} dur={60} />
       </Sequence>
       <Sequence from={res} durationInFrames={S5 - res}>
-        <Cut clip="quiz.mp4" data={quiz} from={13.75} dur={S5 - res} taps="none" cam={[{ t: 13.75, s: 1.0, x: 540, y: 900 }]} />
+        <Cut clip="quiz.mp4" data={quiz} from={13.75} dur={S5 - res} taps="none" />
         <CoinRain />
         <CoinCounter to={50} />
       </Sequence>
@@ -219,10 +218,10 @@ export const Script30: React.FC = () => {
 
       {/* room: buy an outfit with coins, then decorate (time-lapse) */}
       <Sequence from={wd} durationInFrames={45}>
-        <Cut clip="wardrobe.mp4" data={wardrobe} from={0.9} rate={2.0} dur={45} cam={[{ t: 0.9, s: 1.0, x: 540, y: 900 }]} />
+        <Cut clip="wardrobe.mp4" data={wardrobe} from={0.9} rate={2.0} dur={45} />
       </Sequence>
       <Sequence from={hs} durationInFrames={S6 - hs}>
-        <Cut clip="house.mp4" data={house} from={HF} rate={HR} dur={S6 - hs} taps="drag" cam={[{ t: HF, s: 1.0, x: 540, y: 900 }, { t: 27.6, s: 1.1, x: 540, y: 780 }]} />
+        <Cut clip="house.mp4" data={house} from={HF} rate={HR} dur={S6 - hs} taps="drag" />
       </Sequence>
       <Sequence from={S5} durationInFrames={S6 - S5}><Caption text="Spend coins. *Decorate the room!*" y={150} delay={6} /></Sequence>
 
@@ -234,8 +233,8 @@ export const Script30: React.FC = () => {
       <Sequence from={S2 + 6}><Audio src={staticFile("audio/vo2.wav")} /></Sequence>
       <Sequence from={S3 + 2}><Audio src={staticFile("audio/vo3.wav")} /></Sequence>
       <Sequence from={S4 + 2}><Audio src={staticFile("audio/vo4.wav")} /></Sequence>
-      <Sequence from={S5 + 2}><Audio src={staticFile("audio/vo5.wav")} /></Sequence>
-      <Sequence from={732}><Audio src={staticFile("audio/vo6.wav")} /></Sequence>
+      <Sequence from={S5 - 3}><Audio src={staticFile("audio/vo5.wav")} /></Sequence>
+      <Sequence from={717}><Audio src={staticFile("audio/vo6.wav")} /></Sequence>
       {/* effects */}
       <Sequence from={90}><Audio src={staticFile("audio/shutter.wav")} volume={0.9} /></Sequence>
       {[0, 5, 10].map((d) => <Sequence key={d} from={S2 + at(4.06, 1.0, 1.18) + d}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>)}
