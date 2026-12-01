@@ -234,7 +234,7 @@ export const Script30: React.FC = () => {
       <Sequence from={S3 + 2}><Audio src={staticFile("audio/vo3.wav")} /></Sequence>
       <Sequence from={S4 + 2}><Audio src={staticFile("audio/vo4.wav")} /></Sequence>
       <Sequence from={S5 - 3}><Audio src={staticFile("audio/vo5.wav")} /></Sequence>
-      <Sequence from={717}><Audio src={staticFile("audio/vo6.wav")} /></Sequence>
+      <Sequence from={726}><Audio src={staticFile("audio/vo6.wav")} /></Sequence>
       {/* effects */}
       <Sequence from={90}><Audio src={staticFile("audio/shutter.wav")} volume={0.9} /></Sequence>
       {[0, 5, 10].map((d) => <Sequence key={d} from={S2 + at(4.06, 1.0, 1.18) + d}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>)}
