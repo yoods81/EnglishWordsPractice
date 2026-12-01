@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Koala Study Mate brochure</title>
+<style>
+@import url(assets/fonts.css);
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Nunito","Noto Sans KR",sans-serif;color:#1f2d2a;font-size:9.2pt;line-height:1.45;background:#fff}
+.sheet{width:297mm;height:210mm;display:grid;grid-template-columns:repeat(3,99mm);break-after:page;overflow:hidden}
+.panel{padding:11mm 9mm 9mm;position:relative;overflow:hidden}
+.panel+.panel{border-left:1px dashed #cfe9df}
+h2{font-family:"Fredoka","Jua",sans-serif;font-weight:700;color:#0b7a62;font-size:17pt;margin:0 0 1mm;line-height:1.15}
+.sub{color:#5c6965;font-size:8.6pt;margin:0 0 4mm;font-weight:700;letter-spacing:.2px}
+h3{font-family:"Fredoka","Jua",sans-serif;font-size:10.5pt;margin:0;color:#0f5b4a}
+.mint{background:linear-gradient(170deg,#e9f8f2 0,#d3f5e9 100%)}
+.deep{background:linear-gradient(165deg,#0b7a62 0,#22c9a3 100%);color:#fff}
+.deep h2,.deep h3{color:#fff}
+/* cover */
+.cover{display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(circle at 50% 42%,#fff 0,#e9f8f2 52%,#bdeedd 100%)}
+.brand{display:flex;align-items:center;gap:3mm;font-family:"Fredoka";font-weight:700;font-size:13pt;color:#0b7a62}
+.brand img{width:12mm;height:12mm}
+.kicker{margin-top:5mm;font-size:8.4pt;color:#0b7a62;font-weight:800;text-transform:none}
+.cover h1{font-family:"Fredoka","Jua",sans-serif;font-size:25pt;line-height:1.08;color:#123b33;margin:2mm 0 2mm}
+.cover p.lead{font-size:9.4pt;color:#33514a;margin:0 2mm}
+.cover .art{height:62mm;margin:3mm 0 1mm;filter:drop-shadow(0 3mm 3mm rgba(11,122,98,.18))}
+.cta{display:inline-block;background:linear-gradient(#ffd66b,#ffb92e);color:#5a3a00;font-family:"Fredoka";font-weight:700;font-size:15pt;padding:2.4mm 11mm;border-radius:20mm;box-shadow:0 1.2mm 0 #d68f00;letter-spacing:.5px}
+.cta-sub{font-size:8pt;color:#33514a;margin-top:2.5mm;font-weight:700}
+.trial{margin-top:auto;background:#fff;border-radius:4mm;padding:2.2mm 3mm;font-size:8.2pt;font-weight:800;color:#a2431b;box-shadow:0 1mm 0 #f6d7c6}
+.trust{display:flex;gap:2mm;justify-content:center;margin-top:3mm;font-size:7.6pt;font-weight:800;color:#0b7a62}
+.trust span:before{content:"✓ "}
+/* steps */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:9mm 1fr;gap:2.5mm;margin-bottom:3.4mm;counter-increment:s}
+.steps li:before{content:counter(s);width:8mm;height:8mm;border-radius:50%;background:#fff;color:#0b7a62;font-family:"Fredoka";font-weight:700;font-size:12pt;display:flex;align-items:center;justify-content:center;box-shadow:0 .8mm 0 rgba(0,0,0,.15)}
+.steps p{margin:.6mm 0 0;font-size:8.6pt;opacity:.95}
+.note{background:rgba(255,255,255,.18);border-radius:3mm;padding:2.4mm 3mm;font-weight:800;font-size:8.6pt;margin-top:2mm}
+.phone{display:block;margin:4mm auto 0;width:44mm;height:64mm;object-fit:cover;object-position:top;border-radius:5mm;box-shadow:0 1.5mm 0 rgba(0,0,0,.15),0 4mm 8mm rgba(0,0,0,.18)}
+/* plans */
+.plan{display:grid;grid-template-columns:1fr auto;column-gap:2mm;background:#fff;border-radius:3mm;padding:2.2mm 3mm;margin-bottom:2mm;box-shadow:0 .8mm 0 #cdeee2}
+.plan b{font-family:"Fredoka","Jua";color:#0b7a62;font-size:10pt}
+.plan i{font-style:normal;font-weight:800;color:#a2431b;font-size:8.6pt}
+.plan span{grid-column:1/3;font-size:7.8pt;color:#33514a}
+.plan.prem{background:linear-gradient(#fffaf0,#fff3d6);box-shadow:0 .8mm 0 #f3dca3}
+.small{font-size:7.6pt;color:#5c6965}
+.safe{list-style:none;padding:0;margin:1mm 0 0}
+.safe li{padding-left:5mm;position:relative;margin:1mm 0;font-size:8.4pt}
+.safe li:before{content:"🛡";position:absolute;left:0;font-size:7.5pt}
+.qr{display:flex;gap:3mm;align-items:center;background:#fff;border-radius:3mm;padding:2.5mm;margin-top:3mm;box-shadow:0 .8mm 0 #cdeee2}
+.qr img{width:22mm;height:22mm}
+.qr div{font-size:8.4pt;font-weight:800;color:#0b7a62}
+.qr small{display:block;font-weight:400;color:#5c6965;margin-top:1mm}
+/* inside */
+.feat{display:grid;grid-template-columns:1fr;margin-bottom:2.6mm}
+.feat p{margin:.4mm 0 0;font-size:8.5pt}
+.shots{display:flex;gap:2.5mm;justify-content:center;margin:2mm 0 3mm}
+.shots img{width:27mm;border-radius:3mm;box-shadow:0 .8mm 0 #bfeedd,0 2mm 4mm rgba(11,122,98,.15)}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm;margin:2.5mm 0}
+.games span{background:#fff;border-radius:2.5mm;padding:1.6mm 1mm;text-align:center;font-weight:800;font-size:7.6pt;color:#0b7a62;box-shadow:0 .7mm 0 #cdeee2}
+.tt{width:100%;border-radius:3mm;margin:1mm 0 2mm;box-shadow:0 .8mm 0 #bfeedd}
+.house{display:flex;gap:2mm;margin:2mm 0 3mm}
+.house img{width:calc(33.3% - 1.4mm);border-radius:3mm;background:#fff}
+.koala-corner{position:absolute;right:-4mm;bottom:-6mm;width:30mm;opacity:.95}
+</style></head><body>
+<section class="sheet">
+  <div class="panel deep">
+    <h2>How it works</h2><div class="sub" style="color:#e4fff6">Koala Study Mate</div>
+    <ol class="steps"><li><div><h3>Pick their year</h3><p>Years 3–4 or 5–6 (up to 10–12). Only words at their level.</p></div></li><li><div><h3>Practise 10 minutes</h3><p>Today's Mission: 15 flashcards, 15 spelling words, 15 times-table facts.</p></div></li><li><div><h3>Earn Koala Coins</h3><p>Coins come from right answers — not from tapping through.</p></div></li><li><div><h3>Watch them grow</h3><p>Streaks, 28 badges and a weekly report for parents.</p></div></li></ol>
+    <div class="note">✨ New words every time — nothing repeats on the same day.</div>
+    <img class="phone" src="images/home.jpg" alt="">
+  </div>
+  <div class="panel mint">
+    <h2>Plans for every family</h2><div class="sub">koalastudymate.com/pricing</div>
+    <div class="plan"><b>Visitor</b><i>$0</i><span>30 questions a day per mode · try Koala House on this device</span></div><div class="plan"><b>Free account</b><i>$0</i><span>100 a day per mode · unlimited flashcards & typing · coins, badges, 3D koala</span></div><div class="plan prem"><b>Premium</b><i>Monthly / yearly</i><span>Unlimited · own word lists from photos · full mistakes review · weekly email report · 4 child profiles · every device</span></div>
+    <div class="small">Current prices: koalastudymate.com/pricing (AUD). Cancel anytime.</div>
+    <h2 style="font-size:13pt;margin-top:4mm">Safe by design</h2>
+    <ul class="safe"><li>Parent email and password only — no child's name</li><li>No ads, no chat, no strangers</li><li>Leaderboards show automatic nicknames</li><li>Your words stay private to your account</li></ul>
+    <div class="qr"><img src="images/qr.png" alt=""><div>Scan to try one question — no sign-up<small>admin@koalastudymate.com</small></div></div>
+    <div class="small" style="margin-top:2.5mm">Practice tool. Not affiliated with NAPLAN or ACARA.</div>
+  </div>
+  <div class="panel cover">
+    <div class="brand"><img src="images/logo.png" alt="">Koala Study Mate</div>
+    <div class="kicker">For Australian primary students · Years 3–6</div>
+    <h1>10 minutes a day.<br>Words that stick.</h1>
+    <p class="lead">Spelling, vocabulary, typing and times tables — practised as games, rewarded with a koala and a 3D town kids love to grow.</p>
+    <img class="art" src="images/koala-teaser.png" alt="">
+    <div class="cta">START FREE</div>
+    <div class="cta-sub">No card needed · koalastudymate.com</div>
+    <div class="trust"><span>No ads</span><span>No chat</span><span>Parent email only</span></div>
+    <div class="trial">🎁 Premium free for 1 month — no card. Offer ends 31 Jan 2027.</div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="panel">
+    <h2>Words</h2><div class="sub">Vocabulary · Spelling · Flashcards</div>
+    <div class="shots"><img src="images/play_quiz.jpg" alt=""><img src="images/play_spelling.jpg" alt=""><img src="images/play_flash.jpg" alt=""></div>
+    <div class="feat"><h3>💡 Quiz</h3><p>Read the meaning, pick the word. Hints cost a leaf — five right in a row wins one back.</p></div><div class="feat"><h3>✏️ Spelling</h3><p>Hear it, tap the letter tiles, win a star. Builds the sound–letter link.</p></div><div class="feat"><h3>🃏 Flashcards</h3><p>Look, flip, “I know this!” — then a quick quiz earns the coins.</p></div><div class="feat"><h3>🏫 Places</h3><p>19 places in town — school, library, bakery, café… 50 words each.</p></div><div class="feat"><h3>📷 Their own words</h3><p>Snap this week's spelling list or type a word — meaning and example fill in by themselves.</p></div>
+  </div>
+  <div class="panel mint">
+    <h2>Typing & Times Tables</h2><div class="sub">Real skills, played as games</div>
+    <p style="margin:0 0 2mm">⌨️ Typing hub — 20 finger-placement lessons, falling words, sentences (see or listen), paragraphs in Aussie English, a daily challenge and nickname leaderboards. Accuracy counts.</p>
+    <img class="tt" src="images/tt-grid.jpg" alt="">
+    <div class="games"><span>Balloon Pop</span><span>Koala Calculator</span><span>Wombat Whack</span><span>Memory Match</span><span>Koala Claw</span><span>Koala Café</span></div>
+    <p style="margin:0">🧮 Six times-table games for automatic recall — pick the tables, set the pace, earn a Master badge for each one.</p>
+  </div>
+  <div class="panel">
+    <h2>Rewards that motivate</h2><div class="sub">Learn → earn → create</div>
+    <div class="house"><img src="images/house-house.jpg" alt=""><img src="images/house-living.jpg" alt=""><img src="images/house-village.jpg" alt=""></div>
+    <div class="feat"><h3>🐨 3D Koala</h3><p>Spend coins on hats, outfits and shoes.</p></div><div class="feat"><h3>🏠 Koala House</h3><p>Start with one empty room, furnish it, decorate the garden.</p></div><div class="feat"><h3>🏘️ Koala Town</h3><p>Build a school, bakery or library — or learn its 50 words to build it.</p></div><div class="feat"><h3>📊 For parents</h3><p>Weekly report: days studied, questions, accuracy, streak, mistakes to review.</p></div>
+    <div class="shots"><img src="images/koala.jpg" alt=""><img src="images/parent.jpg" alt=""><img src="images/badges.jpg" alt=""></div>
+  </div>
+</section>
+</body></html>
