@@ -50,35 +50,38 @@ const Cut: React.FC<{ clip: string; data?: Clip; from: number; rate?: number; du
 // A finger-press marker: a soft dot that presses down and a ring that spreads out. Drags show the dot travelling.
 const TapMark: React.FC<{ tap: Tap; at: number; rate: number }> = ({ tap, at, rate }) => {
   const f = useCurrentFrame() - at;
+  // finger dot: white rim + dark-green outline so it reads on light mint, cream and dark buttons alike
+  const Dot: React.FC<{ x: number; y: number; o: number; sc?: number }> = ({ x, y, o, sc = 1 }) => (
+    <div style={{ position: "absolute", left: x - 46, top: y - 46, width: 92, height: 92, borderRadius: 46, background: "rgba(2,195,154,0.38)", border: "8px solid #ffffff",
+      boxShadow: "0 0 0 6px #0b4f41, 0 10px 24px rgba(0,0,0,0.38)", opacity: o, transform: `scale(${sc})`, boxSizing: "border-box" }} />
+  );
+  const Pulse: React.FC<{ x: number; y: number; g: number }> = ({ x, y, g }) => {
+    if (g < 0 || g > 18) return null;
+    const r = interpolate(g, [0, 18], [46, 150]); const o = interpolate(g, [0, 18], [1, 0]);
+    return <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: r, border: "10px solid #f5a623", boxShadow: "0 0 0 4px rgba(11,79,65,0.55)", opacity: o, boxSizing: "border-box" }} />;
+  };
   if (tap.drag) {
     const travel = (0.6 / rate) * FPS;
-    if (f < -4 || f > travel + 10) return null;
+    if (f < -8 || f > travel + 18) return null;
     const k = interpolate(f, [0, travel], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) });
     const px = tap.x + (tap.drag[0] - tap.x) * k, py = tap.y + (tap.drag[1] - tap.y) * k;
-    const o = interpolate(f, [-4, 0, travel, travel + 10], [0, 1, 1, 0]);
-    return <div style={{ position: "absolute", left: px - 46, top: py - 46, width: 92, height: 92, borderRadius: 46, background: "rgba(255,255,255,0.55)", border: "6px solid #02c39a", opacity: o, boxShadow: "0 6px 18px rgba(0,0,0,0.25)" }} />;
+    const o = interpolate(f, [-8, -3, travel + 6, travel + 18], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    return <><Pulse x={tap.x} y={tap.y} g={f} /><Dot x={px} y={py} o={o} /><Pulse x={tap.drag[0]} y={tap.drag[1]} g={f - travel} /></>;
   }
-  if (f < -6 || f > 20) return null;
-  const press = interpolate(f, [-6, 0, 6], [0.6, 1, 0.85], { extrapolateRight: "clamp" });
-  const dotO = interpolate(f, [-6, -2, 10, 20], [0, 1, 1, 0]);
-  const ring = interpolate(f, [0, 16], [40, 120], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const ringO = interpolate(f, [0, 16], [0.9, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return (
-    <>
-      <div style={{ position: "absolute", left: tap.x - ring, top: tap.y - ring, width: ring * 2, height: ring * 2, borderRadius: ring, border: "8px solid #02c39a", opacity: ringO }} />
-      <div style={{ position: "absolute", left: tap.x - 42, top: tap.y - 42, width: 84, height: 84, borderRadius: 42, background: "rgba(255,255,255,0.6)", border: "6px solid #02c39a", transform: `scale(${press})`, opacity: dotO, boxShadow: "0 6px 18px rgba(0,0,0,0.25)" }} />
-    </>
-  );
+  if (f < -9 || f > 22) return null;
+  const sc = interpolate(f, [-9, 0, 5, 22], [1.25, 0.82, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const o = interpolate(f, [-9, -5, 14, 22], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return <><Pulse x={tap.x} y={tap.y} g={f} /><Dot x={tap.x} y={tap.y} o={o} sc={sc} /></>;
 };
 
 // ---------- captions (big, word groups, inside the safe area) ----------
-const Caption: React.FC<{ text: string; y?: number; delay?: number }> = ({ text, y = 1420, delay = 0 }) => {
+const Caption: React.FC<{ text: string; y?: number; delay?: number; size?: number }> = ({ text, y = 1420, delay = 0, size = 52 }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const s = spring({ frame: f - delay, fps, config: { damping: 13, mass: 0.6 } });
   const parts = text.split(/(\*[^*]+\*)/);
   return (
     <div style={{ position: "absolute", top: y, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `translateY(${(1 - s) * 30}px) scale(${0.85 + 0.15 * s})`, opacity: s }}>
-      <div style={{ background: "rgba(16,58,48,0.94)", color: "#fff", fontFamily: FONT, fontWeight: 700, fontSize: 66, lineHeight: 1.12, padding: "22px 44px", borderRadius: 30, maxWidth: 940, textAlign: "center", boxShadow: "0 10px 0 rgba(4,30,24,0.5), 0 20px 40px rgba(0,0,0,0.25)" }}>
+      <div style={{ background: "rgba(16,58,48,0.94)", color: "#fff", fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.12, padding: "13px 34px", borderRadius: 26, whiteSpace: "nowrap", textAlign: "center", boxShadow: "0 6px 0 rgba(4,30,24,0.5), 0 14px 30px rgba(0,0,0,0.22)" }}>
         {parts.map((p, i) => (p.startsWith("*") ? <span key={i} style={{ color: GOLD }}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>))}
       </div>
     </div>
@@ -91,9 +94,9 @@ const CoinCounter: React.FC<{ to: number }> = ({ to }) => {
   const v = Math.round(interpolate(f, [6, 40], [0, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }));
   const s = spring({ frame: f, fps, config: { damping: 10, mass: 0.6 } });
   return (
-    <div style={{ position: "absolute", top: 1180, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${s})` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 22, background: "#fff8e6", borderRadius: 40, padding: "18px 44px 18px 26px", boxShadow: "0 10px 0 #e2a000, 0 20px 40px rgba(0,0,0,0.2)", fontFamily: FONT, fontWeight: 700, fontSize: 100, color: "#b77600" }}>
-        <CoinDot size={104} /> +{v}
+    <div style={{ position: "absolute", top: 1336, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${s})` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 22, background: "#fff8e6", borderRadius: 40, padding: "6px 34px 6px 18px", boxShadow: "0 6px 0 #e2a000, 0 12px 24px rgba(0,0,0,0.2)", fontFamily: FONT, fontWeight: 700, fontSize: 70, color: "#b77600" }}>
+        <CoinDot size={78} /> +{v}
       </div>
     </div>
   );
@@ -118,7 +121,8 @@ const CoinRain: React.FC<{ n?: number }> = ({ n = 16 }) => {
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const zoom = interpolate(f, [0, 88], [1.0, 1.12], { extrapolateRight: "clamp" });
-  const pencilX = interpolate(f, [0, 40], [230, 610], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) });
+  const pencilX = interpolate(f, [0, 30, 44], [200, 560, 610], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) });
+  const pencilY = interpolate(f, [0, 30, 44], [240, 470, 612], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) });
   const wobble = f > 40 && f < 85 ? Math.sin(f / 2.2) * 5 : 0;
   const finder = interpolate(f, [52, 64], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const flashO = interpolate(f, [90, 92, 104], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -130,8 +134,8 @@ const Hook: React.FC = () => {
       <div style={{ position: "absolute", left: 40, top: 560, width: 1000, transform: `translateY(${moveY}px) scale(${zoom * shrink})`, transformOrigin: "50% 40%" }}>
         <Img src={staticFile("img/homework.jpg")} style={{ width: 1000, borderRadius: 18, boxShadow: "0 30px 60px rgba(60,35,10,0.35)" }} />
         {/* pencil hovering over a tricky word, then stuck */}
-        <div style={{ position: "absolute", left: pencilX, top: 300 + wobble, fontSize: 120, transform: "rotate(200deg)", opacity: shrink > 0.9 ? 1 : 0 }}>✏️</div>
-        {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: 640 + i * 90, top: 150 - i * 40, fontSize: 90, fontWeight: 700, color: "#e0582f", opacity: q(i) * (shrink > 0.9 ? 1 : 0), transform: `scale(${q(i)})` }}>?</div>)}
+        <div style={{ position: "absolute", left: pencilX, top: pencilY + wobble, fontSize: 110, transform: "rotate(200deg)", opacity: shrink > 0.9 ? 1 : 0 }}>✏️</div>
+        {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: 740 + i * 75, top: 640 - i * 22, fontSize: 90, fontWeight: 700, color: "#e0582f", opacity: q(i) * (shrink > 0.9 ? 1 : 0), transform: `scale(${q(i)})` }}>?</div>)}
       </div>
       {/* phone camera viewfinder */}
       <div style={{ position: "absolute", left: 70, top: 470, width: 940, height: 860, opacity: finder * (f < 100 ? 1 : 0) }}>
@@ -141,7 +145,7 @@ const Hook: React.FC = () => {
         ))}
         <div style={{ position: "absolute", left: "50%", bottom: -170, marginLeft: -66, width: 132, height: 132, borderRadius: 66, border: "10px solid #fff", background: f >= 88 ? "#fff" : "rgba(255,255,255,0.35)" }} />
       </div>
-      <Caption text="Stuck on *homework words?*" y={200} delay={4} />
+      <Caption text="Stuck on *homework words?*" y={200} delay={4} size={64} />
       <AbsoluteFill style={{ background: "#fff", opacity: flashO }} />
     </AbsoluteFill>
   );
@@ -149,11 +153,13 @@ const Hook: React.FC = () => {
 
 // The snapped photo landing in the app's file chip at the start of scene 2.
 const PhotoLand: React.FC = () => {
-  const f = useCurrentFrame();
-  if (f > 14) return null;
+  // after the "Choose Photo or File" press, the snapped photo slides in from the left onto the file chip (never over the button)
+  const f = useCurrentFrame() - 8;
+  if (f < 0 || f > 16) return null;
   const k = interpolate(f, [0, 12], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const o = interpolate(f, [8, 14], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return <Img src={staticFile("img/homework.jpg")} style={{ position: "absolute", width: 220, left: 430 + (0) * k, top: interpolate(k, [0, 1], [180, 390]), transform: `scale(${1 - 0.6 * k})`, opacity: o, borderRadius: 10, boxShadow: "0 10px 30px rgba(0,0,0,0.3)" }} />;
+  const o = interpolate(f, [0, 2, 10, 16], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const w = 200 - 110 * k;
+  return <Img src={staticFile("img/homework.jpg")} style={{ position: "absolute", width: w, left: interpolate(k, [0, 1], [-220, 330]), top: 461 - w * 0.375, opacity: o, borderRadius: 8, boxShadow: "0 8px 24px rgba(0,0,0,0.3)" }} />;
 };
 
 // ---------- scene 6: end card (static, readable for 4 seconds) ----------
@@ -178,7 +184,7 @@ export const Script30: React.FC = () => {
   const qHold = S4, qPlay = S4 + 30, sp = qPlay + 58, res = sp + 60;
   // scene 5 cuts
   const wd = S5, hs = S5 + 45;
-  const HF = 12.9, HR = 4.7; // house time-lapse
+  const HF = 13.2, HR = 4.7; // house time-lapse
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: FONT }}>
       <FontFace />
@@ -186,9 +192,9 @@ export const Script30: React.FC = () => {
       <Sequence from={0} durationInFrames={S2}><Hook /></Sequence>
 
       <Sequence from={S2} durationInFrames={S3 - S2}>
-        <Cut clip="extract.mp4" data={extract} from={1.0} rate={1.18} dur={150} />
+        <Cut clip="extract.mp4" data={extract} from={0.85} rate={1.18} dur={150} />
         <PhotoLand />
-        <Caption text="*Snap it* — words found!" y={1440} delay={70} />
+        <Caption text="*Snap it* — words found!" y={1530} delay={Math.round(((5.4 - 0.85) / 1.18) * 30)} />
       </Sequence>
 
       <Sequence from={S3} durationInFrames={48}>
@@ -197,7 +203,7 @@ export const Script30: React.FC = () => {
       <Sequence from={S3 + 48} durationInFrames={102}>
         <Cut clip="flash.mp4" data={flash} from={2.2} dur={102} />
       </Sequence>
-      <Sequence from={S3} durationInFrames={S4 - S3}><Caption text="Words become *flashcards*" y={1440} delay={6} /></Sequence>
+      <Sequence from={S3 + 48} durationInFrames={S4 - S3 - 48}><Caption text="Words become *flashcards*" y={1492} delay={2} /></Sequence>
 
       {/* quiz: hold the question for a beat, then the right answer */}
       <Sequence from={qHold} durationInFrames={30}>
@@ -214,16 +220,16 @@ export const Script30: React.FC = () => {
         <CoinRain />
         <CoinCounter to={50} />
       </Sequence>
-      <Sequence from={S4} durationInFrames={S5 - S4}><Caption text="Quiz it. Spell it. *Earn coins!*" y={1500} delay={6} /></Sequence>
+      <Sequence from={sp} durationInFrames={S5 - sp}><Caption text="Quiz it. Spell it. *Earn coins!*" y={1625} delay={2} /></Sequence>
 
       {/* room: buy an outfit with coins, then decorate (time-lapse) */}
       <Sequence from={wd} durationInFrames={45}>
         <Cut clip="wardrobe.mp4" data={wardrobe} from={0.9} rate={2.0} dur={45} />
       </Sequence>
       <Sequence from={hs} durationInFrames={S6 - hs}>
-        <Cut clip="house.mp4" data={house} from={HF} rate={HR} dur={S6 - hs} taps="drag" />
+        <Cut clip="house.mp4" data={house} from={HF} rate={HR} dur={S6 - hs} />
       </Sequence>
-      <Sequence from={S5} durationInFrames={S6 - S5}><Caption text="Spend coins. *Decorate the room!*" y={150} delay={6} /></Sequence>
+      <Sequence from={hs} durationInFrames={S6 - hs}><Caption text="Spend coins. *Decorate the room!*" y={148} delay={2} /></Sequence>
 
       <Sequence from={S6} durationInFrames={120}><EndCard /></Sequence>
 
@@ -237,8 +243,8 @@ export const Script30: React.FC = () => {
       <Sequence from={726}><Audio src={staticFile("audio/vo6.wav")} /></Sequence>
       {/* effects */}
       <Sequence from={90}><Audio src={staticFile("audio/shutter.wav")} volume={0.9} /></Sequence>
-      {[0, 5, 10].map((d) => <Sequence key={d} from={S2 + at(4.06, 1.0, 1.18) + d}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>)}
-      <Sequence from={S2 + at(5.82, 1.0, 1.18)}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>
+      {[0, 5, 10].map((d) => <Sequence key={d} from={S2 + at(4.06, 0.85, 1.18) + d}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>)}
+      <Sequence from={S2 + at(5.82, 0.85, 1.18)}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>
       <Sequence from={S3 + 48 + at(2.47, 2.2)}><Audio src={staticFile("audio/word.wav")} volume={0.9} /></Sequence>
       <Sequence from={S3 + 48 + at(3.82, 2.2)}><Audio src={staticFile("audio/flip.wav")} volume={0.6} /></Sequence>
       <Sequence from={qPlay + at(2.31, 2.27) + 2}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
