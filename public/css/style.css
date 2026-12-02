@@ -14837,6 +14837,15 @@ html body .scope-pick > .town-box { flex: 0 0 auto; width: 100%; min-width: 0; }
 /* Free-month offer / trial countdown card above Today's Mission (C2, 2026-11-25, js/app.js renderTrialBanner) */
 .trial-banner { display: flex; align-items: center; gap: 12px; background: linear-gradient(#fff7e3, #ffefc7); border-radius: 18px; box-shadow: 0 3px 0 #f0d79a; padding: 12px 14px; margin: 0 0 14px; text-align: left; }
 .trial-banner[hidden] { display: none; }
+/* Last 3 days of a trial: the reminder stands out a little more (same card, warmer edge). */
+.trial-banner--soon { background: linear-gradient(#ffeccc, #ffdca0); box-shadow: 0 3px 0 #e8b25a; }
+.trial-banner--soon { flex-wrap: wrap; }
+.trial-banner--soon .trial-banner-text { flex: 1 1 0; }
+.trial-banner--soon .trial-banner-btn { flex: 1 1 100%; margin-left: 0; }
+@media (min-width: 700px) {
+  .trial-banner--soon { flex-wrap: nowrap; }
+  .trial-banner--soon .trial-banner-btn { flex: none; margin-left: auto; }
+}
 .trial-banner-ico { font-size: 1.6rem; flex: none; }
 .trial-banner-text { min-width: 0; }
 .trial-banner-text b { display: block; font-family: var(--font-heading); color: #4a2c00; line-height: 1.25; }

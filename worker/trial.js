@@ -65,16 +65,17 @@ export function promoActive(p, now = Date.now()) {
 async function trialFacts(env, userId) {
   const user = await env.DB.prepare("SELECT id, role, email, email_verified_at, upgraded_at FROM users WHERE id = ?").bind(userId).first();
   const trial = await env.DB.prepare("SELECT * FROM trials WHERE user_id = ?").bind(userId).first();
-  const sub = await env.DB.prepare("SELECT stripe_subscription_id FROM subscriptions WHERE user_id = ?").bind(userId).first();
+  const sub = await env.DB.prepare("SELECT stripe_subscription_id, cancel_at_period_end FROM subscriptions WHERE user_id = ?").bind(userId).first();
   let reason = "";
   if (!user) reason = "unauthorized";
   else if (trial && trial.started_at) reason = "used";
   else if (user.role !== "free" || user.upgraded_at || (sub && sub.stripe_subscription_id)) reason = "had_premium";
   else if (!user.email) reason = "no_email";
-  return { user, trial, reason };
+  return { user, trial, reason, sub };
 }
 
-const publicTrial = (t) => (t && t.started_at ? { startedAt: t.started_at, endsAt: t.ends_at } : null);
+// cancelled: the parent chose "switch to free" during the trial — the app then shows no "keep Premium" reminder.
+const publicTrial = (t, sub) => (t && t.started_at ? { startedAt: t.started_at, endsAt: t.ends_at, cancelled: !!(sub && sub.cancel_at_period_end) } : null);
 
 // Starts the trial if everything allows it. Returns { ok, error?, role? }.
 export async function startTrial(env, userId) {
@@ -135,13 +136,13 @@ export async function handleTrial(route, request, env, url, { json, getSessionUs
     const out = { promo: { active, days: promo.days, end: promo.end } };
     const s = await getSessionUser(request, env);
     if (s) {
-      const { user, trial, reason } = await trialFacts(env, s.id);
+      const { user, trial, reason, sub } = await trialFacts(env, s.id);
       out.me = {
         eligible: active && !reason,
         reason: reason || (active ? "" : "promo_over"),
         emailVerified: !!(user && user.email_verified_at),
         wanted: !!(trial && trial.wanted_at && !trial.started_at),
-        trial: publicTrial(trial),
+        trial: publicTrial(trial, sub),
       };
     }
     return json(out);
@@ -243,11 +244,12 @@ export async function runTrialJobs(env, deps, now = Date.now()) {
       // 2) 3 days before and 3) the last day — only while the trial is still on.
       const which = !t.remind_last_at && left <= DAY && left > 0 ? "last" : !t.remind3_at && left <= 3 * DAY && left > DAY ? "3" : null;
       if (!which) continue;
-      let hasCard = false, status = "trialing";
+      let hasCard = false, status = "trialing", cancelled = false;
       if (t.stripe_subscription_id) {
         const s = await stripe(env, "GET", `/subscriptions/${encodeURIComponent(t.stripe_subscription_id)}`);
         if (s.ok) {
           status = s.data.status;
+          cancelled = !!(s.data.cancel_at_period_end || s.data.cancel_at || s.data.canceled_at);
           hasCard = !!s.data.default_payment_method;
           if (!hasCard && s.data.customer) {
             const c = await stripe(env, "GET", `/customers/${encodeURIComponent(typeof s.data.customer === "string" ? s.data.customer : s.data.customer.id)}`);
@@ -255,7 +257,8 @@ export async function runTrialJobs(env, deps, now = Date.now()) {
           }
         }
       }
-      if (status !== "trialing") continue;
+      // A trial the parent cancelled (My Account) gets no "keep Premium" reminder.
+      if (status !== "trialing" || cancelled) continue;
       const report = await deps.reportFor(t.user_id, lang);
       const mail = deps.templates.trialEnding({ username: t.username, lang, last: which === "last", hasCard, endsAt: t.ends_at, report, appUrl, priceText });
       const r = await deps.sendEmail(env, { to: t.email, kind: which === "last" ? "trial_last" : "trial_3days", ...mail });

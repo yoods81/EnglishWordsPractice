@@ -5870,6 +5870,7 @@ billingEl("checkout-close-btn").addEventListener("click", closeEmbeddedCheckout)
 let trialInfo = null;
 async function loadTrialInfo() {
   try { trialInfo = await api("/billing/trial"); } catch (e) { trialInfo = null; }
+  if (trialInfo && trialInfo.me && trialInfo.me.trial) await loadBillingInfo().catch(() => {}); // the monthly price for the reminder
   renderTrialUI();
   return trialInfo;
 }
@@ -5893,26 +5894,50 @@ function renderTrialUI() {
   renderTrialBanner();
 }
 // C2 card above Today's Mission: the offer for guests / free accounts that can take it, the countdown during a trial.
+// Days left in this account's trial (rounded up), or 0.
+function trialDaysLeft() {
+  const tr = trialInfo && trialInfo.me && trialInfo.me.trial;
+  return tr ? Math.max(1, Math.ceil((tr.endsAt - Date.now()) / 86400000)) : 0;
+}
+// The monthly price from Stripe (/billing/prices), written like the rest of the site ("AU$5.99") — "" until loaded.
+function trialMonthlyPrice() {
+  const p = billingInfo && billingInfo.prices && billingInfo.prices.month;
+  if (!p || !(p.amount > 0)) return "";
+  const cur = String(p.currency || "aud").toUpperCase();
+  return (cur === "AUD" ? "AU$" : cur + " ") + (p.amount / 100).toFixed(2);
+}
 function renderTrialBanner() {
   const box = billingEl("trial-banner");
   if (!box) return;
   const title = billingEl("trial-banner-title"), sub = billingEl("trial-banner-sub"), btn = billingEl("trial-banner-btn");
   const me = trialInfo && trialInfo.me, endTxt = trialInfo && trialInfo.promo ? trialDateText(Date.parse(trialInfo.promo.end + "T12:00:00+11:00")) : "";
   let mode = "";
-  if (trialActive()) mode = "trial";
+  // A trial the parent cancelled shows no "keep Premium" reminder (My Account still says when it ends).
+  if (trialActive()) mode = me.trial.cancelled ? "" : "trial";
   else if (trialPromoOn() && !currentUser) mode = "guest";
   else if (trialPromoOn() && me && me.wanted && !me.emailVerified) mode = "wanted";
   else if (trialEligible()) mode = "offer";
   box.hidden = !mode;
   box.dataset.mode = mode;
+  // The same two reminders as the emails (worker/trial.js): 3 days before the end, and the last day.
+  const left = mode === "trial" ? trialDaysLeft() : 0;
+  box.classList.toggle("trial-banner--soon", mode === "trial" && left <= 3);
   if (!mode) return;
   btn.hidden = mode === "wanted";
   if (mode === "trial") {
-    const left = Math.max(1, Math.ceil((me.trial.endsAt - Date.now()) / 86400000));
-    title.textContent = rwL(`Free Premium month: ${left} ${left === 1 ? "day" : "days"} left`, `프리미엄 무료 체험: ${left}일 남음`);
-    sub.textContent = rwL(`Add a card by ${trialDateText(me.trial.endsAt)} to keep it. No card = back to Free, no charge.`,
-      `${trialDateText(me.trial.endsAt)}까지 카드를 등록하면 계속 쓸 수 있어요. 등록 안 하면 무료로 돌아가고 결제 없음.`);
-    btn.textContent = rwL("Keep Premium", "계속 쓰기");
+    const date = trialDateText(me.trial.endsAt), price = trialMonthlyPrice();
+    if (left <= 3) {
+      title.textContent = left <= 1 ? rwL("Your free Premium month ends today", "프리미엄 무료 체험이 오늘 끝나요")
+        : rwL(`Your free Premium month ends in ${left} days`, `프리미엄 무료 체험이 ${left}일 남았어요`);
+      sub.textContent = rwL(`Add a card by ${date} to keep Premium${price ? ` (then ${price}/month, cancel any time)` : ""}. No card = back to Free, nothing charged, progress kept.`,
+        `${date}까지 카드를 등록하면 프리미엄을 계속 써요${price ? `(그 뒤 월 ${price}, 언제든 해지)` : ""}. 등록 안 하면 무료로 돌아가고 결제 없음, 기록은 그대로.`);
+      btn.textContent = price ? rwL(`Continue at ${price}/month`, `월 ${price}로 계속하기`) : rwL("Keep Premium", "계속 쓰기");
+    } else {
+      title.textContent = rwL(`Free Premium month: ${left} days left`, `프리미엄 무료 체험: ${left}일 남음`);
+      sub.textContent = rwL(`Add a card by ${date} to keep it. No card = back to Free, no charge.`,
+        `${date}까지 카드를 등록하면 계속 쓸 수 있어요. 등록 안 하면 무료로 돌아가고 결제 없음.`);
+      btn.textContent = rwL("Keep Premium", "계속 쓰기");
+    }
   } else {
     title.textContent = rwL("Premium free for 1 month — no card needed", "프리미엄 1개월 무료 — 카드 필요 없음");
     sub.textContent = mode === "guest" ? rwL("Sign up and confirm your email to start.", "가입하고 이메일을 인증하면 시작돼요.")
@@ -6050,7 +6075,22 @@ async function renderSubscriptionCard(account) {
   const ends = sub && sub.currentPeriodEnd ? formatDate(sub.currentPeriodEnd) : "";
   const planName = sub && sub.plan === "year" ? rwL("Yearly", "연간") : rwL("Monthly", "월간");
   let text;
-  if (managed && sub.cancelAtPeriodEnd) {
+  const inTrial = managed && sub.status === "trialing";
+  if (inTrial) await loadBillingInfo().catch(() => {});
+  // The trial's own end date, written like the banner ("14 December").
+  const trEnd = inTrial && trialInfo && trialInfo.me && trialInfo.me.trial ? trialDateText(trialInfo.me.trial.endsAt) : ends;
+  if (inTrial && sub.cancelAtPeriodEnd) {
+    text = rwL(`Your free Premium month ends on ${trEnd}. After that your account goes back to Free — nothing is charged and nothing is deleted.`,
+      `프리미엄 무료 체험이 ${trEnd}에 끝나요. 그 뒤 무료 계정으로 돌아가요. 결제는 되지 않고 데이터도 삭제되지 않아요.`);
+  } else if (inTrial) {
+    const left = trialDaysLeft(), price = trialMonthlyPrice();
+    const head = left && left <= 3
+      ? (left <= 1 ? rwL(`Your free Premium month ends today (${trEnd}).`, `프리미엄 무료 체험이 오늘(${trEnd}) 끝나요.`)
+        : rwL(`Your free Premium month ends in ${left} days (${trEnd}).`, `프리미엄 무료 체험이 ${left}일 남았어요(${trEnd}까지).`))
+      : rwL(`Free Premium month until ${trEnd}.`, `${trEnd}까지 프리미엄 무료 체험 중이에요.`);
+    text = head + " " + rwL(`To keep Premium, add a card${price ? ` — it then continues monthly at ${price}` : " — it then continues on the monthly plan"}. No card = back to Free, nothing charged.`,
+      `계속 쓰려면 카드를 등록해 주세요${price ? `(그 뒤 월 ${price}로 이어져요)` : "(그 뒤 월간 요금제로 이어져요)"}. 등록하지 않으면 무료로 돌아가고 결제되지 않아요.`);
+  } else if (managed && sub.cancelAtPeriodEnd) {
     text = rwL(`Your subscription is cancelled. You keep Premium until ${ends}; after that your account becomes a free account (nothing is deleted).`,
       `구독이 해지되었어요. ${ends}까지는 프리미엄이 유지되고, 그 뒤에는 무료 계정으로 바뀌어요. (데이터는 삭제되지 않아요)`);
   } else if (managed && sub.status === "past_due") {
@@ -6065,7 +6105,8 @@ async function renderSubscriptionCard(account) {
   const portal = billingEl("my-account-sub-portal-btn");
   const cancel = billingEl("my-account-sub-cancel-btn");
   resume.textContent = rwL("Keep my Premium", "프리미엄 계속 유지하기");
-  portal.textContent = rwL("Payment & invoices", "결제 수단 · 영수증");
+  portal.textContent = inTrial && !sub.cancelAtPeriodEnd ? rwL("💳 Add a card to keep Premium", "💳 카드 등록하고 계속 쓰기") : rwL("Payment & invoices", "결제 수단 · 영수증");
+  portal.dataset.trial = inTrial && !sub.cancelAtPeriodEnd ? "1" : "";
   cancel.textContent = rwL("Switch to free plan", "무료 회원으로 전환");
   resume.hidden = !(managed && sub.cancelAtPeriodEnd);
   portal.hidden = !managed;
@@ -6082,6 +6123,7 @@ billingEl("my-account-sub-resume-btn").addEventListener("click", async () => {
 billingEl("my-account-sub-portal-btn").addEventListener("click", async () => {
   const err = billingEl("my-account-sub-error");
   err.hidden = true;
+  if (billingEl("my-account-sub-portal-btn").dataset.trial === "1") { trialAddCard(); return; }
   try {
     const { url } = await api("/billing/portal", { method: "POST", body: JSON.stringify({ lang: currentLang === "ko" ? "ko" : "en" }) });
     location.href = url;
