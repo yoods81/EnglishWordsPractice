@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ex-num-y3-addition-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "addition",
+    "level": "yearlevel",
+    "title": "Adding by jumping to the next ten",
+    "stem": "Leo has 47 marbles. He wins 26 more. How many marbles does Leo have now?",
+    "figure": null,
+    "answerText": "73 marbles",
+    "steps": [
+      { "phase": "understand", "text": "Leo gets more marbles, so the number gets bigger. We add: 47 + 26.", "figure": null },
+      { "phase": "solve", "text": "Start at 47. Jump +3 to reach the next ten, 50. Then jump +20 to 70, and +3 more to 73.", "figure": { "kind": "numberLine", "props": { "from": 45, "to": 75, "tick": 5, "jumps": [ { "from": 47, "to": 50, "label": "+3" }, { "from": 50, "to": 70, "label": "+20" }, { "from": 70, "to": 73, "label": "+3" } ] } } },
+      { "phase": "check", "text": "3 + 20 + 3 = 26, so we added exactly 26. Leo has 73 marbles.", "figure": { "kind": "barModel", "props": { "rows": [ { "parts": [ { "value": 47, "label": "47" }, { "value": 26, "label": "26" } ] } ], "total": "73" } } }
+    ]
+  }
+]

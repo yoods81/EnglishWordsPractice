@@ -41,7 +41,10 @@ const formItem = (n, calc) => Object.assign(clone(mc), { id: `num-y7-placevalue-
 const f1 = formItem(1, false), f2 = formItem(2, false), f3 = formItem(3, true), f4 = formItem(4, true);
 items.push(f1, f2, f3, f4);
 const form = { id: "y7-numeracy-t", version: 1, year: 7, domain: "numeracy", title: "Test T", parts: [{ id: "nocalc", items: [f1.id, f2.id] }, { id: "calc", items: [f3.id, f4.id] }] };
-__setBankForTests({ items, forms: [form] });
+const realEx = getBank().examples;
+const exAdd = Object.assign(clone(realEx.find((e) => e.id === "ex-num-y3-addition-yearlevel")), { status: "approved" });
+const exDraft = Object.assign(clone(exAdd), { id: "ex-num-y3-addition-advanced", level: "advanced", status: "draft" });
+__setBankForTests({ items, forms: [form], examples: [exAdd, exDraft] });
 test.after(() => __setBankForTests(null));
 
 const SECRET_KEYS = ["answer", "explain", "hints", "distractorAnalysis", "check"];
@@ -247,4 +250,28 @@ test("W14 closing an account removes its NAPLAN records and keeps reports withou
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM naplan_answers WHERE attempt_id NOT IN (SELECT id FROM naplan_attempts)").get().n, 0);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM naplan_item_flags WHERE by_user = 'f1'").get().n, 0);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM naplan_item_flags WHERE kind = 'report'").get().n, 1);
+});
+
+test("W15 worked examples: only approved ones, nearest level; meta lists topics per level", async () => {
+  const r = await call(null, "GET", "/naplan/example?year=3&domain=numeracy&strand=addition&level=advanced");
+  assert.equal(r.status, 200);
+  assert.equal(r.data.example.id, "ex-num-y3-addition-yearlevel", "the draft advanced example is not shown; nearest approved one is");
+  assert.ok(r.data.example.steps.length >= 2 && r.data.example.answerText);
+  assert.equal((await call(null, "GET", "/naplan/example?year=3&domain=numeracy&strand=time&level=foundation")).data.example, null);
+  const m = await call(null, "GET", "/naplan/meta");
+  assert.deepEqual(m.data.strands["3:numeracy"].addition, { foundation: 0, yearlevel: 1, advanced: 0 });
+  assert.equal(m.data.strands["3:numeracy"].fractions, undefined, "draft-only topics are not listed");
+});
+
+test("W16 NAPLAN_DEV_DRAFTS shows drafts only to a visitor on this machine", async () => {
+  const at = async (ip) => {
+    const res = await worker.fetch(new Request("https://koalastudymate.com/api/naplan/practice/start", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": ip }, body: JSON.stringify({ year: 3, domain: "numeracy", n: 20 }) }), env);
+    return (await res.json()).items.map((i) => i.id);
+  };
+  env.NAPLAN_DEV_DRAFTS = "on";
+  try {
+    assert.ok(!(await at("203.0.113.9")).includes("num-y3-fractions-001"), "never for a real visitor");
+    assert.ok((await at("127.0.0.1")).includes("num-y3-fractions-001"), "drafts show locally");
+  } finally { delete env.NAPLAN_DEV_DRAFTS; }
+  assert.ok(!(await at("127.0.0.1")).includes("num-y3-fractions-001"), "off again without the var");
 });

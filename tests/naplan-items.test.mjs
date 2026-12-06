@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { getBank, publicItem } from "../worker/naplan/bank.js";
-import { bankProblems, itemProblems } from "../worker/naplan/validate.js";
+import { bankProblems, itemProblems, exampleProblems } from "../worker/naplan/validate.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const { items, forms, rules } = getBank();
@@ -89,4 +89,25 @@ test("N6 nothing under public/ contains item ids, hints, explanations or mistake
   };
   walk(path.join(ROOT, "public"));
   assert.deepEqual(hits, []);
+});
+
+test("N7 worked examples pass their checks, are all loaded, and have unique ids", () => {
+  const { examples } = getBank();
+  const dir = path.join(ROOT, "worker/naplan/examples");
+  let n = 0;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const m = /^(numeracy|conventions|reading)-y(\d)\.json$/.exec(f);
+    assert.ok(m, "example file name: " + f);
+    const list = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    n += list.length;
+    for (const ex of list) assert.ok(ex.domain === m[1] && ex.year === Number(m[2]), `${ex.id} is in the wrong file`);
+  }
+  assert.equal(examples.length, n, "every example file is imported in bank.js");
+  const ids = new Set();
+  for (const ex of examples) {
+    assert.deepEqual(exampleProblems(ex), [], ex.id);
+    assert.ok(!ids.has(ex.id), "duplicate " + ex.id); ids.add(ex.id);
+  }
+  assert.ok(exampleProblems({ id: "ex-num-y3-x", version: 1, status: "draft", year: 3, domain: "numeracy", strand: "addition", level: "foundation", title: "t", stem: "s", answerText: "a", steps: [{ text: "one" }] }).length > 0, "one step is too few");
+  assert.ok(exampleProblems({ id: "ex-num-y3-x", version: 1, status: "draft", year: 3, domain: "numeracy", strand: "addition", level: "foundation", title: "My favorite color", stem: "s", answerText: "a", steps: [{ text: "one" }, { text: "two" }] }).some((x) => x.startsWith("US spelling")));
 });

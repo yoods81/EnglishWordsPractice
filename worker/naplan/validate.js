@@ -12,7 +12,7 @@ const STATUSES = ["draft", "reviewed", "approved", "retired"];
 const LEVELS = ["foundation", "yearlevel", "advanced"];
 const TYPES = ["mc", "short", "multi", "drag", "hotspot"];
 const PHASES = ["understand", "solve", "check"];
-const FIGURES = ["numberLine", "placeValue", "barModel", "fraction", "clock", "coins", "sentence", "posColour", "syllables", "table", "graph", "grid"];
+const FIGURES = ["numberLine", "placeValue", "barModel", "fraction", "clock", "coins", "sentence", "punctuation", "posColour", "syllables", "table", "graph", "grid"];
 // American spellings that should be Australian in our text (whole words, case-insensitive).
 const US_WORDS = ["color", "colors", "colored", "favorite", "favorites", "center", "centers", "centimeter", "centimeters", "meter", "meters", "liter", "liters", "neighbor", "neighbors", "behavior", "organize", "organized", "realize", "realized", "recognize", "practice\\b(?= (?:the|my|your|his|her|our|their))", "gray", "mom", "math", "candy", "cookie", "cookies", "soccer", "fall\\b(?= (?:season|leaves))", "jello", "traveling", "traveled", "jewelry", "theater"];
 const US_RE = new RegExp("\\b(" + US_WORDS.join("|") + ")\\b", "i");
@@ -131,4 +131,33 @@ export function bankProblems(items, forms = [], rules = null, opts = {}) {
     if (m && formIds.has(m[1]) && !forms.find((f) => f.id === m[1]).parts.some((pt) => (pt.items || []).includes(it.id))) out.push({ id: it.id, problem: "item is not listed in its form " + m[1] });
   }
   return out;
+}
+
+// Worked examples (worker/naplan/examples/*.json, Phase 3): one per strand and level, shown before the first
+// question of a strand. Not secret (the whole point is the full working), but kept beside the items.
+export function exampleProblems(ex) {
+  const p = [];
+  if (!ex || typeof ex !== "object") return ["not an object"];
+  if (!/^ex-(num|col|rd)-y\d-[a-z0-9-]+$/.test(ex.id || "")) p.push("bad id " + ex.id);
+  if (!Number.isInteger(ex.version) || ex.version < 1) p.push("version");
+  if (!STATUSES.includes(ex.status)) p.push("status");
+  if (![3, 5, 7, 9].includes(ex.year)) p.push("year");
+  if (!STRANDS[ex.domain]) p.push("domain");
+  else if (!STRANDS[ex.domain].includes(ex.strand)) p.push("strand " + ex.strand);
+  if (!LEVELS.includes(ex.level)) p.push("level");
+  if (ex.id && DOMAIN_CODE[ex.domain] && !ex.id.startsWith(`ex-${DOMAIN_CODE[ex.domain]}-y${ex.year}-`)) p.push("id does not match domain/year");
+  if (!isStr(ex.title)) p.push("title");
+  if (!isStr(ex.stem)) p.push("stem");
+  if (!isStr(ex.answerText)) p.push("answerText");
+  const steps = Array.isArray(ex.steps) ? ex.steps : [];
+  if (steps.length < 2 || steps.length > 5) p.push("steps: 2-5 needed");
+  steps.forEach((st, i) => {
+    if (!isStr(st && st.text)) p.push(`step ${i + 1} text`);
+    if (st && st.figure != null && (!FIGURES.includes(st.figure.kind) || typeof st.figure.props !== "object")) p.push("unknown figure " + (st.figure && st.figure.kind));
+  });
+  if (ex.figure != null && (!FIGURES.includes(ex.figure.kind) || typeof ex.figure.props !== "object")) p.push("unknown figure " + ex.figure.kind);
+  const text = [ex.title, ex.stem, ex.answerText, ...steps.map((s) => s && s.text)].filter((x) => typeof x === "string").join("\n");
+  const us = text.match(US_RE);
+  if (us) p.push("US spelling: " + us[1]);
+  return p;
 }

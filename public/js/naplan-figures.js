@@ -2,7 +2,7 @@
    One renderer per figure kind; every item uses the same parts (docs/naplan/item-format.md "그림 부품").
    Colours come from public/css/naplan.css classes (light + dark themes), never hard-coded here except coin metals.
    Each figure has role="img" + an aria-label. Motion is a short pop-in (off with prefers-reduced-motion).
-   Phase 1: used by the admin preview. Phase 3 polishes these and adds barModel, table, graph, grid. */
+   Used by the admin preview (Phase 1) and the Practice player (Phase 3: + barModel, punctuation). table/graph/grid come with Phase 4 items. */
 (function () {
   "use strict";
   const NS = "http://www.w3.org/2000/svg";
@@ -146,8 +146,62 @@
         const mk = (p.marks || []).find((m) => m.word === w);
         if (!mk) return `<span>${esc(w)}</span>`;
         const ins = mk.type === "insert" ? `<i class="nf-ins" aria-hidden="true">▼ ${esc(mk.value)}</i>` : "";
-        return `<span class="nf-mk nf-${esc(mk.type)}">${ins}${esc(w)}</span>`;
+        // mark only the word; leading/trailing punctuation (e.g. "week,") stays outside the highlight
+        const m = (mk.type !== "insert" && w.match(/^([^\w']*)(.*?)([,;:.!?"]*)$/)) || ["", "", w, ""];
+        const core = m[2] || w, pre = m[2] ? m[1] : "", post = m[2] ? m[3] : "";
+        return `${esc(pre)}<span class="nf-mk nf-${esc(mk.type)}">${ins}${esc(core)}</span>${esc(post)}`;
       }).join(" ");
+      return d;
+    },
+
+    // Bar model: rows of bars whose parts are drawn to scale; an unknown part shows "?" (hatched). total = brace label above row 1.
+    // props: { rows: [{ name?, parts: [{ value, label?, unknown? }] }], total? }
+    barModel(p) {
+      const rows = (p.rows || []).filter((r) => Array.isArray(r.parts) && r.parts.length);
+      const nameW = rows.some((r) => r.name) ? 90 : 0, L = 20 + nameW, R = 520, top = p.total != null ? 54 : 14, rowH = 56, gap = 18;
+      const s = svg(540, top + rows.length * (rowH + gap) - gap + 14, "Bar model: " + rows.map((r) => (r.name ? r.name + ": " : "") + r.parts.map((x) => x.unknown ? "unknown" : (x.label != null ? x.label : x.value)).join(" + ")).join("; ") + (p.total != null ? `. Total ${p.total}` : ""));
+      const max = Math.max(...rows.map((r) => r.parts.reduce((a, x) => a + (Number(x.value) || 0), 0)), 1);
+      const scale = (R - L) / max;
+      rows.forEach((r, ri) => {
+        const y = top + ri * (rowH + gap);
+        if (r.name) el(s, "text", { x: 20, y: y + rowH / 2 + 6, "font-size": 17, "font-weight": 700, class: "nf-t" }, r.name);
+        let x = L;
+        r.parts.forEach((part, pi) => {
+          const w = Math.max(30, (Number(part.value) || 0) * scale), g = el(s, "g", { class: "nf-anim", style: delay((ri * 3 + pi) * 260) });
+          el(g, "rect", { x, y, width: w, height: rowH, rx: 8, class: part.unknown ? "nf-bar-q" : pi % 2 ? "nf-bar-b" : "nf-bar-a", "stroke-width": 2.5 });
+          el(g, "text", { x: x + w / 2, y: y + rowH / 2 + 8, "text-anchor": "middle", "font-size": 22, "font-weight": 700, class: part.unknown ? "nf-amber" : "nf-t" }, part.unknown ? "?" : (part.label != null ? part.label : part.value));
+          x += w;
+        });
+        if (ri === 0 && p.total != null) {
+          const g = el(s, "g", { class: "nf-anim", style: delay(r.parts.length * 260 + 200) });
+          el(g, "path", { d: `M${L},${top - 8} Q${L},${top - 22} ${L + 14},${top - 22} L${(L + x) / 2 - 10},${top - 22} L${(L + x) / 2},${top - 34} L${(L + x) / 2 + 10},${top - 22} L${x - 14},${top - 22} Q${x},${top - 22} ${x},${top - 8}`, fill: "none", "stroke-width": 2.5, class: "nf-acc-s" });
+          el(g, "text", { x: (L + x) / 2, y: top - 40, "text-anchor": "middle", "font-size": 20, "font-weight": 700, class: "nf-acc" }, p.total);
+        }
+      });
+      return s;
+    },
+
+    // Punctuation / capitals: the sentence before, then after with every added or changed character marked.
+    // props: { before, after }
+    punctuation(p) {
+      const a = String(p.before || ""), b = String(p.after || "");
+      // character LCS (sentences are short) -> which characters of `after` are new
+      const n = a.length, m = b.length, dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      const added = new Array(m).fill(true);
+      for (let i = 0, j = 0; i < n && j < m;) { if (a[i] === b[j]) { added[j] = false; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+      let html = "", run = "";
+      const flush = (on) => { if (!run) return; html += on ? `<b class="nf-add">${esc(run)}</b>` : esc(run); run = ""; };
+      for (let j = 0, cur = null; j <= m; j++) {
+        const on = j < m ? added[j] && b[j] !== " " : null;
+        if (on !== cur) { flush(cur); cur = on; }
+        if (j < m) run += b[j];
+      }
+      const d = document.createElement("div");
+      d.className = "nf nf-anim nf-punc";
+      d.setAttribute("role", "img");
+      d.setAttribute("aria-label", `Before: ${a}. After: ${b}`);
+      d.innerHTML = `<p class="nf-punc-before"><span class="nf-punc-tag">✗</span>${esc(a)}</p><p class="nf-punc-after"><span class="nf-punc-tag">✓</span>${html}</p>`;
       return d;
     },
 

@@ -9,6 +9,7 @@
 //   POST /api/naplan/practice/hint   { attemptId?, itemId, n } -> { hints:[...first n], hintCount }
 //   POST /api/naplan/practice/answer { attemptId?, itemId, answer, hintsUsed?, ms? }
 //        -> { correct, hintsUsed, answer, explain, hints, distractorAnalysis, mistake, alreadyAnswered? }
+//   GET  /api/naplan/example?year=&domain=&strand=&level=     -> { example|null }   (worked example, Phase 3)
 //   GET  /api/naplan/forms?year=&domain=                    -> { forms:[{ id, title, version, minutes, itemCount }] }
 //   POST /api/naplan/test/start   { formId, slot? }          -> state      (sign-in needed; resumes an open sitting)
 //   GET  /api/naplan/test/state?attemptId=                   -> state | { closed:true, status }
@@ -59,10 +60,13 @@ async function itemStates(env) {
 }
 const stateOf = (states, it) => states.get(it.id) || { approvedVersion: null, disabled: false, disabledReason: null, openReports: 0 };
 // A student only ever sees approved items (in the file, or approved by the admin for this exact version) that are not switched off.
+// devDrafts: local testing only (wrangler dev --var NAPLAN_DEV_DRAFTS:on, visitor 127.0.0.1) — drafts and reviewed items show too.
+let devDrafts = false;
 function isVisible(it, st) {
   if (!it || it.status === "retired" || st.disabled) return false;
-  return it.status === "approved" || st.approvedVersion === it.version;
+  return it.status === "approved" || st.approvedVersion === it.version || devDrafts;
 }
+const exampleVisible = (ex) => !!ex && (ex.status === "approved" || (devDrafts && ex.status !== "retired"));
 
 async function readBody(request) { try { const b = await request.json(); return b && typeof b === "object" ? b : null; } catch (e) { return null; } }
 
@@ -378,6 +382,9 @@ export function isNaplanRoute(route) { return route.startsWith("/naplan/") || ro
 
 export async function handleNaplan(route, request, env, url, h) {
   const now = Date.now();
+  // never on the real site: needs the var AND a visitor on this machine (wrangler dev rewrites the host to the real
+  // domain, so the address Cloudflare reports is the check; at the edge it is always the real visitor's address)
+  devDrafts = env.NAPLAN_DEV_DRAFTS === "on" && ["127.0.0.1", "::1"].includes(request.headers.get("cf-connecting-ip") || "");
   const session = await h.getSessionUser(request, env);
 
   if (route.startsWith("/admin/naplan/")) return (await handleAdmin(route, request, env, url, h, session, now)) || h.json({ error: "not_found" }, 404);
@@ -386,12 +393,16 @@ export async function handleNaplan(route, request, env, url, h) {
   if (route === "/naplan/meta" && request.method === "GET") {
     const { items } = getBank();
     const states = await itemStates(env);
-    const counts = {};
+    const counts = {}, strands = {};
     for (const it of items) {
       if (it.testEligibility !== "practice" || !isVisible(it, stateOf(states, it))) continue;
       const k = it.year + ":" + it.domain;
       counts[k] = counts[k] || { foundation: 0, yearlevel: 0, advanced: 0 };
       counts[k][it.level]++;
+      // topics row on the Practice start box: strand -> questions per level
+      strands[k] = strands[k] || {};
+      strands[k][it.strand] = strands[k][it.strand] || { foundation: 0, yearlevel: 0, advanced: 0 };
+      strands[k][it.strand][it.level]++;
     }
     // Test lengths for the hub's Full Test tiles (all four years, so "coming soon" years can show them too).
     const minutes = {};
@@ -399,7 +410,17 @@ export async function handleNaplan(route, request, env, url, h) {
     const rules = getBank().rules || {};
     // Entrances (home card, menu, Study link) stay admin-only until launch (Phase 7): set the NAPLAN_PUBLIC var to "on" to open them for everyone.
     const open = env.NAPLAN_PUBLIC === "on" || !!(session && session.role === "admin");
-    return h.json({ open, years: YEARS, domains: DOMAINS, levels: LEVELS, counts, minutes, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
+    return h.json({ open, years: YEARS, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
+  }
+
+  // Worked example for a strand (shown before its first question): same level if there is one, else the nearest.
+  if (route === "/naplan/example" && request.method === "GET") {
+    const year = Number(url.searchParams.get("year")), domain = url.searchParams.get("domain"), strand = url.searchParams.get("strand"), level = url.searchParams.get("level");
+    const order = { foundation: 0, yearlevel: 1, advanced: 2 };
+    const list = getBank().examples.filter((ex) => ex.year === year && ex.domain === domain && ex.strand === strand && exampleVisible(ex));
+    list.sort((a, b) => Math.abs((order[a.level] ?? 1) - (order[level] ?? 1)) - Math.abs((order[b.level] ?? 1) - (order[level] ?? 1)));
+    const ex = list[0];
+    return h.json({ example: ex ? { id: ex.id, version: ex.version, strand: ex.strand, level: ex.level, title: ex.title, stem: ex.stem, figure: ex.figure || null, answerText: ex.answerText, steps: ex.steps } : null });
   }
 
   if (route === "/naplan/forms" && request.method === "GET") {

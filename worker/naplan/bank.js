@@ -8,27 +8,32 @@ import numeracyY5 from "./items/numeracy-y5.json" with { type: "json" };
 import conventionsY3 from "./items/conventions-y3.json" with { type: "json" };
 import conventionsY5 from "./items/conventions-y5.json" with { type: "json" };
 import rules2026 from "./rules-2026.json" with { type: "json" };
+import exNumeracyY3 from "./examples/numeracy-y3.json" with { type: "json" };
+import exNumeracyY5 from "./examples/numeracy-y5.json" with { type: "json" };
+import exConventionsY3 from "./examples/conventions-y3.json" with { type: "json" };
+import exConventionsY5 from "./examples/conventions-y5.json" with { type: "json" };
 
 const ITEM_FILES = [numeracyY3, numeracyY5, conventionsY3, conventionsY5];
 const FORM_FILES = []; // forms/*.json, from Phase 4 (Test A)
+const EXAMPLE_FILES = [exNumeracyY3, exNumeracyY5, exConventionsY3, exConventionsY5]; // worked examples (Phase 3)
 
 export const YEARS = [3, 5];
 export const DOMAINS = ["numeracy", "conventions"];
 export const LEVELS = ["foundation", "yearlevel", "advanced"];
 
-function build(items, forms, rules) {
+function build(items, forms, rules, examples) {
   const byId = new Map();
   for (const it of items) byId.set(it.id, it);
   const formById = new Map();
   for (const f of forms) formById.set(f.id, f);
-  return { items, byId, forms, formById, rules };
+  return { items, byId, forms, formById, rules, examples: examples || [] };
 }
 
-let bank = build(ITEM_FILES.flat(), FORM_FILES, rules2026);
+let bank = build(ITEM_FILES.flat(), FORM_FILES, rules2026, EXAMPLE_FILES.flat());
 
 export function getBank() { return bank; }
 // Tests swap in a fixture bank (approved items, a sample form) and restore the real one.
-export function __setBankForTests(b) { bank = b ? build(b.items || [], b.forms || [], b.rules || rules2026) : build(ITEM_FILES.flat(), FORM_FILES, rules2026); }
+export function __setBankForTests(b) { bank = b ? build(b.items || [], b.forms || [], b.rules || rules2026, b.examples || []) : build(ITEM_FILES.flat(), FORM_FILES, rules2026, EXAMPLE_FILES.flat()); }
 
 // What a student's browser may see of an item: no answer, no explanation, no hints, no review notes.
 export function publicItem(it) {

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ex-col-y3-grammar-foundation",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "grammar",
+    "level": "foundation",
+    "title": "Past tense: look for the time word",
+    "stem": "Last week, my sister ______ a kite.\n(make / makes / made / making)",
+    "figure": null,
+    "answerText": "made",
+    "steps": [
+      { "phase": "understand", "text": "'Last week' tells us it already happened, so the verb must be in the past tense.", "figure": { "kind": "sentence", "props": { "text": "Last week, my sister ______ a kite.", "marks": [ { "word": "week,", "type": "clue" } ] } } },
+      { "phase": "solve", "text": "The past tense of 'make' is 'made'. It does not add -ed (not 'maked').", "figure": null },
+      { "phase": "check", "text": "Read it again: Last week, my sister made a kite. It sounds right.", "figure": { "kind": "sentence", "props": { "text": "Last week, my sister made a kite.", "marks": [ { "word": "made", "type": "fix" } ] } } }
+    ]
+  }
+]

@@ -135,7 +135,7 @@
   const NaplanHub = {
     refresh(view) {
       if (view === "naplan") { render(); loadMeta().then(render); }
-      else syncEntrances();
+      else { syncEntrances(); if (window.NaplanPractice) NaplanPractice.leave(); } // leaving the page ends a round
       if (view === "landing" || view === "quiz" || view === "spelling" || view === "flashcards") loadMeta();
     },
     targetYear,
@@ -143,6 +143,11 @@
     // Phase 3 (Practice) and Phase 5 (Full Test) set this: ({ mode, year, domain }) => void
     onStart: null,
     get meta() { return meta; },
+    notReady(req) {
+      showNotice("warn", L("Almost ready", "거의 다 됐어요"), req.mode === "test"
+        ? L("Full Tests open in a coming update.", "실전 시험은 다음 업데이트에서 열려요.")
+        : L("Practice opens in the next update.", "연습은 다음 업데이트에서 열려요."));
+    },
     // app.js updateAdminUI(): signing in or out changes who may see the entrances.
     onAuthChange() { loadMeta(true); },
   };
@@ -166,10 +171,12 @@
     const st = e.target.closest("[data-nap-start]");
     if (st) {
       const req = { mode: st.dataset.napStart, year: targetYear(), domain: st.dataset.domain };
+      if (st.classList.contains("nap-tile-lock")) {
+        showNotice("warn", L("Coming soon", "준비 중이에요"), L("Questions for this part are on their way. Please check back soon!", "이 부분 문제를 준비하고 있어요. 곧 다시 와 주세요!"));
+        return;
+      }
       if (typeof NaplanHub.onStart === "function") { NaplanHub.onStart(req); return; }
-      showNotice("warn", L("Almost ready", "거의 다 됐어요"), req.mode === "test"
-        ? L("Full Tests open in a coming update.", "실전 시험은 다음 업데이트에서 열려요.")
-        : L("Practice opens in the next update.", "연습은 다음 업데이트에서 열려요."));
+      NaplanHub.notReady(req);
     }
   });
   // Arrow keys move along the year bar (radiogroup).

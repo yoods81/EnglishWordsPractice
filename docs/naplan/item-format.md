@@ -83,13 +83,27 @@ Phase 3에서 만드는 1차분 7종 + 샘플에서 쓴 것.
 | --- | --- | --- |
 | `numberLine` | `from, to, tick, jumps:[{from,to,label}]` | 더하기·빼기·반올림 |
 | `placeValue` | `hundreds, tens, ones, highlight` | 자릿값, 받아올림 |
-| `barModel` | `parts:[{label,value}], total, unknown` | 문장제 |
+| `barModel` | `rows:[{name?, parts:[{value, label?, unknown?}]}], total?` (줄마다 같은 비율, `unknown`은 "?" 점선 칸, `total`은 첫 줄 위 묶음 표시) | 문장제·비교 |
 | `fraction` | `shape:"bar"|"circle", parts, shaded, compare?` | 분수 |
 | `clock` | `from:"2:30", to:"4:15", steps:[…]` | 걸린 시간 |
 | `coins` | `items:[cents…], target` | 호주 달러 거스름돈 (Phase 3 2차분) |
-| `sentence` | `text, marks:[{word, type:"wrong"|"fix"|"insert", value}]` | 틀린 부분 강조·구두점 끼우기 |
+| `sentence` | `text, marks:[{word, type:"wrong"|"fix"|"insert"|"clue", value}]` | 틀린 부분 강조·구두점 끼우기 |
+| `punctuation` | `before, after` (고친 뒤 문장에서 더해지거나 바뀐 글자를 초록으로 자동 표시) | 문장 부호·대문자 |
 | `posColour` | `words:[{w, pos}]` | 품사 색칠 |
 | `syllables` | `word, parts:[…], rule` | 철자 나누기 |
+
+## 예제 (Phase 3) — `worker/naplan/examples/<domain>-y<year>.json`
+
+세부 주제마다 처음 한 번, 문제 앞에 "풀이가 다 나온 예제"를 보여 준다. 같은 난이도가 없으면 가장 가까운 난이도를 쓴다. 학생에게는 `status: approved`만 나온다(관리자 승인 화면은 Phase 4).
+
+```json
+{ "id": "ex-num-y3-addition-yearlevel", "version": 1, "status": "draft", "year": 3, "domain": "numeracy",
+  "strand": "addition", "level": "yearlevel", "title": "Adding by jumping to the next ten",
+  "stem": "Leo has 47 marbles…", "figure": null, "answerText": "73 marbles",
+  "steps": [ { "phase": "understand", "text": "…", "figure": null }, { "phase": "solve", "text": "…", "figure": { "kind": "numberLine", "props": {} } } ] }
+```
+
+검사(`npm test` N7): id 모양 `ex-<num|col|rd>-y<학년>-…`, 단계 2~5개, 그림 종류, 미국식 철자 없음, 파일이 bank.js에 모두 들어 있음.
 
 ## 세부 주제 (MVP, Year 3·5)
 
