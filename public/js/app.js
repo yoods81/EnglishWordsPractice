@@ -2747,6 +2747,14 @@ function saveLang(lang) {
 }
 
 let progress = loadProgress();
+// Sync fix (2026-12-06): start-up itself saves progress (e.g. the first flashcard is marked "seen today"), which
+// bumped updatedAt before the server copy was pulled — so an empty device (new device, child switch) or a stale one
+// looked "newer" and wrote over the account's real progress. The login sync compares the server against the time
+// the data was LOADED, unless the child really answered something since (trackActivity), and nothing is pushed to
+// the server until that pull has happened.
+var progressLoadedAt = progress.updatedAt || 0;
+var progressAnsweredSinceLoad = false;
+var progressPulled = false;
 if (!progress.spellingStatus) progress.spellingStatus = {}; // back-compat for progress saved before this existed
 if (!progress.srs) progress.srs = {}; // back-compat for progress saved before the SRS schedule existed
 if (!progress.updatedAt) progress.updatedAt = 0;
@@ -4389,6 +4397,7 @@ function scheduleProgressSync() {
 // this device's progress is the newer one, and the save is sent again (at most twice, then the next change retries).
 let progressRev = null;
 async function pushProgressToServer(retry) {
+  if (!progressPulled) return; // the server copy hasn't been compared yet: never write over it blind (see progressLoadedAt)
   if (activeProfileNum() > 0) progress.levels = Object.assign({}, savedLevels); // study level is per child
   try {
     KoalaCore.fitWallet(progress, 80000);
@@ -4577,7 +4586,9 @@ async function syncProgressOnLogin() {
     if (typeof rev === "number") progressRev = rev;
     const localDone = progress.doneToday; // words done today on either device stay done on both
     const localMissionLog = progress.missionLog; // mission days from either device stay on both
-    if (serverProgress && typeof updatedAt === "number" && updatedAt > (progress.updatedAt || 0)) {
+    const localAt = progressAnsweredSinceLoad ? (progress.updatedAt || 0) : progressLoadedAt;
+    progressPulled = true;
+    if (serverProgress && typeof updatedAt === "number" && updatedAt > localAt) {
       // the server copy is newer, but this device's Koala wallet is merged in, never dropped (a child 1-3's wallet lives only here)
       const localWallet = { koala: progress.koala, streak: progress.streak, badges: progress.badges };
       progress = serverProgress;
@@ -4604,6 +4615,9 @@ async function syncProgressOnLogin() {
       }
       pushProgressToServer();
     }
+    // both sides now agree: a later sign-in in this page compares from here
+    progressLoadedAt = progress.updatedAt || 0;
+    progressAnsweredSinceLoad = false;
   } catch (e) {
     console.warn("Could not check server progress", e);
   }
@@ -5300,6 +5314,8 @@ async function logOut() {
       console.warn("Could not clear local progress on logout", e);
     }
   }
+  // the next account to sign in here starts from an empty device: its server copy wins (see progressLoadedAt)
+  progressLoadedAt = 0; progressAnsweredSinceLoad = false; progressPulled = false;
 
   currentUser = null;
   isAdmin = false;
@@ -16652,6 +16668,7 @@ function ensureRewardData() {
 
 const WRONG_TRIAL_MAX = QuizCore.WRONG_TRIAL_MAX;
 function trackActivity(word, isCorrect, mode) {
+  progressAnsweredSinceLoad = true; // real learning on this device: see progressLoadedAt
   ensureRewardData();
   mode = mode || "flash";
   const day = localDateKey(new Date());
@@ -18602,6 +18619,7 @@ function renderStats() {
 
 resetProgressBtn.addEventListener("click", () => {
   if (!confirm(t("resetConfirm"))) return;
+  progressAnsweredSinceLoad = true; // a deliberate reset is real news for the server copy
   progress = {
     wordStats: {},
     flashKnown: {},
