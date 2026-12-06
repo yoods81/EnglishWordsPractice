@@ -628,6 +628,8 @@
             <button data-view="typegame" class="tab-btn tab-dropdown-item"><span data-i18n="navTypeGame">⌨️ Typing Game</span></button>
           </div>
         </div>
+        <!-- NAPLAN Prep (Phase 2): shown by js/naplan-hub.js only when /api/naplan/meta says it is open for this account. -->
+        <button data-view="naplan" class="tab-btn nap-entry" hidden><span data-i18n="navNaplan">📝 NAPLAN Prep</span></button>
         <button data-view="stats" class="tab-btn tab-btn-highlight"><span data-i18n="navStats">📊 My Progress</span><span class="nav-badge nav-badge-star" aria-hidden="true">⭐</span></button>
         <button data-view="koala" class="tab-btn tab-btn-highlight"><span data-i18n="navKoala">My Koala</span></button>
         <button data-view="addword" class="tab-btn tab-btn-highlight"><span data-i18n="navAddword">➕ Add Word</span><span class="nav-badge nav-badge-lock" aria-hidden="true">🔒</span></button>
@@ -762,6 +764,18 @@
         </button>
       </div>
         </div>
+      </div>
+      <!-- NAPLAN Prep home card (Phase 2, design H1). The year line is filled in by js/naplan-hub.js. -->
+      <div class="home-group nap-entry nap-home" id="nap-home" hidden>
+        <h2 class="home-section-title" data-i18n="homeTestPrep">Test prep</h2>
+        <button data-view="naplan" class="tab-btn nap-home-card" type="button">
+          <span class="nap-home-ico" aria-hidden="true">📝</span>
+          <span class="nap-home-tx">
+            <span class="nap-home-title" data-i18n="naplanTitle">NAPLAN Prep</span>
+            <span class="nap-home-desc" id="nap-home-desc">Numeracy &amp; Conventions practice and full tests</span>
+          </span>
+          <span class="nap-home-go" aria-hidden="true" data-i18n="naplanGo">Start →</span>
+        </button>
       </div>
       <div class="home-groups-row">
         <div class="home-group">
@@ -1973,6 +1987,11 @@ to Flip!</span></div>
     </section>
 
     <!-- Word list -->
+    <!-- NAPLAN Prep hub (Phase 2, design A). Drawn by js/naplan-hub.js. -->
+    <section id="view-naplan" class="view">
+      <div class="nap-hub" id="nap-hub"></div>
+    </section>
+
     <section id="view-wordlist" class="view">
       <div class="card">
         <div class="wordlist-filters">
@@ -2830,6 +2849,7 @@ to Flip!</span></div>
   <script src="js/faq.js"></script>
   <script src="js/naplan-figures.js"></script>
   <script src="js/naplan-admin.js"></script>
+  <script src="js/naplan-hub.js"></script>
   <script src="js/admin-cs.js"></script>
 </body>
 </html>

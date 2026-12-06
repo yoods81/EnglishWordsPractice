@@ -176,6 +176,10 @@ const TRANSLATIONS = {
     landingDescTimesTable: "Practise your times tables",
     landingDescSpelling: "Type each word from memory",
     landingDescTypeGame: "Catch the falling words",
+    navNaplan: "📝 NAPLAN Prep",
+    homeTestPrep: "Test prep",
+    naplanTitle: "NAPLAN Prep",
+    naplanGo: "Start →",
     landingDescFlashcards: "Flip through and review",
     landingDescWordlist: "Browse every word you have",
     statsInsightsTitle: "✨ Premium Insights",
@@ -1180,6 +1184,10 @@ const TRANSLATIONS = {
     landingDescTimesTable: "구구단 연습하기",
     landingDescSpelling: "기억으로 단어 철자 쓰기",
     landingDescTypeGame: "떨어지는 단어 받아치기",
+    navNaplan: "📝 NAPLAN 준비",
+    homeTestPrep: "시험 준비",
+    naplanTitle: "NAPLAN 준비",
+    naplanGo: "시작 →",
     landingDescFlashcards: "카드 넘기며 복습하기",
     landingDescWordlist: "가지고 있는 모든 단어 보기",
     statsInsightsTitle: "✨ 프리미엄 인사이트",
@@ -3804,6 +3812,7 @@ const langToggleBtn = document.getElementById("lang-toggle");
 function switchLanguage(lang) {
   if (window.koalaSupportUI) setTimeout(() => koalaSupportUI.localize(), 0);
   if (window.adminCS) setTimeout(() => adminCS.localize(), 0);
+  if (window.NaplanHub) setTimeout(() => NaplanHub.refresh(currentViewName()), 0);
   currentLang = lang;
   saveLang(lang);
   currentLevel = savedLevels[lang] || currentSystem_levels_default();
@@ -4118,6 +4127,7 @@ function refreshView(view) {
     if (window.adminCS) adminCS.enter();
   }
   if (view === "myaccount") renderMyAccount();
+  if (window.NaplanHub) { try { NaplanHub.refresh(view); } catch (e) { console.warn("NaplanHub", e); } } // js/naplan-hub.js (loads after this file)
 }
 
 // Phone mode switching (see .mode-tabs and the bottom bar's Study / Game
@@ -4960,6 +4970,7 @@ const signupCancelBtn = document.getElementById("signup-cancel-btn");
 
 function updateAdminUI() {
   if (window.koalaSupportUI) koalaSupportUI.onAuthChange();
+  if (window.NaplanHub) NaplanHub.onAuthChange(); // NAPLAN Prep entrances depend on who is signed in
   // Signed in -> the first-visit landing (js/intro.js) is never needed on this device again.
   if (currentUser && window.introHide) window.introHide();
   // (try: during start-up this can run before the trial section below has been set up)

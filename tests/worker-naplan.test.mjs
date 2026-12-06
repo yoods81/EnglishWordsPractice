@@ -52,6 +52,13 @@ test("W1 meta counts only live practice items", async () => {
   assert.equal(r.status, 200);
   assert.deepEqual(r.data.counts["3:numeracy"], { foundation: 1, yearlevel: 1, advanced: 1 });
   assert.equal(r.data.counts["7:numeracy"], undefined, "test items are not practice items");
+  assert.equal(typeof r.data.minutes["3:numeracy"], "number", "Full Test tiles show the test length");
+  assert.equal(r.data.open, false, "entrances stay hidden for guests until NAPLAN_PUBLIC is on");
+  assert.equal((await call(free, "GET", "/naplan/meta")).data.open, false);
+  assert.equal((await call(admin, "GET", "/naplan/meta")).data.open, true, "admin sees the entrances before launch");
+  env.NAPLAN_PUBLIC = "on";
+  try { assert.equal((await call(null, "GET", "/naplan/meta")).data.open, true); } finally { delete env.NAPLAN_PUBLIC; }
+  assert.ok(!JSON.stringify(r.data).includes("answer"), "meta carries no answers");
 });
 
 test("W2 guest practice: no answers sent, drafts never shown, exclude works", async () => {

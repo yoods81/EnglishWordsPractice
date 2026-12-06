@@ -393,7 +393,13 @@ export async function handleNaplan(route, request, env, url, h) {
       counts[k] = counts[k] || { foundation: 0, yearlevel: 0, advanced: 0 };
       counts[k][it.level]++;
     }
-    return h.json({ years: YEARS, domains: DOMAINS, levels: LEVELS, counts });
+    // Test lengths for the hub's Full Test tiles (all four years, so "coming soon" years can show them too).
+    const minutes = {};
+    for (const y of [3, 5, 7, 9]) for (const d of DOMAINS) { const t = testRules(y, d); if (t && t.minutes) minutes[y + ":" + d] = t.minutes; }
+    const rules = getBank().rules || {};
+    // Entrances (home card, menu, Study link) stay admin-only until launch (Phase 7): set the NAPLAN_PUBLIC var to "on" to open them for everyone.
+    const open = env.NAPLAN_PUBLIC === "on" || !!(session && session.role === "admin");
+    return h.json({ open, years: YEARS, domains: DOMAINS, levels: LEVELS, counts, minutes, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
   }
 
   if (route === "/naplan/forms" && request.method === "GET") {
