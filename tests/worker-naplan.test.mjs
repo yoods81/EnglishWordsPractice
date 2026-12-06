@@ -317,3 +317,19 @@ test("W17 admin topics + bulk approve (sample first, practice only) + worked-exa
     assert.equal((await call(null, "GET", exUrl)).data.example, null, "switched off at once");
   } finally { __setBankForTests({ items, forms: [form], examples: [exAdd, exDraft] }); }
 });
+
+test("W18 Full Test list: Resume and last score per account; result compares only with the same test", async () => {
+  const guest = await call(null, "GET", "/naplan/forms?year=7&domain=numeracy");
+  assert.equal(guest.data.forms[0].open, undefined, "guests get no sitting info");
+  assert.deepEqual(guest.data.forms[0].parts.map((p) => [p.id, p.count]), [["nocalc", 2], ["calc", 2]]);
+  const l1 = (await call(free2, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
+  assert.ok(l1.open && l1.open.attemptId && l1.open.remainingMs > 0, "the sitting started in W9 can be resumed");
+  assert.equal(l1.last.score, 1, "the expired sitting is the last result");
+  const r = await call(free2, "POST", "/naplan/test/submit", { attemptId: l1.open.attemptId });
+  assert.deepEqual([r.data.previous.score, r.data.previous.total], [1, 4]);
+  assert.equal(r.data.year, 7); assert.equal(r.data.domain, "numeracy");
+  const l2 = (await call(free2, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
+  assert.equal(l2.open, null); assert.equal(l2.last.attemptId, l1.open.attemptId);
+  const other = (await call(paid, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
+  assert.equal(other.last, null, "another account sees none of it");
+});

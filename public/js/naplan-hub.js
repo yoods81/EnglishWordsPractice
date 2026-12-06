@@ -135,7 +135,7 @@
   const NaplanHub = {
     refresh(view) {
       if (view === "naplan") { render(); loadMeta().then(render); }
-      else { syncEntrances(); if (window.NaplanPractice) NaplanPractice.leave(); } // leaving the page ends a round
+      else { syncEntrances(); if (window.NaplanPractice) NaplanPractice.leave(); if (window.NaplanTest) NaplanTest.leave(); } // leaving the page ends a round
       if (view === "landing" || view === "quiz" || view === "spelling" || view === "flashcards") loadMeta();
     },
     targetYear,

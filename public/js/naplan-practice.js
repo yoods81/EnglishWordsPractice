@@ -425,6 +425,8 @@
     }
   });
 
+  // shared with the Full Test player (naplan-test.js): same question text, pictures and explanation blocks
+  window.NaplanUI = { api, md, esc, plain, fig, flushFigs, altOf, audioOf, stepHtml, resultBlock, answerText, givenText, strandName, slot, DOMAIN, DISCLAIMER, L };
   window.NaplanPractice = {
     open: openStart,
     leave() { if (S) toHub(); },

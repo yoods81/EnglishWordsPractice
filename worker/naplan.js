@@ -238,8 +238,13 @@ async function testResult(env, h, attempt) {
     return Object.assign({ item: publicItem(it), myAnswer: given, correct, flagged: !!(r && r.flagged), versionShown: r ? Number(r.item_version) : it.version },
       explanation(it), { mistake: given != null && !correct ? mistakeFor(it, given) : null });
   });
+  // Score change is shown only against an earlier sitting of the same test (plan: Test A and B are not compared).
+  const prev = await env.DB.prepare("SELECT score, total, submitted_at FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('submitted', 'expired') AND id != ? AND submitted_at < ? ORDER BY submitted_at DESC LIMIT 1")
+    .bind(attempt.user_id, attempt.slot, attempt.form_id, attempt.id, Number(attempt.submitted_at) || Date.now()).first();
   return h.json({
     attemptId: attempt.id, formId: attempt.form_id, title: (form && form.title) || attempt.form_id, status: attempt.status,
+    year: form ? form.year : attempt.year, domain: form ? form.domain : attempt.domain,
+    previous: prev ? { score: Number(prev.score) || 0, total: Number(prev.total) || 0, at: Number(prev.submitted_at) } : null,
     score: Number(attempt.score) || 0, total: ids.length, answered: items.filter((x) => x.myAnswer != null).length,
     timeMs: Math.max(0, Number(attempt.submitted_at) - Number(attempt.started_at)), items,
   });
@@ -486,7 +491,20 @@ export async function handleNaplan(route, request, env, url, h) {
     for (const f of getBank().forms) {
       if ((year && f.year !== year) || (domain && f.domain !== domain)) continue;
       if (!(await formVisible(env, f, states))) continue;
-      out.push({ id: f.id, title: f.title || f.id, version: f.version || 1, year: f.year, domain: f.domain, minutes: formRules(f).minutes, itemCount: formItemIds(f).length });
+      const rules = formRules(f);
+      out.push({ id: f.id, title: f.title || f.id, version: f.version || 1, year: f.year, domain: f.domain, minutes: rules.minutes, itemCount: formItemIds(f).length,
+        parts: f.parts.map((p, i) => ({ id: p.id, count: p.items.length, locksOnExit: !!(rules.parts[i] && rules.parts[i].locksOnExit), audio: !!(rules.parts[i] && rules.parts[i].audio) })) });
+    }
+    // Signed in: a sitting still going on (Resume) and the last finished score, for the chosen child slot.
+    if (session && out.length) {
+      const slot = clampSlot(url.searchParams.get("slot"), session);
+      for (const f of out) {
+        let a = await env.DB.prepare("SELECT * FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('active', 'paused') ORDER BY started_at DESC LIMIT 1").bind(session.id, slot, f.id).first();
+        if (a) a = await expireIfDue(env, a, now);
+        f.open = a && OPEN.includes(a.status) ? { attemptId: a.id, remainingMs: Math.max(0, Number(a.deadline_at) - now) } : null;
+        const last = await env.DB.prepare("SELECT id, score, total, submitted_at FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('submitted', 'expired') ORDER BY submitted_at DESC LIMIT 1").bind(session.id, slot, f.id).first();
+        f.last = last ? { attemptId: last.id, score: Number(last.score) || 0, total: Number(last.total) || 0, at: Number(last.submitted_at) } : null;
+      }
     }
     return h.json({ forms: out });
   }
