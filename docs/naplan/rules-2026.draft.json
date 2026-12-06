@@ -1,0 +1,64 @@
+{
+  "_about": "NAPLAN Prep test rules, DRAFT (Phase 0). Phase 1 moves this to worker/naplan/rules-2026.json. Every value marked verify:'todo' must be checked against official 2026/2027 sources before Phase 7 (nap.edu.au test window, QCAA test times, VCAA practice test handbook). These sites could not be reached from the build environment on 2026-12-06, so the numbers below come from plan V2 only.",
+  "version": "2026-draft-1",
+  "source": "plan-v2",
+  "testOrder": ["writing", "reading", "conventions", "numeracy"],
+  "defaults": {
+    "navigation": "free-within-part",
+    "tools": ["flag", "progress"],
+    "audio": "item-flag-only",
+    "warnings": [5, 1],
+    "pauseStopsClock": false
+  },
+  "tests": {
+    "y3": {
+      "writing":     { "minutes": 40, "mode": "paper", "inApp": false, "verify": "todo" },
+      "reading":     { "minutes": 45, "parts": [{ "id": "p1", "minutes": 45, "calculator": false, "locksOnExit": false }], "verify": "todo" },
+      "conventions": { "minutes": 45, "parts": [
+        { "id": "p1", "minutes": null, "calculator": false, "locksOnExit": true, "note": "first part locks after leaving; length to confirm" },
+        { "id": "p2", "minutes": null, "calculator": false, "locksOnExit": false }
+      ], "verify": "todo" },
+      "numeracy":    { "minutes": 45, "parts": [{ "id": "p1", "minutes": 45, "calculator": false, "locksOnExit": false }], "verify": "todo" }
+    },
+    "y5": {
+      "writing":     { "minutes": 42, "mode": "online", "inApp": false, "verify": "todo" },
+      "reading":     { "minutes": 50, "parts": [{ "id": "p1", "minutes": 50, "calculator": false, "locksOnExit": false }], "verify": "todo" },
+      "conventions": { "minutes": 45, "parts": [
+        { "id": "p1", "minutes": null, "calculator": false, "locksOnExit": true },
+        { "id": "p2", "minutes": null, "calculator": false, "locksOnExit": false }
+      ], "verify": "todo" },
+      "numeracy":    { "minutes": 50, "parts": [{ "id": "p1", "minutes": 50, "calculator": false, "locksOnExit": false }], "verify": "todo" }
+    },
+    "y7": {
+      "writing":     { "minutes": 42, "mode": "online", "inApp": false, "verify": "todo" },
+      "reading":     { "minutes": 65, "parts": [{ "id": "p1", "minutes": 65, "calculator": false, "locksOnExit": false }], "verify": "todo" },
+      "conventions": { "minutes": 45, "parts": [
+        { "id": "p1", "minutes": null, "calculator": false, "locksOnExit": true },
+        { "id": "p2", "minutes": null, "calculator": false, "locksOnExit": false }
+      ], "verify": "todo" },
+      "numeracy":    { "minutes": 65, "parts": [
+        { "id": "calc",   "minutes": 55, "calculator": true,  "locksOnExit": true,  "tools": ["flag", "progress", "calculator"] },
+        { "id": "nocalc", "minutes": 10, "calculator": false, "locksOnExit": false }
+      ], "verify": "todo", "note": "plan V2: calculator part first. Part order and ruler/protractor tools to confirm." }
+    },
+    "y9": {
+      "writing":     { "minutes": 42, "mode": "online", "inApp": false, "verify": "todo" },
+      "reading":     { "minutes": 65, "parts": [{ "id": "p1", "minutes": 65, "calculator": false, "locksOnExit": false }], "verify": "todo" },
+      "conventions": { "minutes": 45, "parts": [
+        { "id": "p1", "minutes": null, "calculator": false, "locksOnExit": true },
+        { "id": "p2", "minutes": null, "calculator": false, "locksOnExit": false }
+      ], "verify": "todo" },
+      "numeracy":    { "minutes": 65, "parts": [
+        { "id": "calc",   "minutes": 55, "calculator": true,  "locksOnExit": true,  "tools": ["flag", "progress", "calculator"] },
+        { "id": "nocalc", "minutes": 10, "calculator": false, "locksOnExit": false }
+      ], "verify": "todo" }
+    }
+  },
+  "adaptive": { "enabled": false, "note": "Official NAPLAN branches testlets by answers. Ours is a fixed form until Phase 10, with our own rule, labelled as not the official algorithm." },
+  "openQuestions": [
+    "Conventions of Language: how long is the locked first part, and is it the audio spelling part?",
+    "Year 7/9 Numeracy: order of calculator and non-calculator parts.",
+    "Are ruler / protractor tools available on screen in 2026?",
+    "2027 test window dates (2026 was mid-March)."
+  ]
+}
