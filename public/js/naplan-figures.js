@@ -114,10 +114,16 @@
       const X = (v) => L + ((v - p.from) / (p.to - p.from)) * (R - L);
       el(s, "line", { x1: L - 10, y1: Y, x2: R + 10, y2: Y, class: "nf-axis", "stroke-width": 3, "stroke-linecap": "round" });
       const minor = Number(p.minor) || 1; // ticks every `minor` (1 by default), labels every `tick`
-      for (let v = p.from; v <= p.to; v += minor) {
-        const big = v % p.tick === 0;
+      // count in whole steps so decimal lines (0 to 1 by 0.1) do not drift (0.30000000000000004)
+      const on = (v, t) => Math.abs(v / t - Math.round(v / t)) < 1e-6, fix = (v) => +v.toFixed(4);
+      const lab = (v) => (p.money ? "$" + (Number.isInteger(v) ? v : v.toFixed(2)) : v); // money: true → $7.60
+      // labels drawn at the start dot and at jump ends between ticks; a tick label too close to one is left out
+      const own = [p.jumps[0].from, ...p.jumps.filter((j) => !on(j.to, p.tick)).map((j) => j.to)].filter((v) => !on(v, p.tick)).map(X);
+      const crowded = (v) => own.some((x) => Math.abs(x - X(v)) < 40);
+      for (let k = 0, v = p.from; v <= p.to + 1e-9; k++, v = fix(p.from + k * minor)) {
+        const big = on(v, p.tick);
         el(s, "line", { x1: X(v), y1: Y - (big ? 9 : 5), x2: X(v), y2: Y + (big ? 9 : 5), class: "nf-axis", "stroke-width": big ? 2 : 1 });
-        if (big) el(s, "text", { x: X(v), y: Y + 30, "text-anchor": "middle", "font-size": 14, class: "nf-t" }, v);
+        if (big && !crowded(v)) el(s, "text", { x: X(v), y: Y + 30, "text-anchor": "middle", "font-size": 14, class: "nf-t" }, lab(v));
       }
       p.jumps.forEach((j, i) => {
         const x1 = X(j.from), x2 = X(j.to), back = x2 < x1, hgt = Math.min((Y - 34) / 1.6, Math.max(28, Math.abs(x2 - x1) * 0.45)), c = "nf-c" + (i % 3);
@@ -126,11 +132,11 @@
         el(g, "path", { d: back ? `M${x2 + 7},${Y - 13} L${x2},${Y - 3} L${x2 - 3},${Y - 15}` : `M${x2 - 7},${Y - 13} L${x2},${Y - 3} L${x2 + 3},${Y - 15}`, fill: "none", "stroke-width": 3, "stroke-linejoin": "round", class: "nf-stroke" });
         el(g, "text", { x: (x1 + x2) / 2, y: Y - hgt * 0.8 - 8, "text-anchor": "middle", "font-size": 15, "font-weight": 700, class: "nf-fill" }, j.label);
         el(g, "circle", { cx: x2, cy: Y, r: 5, class: "nf-fill" });
-        if (j.to % p.tick !== 0) el(g, "text", { x: x2, y: Y + 30, "text-anchor": "middle", "font-size": 14, "font-weight": 700, class: "nf-fill" }, j.to);
+        if (!on(j.to, p.tick)) el(g, "text", { x: x2, y: Y + 30, "text-anchor": "middle", "font-size": 14, "font-weight": 700, class: "nf-fill" }, lab(j.to));
       });
       const st = X(p.jumps[0].from);
       el(s, "circle", { cx: st, cy: Y, r: 6, class: "nf-dot" });
-      el(s, "text", { x: st, y: Y + 30, "text-anchor": "middle", "font-size": 14, "font-weight": 700, class: "nf-t" }, p.jumps[0].from);
+      el(s, "text", { x: st, y: Y + 30, "text-anchor": "middle", "font-size": 14, "font-weight": 700, class: "nf-t" }, lab(p.jumps[0].from));
       return s;
     },
 
@@ -170,7 +176,9 @@
         el(g, "circle", { cx, cy, r: 4, class: "nf-dot" });
         el(g, "text", { x: cx, y: 164, "text-anchor": "middle", "font-size": 24, "font-weight": 700, class: "nf-t" }, t);
         if (i > 0) {
-          const [h0, m0] = times[i - 1].split(":").map(Number), d = h * 60 + m - (h0 * 60 + m0);
+          const [h0, m0] = times[i - 1].split(":").map(Number);
+          let d = h * 60 + m - (h0 * 60 + m0);
+          if (d < 0) d += 12 * 60; // 11:00 → 2:00 crosses noon on a 12-hour clock
           total += d;
           el(g, "text", { x: cx - gap / 2, y: 20, "text-anchor": "middle", "font-size": 19, "font-weight": 700, class: "nf-c2 nf-fill" }, d >= 60 && d % 60 === 0 ? `+${d / 60} h` : `+${d} min`);
           el(g, "path", { d: `M${cx - gap + r + 6},${cy} L${cx - r - 8},${cy}`, class: "nf-c2 nf-stroke", "stroke-width": 2.5, "stroke-dasharray": "4 4" });
@@ -353,7 +361,8 @@
       const ox = labs ? 34 : 14, oy = labs ? 30 : 12, W = ox + cols * cs + (p.compass ? 90 : 16), H = oy + rows * cs + 14;
       const cl = p.colLabels === true ? letters(cols) : p.colLabels || [], rl = p.rowLabels === true ? Array.from({ length: rows }, (_, i) => String(i + 1)) : p.rowLabels || [];
       const s = svg(W, H, p.alt || `Grid ${cols} by ${rows}` + ((p.cells || []).length ? ": " + p.cells.map((c) => `${c.text} at ${cl[c.c] || c.c + 1}${rl[c.r] || c.r + 1}`).join(", ") : ""));
-      (p.shaded || []).forEach(([c, r], k) => el(s, "rect", { x: ox + c * cs, y: oy + r * cs, width: cs, height: cs, class: "nf-shaded nf-anim", style: delay(k * 30), "stroke-width": 1 }));
+      const sd = Math.min(30, 600 / Math.max(1, (p.shaded || []).length)); // big areas fill in at most ~0.6 s
+      (p.shaded || []).forEach(([c, r], k) => el(s, "rect", { x: ox + c * cs, y: oy + r * cs, width: cs, height: cs, class: "nf-shaded nf-anim", style: delay(k * sd), "stroke-width": 1 }));
       for (let c = 0; c <= cols; c++) el(s, "line", { x1: ox + c * cs, y1: oy, x2: ox + c * cs, y2: oy + rows * cs, class: "nf-axis", "stroke-width": 1.2 });
       for (let r = 0; r <= rows; r++) el(s, "line", { x1: ox, y1: oy + r * cs, x2: ox + cols * cs, y2: oy + r * cs, class: "nf-axis", "stroke-width": 1.2 });
       cl.forEach((t, c) => el(s, "text", { x: ox + c * cs + cs / 2, y: oy - 9, "text-anchor": "middle", "font-size": 15, "font-weight": 700, class: "nf-acc" }, t));

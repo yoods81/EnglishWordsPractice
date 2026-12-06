@@ -1,5 +1,5 @@
 // Short figure builders for the item sources. Each returns { kind, props } (see docs/naplan/item-format.md).
-export const nl = (from, to, tick, jumps, minor) => ({ kind: "numberLine", props: { from, to, tick, ...(minor ? { minor } : {}), jumps: jumps.map(([a, b, label]) => ({ from: a, to: b, label })) } });
+export const nl = (from, to, tick, jumps, minor, o = {}) => ({ kind: "numberLine", props: { from, to, tick, ...(minor ? { minor } : {}), ...o, jumps: jumps.map(([a, b, label]) => ({ from: a, to: b, label })) } });
 export const pv = (hundreds, tens, ones, highlight, labels) => ({ kind: "placeValue", props: { hundreds, tens, ones, ...(highlight ? { highlight } : {}), ...(labels === false ? { labels: false } : {}) } });
 export const frBar = (parts, shaded, count) => ({ kind: "fraction", props: { shape: "bar", parts, shaded, ...(count ? { count: true } : {}) } });
 export const frCircle = (parts, shaded) => ({ kind: "fraction", props: { shape: "circle", parts, shaded } });

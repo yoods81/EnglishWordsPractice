@@ -42,13 +42,14 @@ const hash = (o) => crypto.createHash("sha1").update(canon(o)).digest("hex").sli
 // other options get a fixed shuffle seeded by the item id (same result every build). Options that name figure
 // labels ("A", "B", …) keep their order, `fixed: true` keeps the authored order, `last: true` keeps the last
 // option last ("They are all the same."). Ids are re-lettered a, b, c … in the new order; answer and why follow.
-const NUM_RE = /^\$?(\d+(?:\.\d+)?)\s*(c|cm|m|mm|km|mL|L|g|kg|minutes|days|hours)?$/;
+// numbers may have thousands groups ("24 500", "24,500") and a unit; the old units keep Year 3 orders unchanged
+const NUM_RE = /^\$?(\d{1,3}(?:[ ,]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(c|cm|m|mm|km|mL|L|g|kg|t|minutes|days|hours|seconds|weeks|years|cm²|m²|cm³|°|%)?$/;
 function seeded(id) { let h = 2166136261; for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
 // Fixed order (labels / fixed / all numbers) or null when the order is free to choose.
 function fixedOrder(x) {
   const n = x.mc.length, idx = [...Array(n).keys()];
   if (x.fixed || x.mc.every((t, i) => String(t) === "ABCDE"[i])) return idx;
-  const nums = x.mc.map((t) => { const m = NUM_RE.exec(String(t).trim()); return m ? Number(m[1]) : null; });
+  const nums = x.mc.map((t) => { const m = NUM_RE.exec(String(t).trim()); return m ? Number(m[1].replace(/[ ,]/g, "")) : null; });
   if (nums.every((v) => v !== null)) return idx.sort((a, b) => nums[a] - nums[b]);
   return null;
 }

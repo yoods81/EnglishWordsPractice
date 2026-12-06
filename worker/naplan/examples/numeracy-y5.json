@@ -1,1 +1,611 @@
-[]
+[
+  {
+    "id": "ex-num-y5-placevalue-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "level": "yearlevel",
+    "title": "Rounding to the nearest thousand",
+    "stem": "Round 52 681 to the nearest thousand.",
+    "figure": null,
+    "answerText": "53 000",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "52 681 is between 52 000 and 53 000. The halfway point is 52 500.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": 52000,
+            "to": 53000,
+            "tick": 500,
+            "minor": 100,
+            "jumps": [
+              {
+                "from": 52681,
+                "to": 53000,
+                "label": "round up"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "52 681 is more than 52 500, so it is closer to 53 000. It rounds up to 53 000.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "The hundreds digit is 6. 6 is 5 or more, so we round up. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-addition-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "addition",
+    "level": "yearlevel",
+    "title": "Subtracting from a round number",
+    "stem": "5000 − 1368 = ?",
+    "figure": null,
+    "answerText": "3632",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Taking away from a number with lots of zeros is easier if we count up from 1368 to 5000.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "1368 + 2 = 1370. 1370 + 30 = 1400. 1400 + 600 = 2000. 2000 + 3000 = 5000. Add the jumps: 2 + 30 + 600 + 3000 = 3632.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": 1000,
+            "to": 5000,
+            "tick": 1000,
+            "minor": 500,
+            "jumps": [
+              {
+                "from": 1368,
+                "to": 2000,
+                "label": "+632"
+              },
+              {
+                "from": 2000,
+                "to": 5000,
+                "label": "+3000"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "3632 + 1368 = 5000. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-multiplication-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "level": "yearlevel",
+    "title": "Multiplying two 2-digit numbers",
+    "stem": "34 × 12 = ?",
+    "figure": null,
+    "answerText": "408",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Split both numbers into tens and ones and draw an area model.",
+        "figure": {
+          "kind": "table",
+          "props": {
+            "head": [
+              "×",
+              "30",
+              "4"
+            ],
+            "rows": [
+              [
+                "10",
+                "300",
+                "40"
+              ],
+              [
+                "2",
+                "60",
+                "8"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "300 + 40 + 60 + 8 = 408.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Estimate: 34 × 12 is a bit more than 30 × 12 = 360. 408 makes sense. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-fractions-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "level": "yearlevel",
+    "title": "Finding a fraction of an amount",
+    "stem": "What is 3/4 of 20?",
+    "figure": null,
+    "answerText": "15",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "3/4 means 3 of the 4 equal parts. First find one part.",
+        "figure": {
+          "kind": "fraction",
+          "props": {
+            "shape": "bar",
+            "parts": 4,
+            "shaded": 3,
+            "count": true
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "1/4 of 20 = 20 ÷ 4 = 5. 3/4 of 20 = 3 × 5 = 15.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "1/4 is 5, and 15 + 5 = 20. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-money-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "money",
+    "level": "yearlevel",
+    "title": "Working out change by counting up",
+    "stem": "A game costs $13.65. Ella pays with a $20 note. How much change does she get?",
+    "figure": null,
+    "answerText": "$6.35",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Change = amount paid − price. Counting up from the price is quick and accurate.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "$13.65 + 35c = $14. $14 + $6 = $20. Change = 35c + $6 = $6.35.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": 13,
+            "to": 20,
+            "tick": 1,
+            "minor": 0.25,
+            "money": true,
+            "jumps": [
+              {
+                "from": 13.65,
+                "to": 14,
+                "label": "+35c"
+              },
+              {
+                "from": 14,
+                "to": 20,
+                "label": "+$6"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "$13.65 + $6.35 = $20. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-time-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "time",
+    "level": "yearlevel",
+    "title": "Elapsed time across noon",
+    "stem": "A school excursion leaves at 10:45 am and returns at 2:20 pm. How long is the excursion?",
+    "figure": null,
+    "answerText": "3 hours 35 minutes",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Count up from the start time in easy jumps: to the next hour, then whole hours, then the minutes left.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "10:45 → 11:00 is 15 minutes. 11:00 → 2:00 is 3 hours. 2:00 → 2:20 is 20 minutes. 15 + 20 = 35 minutes, plus 3 hours.",
+        "figure": {
+          "kind": "clock",
+          "props": {
+            "from": "10:45",
+            "to": "2:20",
+            "steps": [
+              "11:00",
+              "2:00"
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "10:45 + 3 hours = 1:45, + 35 minutes = 2:20. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-measurement-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "level": "yearlevel",
+    "title": "Area and perimeter of a rectangle",
+    "stem": "A rug is 6 m long and 4 m wide. Find its perimeter and its area.",
+    "figure": null,
+    "answerText": "Perimeter 20 m, area 24 m²",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Perimeter is the distance around. Area is the space inside, counted in squares.",
+        "figure": {
+          "kind": "grid",
+          "props": {
+            "cols": 6,
+            "rows": 4,
+            "shaded": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "size": 36,
+            "alt": "A rectangle 6 squares long and 4 squares wide."
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "Perimeter: 6 + 4 + 6 + 4 = 20 m. Area: 6 × 4 = 24 m² (4 rows of 6 squares).",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Perimeter is a length (m). Area is in square metres (m²). ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-shape-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "shape",
+    "level": "yearlevel",
+    "title": "Angles on a straight line",
+    "stem": "Two angles make a straight line. One is 140°. What is the other?",
+    "figure": null,
+    "answerText": "40°",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "A straight line is a half turn: 180°. The two angles together make 180°.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "180 − 140 = 40°.",
+        "figure": {
+          "kind": "shape",
+          "props": {
+            "items": [
+              {
+                "kind": "angle",
+                "deg": 140,
+                "label": "140°"
+              },
+              {
+                "kind": "angle",
+                "deg": 40,
+                "label": "40°",
+                "hl": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "140 + 40 = 180 ✓, and 40° is acute, which fits because 140° is obtuse.",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-location-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "location",
+    "level": "yearlevel",
+    "title": "Directions with eight compass points",
+    "stem": "On a map, the beach is down and to the left of the shop. In which direction is the beach from the shop?",
+    "figure": null,
+    "answerText": "south-west",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "With north at the top: up is north, down is south, right is east, left is west.",
+        "figure": {
+          "kind": "grid",
+          "props": {
+            "cols": 1,
+            "rows": 1,
+            "compass": true,
+            "alt": "A compass rose: north at the top, east on the right, south at the bottom, west on the left."
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "Down is south and left is west. Between them is south-west.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "We say the north or south part first: south-west, not west-south. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-data-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "data",
+    "level": "yearlevel",
+    "title": "Reading a picture graph with a key",
+    "stem": "In a picture graph each 🍦 means 2 ice creams. Monday has 3 pictures. How many ice creams were sold on Monday?",
+    "figure": null,
+    "answerText": "6",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Always read the key first. Here each picture stands for 2 ice creams.",
+        "figure": {
+          "kind": "graph",
+          "props": {
+            "type": "picture",
+            "labels": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu"
+            ],
+            "values": [
+              6,
+              9,
+              4,
+              8
+            ],
+            "title": "Ice creams sold",
+            "icon": "🍦",
+            "key": 2,
+            "keyUnit": "ice creams",
+            "hl": 0
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "3 pictures × 2 = 6 ice creams.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "A half picture would mean 1 ice cream, but Monday has only whole pictures. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y5-patterns-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "patterns",
+    "level": "yearlevel",
+    "title": "Finding a rule in a table",
+    "stem": "In: 1, 2, 3, 4. Out: 3, 5, 7, 9. What is the rule?",
+    "figure": null,
+    "answerText": "× 2, then + 1",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The Out numbers go up by 2 each time, so the rule probably starts with × 2.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "1 × 2 = 2, and 2 + 1 = 3. Try the next rows: 2 × 2 + 1 = 5, 3 × 2 + 1 = 7, 4 × 2 + 1 = 9.",
+        "figure": {
+          "kind": "table",
+          "props": {
+            "head": [
+              "In",
+              "× 2",
+              "+ 1 = Out"
+            ],
+            "rows": [
+              [
+                "1",
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "4",
+                "5"
+              ],
+              [
+                "3",
+                "6",
+                "7"
+              ],
+              [
+                "4",
+                "8",
+                "9"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "The rule works for every row. ✓",
+        "figure": null
+      }
+    ]
+  }
+]
