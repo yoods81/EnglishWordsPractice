@@ -1,1 +1,234 @@
-[]
+[
+  {
+    "id": "ex-col-y5-spelling-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "level": "yearlevel",
+    "title": "Changing y to i",
+    "stem": "Write the plural of 'city'.",
+    "figure": null,
+    "answerText": "cities",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "'city' ends in a consonant (t) and then y.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "When a word ends in a consonant and y, change the y to i and add -es: city → citi + es = cities.",
+        "figure": {
+          "kind": "syllables",
+          "props": {
+            "word": "cities",
+            "parts": [
+              "ci",
+              "ti",
+              "es"
+            ],
+            "focus": 2,
+            "rule": "city → citi + es"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Compare with 'day': it ends in a vowel and y, so it just adds s: days. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    }
+  },
+  {
+    "id": "ex-col-y5-punctuation-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "level": "yearlevel",
+    "title": "Apostrophes for one owner and many owners",
+    "stem": "Fix the apostrophe: The two girls bikes were parked outside.",
+    "figure": null,
+    "answerText": "The two girls' bikes were parked outside.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The bikes belong to two girls. That is more than one owner.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The plural 'girls' already ends in s, so add just an apostrophe after the s.",
+        "figure": {
+          "kind": "punctuation",
+          "props": {
+            "before": "The two girls bikes were parked outside.",
+            "after": "The two girls' bikes were parked outside."
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "One girl → girl's bike. Two girls → girls' bikes. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    }
+  },
+  {
+    "id": "ex-col-y5-grammar-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "level": "yearlevel",
+    "title": "Subject–verb agreement",
+    "stem": "Choose is or are: The bag of marbles ___ on the floor.",
+    "figure": null,
+    "answerText": "is",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Find the main noun. The thing on the floor is the bag. 'of marbles' only tells what is inside.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "The bag of marbles is on the floor.",
+            "marks": [
+              {
+                "word": "bag",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "'The bag' is one thing, so the verb is 'is'.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Say it without the extra words: 'The bag is on the floor.' ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    }
+  },
+  {
+    "id": "ex-col-y5-wordclass-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "level": "yearlevel",
+    "title": "Finding the word class",
+    "stem": "Which word is an adverb? The kookaburra laughed loudly.",
+    "figure": null,
+    "answerText": "loudly",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "An adverb tells how, when or where an action happens.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The action is 'laughed'. How did it laugh? Loudly.",
+        "figure": {
+          "kind": "posColour",
+          "props": {
+            "words": [
+              {
+                "w": "The",
+                "pos": null
+              },
+              {
+                "w": "kookaburra",
+                "pos": "noun"
+              },
+              {
+                "w": "laughed",
+                "pos": "verb"
+              },
+              {
+                "w": "loudly.",
+                "pos": "adverb"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Many adverbs end in -ly: quickly, softly, loudly. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    }
+  },
+  {
+    "id": "ex-col-y5-sentence-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "sentence",
+    "level": "yearlevel",
+    "title": "Choosing the right joining word",
+    "stem": "Choose a word: I brought an umbrella ___ the sky was grey.",
+    "figure": null,
+    "answerText": "because",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Decide how the two parts are linked. The grey sky is the reason I brought an umbrella.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "A reason → because. (A result → so. A contrast → but or although.)",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "I brought an umbrella because the sky was grey.",
+            "marks": [
+              {
+                "word": "because",
+                "type": "fix"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Read it aloud: it makes sense. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    }
+  }
+]

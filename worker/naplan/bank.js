@@ -12,13 +12,14 @@ import rules2026 from "./rules-2026.json" with { type: "json" };
 import formY3NumA from "./forms/y3-numeracy-A.json" with { type: "json" };
 import formY3ColA from "./forms/y3-conventions-A.json" with { type: "json" };
 import formY5NumA from "./forms/y5-numeracy-A.json" with { type: "json" };
+import formY5ColA from "./forms/y5-conventions-A.json" with { type: "json" };
 import exNumeracyY3 from "./examples/numeracy-y3.json" with { type: "json" };
 import exNumeracyY5 from "./examples/numeracy-y5.json" with { type: "json" };
 import exConventionsY3 from "./examples/conventions-y3.json" with { type: "json" };
 import exConventionsY5 from "./examples/conventions-y5.json" with { type: "json" };
 
 const ITEM_FILES = [numeracyY3, numeracyY5, conventionsY3, conventionsY5];
-const FORM_FILES = [formY3NumA, formY3ColA, formY5NumA]; // forms/*.json (Phase 4: Test A per year and domain), built by scripts/naplan/build.mjs
+const FORM_FILES = [formY3NumA, formY3ColA, formY5NumA, formY5ColA]; // forms/*.json (Phase 4: Test A per year and domain), built by scripts/naplan/build.mjs
 const EXAMPLE_FILES = [exNumeracyY3, exNumeracyY5, exConventionsY3, exConventionsY5]; // worked examples (Phase 3)
 
 export const YEARS = [3, 5];

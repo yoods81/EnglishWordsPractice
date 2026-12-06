@@ -211,12 +211,12 @@
     },
 
     syllables(p) {
-      const s = svg(520, 150, `${p.word} split into syllables: ${p.parts.join(", ")}`);
-      const w = 130, x0 = 260 - (p.parts.length * (w + 14) - 14) / 2;
+      const s = svg(520, 150, `${p.word} split into parts: ${p.parts.join(", ")}`);
+      const n = p.parts.length, w = Math.min(130, (500 - 14 * (n - 1)) / n), x0 = 260 - (n * (w + 14) - 14) / 2, fs = w < 110 ? 24 : 28; // 4-5 parts still fit at 390
       p.parts.forEach((pt, i) => {
         const f = i === p.focus, g = el(s, "g", { class: "nf-anim", style: delay(i * 300) });
         el(g, "rect", { x: x0 + i * (w + 14), y: 14, width: w, height: 64, rx: 14, class: f ? "nf-syl-on" : "nf-syl", "stroke-width": 2 });
-        el(g, "text", { x: x0 + i * (w + 14) + w / 2, y: 56, "text-anchor": "middle", "font-size": 28, "font-weight": 700, class: f ? "nf-on-t" : "nf-t" }, pt);
+        el(g, "text", { x: x0 + i * (w + 14) + w / 2, y: 56, "text-anchor": "middle", "font-size": fs, "font-weight": 700, class: f ? "nf-on-t" : "nf-t" }, pt);
       });
       if (p.rule) el(s, "text", { x: 260, y: 118, "text-anchor": "middle", "font-size": 20, "font-weight": 700, class: "nf-acc" }, p.rule);
       return s;
@@ -232,7 +232,7 @@
         if (!mk) return `<span>${esc(w)}</span>`;
         const ins = mk.type === "insert" ? `<i class="nf-ins" aria-hidden="true">▼ ${esc(mk.value)}</i>` : "";
         // mark only the word; leading/trailing punctuation (e.g. "week,") stays outside the highlight
-        const m = (mk.type !== "insert" && w.match(/^([^\w']*)(.*?)([,;:.!?"]*)$/)) || ["", "", w, ""];
+        const m = (mk.type !== "insert" && w.match(/^([^\w']*)(.*?)([,;:.!?"”]*)$/)) || ["", "", w, ""];
         const core = m[2] || w, pre = m[2] ? m[1] : "", post = m[2] ? m[3] : "";
         return `${esc(pre)}<span class="nf-mk nf-${esc(mk.type)}">${ins}${esc(core)}</span>${esc(post)}`;
       }).join(" ");
