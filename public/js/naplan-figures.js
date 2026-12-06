@@ -278,7 +278,7 @@
       d.className = "nf nf-anim nf-punc";
       d.setAttribute("role", "img");
       d.setAttribute("aria-label", `Before: ${a}. After: ${b}`);
-      d.innerHTML = `<p class="nf-punc-before"><span class="nf-punc-tag">✗</span>${esc(a)}</p><p class="nf-punc-after"><span class="nf-punc-tag">✓</span>${html}</p>`;
+      d.innerHTML = `<p class="nf-punc-before"><span class="nf-punc-tag">✗</span><span>${esc(a)}</span></p><p class="nf-punc-after"><span class="nf-punc-tag">✓</span><span>${html}</span></p>`;
       return d;
     },
 

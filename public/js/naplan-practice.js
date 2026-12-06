@@ -89,7 +89,7 @@
   }
   function openStart(req) {
     const p = prefs();
-    S = { year: req.year, domain: req.domain, strand: req.strand || null, level: req.level || p.level || "yearlevel", items: [], i: 0, res: [], examples: {}, screen: "start" };
+    S = { year: req.year, domain: req.domain, strand: req.strand || null, level: req.level || p.level || "yearlevel", items: [], i: 0, res: [], examples: {}, heard: {}, screen: "start" };
     if (!countFor(S.year, S.domain, S.level, S.strand)) { const l = LEVELS.find((x) => countFor(S.year, S.domain, x[0], S.strand)); if (l) S.level = l[0]; }
     show(true); setScreen("start"); renderStart();
   }
@@ -209,7 +209,8 @@
     paint(`<div class="np">${topBar()}
       <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(it.level))}</p>
       <div class="np-card">
-        <div class="np-stem-row"><p class="np-stem" id="np-stem">${md(it.stem)}</p><button type="button" class="np-say" data-np-say aria-label="${esc(L("Read the question aloud", "문제 읽어 주기"))}">🔊</button></div>
+        <div class="np-stem-row"><p class="np-stem" id="np-stem">${md(it.stem)}</p>${sayBtn(it)}</div>
+        ${audioOf(it) ? `<button type="button" class="np-playword" data-np-audio>🔊 ${esc(L("Hear the word", "단어 듣기"))}</button><p class="np-err" id="np-audio-err" role="alert" hidden></p>` : ""}
         ${fig(it.figure, "", altOf(it))}
         ${optionsHtml(it, null)}
         <div class="np-hintbar">${hintBtn}${it.type === "mc" ? `<button type="button" class="np-btn" data-np-check${S.picked ? "" : " disabled"}>${esc(L("Check", "확인"))}</button>` : ""}</div>
@@ -218,6 +219,25 @@
         ${exLink}
       </div></div>`);
     if (focusInput !== false) { const inp = $("np-ans"); if (inp && matchMedia("(pointer: fine)").matches) inp.focus(); }
+    // listen-and-write: play the word once when the question first appears
+    if (audioOf(it) && !S.heard[it.id]) { S.heard[it.id] = true; playWord(it); }
+  }
+  // Spelling: a read-aloud of the question would say the misspelt word as the right one, so spelling questions get
+  // no read-aloud button; listen-and-write questions play their recorded word instead (pre-made mp3, no word in the URL).
+  const audioOf = (it) => (it.accessibility && it.accessibility.audioUrl) || "";
+  function sayBtn(it) {
+    if (it.strand === "spelling") return "";
+    return `<button type="button" class="np-say" data-np-say aria-label="${esc(L("Read the question aloud", "문제 읽어 주기"))}">🔊</button>`;
+  }
+  let player = null;
+  function playWord(it) {
+    try { if (player) player.pause(); } catch (e) { /* ignore */ }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    player = new Audio(audioOf(it));
+    const fail = () => { const e = $("np-audio-err"); if (e) { e.textContent = L("The sound could not play. Check your volume and try again.", "소리를 재생하지 못했어요. 음량을 확인하고 다시 눌러 주세요."); e.hidden = false; } };
+    player.addEventListener("error", fail);
+    const p = player.play();
+    if (p && p.catch) p.catch((err) => { if (err && err.name !== "NotAllowedError") fail(); });
   }
   async function showHint() {
     const it = S.items[S.i];
@@ -374,6 +394,7 @@
     if (t.dataset.npOpt) { if (S.answered) return; S.picked = t.dataset.npOpt; play.querySelectorAll("[data-np-opt]").forEach((b) => { const on = b.dataset.npOpt === S.picked; b.classList.toggle("pick", on); b.setAttribute("aria-checked", on); }); const c = play.querySelector("[data-np-check]"); if (c) c.disabled = false; return; }
     if (t.hasAttribute("data-np-hint")) return showHint();
     if (t.hasAttribute("data-np-check")) return check();
+    if (t.hasAttribute("data-np-audio")) { const e2 = $("np-audio-err"); if (e2) e2.hidden = true; return playWord(S.items[S.i]); }
     if (t.hasAttribute("data-np-say")) { try { speak(plain(S.items[S.i].stem)); } catch (err) { /* no speech */ } return; }
     if (t.hasAttribute("data-np-next")) { S.i++; S.typed = ""; return nextItem(); }
     if (t.dataset.npReview) return renderReview(Number(t.dataset.npReview));

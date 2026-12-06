@@ -71,7 +71,7 @@ export function itemProblems(it, opts = {}) {
   if (it.type === "mc" || it.type === "multi") {
     const opts2 = Array.isArray(it.options) ? it.options : [];
     if (opts2.length < 2 || opts2.length > 5) p.push("options: 2 to 5 needed");
-    const ids = opts2.map((o) => o.id), txt = opts2.map((o) => String(o.text).trim().toLowerCase());
+    const ids = opts2.map((o) => o.id), txt = opts2.map((o) => { const t = String(o.text).trim(); return it.domain === "conventions" ? t : t.toLowerCase(); }); // capital letters matter in Conventions
     if (new Set(ids).size !== ids.length) p.push("duplicate option id");
     if (new Set(txt).size !== txt.length) p.push("duplicate option text");
     if (!opts2.every((o) => isStr(o.id) && isStr(o.text))) p.push("option without id or text");

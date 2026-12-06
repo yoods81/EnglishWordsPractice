@@ -136,3 +136,17 @@ test("N9 the correct option is spread over A–D (no position gives the answer a
 test("N10 short answers accept their own worked result (check.equals)", () => {
   for (const it of items.filter((i) => i.type === "short" && i.check)) assert.ok(grade(it, String(it.check.equals)).correct, `${it.id}: ${it.check.equals} is not accepted`);
 });
+
+test("N11 listen-and-write: the mp3 name does not show the word, and students never get the spoken text", async () => {
+  const { publicItem } = await import("../worker/naplan/bank.js");
+  const audio = items.filter((it) => it.accessibility && it.accessibility.audio);
+  assert.ok(audio.length >= 20, "Year 3 spelling has listen-and-write items");
+  for (const it of audio) {
+    const a = it.accessibility, word = it.answer.accept[0].toLowerCase();
+    assert.match(a.audioFile, /^[0-9a-f]{20}\.mp3$/, it.id);
+    assert.ok(a.audioText.toLowerCase().startsWith(word + "."), `${it.id}: the recording starts with the word`);
+    const pub = JSON.stringify(publicItem(it));
+    assert.ok(!pub.includes(a.audioText) && pub.includes("/naplan-audio/" + a.audioFile), it.id);
+    assert.equal(it.strand, "spelling");
+  }
+});

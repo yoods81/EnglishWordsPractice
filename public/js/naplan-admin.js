@@ -180,6 +180,7 @@
       : it.problems.length ? L("Fix the check problems first.", "검사 문제를 먼저 고쳐야 해요.") : "";
     return `<div class="nap-adm-body">
       <div class="nap-adm-qfig"></div>
+      ${it.accessibility && it.accessibility.audioFile ? `<h4>${esc(L("Recorded word (students hear this)", "녹음된 단어 (학생이 듣는 소리)"))}</h4><p>${esc(it.accessibility.audioText || "")}</p><audio controls preload="none" src="/naplan-audio/${esc(it.accessibility.audioFile)}"></audio>` : ""}
       <h4>${esc(L("Answer", "정답"))}</h4>${answer}
       ${it.isExample ? "" : `<h4>${esc(L("Learning objective", "학습 목표"))}</h4><p>${esc(it.learningObjective)}</p>
       <h4>${esc(L("Hints", "힌트"))}</h4><ol>${it.hints.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>`}

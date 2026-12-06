@@ -10,13 +10,14 @@ import conventionsY3 from "./items/conventions-y3.json" with { type: "json" };
 import conventionsY5 from "./items/conventions-y5.json" with { type: "json" };
 import rules2026 from "./rules-2026.json" with { type: "json" };
 import formY3NumA from "./forms/y3-numeracy-A.json" with { type: "json" };
+import formY3ColA from "./forms/y3-conventions-A.json" with { type: "json" };
 import exNumeracyY3 from "./examples/numeracy-y3.json" with { type: "json" };
 import exNumeracyY5 from "./examples/numeracy-y5.json" with { type: "json" };
 import exConventionsY3 from "./examples/conventions-y3.json" with { type: "json" };
 import exConventionsY5 from "./examples/conventions-y5.json" with { type: "json" };
 
 const ITEM_FILES = [numeracyY3, numeracyY5, conventionsY3, conventionsY5];
-const FORM_FILES = [formY3NumA]; // forms/*.json (Phase 4: Test A per year and domain), built by scripts/naplan/build.mjs
+const FORM_FILES = [formY3NumA, formY3ColA]; // forms/*.json (Phase 4: Test A per year and domain), built by scripts/naplan/build.mjs
 const EXAMPLE_FILES = [exNumeracyY3, exNumeracyY5, exConventionsY3, exConventionsY5]; // worked examples (Phase 3)
 
 export const YEARS = [3, 5];
@@ -44,7 +45,9 @@ export function publicItem(it) {
     stem: it.stem, figure: it.figure || null,
     options: Array.isArray(it.options) ? it.options.map((o) => ({ id: o.id, text: o.text })) : null,
     hintCount: Array.isArray(it.hints) ? it.hints.length : 0,
-    accessibility: { figureAlt: (it.accessibility && it.accessibility.figureAlt) || null, audio: !!(it.accessibility && it.accessibility.audio) },
+    accessibility: { figureAlt: (it.accessibility && it.accessibility.figureAlt) || null, audio: !!(it.accessibility && it.accessibility.audio),
+      // listen-and-write mp3 (name does not show the word); never audioText, which spells the answer
+      audioUrl: it.accessibility && it.accessibility.audioFile ? "/naplan-audio/" + it.accessibility.audioFile : null },
   };
 }
 

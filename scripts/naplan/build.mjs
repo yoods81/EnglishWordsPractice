@@ -10,12 +10,13 @@
 //
 // Compact item (one object in a strand file's default export):
 //   { n: 2, lv: "f"|"y"|"a", obj, stem, fig?, alt?, mc?: [4 texts], ans?: "a".."d", short?: [accepted…], cs?,
-//     why: { b: "…" } | { "53": "…" }, hints: [...], u, uf?, s, sf?, c, cf?, compute?: ["38+25", "63"], form?: "A", audio? }
+//     why: { b: "…" } | { "53": "…" }, hints: [...], u, uf?, s, sf?, c, cf?, compute?: ["38+25", "63"], form?: "A", audio?: "spoken text" }
 // Example (worked example) object in the file's `examples` export:
 //   { lv, title, stem, fig?, answer, steps: [[phase, text, fig?], …] }
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { audioFile } from "./audio-name.mjs";
 
 // --check: build in memory and report files that differ from what is on disk (used by npm test N8).
 const CHECK = process.argv.includes("--check");
@@ -76,6 +77,9 @@ function planOrders(list) {
   return plan;
 }
 
+// Listen-and-write items: the mp3 is made once by scripts/naplan/audio.mjs (ElevenLabs, Australian voice) and served
+// from public/naplan-audio/<name>.mp3 (name: audio-name.mjs).
+
 const makeId = (domain, year, strand, x) => `${CODE[domain]}-y${year}-${strand}-${String(x.n).padStart(3, "0")}`;
 function expand(domain, year, strand, x, plan) {
   const id = makeId(domain, year, strand, x);
@@ -96,7 +100,7 @@ function expand(domain, year, strand, x, plan) {
     options: x.mc ? x.mc.map((t, i) => ({ id: "abcde"[i], text: String(t) })) : null,
     answer: x.mc ? x.ans : { accept: x.short.map(String), caseSensitive: !!x.cs },
     hints: x.hints, explain: { steps }, distractorAnalysis: x.why,
-    accessibility: { figureAlt: x.alt || null, audio: !!x.audio },
+    accessibility: { figureAlt: x.alt || null, audio: !!x.audio, ...(x.audio ? { audioText: x.audio, audioFile: audioFile(x.audio) } : {}) },
     testEligibility: x.form ? `form:y${year}-${domain}-${x.form}` : "practice",
     calculator: year >= 7 && domain === "numeracy" ? !!x.calc : null,
     curriculumCode: null, difficultyScore: null, estimatedTime: null,

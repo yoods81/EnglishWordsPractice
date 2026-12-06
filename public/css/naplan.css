@@ -77,6 +77,11 @@ html[data-theme="dark"] .nf-table th, html[data-theme="dark"] .nf-table td { bor
 .nf-pw.nf-verb { background: rgba(255, 75, 75, .14); color: var(--nf-bad); }
 .nf-pw.nf-adjective { background: rgba(138, 92, 240, .14); color: var(--nf-c2); }
 .nf-pw.nf-adverb { background: rgba(245, 166, 35, .16); color: var(--nf-amber); }
+.nf-pw.nf-pronoun { background: rgba(15, 167, 132, .15); color: var(--nf-c1); }
+.nf-pw.nf-conjunction { background: rgba(120, 130, 145, .18); color: var(--nf-text); }
+.nf-pw.nf-preposition { background: rgba(200, 90, 160, .14); color: #a3367c; }
+html[data-theme="dark"] .nf-pw.nf-preposition { color: #f08cc8; }
+.nf-pw.nf-pronoun b, .nf-pw.nf-verb b, .nf-pw.nf-adjective b, .nf-pw.nf-adverb b, .nf-pw.nf-conjunction b, .nf-pw.nf-preposition b { font-weight: 800; }
 
 /* ---------- admin preview pane ---------- */
 .nap-adm-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
@@ -204,6 +209,9 @@ html[data-theme="dark"] .nap-study-btn { color: #7ff0cf; }
 .np-stem-row { display: flex; gap: 8px; align-items: flex-start; }
 .np-stem { flex: 1; font-size: 1.18rem; line-height: 1.55; margin: 0 0 14px; white-space: pre-line; overflow-wrap: anywhere; }
 .np-stem b { color: #0b6b57; }
+.np-playword { display: block; margin: 4px 0 14px; padding: 12px 20px; border: 0; border-radius: 14px; background: #24c7a0; color: #fff; font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: 0 3px 0 #149a7a; min-height: 48px; }
+.np-playword:active { transform: translateY(2px); box-shadow: 0 1px 0 #149a7a; }
+html[data-theme="dark"] .np-playword { background: #1fae8c; box-shadow: 0 3px 0 #0e6e58; }
 .np-say { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 0; background: #e3f7f0; font-size: 1.1rem; cursor: pointer; box-shadow: 0 2px 0 #c9efe2; }
 .np-fig { margin: 0 0 14px; overflow: hidden; }
 .np-fig .nf { max-width: 100%; }

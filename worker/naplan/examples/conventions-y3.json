@@ -1,8 +1,105 @@
 [
   {
+    "id": "ex-col-y3-spelling-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "spelling",
+    "level": "yearlevel",
+    "title": "Adding -ing to a short word",
+    "stem": "Write the missing word: The children were ______ in a circle. (sit + ing)",
+    "figure": null,
+    "answerText": "sitting",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The base word is sit. It has one vowel (i) and ends in one consonant (t).",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Double the last consonant, then add -ing: sit → sitt → sitting.",
+        "figure": {
+          "kind": "syllables",
+          "props": {
+            "word": "sitting",
+            "parts": [
+              "sit",
+              "t",
+              "ing"
+            ],
+            "focus": 1,
+            "rule": "sit + t + ing"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Without the double t it would say 'site-ing'. The children were sitting in a circle. ✓",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "The children were sitting in a circle.",
+            "marks": [
+              {
+                "word": "sitting",
+                "type": "fix"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    }
+  },
+  {
+    "id": "ex-col-y3-punctuation-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "level": "yearlevel",
+    "title": "Commas in a list",
+    "stem": "Add commas: At the beach we saw shells crabs seagulls and a dolphin.",
+    "figure": null,
+    "answerText": "At the beach we saw shells, crabs, seagulls and a dolphin.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Find the things in the list: shells, crabs, seagulls, a dolphin.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Put a comma between the items. Before the last item, use 'and' instead of a comma.",
+        "figure": {
+          "kind": "punctuation",
+          "props": {
+            "before": "At the beach we saw shells crabs seagulls and a dolphin.",
+            "after": "At the beach we saw shells, crabs, seagulls and a dolphin."
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Read it with a small pause at each comma. Every item is separated. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    }
+  },
+  {
     "id": "ex-col-y3-grammar-foundation",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "conventions",
     "strand": "grammar",
@@ -12,9 +109,164 @@
     "figure": null,
     "answerText": "made",
     "steps": [
-      { "phase": "understand", "text": "'Last week' tells us it already happened, so the verb must be in the past tense.", "figure": { "kind": "sentence", "props": { "text": "Last week, my sister ______ a kite.", "marks": [ { "word": "week,", "type": "clue" } ] } } },
-      { "phase": "solve", "text": "The past tense of 'make' is 'made'. It does not add -ed (not 'maked').", "figure": null },
-      { "phase": "check", "text": "Read it again: Last week, my sister made a kite. It sounds right.", "figure": { "kind": "sentence", "props": { "text": "Last week, my sister made a kite.", "marks": [ { "word": "made", "type": "fix" } ] } } }
-    ]
+      {
+        "phase": "understand",
+        "text": "'Last week' tells us it already happened, so the verb must be in the past tense.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "Last week, my sister ______ a kite.",
+            "marks": [
+              {
+                "word": "Last",
+                "type": "clue"
+              },
+              {
+                "word": "week,",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "The past tense of 'make' is 'made'. It does not add -ed (not 'maked').",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Read it again: Last week, my sister made a kite. It sounds right.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "Last week, my sister made a kite.",
+            "marks": [
+              {
+                "word": "made",
+                "type": "fix"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    }
+  },
+  {
+    "id": "ex-col-y3-wordclass-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "level": "yearlevel",
+    "title": "Finding the word class",
+    "stem": "Which word describes the firefighter? The brave firefighter climbed the tall ladder.",
+    "figure": null,
+    "answerText": "brave",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "An adjective describes a noun. First find the nouns: firefighter, ladder.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Now look for words that describe them: brave firefighter, tall ladder.",
+        "figure": {
+          "kind": "posColour",
+          "props": {
+            "words": [
+              {
+                "w": "The",
+                "pos": null
+              },
+              {
+                "w": "brave",
+                "pos": "adjective"
+              },
+              {
+                "w": "firefighter",
+                "pos": "noun"
+              },
+              {
+                "w": "climbed",
+                "pos": "verb"
+              },
+              {
+                "w": "the",
+                "pos": null
+              },
+              {
+                "w": "tall",
+                "pos": "adjective"
+              },
+              {
+                "w": "ladder.",
+                "pos": "noun"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Ask 'what kind of firefighter?': brave. (tall is an adjective too, but it describes the ladder.) ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    }
+  },
+  {
+    "id": "ex-col-y3-sentence-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "sentence",
+    "level": "yearlevel",
+    "title": "Choosing a joining word",
+    "stem": "Which word best completes the sentence? I put on my jumper ______ it was cold. (because / but / or)",
+    "figure": null,
+    "answerText": "because",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Think about how the two parts are linked: putting on a jumper, and being cold.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Being cold is the reason, so we need the word that gives a reason: because.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "I put on my jumper because it was cold.",
+            "marks": [
+              {
+                "word": "because",
+                "type": "fix"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Ask 'Why?': Why did I put on my jumper? Because it was cold. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    }
   }
 ]

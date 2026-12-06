@@ -17,3 +17,14 @@ export const jug = (max, step, value, o = {}) => ({ kind: "jug", props: { max, s
 export const table = (head, rows, o = {}) => ({ kind: "table", props: { head, rows, ...o } });
 export const graph = (type, labels, values, o = {}) => ({ kind: "graph", props: { type, labels, values, ...o } });
 export const sentence = (text, marks) => ({ kind: "sentence", props: { text, marks } });
+// Conventions (Phase 4)
+export const syl = (word, parts, focus, rule) => ({ kind: "syllables", props: { word, parts, ...(focus != null ? { focus } : {}), ...(rule ? { rule } : {}) } });
+export const punc = (before, after) => ({ kind: "punctuation", props: { before, after } });
+// pos("The/ sleepy/adjective koala/noun") — word/class pairs, a bare word has no class
+export const pos = (s) => ({ kind: "posColour", props: { words: s.split(" ").map((t) => { const [w, p] = t.split("/"); return { w, pos: p || null }; }) } });
+// marks name a bare word; the sentence figure matches whole tokens, so find the token ("Friday." for "Friday")
+const tok = (text, w) => { const t = text.split(" "); return t.find((x) => x === w) || t.find((x) => x.replace(/^[^\w']+|[^\w']+$/g, "") === w) || (() => { throw new Error(`no word "${w}" in: ${text}`); })(); };
+export const marks = (text, list) => sentence(text, list.map(([word, type, value]) => ({ word: tok(text, word), type, ...(value ? { value } : {}) })));
+export const fix = (text, ...words) => marks(text, words.map((w) => [w, "fix"]));
+export const wrong = (text, ...words) => marks(text, words.map((w) => [w, "wrong"]));
+export const clue = (text, ...words) => marks(text, words.map((w) => [w, "clue"]));
