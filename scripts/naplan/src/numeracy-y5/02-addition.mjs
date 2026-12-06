@@ -53,7 +53,7 @@ export default [
     u: "Do it in two steps: take away the points he lost, then add the points he won.",
     s: "2000 − 375 = 1625. 1625 + 590 = 2215.", sf: nl(1500, 2500, 500, [[2000, 1625, "−375"], [1625, 2215, "+590"]], 100),
     c: "He won more than he lost (590 > 375), so he should end above 2000. 2215 ✓", compute: ["2000 - 375 + 590", "2215"] },
-  { n: 7, lv: "a", obj: "Solve a two-step comparison problem.",
+  { n: 7, lv: "y", obj: "Solve a two-step comparison problem.",
     stem: "A farm has **1250** sheep. It has **380 fewer** cows than sheep. How many sheep and cows are there **altogether**?",
     mc: ["2120", "870", "2880", "1630"], ans: "a",
     why: { b: "That is the number of cows only. The question asks for sheep and cows together.", c: "Added 380 to find the cows. 'Fewer' means the cows are 380 less.", d: "1250 + 380 is not the number of cows. Fewer means take away." },

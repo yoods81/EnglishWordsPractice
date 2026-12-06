@@ -38,7 +38,7 @@ export default [
     s: "Each triangle end has 3 vertices, and there are 2 ends. 3 + 3 = 6 vertices.", sf: shapes([{ kind: "triangular-prism", label: "6 vertices", hl: true }]),
     c: "Faces 5, edges 9, vertices 6. ✓", compute: ["3 + 3", "6"] },
   { n: 5, lv: "y", obj: "Describe a reflection (flip) of a shape.",
-    stem: "Leo turns the letter **b** over a **vertical** mirror line, like a reflection in a mirror. Which letter does he see?",
+    stem: "Leo reflects (flips) the letter **b** in a **vertical** mirror line. Which letter does he see?",
     mc: ["d", "p", "q", "b"], ans: "a",
     why: { b: "p is b flipped over a horizontal line (top to bottom).", c: "q is b turned a half turn.", d: "A reflection changes which way the letter faces." },
     hints: ["A vertical mirror flips left and right.", "The round part of b is on the right. Where does it go?"],
@@ -55,11 +55,11 @@ export default [
     c: "Two quarter turns would point down, three would point left. ✓" },
   { n: 7, lv: "a", obj: "Find a missing angle on a straight line.",
     stem: "Two angles sit next to each other on a **straight line**. One angle is **65°**. What is the other angle? Write the number of degrees.",
-    short: ["115", "115°"],
+    short: ["115", "115°", "115 degrees"],
     why: { "25": "Took 65 away from 90. Angles on a straight line add to 180°, not 90°.", "295": "Took 65 away from 360. A straight line is 180°, not a full turn." },
     hints: ["Angles on a straight line add up to 180°.", "180 − 65 = ?"],
     u: "A straight line is a half turn, which is 180°.",
-    s: "The two angles add to 180°. 180 − 65 = 115°.", sf: shapes([{ kind: "angle", deg: 65, label: "65°" }, { kind: "angle", deg: 115, label: "115°", hl: true }]),
+    s: "The two angles add to 180°. 180 − 65 = 115°.", sf: shapes([{ kind: "angle", deg: 65, straight: true, l1: "65°", l2: "115°" }]),
     c: "65 + 115 = 180. ✓", compute: ["180 - 65", "115"] },
   { n: 8, lv: "a", obj: "Recognise a shape that looks the same after a half turn.",
     stem: "Which shape looks **exactly the same** after a **half turn**?",
@@ -112,9 +112,9 @@ export default [
 ];
 
 export const examples = [
-  { lv: "y", title: "Angles on a straight line",
+  { lv: "a", title: "Angles on a straight line",
     stem: "Two angles make a straight line. One is 140°. What is the other?", answer: "40°",
     steps: [["u", "A straight line is a half turn: 180°. The two angles together make 180°."],
-      ["s", "180 − 140 = 40°.", shapes([{ kind: "angle", deg: 140, label: "140°" }, { kind: "angle", deg: 40, label: "40°", hl: true }])],
+      ["s", "180 − 140 = 40°.", shapes([{ kind: "angle", deg: 40, straight: true, l1: "40°", l2: "140°" }])],
       ["c", "140 + 40 = 180 ✓, and 40° is acute, which fits because 140° is obtuse."]] },
 ];

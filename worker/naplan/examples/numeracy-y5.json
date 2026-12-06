@@ -2,7 +2,7 @@
   {
     "id": "ex-num-y5-placevalue-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -42,12 +42,16 @@
         "text": "The hundreds digit is 6. 6 is 5 or more, so we round up. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-addition-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -92,12 +96,16 @@
         "text": "3632 + 1368 = 5000. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-multiplication-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -143,12 +151,16 @@
         "text": "Estimate: 34 × 12 is a bit more than 30 × 12 = 360. 408 makes sense. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-fractions-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -181,12 +193,16 @@
         "text": "1/4 is 5, and 15 + 5 = 20. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-money-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -232,12 +248,16 @@
         "text": "$13.65 + $6.35 = $20. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-time-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -272,12 +292,16 @@
         "text": "10:45 + 3 hours = 1:45, + 35 minutes = 2:20. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-measurement-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -408,16 +432,20 @@
         "text": "Perimeter is a length (m). Area is in square metres (m²). ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
-    "id": "ex-num-y5-shape-yearlevel",
+    "id": "ex-num-y5-shape-advanced",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
-    "level": "yearlevel",
+    "level": "advanced",
     "title": "Angles on a straight line",
     "stem": "Two angles make a straight line. One is 140°. What is the other?",
     "figure": null,
@@ -437,14 +465,10 @@
             "items": [
               {
                 "kind": "angle",
-                "deg": 140,
-                "label": "140°"
-              },
-              {
-                "kind": "angle",
                 "deg": 40,
-                "label": "40°",
-                "hl": true
+                "straight": true,
+                "l1": "40°",
+                "l2": "140°"
               }
             ]
           }
@@ -455,12 +479,16 @@
         "text": "140 + 40 = 180 ✓, and 40° is acute, which fits because 140° is obtuse.",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-location-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -493,12 +521,16 @@
         "text": "We say the north or south part first: south-west, not west-south. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-data-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -545,12 +577,16 @@
         "text": "A half picture would mean 1 ice cream, but Monday has only whole pictures. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "ex-num-y5-patterns-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -606,6 +642,10 @@
         "text": "The rule works for every row. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   }
 ]

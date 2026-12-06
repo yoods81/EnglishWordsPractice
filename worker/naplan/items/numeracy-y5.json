@@ -2,7 +2,7 @@
   {
     "id": "num-y5-placevalue-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -90,12 +90,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -177,12 +181,16 @@
     "check": {
       "compute": "26000 + 400 + 9",
       "equals": "26409"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-placevalue-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -290,12 +298,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -374,12 +386,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -462,12 +478,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -540,12 +560,16 @@
     "check": {
       "compute": "59640 + 1000",
       "equals": "60640"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-placevalue-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -561,18 +585,18 @@
       },
       {
         "id": "b",
-        "text": "0.5, 0.45, 0.54, 0.405"
+        "text": "0.405, 0.45, 0.5, 0.54"
       },
       {
         "id": "c",
-        "text": "0.45, 0.405, 0.5, 0.54"
+        "text": "0.5, 0.45, 0.54, 0.405"
       },
       {
         "id": "d",
-        "text": "0.405, 0.45, 0.5, 0.54"
+        "text": "0.45, 0.405, 0.5, 0.54"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "hints": [
       "Give every decimal the same number of places by adding zeros: 0.500, 0.450 …",
       "Then compare them like whole numbers of thousandths."
@@ -633,8 +657,8 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "Put the decimals with fewer digits first. The number of digits does not tell you the size of a decimal.",
-      "c": "Thought 0.405 is bigger than 0.45 because 405 is bigger than 45.",
+      "c": "Put the decimals with fewer digits first. The number of digits does not tell you the size of a decimal.",
+      "d": "Thought 0.405 is bigger than 0.45 because 405 is bigger than 45.",
       "a": "This list goes from largest to smallest."
     },
     "accessibility": {
@@ -645,12 +669,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -727,12 +755,16 @@
     "check": {
       "compute": "60000 + 300 + 120 + 5",
       "equals": "60425"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-placevalue-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -811,12 +843,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -904,12 +940,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -988,12 +1028,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -1077,12 +1121,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-placevalue-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -1159,12 +1207,16 @@
     "check": {
       "compute": "90000 + 8000 + 400",
       "equals": "98400"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -1256,12 +1308,16 @@
     "check": {
       "compute": "4586 + 2347",
       "equals": "6933"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -1349,12 +1405,16 @@
     "check": {
       "compute": "7000 - 2450",
       "equals": "4550"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -1422,12 +1482,16 @@
     "check": {
       "compute": "500 + 300",
       "equals": "800"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -1522,12 +1586,16 @@
     "check": {
       "compute": "3485 + 1960",
       "equals": "5445"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -1614,12 +1682,16 @@
     "check": {
       "compute": "3800 + 1250",
       "equals": "5050"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -1694,17 +1766,21 @@
     "check": {
       "compute": "2000 - 375 + 590",
       "equals": "2215"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
     "learningObjective": "Solve a two-step comparison problem.",
-    "level": "advanced",
+    "level": "yearlevel",
     "type": "mc",
     "stem": "A farm has **1250** sheep. It has **380 fewer** cows than sheep. How many sheep and cows are there **altogether**?",
     "figure": null,
@@ -1793,12 +1869,16 @@
     "check": {
       "compute": "1250 + (1250 - 380)",
       "equals": "2120"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -1907,12 +1987,16 @@
     "check": {
       "compute": "6275 + 3725",
       "equals": "10000"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -2017,12 +2101,16 @@
     "check": {
       "compute": "3208 + 1495",
       "equals": "4703"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -2097,12 +2185,16 @@
     "check": {
       "compute": "2026 - 1932",
       "equals": "94"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -2170,12 +2262,16 @@
     "check": {
       "compute": "4650 - 1275 + 830",
       "equals": "4205"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-addition-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "addition",
@@ -2243,12 +2339,16 @@
     "check": {
       "compute": "7000 - 2000",
       "equals": "5000"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2324,12 +2424,16 @@
     "check": {
       "compute": "7 * 8",
       "equals": "56"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2397,12 +2501,16 @@
     "check": {
       "compute": "42 % 6",
       "equals": "0"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2464,12 +2572,16 @@
     "check": {
       "compute": "36 / 4",
       "equals": "9"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2540,12 +2652,16 @@
     "check": {
       "compute": "24 * 6",
       "equals": "144"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2631,12 +2747,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-multiplication-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2704,12 +2824,16 @@
     "check": {
       "compute": "Math.ceil(75 / 8)",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2798,12 +2922,16 @@
     "check": {
       "compute": "23 * 15",
       "equals": "345"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2880,12 +3008,16 @@
     "check": {
       "compute": "24 * 18",
       "equals": "432"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -2967,12 +3099,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-multiplication-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -3040,12 +3176,16 @@
     "check": {
       "compute": "9 * 6",
       "equals": "54"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -3100,12 +3240,16 @@
     "check": {
       "compute": "84 / 7",
       "equals": "12"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -3191,12 +3335,16 @@
     "check": {
       "compute": "14 * 25",
       "equals": "350"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-multiplication-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -3270,12 +3418,16 @@
     "check": {
       "compute": "150 % 7",
       "equals": "3"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-fractions-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3291,18 +3443,18 @@
       },
       {
         "id": "b",
-        "text": "4/8"
-      },
-      {
-        "id": "c",
         "text": "3/8"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "1/4"
+      },
+      {
+        "id": "d",
+        "text": "4/8"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "hints": [
       "Half of something means the top number is half of the bottom number.",
       "What is half of 8?"
@@ -3336,8 +3488,8 @@
     },
     "distractorAnalysis": {
       "a": "2/3 is more than one half.",
-      "d": "1/4 is half of a half.",
-      "c": "3/8 is less than one half; one half is 4/8."
+      "c": "1/4 is half of a half.",
+      "b": "3/8 is less than one half; one half is 4/8."
     },
     "accessibility": {
       "figureAlt": null,
@@ -3347,12 +3499,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3375,18 +3531,18 @@
       },
       {
         "id": "b",
-        "text": "5/2"
+        "text": "2/5"
       },
       {
         "id": "c",
-        "text": "2/3"
+        "text": "5/2"
       },
       {
         "id": "d",
-        "text": "2/5"
+        "text": "2/3"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "hints": [
       "Count all the equal parts. That is the bottom number.",
       "Count the shaded parts. That is the top number."
@@ -3419,9 +3575,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Compared the shaded parts with the unshaded parts (2 and 3) instead of with all 5.",
+      "d": "Compared the shaded parts with the unshaded parts (2 and 3) instead of with all 5.",
       "a": "Counted the parts that are not shaded.",
-      "b": "Put the numbers the wrong way round."
+      "c": "Put the numbers the wrong way round."
     },
     "accessibility": {
       "figureAlt": "A bar cut into 5 equal parts. 2 parts are shaded.",
@@ -3431,12 +3587,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3508,12 +3668,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3593,12 +3757,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3661,12 +3829,16 @@
     "check": {
       "compute": "40 / 5 * 3",
       "equals": "24"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-fractions-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3682,18 +3854,18 @@
       },
       {
         "id": "b",
-        "text": "2 3/4"
-      },
-      {
-        "id": "c",
         "text": "11 1/4"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "3 3/4"
+      },
+      {
+        "id": "d",
+        "text": "2 3/4"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "hints": [
       "4 quarters make 1 whole.",
       "How many wholes can you make from 11 quarters? How many quarters are left?"
@@ -3734,8 +3906,8 @@
     },
     "distractorAnalysis": {
       "a": "2 1/4 is 9/4.",
-      "d": "3 3/4 is 15/4.",
-      "c": "11/4 is not 11 wholes; it is 11 quarters."
+      "c": "3 3/4 is 15/4.",
+      "b": "11/4 is not 11 wholes; it is 11 quarters."
     },
     "accessibility": {
       "figureAlt": null,
@@ -3745,12 +3917,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3762,11 +3938,11 @@
     "options": [
       {
         "id": "a",
-        "text": "3/8"
+        "text": "4/8"
       },
       {
         "id": "b",
-        "text": "4/8"
+        "text": "3/8"
       },
       {
         "id": "c",
@@ -3777,7 +3953,7 @@
         "text": "4/12"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "hints": [
       "How many eighths is 1/4?",
       "1/4 = 2/8. Add the slices eaten, then take them from 8/8."
@@ -3809,7 +3985,7 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "Counted 1/4 as only 1 slice. 1/4 of 8 slices is 2 slices.",
+      "a": "Counted 1/4 as only 1 slice. 1/4 of 8 slices is 2 slices.",
       "c": "5/8 is the fraction that was eaten, not the fraction left.",
       "d": "Added the top numbers and the bottom numbers (1 + 3 and 4 + 8). That is not how to add fractions, and it would be the part eaten, not the part left. Change 1/4 into 2/8 first."
     },
@@ -3825,12 +4001,16 @@
     "check": {
       "compute": "8 - 2 - 3",
       "equals": "3"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-fractions-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3846,18 +4026,18 @@
       },
       {
         "id": "b",
-        "text": "1/25"
+        "text": "1/4"
       },
       {
         "id": "c",
-        "text": "2/5"
+        "text": "1/25"
       },
       {
         "id": "d",
-        "text": "1/4"
+        "text": "2/5"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "hints": [
       "Per cent means out of 100.",
       "25 out of 100: how many 25s are in 100?"
@@ -3890,8 +4070,8 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "25% means 25 out of 100, not 1 out of 25.",
-      "c": "2/5 is 40%.",
+      "c": "25% means 25 out of 100, not 1 out of 25.",
+      "d": "2/5 is 40%.",
       "a": "0.025 is 2.5 out of 100. 25% is 0.25."
     },
     "accessibility": {
@@ -3902,12 +4082,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -3970,12 +4154,16 @@
     "check": {
       "compute": "30 - 30 / 3 * 2",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-fractions-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -4053,12 +4241,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -4130,12 +4322,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-fractions-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -4198,12 +4394,16 @@
     "check": {
       "compute": "64 / 8 * 3",
       "equals": "24"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-fractions-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "fractions",
@@ -4287,12 +4487,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-money-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -4369,12 +4573,16 @@
     "check": {
       "compute": "(345 + 680) / 100",
       "equals": "10.25"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -4463,12 +4671,16 @@
     "check": {
       "compute": "1000 - 760",
       "equals": "240"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -4536,12 +4748,16 @@
     "check": {
       "compute": "4 * 85",
       "equals": "340"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -4618,12 +4834,16 @@
     "check": {
       "compute": "(895 + 1250 - 2000) / 100",
       "equals": "1.45"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -4666,18 +4886,18 @@
       },
       {
         "id": "b",
-        "text": "6 apples for $3.00"
-      },
-      {
-        "id": "c",
         "text": "10 apples for $5.50"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "2 apples for $1.30"
+      },
+      {
+        "id": "d",
+        "text": "6 apples for $3.00"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "hints": [
       "Find the price of one apple in each pack.",
       "Divide the price by the number of apples."
@@ -4737,8 +4957,8 @@
     },
     "distractorAnalysis": {
       "a": "4 apples for $2.40 is 60c for each apple.",
-      "c": "The biggest pack is not always the cheapest: 10 for $5.50 is 55c each.",
-      "d": "2 apples for $1.30 is 65c each."
+      "b": "The biggest pack is not always the cheapest: 10 for $5.50 is 55c each.",
+      "c": "2 apples for $1.30 is 65c each."
     },
     "accessibility": {
       "figureAlt": "A table of apple prices. 6 apples cost $3.00. 4 apples cost $2.40. 10 apples cost $5.50. 2 apples cost $1.30.",
@@ -4752,12 +4972,16 @@
     "check": {
       "compute": "300 / 6",
       "equals": "50"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -4854,12 +5078,16 @@
     "check": {
       "compute": "2 * 34 + 3 * 18",
       "equals": "122"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -4933,12 +5161,16 @@
     "check": {
       "compute": "(240 - 45) / 15",
       "equals": "13"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -5027,12 +5259,16 @@
     "check": {
       "compute": "1000 - 3 * 275",
       "equals": "175"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -5121,12 +5357,16 @@
     "check": {
       "compute": "2000 - 1240",
       "equals": "760"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -5186,12 +5426,16 @@
     "check": {
       "compute": "(6 * 250 - 1200) / 100",
       "equals": "3"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-money-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "money",
@@ -5278,12 +5522,16 @@
     "check": {
       "compute": "5000 - 2 * 1495 - 360",
       "equals": "1650"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -5295,11 +5543,11 @@
     "options": [
       {
         "id": "a",
-        "text": "03:45"
+        "text": "15:45"
       },
       {
         "id": "b",
-        "text": "15:45"
+        "text": "03:45"
       },
       {
         "id": "c",
@@ -5310,7 +5558,7 @@
         "text": "13:45"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "hints": [
       "For times from 1 pm to 11:59 pm, add 12 to the hours.",
       "3 + 12 = ?"
@@ -5360,7 +5608,7 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "03:45 is 3:45 in the morning (am).",
+      "b": "03:45 is 3:45 in the morning (am).",
       "d": "Added 10 to the hours instead of 12.",
       "c": "Added 13 to the hours instead of 12."
     },
@@ -5372,12 +5620,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-time-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -5432,12 +5684,16 @@
     "check": {
       "compute": "2 * 60 + 30",
       "equals": "150"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -5449,22 +5705,22 @@
     "options": [
       {
         "id": "a",
-        "text": "8:25 pm"
-      },
-      {
-        "id": "b",
         "text": "8:35 pm"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "7:85 pm"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "7:25 pm"
+      },
+      {
+        "id": "d",
+        "text": "8:25 pm"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "hints": [
       "Add the 1 hour first: 6:50 → 7:50.",
       "Then add 35 minutes: 7:50 + 10 minutes = 8:00. How many more minutes?"
@@ -5499,9 +5755,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Added the minutes like ordinary numbers. 85 minutes is 1 hour 25 minutes, and there is no 7:85.",
-      "d": "Added the 35 minutes but forgot the 1 hour.",
-      "b": "Started counting from 7:00 instead of 6:50."
+      "b": "Added the minutes like ordinary numbers. 85 minutes is 1 hour 25 minutes, and there is no 7:85.",
+      "c": "Added the 35 minutes but forgot the 1 hour.",
+      "a": "Started counting from 7:00 instead of 6:50."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5511,12 +5767,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-time-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -5641,12 +5901,16 @@
     "check": {
       "compute": "(60 - 32) + 5",
       "equals": "33"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -5658,22 +5922,22 @@
     "options": [
       {
         "id": "a",
-        "text": "9:20 am"
+        "text": "9:20 pm"
       },
       {
         "id": "b",
-        "text": "8:20 pm"
+        "text": "9:20 am"
       },
       {
         "id": "c",
-        "text": "11:20 pm"
+        "text": "8:20 pm"
       },
       {
         "id": "d",
-        "text": "9:20 pm"
+        "text": "11:20 pm"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "hints": [
       "For 24-hour times after 12:59, take away 12 from the hours.",
       "21 − 12 = ?"
@@ -5698,9 +5962,9 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "21:20 is in the evening, so it is pm, not am.",
-      "c": "Took away 10 from the hours instead of 12.",
-      "b": "Took away 13 from the hours instead of 12."
+      "b": "21:20 is in the evening, so it is pm, not am.",
+      "d": "Took away 10 from the hours instead of 12.",
+      "c": "Took away 13 from the hours instead of 12."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5714,12 +5978,16 @@
     "check": {
       "compute": "21 - 12",
       "equals": "9"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -5735,18 +6003,18 @@
       },
       {
         "id": "b",
-        "text": "25 March"
+        "text": "1 April"
       },
       {
         "id": "c",
-        "text": "9 March"
+        "text": "25 March"
       },
       {
         "id": "d",
-        "text": "1 April"
+        "text": "9 March"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "hints": [
       "Each lesson is 7 days after the one before.",
       "4, 11, 18, 25 March … what comes after 25 March?"
@@ -5804,9 +6072,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "25 March is her 4th lesson.",
+      "c": "25 March is her 4th lesson.",
       "a": "8 April is her 6th lesson.",
-      "c": "Added 5 days instead of counting weeks."
+      "d": "Added 5 days instead of counting weeks."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5820,12 +6088,16 @@
     "check": {
       "compute": "4 + 4 * 7 - 31",
       "equals": "1"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -5837,22 +6109,22 @@
     "options": [
       {
         "id": "a",
-        "text": "02:55"
-      },
-      {
-        "id": "b",
         "text": "26:55"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "01:55"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "18:25"
+      },
+      {
+        "id": "d",
+        "text": "02:55"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "hints": [
       "How long is it from 22:40 to midnight (24:00)?",
       "22:40 → 24:00 is 1 hour 20 minutes. How much of the trip is left?"
@@ -5902,9 +6174,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "There is no 26:55. After 23:59 the clock starts again at 00:00.",
-      "d": "Took the time away instead of adding it.",
-      "c": "Counted 22:40 to midnight as 2 hours 20 minutes. It is 1 hour 20 minutes."
+      "a": "There is no 26:55. After 23:59 the clock starts again at 00:00.",
+      "c": "Took the time away instead of adding it.",
+      "b": "Counted 22:40 to midnight as 2 hours 20 minutes. It is 1 hour 20 minutes."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5918,12 +6190,16 @@
     "check": {
       "compute": "(22 * 60 + 40 + 4 * 60 + 15) - 24 * 60",
       "equals": "175"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -6020,12 +6296,16 @@
     "check": {
       "compute": "3 * 60 + 10",
       "equals": "190"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -6093,12 +6373,16 @@
     "check": {
       "compute": "19 - 12",
       "equals": "7"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -6153,12 +6437,16 @@
     "check": {
       "compute": "3 * 7 + 4",
       "equals": "25"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-time-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -6232,12 +6520,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-time-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "time",
@@ -6305,12 +6597,16 @@
     "check": {
       "compute": "10 + 180 + 15 - 25",
       "equals": "180"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6403,12 +6699,16 @@
     "check": {
       "compute": "3 * 100",
       "equals": "300"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6646,12 +6946,16 @@
     "check": {
       "compute": "2 * (8 + 5)",
       "equals": "26"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6713,7 +7017,8 @@
       "accept": [
         "10",
         "10 cm²",
-        "10 square centimetres"
+        "10 square centimetres",
+        "10 square cm"
       ],
       "caseSensitive": false
     },
@@ -6821,17 +7126,21 @@
     "check": {
       "compute": "2 + 4 + 4",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
     "learningObjective": "Convert kilograms with a decimal to grams.",
-    "level": "yearlevel",
+    "level": "advanced",
     "type": "short",
     "stem": "How many **grams** are in **2.5 kg**?",
     "figure": null,
@@ -6839,7 +7148,8 @@
     "answer": {
       "accept": [
         "2500",
-        "2500 g"
+        "2500 g",
+        "2500 grams"
       ],
       "caseSensitive": false
     },
@@ -6882,12 +7192,16 @@
     "check": {
       "compute": "2.5 * 1000",
       "equals": "2500"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7181,12 +7495,16 @@
     "check": {
       "compute": "9 * 6",
       "equals": "54"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7210,18 +7528,18 @@
       },
       {
         "id": "b",
-        "text": "700 mL"
+        "text": "650 mL"
       },
       {
         "id": "c",
-        "text": "750 mL"
+        "text": "700 mL"
       },
       {
         "id": "d",
         "text": "800 mL"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "hints": [
       "The labels go up by 200 mL.",
       "What is halfway between 600 mL and 800 mL?"
@@ -7254,7 +7572,7 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Thought each small mark is 50 mL. The small mark is halfway between 600 and 800, which is 700.",
+      "b": "Thought each small mark is 50 mL. There is only one small mark between 600 and 800, so it is 100 mL.",
       "a": "Read the labelled mark below the water.",
       "d": "Read the labelled mark above the water."
     },
@@ -7266,12 +7584,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-measurement-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7284,7 +7606,8 @@
     "answer": {
       "accept": [
         "28",
-        "28 cm"
+        "28 cm",
+        "28 centimetres"
       ],
       "caseSensitive": false
     },
@@ -7529,12 +7852,16 @@
     "check": {
       "compute": "2 * (8 + 48 / 8)",
       "equals": "28"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7614,12 +7941,16 @@
     "check": {
       "compute": "5 * 3 * 2",
       "equals": "30"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7708,12 +8039,16 @@
     "check": {
       "compute": "(3 * 400 + 750) / 1000",
       "equals": "1.95"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7781,12 +8116,16 @@
     "check": {
       "compute": "2 * 1000",
       "equals": "2000"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7854,12 +8193,16 @@
     "check": {
       "compute": "2 * (7 + 4)",
       "equals": "22"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -7882,7 +8225,8 @@
     "answer": {
       "accept": [
         "74",
-        "74 mm"
+        "74 mm",
+        "74 millimetres"
       ],
       "caseSensitive": false
     },
@@ -7935,12 +8279,16 @@
     "check": {
       "compute": "94 - 20",
       "equals": "74"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-measurement-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "measurement",
@@ -8326,7 +8674,7 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The area is not the same as the perimeter.",
+      "b": "Used the perimeter number as the area. Find one side first (36 ÷ 4 = 9 cm), then work out 9 × 9.",
       "a": "9 cm is the length of one side, not the area.",
       "d": "Multiplied the perimeter by the side length."
     },
@@ -8342,12 +8690,16 @@
     "check": {
       "compute": "(36 / 4) * (36 / 4)",
       "equals": "81"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-shape-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -8369,22 +8721,22 @@
     "options": [
       {
         "id": "a",
-        "text": "straight"
+        "text": "obtuse"
       },
       {
         "id": "b",
-        "text": "right"
+        "text": "straight"
       },
       {
         "id": "c",
-        "text": "acute"
+        "text": "right"
       },
       {
         "id": "d",
-        "text": "obtuse"
+        "text": "acute"
       }
     ],
-    "answer": "d",
+    "answer": "a",
     "hints": [
       "Compare the angle with a square corner.",
       "Is it bigger or smaller than a right angle? Is it a straight line?"
@@ -8426,9 +8778,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "An acute angle is smaller than a right angle. This angle is bigger.",
-      "b": "A right angle is a square corner (90°). This angle is wider.",
-      "a": "A straight angle is a straight line (180°). This angle is not that wide."
+      "d": "An acute angle is smaller than a right angle. This angle is bigger.",
+      "c": "A right angle is a square corner (90°). This angle is wider.",
+      "b": "A straight angle is a straight line (180°). This angle is not that wide."
     },
     "accessibility": {
       "figureAlt": "An angle that opens wider than a square corner but less than a straight line.",
@@ -8438,12 +8790,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -8455,22 +8811,22 @@
     "options": [
       {
         "id": "a",
-        "text": "a square-based pyramid"
-      },
-      {
-        "id": "b",
         "text": "a cube"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "a cone"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "a triangular prism"
+      },
+      {
+        "id": "d",
+        "text": "a square-based pyramid"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "hints": [
       "The square is the base.",
       "Which object has a square base and triangle faces meeting at a point?"
@@ -8506,9 +8862,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "A cube's net has 6 squares and no triangles.",
-      "d": "A triangular prism's net has 2 triangles and 3 rectangles.",
-      "c": "A cone has a curved surface and a circle, not flat triangles."
+      "a": "A cube's net has 6 squares and no triangles.",
+      "c": "A triangular prism's net has 2 triangles and 3 rectangles.",
+      "b": "A cone has a curved surface and a circle, not flat triangles."
     },
     "accessibility": {
       "figureAlt": null,
@@ -8518,12 +8874,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -8621,12 +8981,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -8714,28 +9078,32 @@
     "check": {
       "compute": "3 + 3",
       "equals": "6"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-shape-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
     "learningObjective": "Describe a reflection (flip) of a shape.",
     "level": "yearlevel",
     "type": "mc",
-    "stem": "Leo turns the letter **b** over a **vertical** mirror line, like a reflection in a mirror. Which letter does he see?",
+    "stem": "Leo reflects (flips) the letter **b** in a **vertical** mirror line. Which letter does he see?",
     "figure": null,
     "options": [
       {
         "id": "a",
-        "text": "b"
+        "text": "d"
       },
       {
         "id": "b",
-        "text": "d"
+        "text": "b"
       },
       {
         "id": "c",
@@ -8746,7 +9114,7 @@
         "text": "p"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "hints": [
       "A vertical mirror flips left and right.",
       "The round part of b is on the right. Where does it go?"
@@ -8773,7 +9141,7 @@
     "distractorAnalysis": {
       "d": "p is b flipped over a horizontal line (top to bottom).",
       "c": "q is b turned a half turn.",
-      "a": "A reflection changes which way the letter faces."
+      "b": "A reflection changes which way the letter faces."
     },
     "accessibility": {
       "figureAlt": null,
@@ -8783,12 +9151,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -8800,11 +9172,11 @@
     "options": [
       {
         "id": "a",
-        "text": "right"
+        "text": "up"
       },
       {
         "id": "b",
-        "text": "up"
+        "text": "right"
       },
       {
         "id": "c",
@@ -8815,7 +9187,7 @@
         "text": "left"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "hints": [
       "Clockwise is the way the hands of a clock move.",
       "Up is like 12 on a clock. A quarter turn clockwise goes to 3."
@@ -8842,7 +9214,7 @@
     "distractorAnalysis": {
       "d": "Turned anticlockwise instead of clockwise.",
       "c": "Made a half turn instead of a quarter turn.",
-      "b": "A full turn would bring it back to up."
+      "a": "A full turn would bring it back to up."
     },
     "accessibility": {
       "figureAlt": null,
@@ -8852,12 +9224,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -8870,7 +9246,8 @@
     "answer": {
       "accept": [
         "115",
-        "115°"
+        "115°",
+        "115 degrees"
       ],
       "caseSensitive": false
     },
@@ -8895,13 +9272,9 @@
                 {
                   "kind": "angle",
                   "deg": 65,
-                  "label": "65°"
-                },
-                {
-                  "kind": "angle",
-                  "deg": 115,
-                  "label": "115°",
-                  "hl": true
+                  "straight": true,
+                  "l1": "65°",
+                  "l2": "115°"
                 }
               ]
             }
@@ -8930,12 +9303,16 @@
     "check": {
       "compute": "180 - 65",
       "equals": "115"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-shape-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -9033,12 +9410,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -9145,12 +9526,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -9225,12 +9610,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-shape-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -9307,12 +9696,16 @@
     "check": {
       "compute": "1 + 4",
       "equals": "5"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-shape-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -9431,12 +9824,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -9484,11 +9881,11 @@
     "options": [
       {
         "id": "a",
-        "text": "3C"
+        "text": "C3"
       },
       {
         "id": "b",
-        "text": "C3"
+        "text": "3C"
       },
       {
         "id": "c",
@@ -9499,7 +9896,7 @@
         "text": "C2"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "hints": [
       "Look straight up from the fountain to find the letter.",
       "Look across to the side to find the number."
@@ -9561,7 +9958,7 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "A grid reference gives the column letter first, then the row number.",
+      "b": "A grid reference gives the column letter first, then the row number.",
       "c": "B3 is one column to the left of the fountain.",
       "d": "C2 is one row above the fountain."
     },
@@ -9573,12 +9970,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -9721,19 +10122,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
     "learningObjective": "Describe a direction using the eight compass points.",
     "level": "yearlevel",
     "type": "mc",
-    "stem": "Look at the map. In which direction is the **house** from the **fountain**?",
+    "stem": "Look at the map. In which direction is the **hospital** from the **fountain**?",
     "figure": {
       "kind": "grid",
       "props": {
@@ -9774,24 +10179,24 @@
     "options": [
       {
         "id": "a",
-        "text": "north-east"
-      },
-      {
-        "id": "b",
         "text": "south-east"
       },
       {
+        "id": "b",
+        "text": "north-east"
+      },
+      {
         "id": "c",
-        "text": "north-west"
+        "text": "south-west"
       },
       {
         "id": "d",
-        "text": "south-west"
+        "text": "north-west"
       }
     ],
     "answer": "b",
     "hints": [
-      "Is the house up (north) or down (south) from the fountain?",
+      "Is the hospital up (north) or down (south) from the fountain?",
       "Is it left (west) or right (east)?"
     ],
     "explain": {
@@ -9803,7 +10208,7 @@
         },
         {
           "phase": "solve",
-          "text": "From the fountain (C3), the house (F4) is down (south) and to the right (east). So it is south-east.",
+          "text": "From the fountain (C3), the hospital (E1) is up (north) and to the right (east): 2 squares each way. So it is north-east.",
           "figure": {
             "kind": "grid",
             "props": {
@@ -9821,7 +10226,8 @@
                 {
                   "c": 4,
                   "r": 0,
-                  "text": "🏥"
+                  "text": "🏥",
+                  "hl": true
                 },
                 {
                   "c": 2,
@@ -9831,8 +10237,7 @@
                 {
                   "c": 5,
                   "r": 3,
-                  "text": "🏠",
-                  "hl": true
+                  "text": "🏠"
                 },
                 {
                   "c": 1,
@@ -9846,8 +10251,8 @@
                   2
                 ],
                 [
-                  5,
-                  3
+                  4,
+                  0
                 ]
               ]
             }
@@ -9855,15 +10260,15 @@
         },
         {
           "phase": "check",
-          "text": "Coming back from the house to the fountain is the opposite: north-west. ✓",
+          "text": "Coming back from the hospital to the fountain is the opposite: south-west. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
-      "a": "The house is lower on the map than the fountain, so it is south, not north.",
-      "d": "The house is to the right (east) of the fountain, not the left (west).",
-      "c": "This is the direction from the house back to the fountain."
+      "a": "The hospital is higher on the map than the fountain, so it is north, not south.",
+      "d": "The hospital is to the right (east) of the fountain, not the left (west).",
+      "c": "This is the direction from the hospital back to the fountain."
     },
     "accessibility": {
       "figureAlt": "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. A school is in A1, a hospital in E1, a fountain in C3, a house in F4 and a park tree in B5.",
@@ -9873,12 +10278,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -9934,7 +10343,7 @@
       },
       {
         "id": "c",
-        "text": "B5"
+        "text": "D5"
       },
       {
         "id": "d",
@@ -10024,7 +10433,7 @@
     "distractorAnalysis": {
       "b": "Went only 3 squares east.",
       "a": "Went only 2 squares south.",
-      "c": "Swapped the moves: went 4 south and 1 east."
+      "c": "Swapped the numbers: went 3 east and 4 south."
     },
     "accessibility": {
       "figureAlt": "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. A school is in A1, a hospital in E1, a fountain in C3, a house in F4 and a park tree in B5.",
@@ -10034,12 +10443,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -10052,7 +10465,8 @@
     "answer": {
       "accept": [
         "35",
-        "35 km"
+        "35 km",
+        "35 kilometres"
       ],
       "caseSensitive": false
     },
@@ -10116,12 +10530,16 @@
     "check": {
       "compute": "7 * 5",
       "equals": "35"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-location-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -10133,11 +10551,11 @@
     "options": [
       {
         "id": "a",
-        "text": "three-quarter turn"
+        "text": "full turn"
       },
       {
         "id": "b",
-        "text": "full turn"
+        "text": "three-quarter turn"
       },
       {
         "id": "c",
@@ -10148,7 +10566,7 @@
         "text": "half turn"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "hints": [
       "Clockwise from west goes: west → north → east → south.",
       "Each step is a quarter turn."
@@ -10183,7 +10601,7 @@
     "distractorAnalysis": {
       "c": "A quarter turn anticlockwise would take her from west to south. Clockwise she turns the long way round.",
       "d": "A half turn from west faces east.",
-      "b": "A full turn brings her back to west."
+      "a": "A full turn brings her back to west."
     },
     "accessibility": {
       "figureAlt": null,
@@ -10193,12 +10611,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -10211,7 +10633,8 @@
     "answer": {
       "accept": [
         "7",
-        "7 cm"
+        "7 cm",
+        "7 centimetres"
       ],
       "caseSensitive": false
     },
@@ -10275,12 +10698,16 @@
     "check": {
       "compute": "140 / 20",
       "equals": "7"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-location-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -10417,12 +10844,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -10568,12 +10999,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-location-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -10586,7 +11021,8 @@
     "answer": {
       "accept": [
         "32",
-        "32 km"
+        "32 km",
+        "32 kilometres"
       ],
       "caseSensitive": false
     },
@@ -10629,12 +11065,16 @@
     "check": {
       "compute": "(3 + 5) * 4",
       "equals": "32"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -10745,19 +11185,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-data-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
     "learningObjective": "Describe the chance of an outcome with a spinner.",
     "level": "foundation",
     "type": "mc",
-    "stem": "A spinner has **4** equal parts: **3 red** and **1 blue**. Which word best describes the chance of spinning **blue**?",
+    "stem": "A spinner has **4** equal parts: **3 white** and **1 shaded**. Which word best describes the chance of the arrow landing on the **shaded** part?",
     "figure": {
       "kind": "fraction",
       "props": {
@@ -10769,11 +11213,11 @@
     "options": [
       {
         "id": "a",
-        "text": "likely"
+        "text": "unlikely"
       },
       {
         "id": "b",
-        "text": "unlikely"
+        "text": "likely"
       },
       {
         "id": "c",
@@ -10784,10 +11228,10 @@
         "text": "certain"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "hints": [
-      "How many parts are blue?",
-      "Is blue more or less than half of the spinner?"
+      "How many parts are shaded?",
+      "Is the shaded part more or less than half of the spinner?"
     ],
     "explain": {
       "steps": [
@@ -10798,7 +11242,7 @@
         },
         {
           "phase": "solve",
-          "text": "Only 1 of the 4 parts is blue. It could happen, but probably will not. So it is unlikely.",
+          "text": "Only 1 of the 4 parts is shaded. It could happen, but probably will not. So it is unlikely.",
           "figure": {
             "kind": "fraction",
             "props": {
@@ -10810,30 +11254,34 @@
         },
         {
           "phase": "check",
-          "text": "The chance of blue is 1 out of 4, which is less than half. ✓",
+          "text": "The chance of landing on the shaded part is 1 out of 4, which is less than half. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
-      "c": "Blue is one of the parts, so it could happen. It is not impossible.",
-      "d": "Certain means it must happen. The spinner could land on red.",
-      "a": "Red is likely, because it has 3 of the 4 parts. Blue has only 1."
+      "c": "The shaded part is on the spinner, so it could happen. It is not impossible.",
+      "d": "Certain means it must happen. The spinner could land on white.",
+      "b": "White is likely, because it has 3 of the 4 parts. The shaded part is only 1."
     },
     "accessibility": {
-      "figureAlt": "A spinner cut into 4 equal parts. 1 part is shaded blue and 3 parts are red.",
+      "figureAlt": "A spinner cut into 4 equal parts. 1 part is shaded and 3 parts are white.",
       "audio": false
     },
     "testEligibility": "practice",
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-data-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -10944,12 +11392,16 @@
     "check": {
       "compute": "4 * 2 + 1",
       "equals": "9"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11060,12 +11512,16 @@
     "check": {
       "compute": "38 - 19",
       "equals": "19"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11180,12 +11636,16 @@
     "check": {
       "compute": "15 + 25 + 10 + 30 + 20",
       "equals": "100"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11282,12 +11742,16 @@
     "check": {
       "compute": "3 + 5 + 2",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11398,12 +11862,16 @@
     "check": {
       "compute": "40 + 55",
       "equals": "95"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11449,7 +11917,8 @@
         "9",
         "9°",
         "9 °C",
-        "9°C"
+        "9°C",
+        "9 degrees"
       ],
       "caseSensitive": false
     },
@@ -11525,12 +11994,16 @@
     "check": {
       "compute": "24 - 15",
       "equals": "9"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11635,12 +12108,16 @@
     "check": {
       "compute": "5 + 5 + 1",
       "equals": "11"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-data-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11704,12 +12181,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
+    }
   },
   {
     "id": "num-y5-data-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11816,12 +12297,16 @@
     "check": {
       "compute": "16 - 10",
       "equals": "6"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -11906,12 +12391,16 @@
     "check": {
       "compute": "31 + 8",
       "equals": "39"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -11979,12 +12468,16 @@
     "check": {
       "compute": "48 / 6",
       "equals": "8"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12026,21 +12519,21 @@
       },
       {
         "id": "b",
-        "text": "× 4, then − 1"
+        "text": "× 4, then + 1"
       },
       {
         "id": "c",
-        "text": "× 5"
+        "text": "× 4, then − 1"
       },
       {
         "id": "d",
-        "text": "× 4, then + 1"
+        "text": "× 5"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "hints": [
       "The Out numbers go up by 4 each time. That suggests × 4.",
-      "1 × 4 = 4. What do you add to get 5?"
+      "Test each rule on the In number 2. Which one gives 9?"
     ],
     "explain": {
       "steps": [
@@ -12087,15 +12580,15 @@
         },
         {
           "phase": "check",
-          "text": "For In = 10 the rule gives 41. ✓",
+          "text": "Check the last row: 4 × 4 + 1 = 16 + 1 = 17. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
       "a": "1 + 4 = 5 works, but 2 + 4 = 6, not 9. The Out numbers go up by 4, but the rule must work on each In number.",
-      "c": "1 × 5 = 5 works, but 2 × 5 = 10, not 9.",
-      "b": "1 × 4 − 1 = 3, not 5."
+      "d": "1 × 5 = 5 works, but 2 × 5 = 10, not 9.",
+      "c": "1 × 4 − 1 = 3, not 5."
     },
     "accessibility": {
       "figureAlt": "A table. In 1, out 5. In 2, out 9. In 3, out 13. In 4, out 17.",
@@ -12107,14 +12600,18 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "check": {
-      "compute": "3 * 4 + 1",
-      "equals": "13"
+      "compute": "4 * 4 + 1",
+      "equals": "17"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12182,12 +12679,16 @@
     "check": {
       "compute": "36 / 4",
       "equals": "9"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12280,12 +12781,16 @@
     "check": {
       "compute": "15 - 18 / 2",
       "equals": "6"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12420,12 +12925,16 @@
     "check": {
       "compute": "4 + 7 * 3",
       "equals": "25"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12505,12 +13014,16 @@
     "check": {
       "compute": "(34 - 7) / 3",
       "equals": "9"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12598,12 +13111,16 @@
     "check": {
       "compute": "750 + 250",
       "equals": "1000"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12658,12 +13175,16 @@
     "check": {
       "compute": "7 * 6",
       "equals": "42"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {
     "id": "num-y5-patterns-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
     "strand": "patterns",
@@ -12757,6 +13278,10 @@
     "check": {
       "compute": "3 * 2 * 2 * 2 * 2 * 2",
       "equals": "96"
+    },
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   }
 ]

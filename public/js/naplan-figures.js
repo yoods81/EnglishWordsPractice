@@ -360,11 +360,12 @@
       const cs = Math.min(Number(p.size) || 50, Math.floor((p.compass ? 430 : 490) / cols), Math.floor(340 / rows));
       const ox = labs ? 34 : 14, oy = labs ? 30 : 12, W = ox + cols * cs + (p.compass ? 90 : 16), H = oy + rows * cs + 14;
       const cl = p.colLabels === true ? letters(cols) : p.colLabels || [], rl = p.rowLabels === true ? Array.from({ length: rows }, (_, i) => String(i + 1)) : p.rowLabels || [];
+      const compassOnly = p.compass && cols === 1 && rows === 1 && !(p.cells || []).length; // just the compass rose, no empty square
       const s = svg(W, H, p.alt || `Grid ${cols} by ${rows}` + ((p.cells || []).length ? ": " + p.cells.map((c) => `${c.text} at ${cl[c.c] || c.c + 1}${rl[c.r] || c.r + 1}`).join(", ") : ""));
       const sd = Math.min(30, 600 / Math.max(1, (p.shaded || []).length)); // big areas fill in at most ~0.6 s
       (p.shaded || []).forEach(([c, r], k) => el(s, "rect", { x: ox + c * cs, y: oy + r * cs, width: cs, height: cs, class: "nf-shaded nf-anim", style: delay(k * sd), "stroke-width": 1 }));
-      for (let c = 0; c <= cols; c++) el(s, "line", { x1: ox + c * cs, y1: oy, x2: ox + c * cs, y2: oy + rows * cs, class: "nf-axis", "stroke-width": 1.2 });
-      for (let r = 0; r <= rows; r++) el(s, "line", { x1: ox, y1: oy + r * cs, x2: ox + cols * cs, y2: oy + r * cs, class: "nf-axis", "stroke-width": 1.2 });
+      if (!compassOnly) for (let c = 0; c <= cols; c++) el(s, "line", { x1: ox + c * cs, y1: oy, x2: ox + c * cs, y2: oy + rows * cs, class: "nf-axis", "stroke-width": 1.2 });
+      if (!compassOnly) for (let r = 0; r <= rows; r++) el(s, "line", { x1: ox, y1: oy + r * cs, x2: ox + cols * cs, y2: oy + r * cs, class: "nf-axis", "stroke-width": 1.2 });
       cl.forEach((t, c) => el(s, "text", { x: ox + c * cs + cs / 2, y: oy - 9, "text-anchor": "middle", "font-size": 15, "font-weight": 700, class: "nf-acc" }, t));
       rl.forEach((t, r) => el(s, "text", { x: ox - 12, y: oy + r * cs + cs / 2 + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, class: "nf-acc" }, t));
       (p.cells || []).forEach((c, k) => {
@@ -428,6 +429,17 @@
           case "pyramid": { const b = cy + r * .7, t = cy - r * .9; P([[cx, t], [cx - r * .8, b], [cx + r * .4, b + r * .15]]); P([[cx, t], [cx + r * .4, b + r * .15], [cx + r * .85, b - r * .25]]); el(g, "path", { d: `M${cx - r * .8},${b} L${cx - r * .35},${b - r * .4} L${cx + r * .85},${b - r * .25} M${cx},${t} L${cx - r * .35},${b - r * .4}`, fill: "none", class: "nf-axis", "stroke-width": 1.5, "stroke-dasharray": "4 4" }); break; }
           case "triangular-prism": { const w = r * 1.3, d = r * .5, h = r * 1.1, x0 = cx - (w + d) / 2, b = cy + h / 2 + d / 2; P([[x0 + w / 2, b - h], [x0 + w / 2 + d, b - h - d], [x0 + w + d, b - d], [x0 + w, b]]); P([[x0, b], [x0 + w / 2, b - h], [x0 + w, b]]); break; }
           case "angle": {
+            if (it.straight) { // two angles on a straight line: { deg, straight: true, l1, l2 } — l1 is the angle at deg, l2 the rest of 180°
+              const o0 = cx, oy1 = cy + r * .55, Lr = r * 1.2, an = (Number(it.deg) || 60) * Math.PI / 180, P2 = (a, d) => [o0 + Math.cos(a) * d, oy1 - Math.sin(a) * d];
+              el(g, "line", { x1: o0 - Lr, y1: oy1, x2: o0 + Lr, y2: oy1, class: "nf-hand", "stroke-width": 4, "stroke-linecap": "round" });
+              const [rx, ry] = P2(an, Lr); el(g, "line", { x1: o0, y1: oy1, x2: rx, y2: ry, class: "nf-acc-s", "stroke-width": 4, "stroke-linecap": "round" });
+              const [a1x, a1y] = P2(an, 20), [a2x, a2y] = P2(an, 30);
+              el(g, "path", { d: `M${o0 + 20},${oy1} A20,20 0 0 0 ${a1x},${a1y}`, fill: "none", class: "nf-amber-s", "stroke-width": 2.5 });
+              el(g, "path", { d: `M${a2x},${a2y} A30,30 0 0 0 ${o0 - 30},${oy1}`, fill: "none", class: "nf-acc-s", "stroke-width": 2.5 });
+              if (it.l1) { const [x, y] = P2(an / 2, 44); el(g, "text", { x, y: y + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, class: "nf-amber" }, it.l1); }
+              if (it.l2) { const [x, y] = P2((an + Math.PI) / 2, 50); el(g, "text", { x, y: y + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, class: "nf-acc" }, it.l2); }
+              break;
+            }
             const deg = Number(it.deg) || 90, ox0 = cx - r * .7, oy0 = cy + r * .6, L = r * 1.5, ang = deg * Math.PI / 180;
             el(g, "line", { x1: ox0, y1: oy0, x2: ox0 + L, y2: oy0, class: it.hl ? "nf-acc-s" : "nf-hand", "stroke-width": 4, "stroke-linecap": "round" });
             el(g, "line", { x1: ox0, y1: oy0, x2: ox0 + Math.cos(ang) * L, y2: oy0 - Math.sin(ang) * L, class: it.hl ? "nf-acc-s" : "nf-hand", "stroke-width": 4, "stroke-linecap": "round" });

@@ -57,7 +57,8 @@ export function explanation(it) {
   return { answer: it.answer, explain: it.explain, hints: it.hints, distractorAnalysis: it.distractorAnalysis };
 }
 
-const norm = (s, cs) => { let v = String(s == null ? "" : s).trim().replace(/\s+/g, " "); if (!cs) v = v.toLowerCase(); return v; };
+// spaces between a number and its unit do not matter ("74 mm" = "74mm"), and cm2/m2 mean cm²/m²
+const norm = (s, cs) => { let v = String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/(\d) (?=[a-zA-Z°²%])/g, "$1").replace(/(\d)(c?m|mm)2\b/g, "$1$2²"); if (!cs) v = v.toLowerCase(); return v; };
 // "24 500", "24,500" and "24500" are the same number (Australian style groups thousands with a space)
 const plainNum = (s) => String(s).replace(/(\d)[ ,](?=\d{3}(?!\d))/g, "$1");
 const asNumber = (s) => (/^-?\d+(\.\d+)?$/.test(plainNum(s)) ? Number(plainNum(s)) : null);

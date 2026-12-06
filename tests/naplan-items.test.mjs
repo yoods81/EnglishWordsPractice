@@ -150,3 +150,14 @@ test("N11 listen-and-write: the mp3 name does not show the word, and students ne
     assert.equal(it.strand, "spelling");
   }
 });
+
+test("N12 short answers: unit spacing, cm2 and thousands spaces do not matter", () => {
+  const it = { type: "short", answer: { accept: ["74", "74 mm"], caseSensitive: false } };
+  for (const g of ["74mm", "74 mm", "74  MM", "74"]) assert.ok(grade(it, g).correct, g);
+  assert.ok(!grade(it, "7.4 cm").correct);
+  const area = { type: "short", answer: { accept: ["10", "10 cm²"], caseSensitive: false } };
+  for (const g of ["10cm²", "10 cm2", "10cm2"]) assert.ok(grade(area, g).correct, g);
+  const big = { type: "short", answer: { accept: ["26409"], caseSensitive: false } };
+  for (const g of ["26 409", "26,409", "26409"]) assert.ok(grade(big, g).correct, g);
+  assert.ok(!grade(big, "264 09").correct);
+});
