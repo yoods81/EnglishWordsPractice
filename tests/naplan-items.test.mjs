@@ -1,0 +1,92 @@
+// NAPLAN Prep item bank checks (worker/naplan/). Run: node --test tests/naplan-items.test.mjs
+// Every item file, form and the rules file must pass these before anything ships. See docs/naplan/item-format.md.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { getBank, publicItem } from "../worker/naplan/bank.js";
+import { bankProblems, itemProblems } from "../worker/naplan/validate.js";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const { items, forms, rules } = getBank();
+
+test("N1 every item and form passes the automatic checks", () => {
+  const problems = bankProblems(items, forms, rules, { compute: true });
+  assert.deepEqual(problems, [], problems.map((p) => `${p.id}: ${p.problem}`).join("\n"));
+});
+
+test("N2 every item file in worker/naplan/items is loaded by bank.js", () => {
+  const dir = path.join(ROOT, "worker/naplan/items");
+  let n = 0;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) n += JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).length;
+  assert.equal(items.length, n);
+  for (const f of fs.readdirSync(dir)) {
+    const m = /^(numeracy|conventions|reading)-y(\d)\.json$/.exec(f);
+    assert.ok(m, "item file name: " + f);
+    for (const it of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))) assert.ok(it.domain === m[1] && it.year === Number(m[2]), `${it.id} is in the wrong file ${f}`);
+  }
+});
+
+test("N3 the checks really catch broken items", () => {
+  const good = items.find((i) => i.type === "mc");
+  const bad = (patch) => itemProblems(Object.assign(structuredClone(good), patch), { compute: true });
+  assert.ok(bad({ answer: "z" }).some((p) => p.includes("answer is not one of the options")));
+  assert.ok(bad({ hints: [] }).some((p) => p.includes("hints")));
+  assert.ok(bad({ options: good.options.map((o) => ({ ...o, text: "same" })) }).some((p) => p.includes("duplicate option text")));
+  assert.ok(bad({ distractorAnalysis: {} }).some((p) => p.includes("distractorAnalysis")));
+  assert.ok(bad({ stem: "What is your favorite color?" }).some((p) => p.includes("American spelling")));
+  assert.ok(bad({ explain: { steps: [{ phase: "solve", text: "x" }] } }).some((p) => p.includes("understand")));
+  assert.ok(bad({ check: { compute: "38 + 25", equals: "53" } }).some((p) => p.includes("check.compute")));
+  assert.ok(bad({ id: "num-y3-oops" }).some((p) => p.includes("id should look like")));
+  const short = items.find((i) => i.type === "short");
+  assert.ok(itemProblems(Object.assign(structuredClone(short), { distractorAnalysis: { [short.answer.accept[0]]: "x" } })).some((p) => p.includes("also accepted")));
+});
+
+test("N4 rules file: official 2026 durations, order and lock screens", () => {
+  const want = { y3: [45, 45, 45], y5: [50, 45, 50], y7: [65, 45, 65], y9: [65, 45, 65] }; // reading, conventions, numeracy (nap.edu.au)
+  for (const [y, [rd, col, num]] of Object.entries(want)) {
+    assert.equal(rules.tests[y].reading.minutes, rd, y + " reading");
+    assert.equal(rules.tests[y].conventions.minutes, col, y + " conventions");
+    assert.equal(rules.tests[y].numeracy.minutes, num, y + " numeracy");
+    assert.equal(rules.tests[y].conventions.parts[0].id, "spelling");
+    assert.equal(rules.tests[y].conventions.parts[0].locksOnExit, true);
+  }
+  for (const y of ["y7", "y9"]) {
+    const p = rules.tests[y].numeracy.parts;
+    assert.deepEqual(p.map((x) => [x.id, x.calculator, x.locksOnExit]), [["nocalc", false, true], ["calc", true, false]]);
+  }
+  for (const y of ["y3", "y5"]) assert.ok(rules.tests[y].numeracy.parts.every((x) => !x.calculator), "no calculator in Year 3/5");
+  assert.deepEqual(rules.defaults.warnings, [10, 5]);
+  assert.equal(rules.tests.y3.writing.mode, "paper");
+});
+
+test("N5 a public item carries no answer, hint, explanation or review notes", () => {
+  for (const it of items) {
+    const p = publicItem(it), s = JSON.stringify(p);
+    for (const k of ["answer", "hints", "explain", "distractorAnalysis", "check", "review", "testEligibility"]) assert.ok(!(k in p), `${it.id} public item has ${k}`);
+    for (const h of it.hints) assert.ok(!s.includes(h), `${it.id} hint leaks`);
+    for (const st of it.explain.steps) assert.ok(!s.includes(st.text), `${it.id} explanation leaks`);
+  }
+});
+
+test("N6 nothing under public/ contains item ids, hints, explanations or mistake notes", () => {
+  const secrets = new Set();
+  for (const it of items) {
+    secrets.add(it.id);
+    for (const s of [...it.hints, ...it.explain.steps.map((x) => x.text), ...Object.values(it.distractorAnalysis)]) if (s.length >= 16) secrets.add(s);
+  }
+  for (const f of forms) secrets.add(f.id);
+  const hits = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(html|js|mjs|json|css|txt|xml|svg|webmanifest)$/.test(e.name)) {
+        const t = fs.readFileSync(p, "utf8");
+        for (const s of secrets) if (t.includes(s)) hits.push(`${path.relative(ROOT, p)}: ${s.slice(0, 40)}`);
+      }
+    }
+  };
+  walk(path.join(ROOT, "public"));
+  assert.deepEqual(hits, []);
+});

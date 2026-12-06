@@ -1,0 +1,83 @@
+// NAPLAN Prep item bank (Phase 1). The items, forms and rules live only inside the Worker bundle:
+// nothing under worker/ is published (wrangler serves ./public only), so answers never reach a browser
+// except through grading responses. See docs/naplan/item-format.md.
+//
+// Add a new item file: import it below and list it in ITEM_FILES. Add a form: import it into FORM_FILES.
+import numeracyY3 from "./items/numeracy-y3.json" with { type: "json" };
+import numeracyY5 from "./items/numeracy-y5.json" with { type: "json" };
+import conventionsY3 from "./items/conventions-y3.json" with { type: "json" };
+import conventionsY5 from "./items/conventions-y5.json" with { type: "json" };
+import rules2026 from "./rules-2026.json" with { type: "json" };
+
+const ITEM_FILES = [numeracyY3, numeracyY5, conventionsY3, conventionsY5];
+const FORM_FILES = []; // forms/*.json, from Phase 4 (Test A)
+
+export const YEARS = [3, 5];
+export const DOMAINS = ["numeracy", "conventions"];
+export const LEVELS = ["foundation", "yearlevel", "advanced"];
+
+function build(items, forms, rules) {
+  const byId = new Map();
+  for (const it of items) byId.set(it.id, it);
+  const formById = new Map();
+  for (const f of forms) formById.set(f.id, f);
+  return { items, byId, forms, formById, rules };
+}
+
+let bank = build(ITEM_FILES.flat(), FORM_FILES, rules2026);
+
+export function getBank() { return bank; }
+// Tests swap in a fixture bank (approved items, a sample form) and restore the real one.
+export function __setBankForTests(b) { bank = b ? build(b.items || [], b.forms || [], b.rules || rules2026) : build(ITEM_FILES.flat(), FORM_FILES, rules2026); }
+
+// What a student's browser may see of an item: no answer, no explanation, no hints, no review notes.
+export function publicItem(it) {
+  return {
+    id: it.id, version: it.version, year: it.year, domain: it.domain, strand: it.strand, level: it.level, type: it.type,
+    stem: it.stem, figure: it.figure || null,
+    options: Array.isArray(it.options) ? it.options.map((o) => ({ id: o.id, text: o.text })) : null,
+    hintCount: Array.isArray(it.hints) ? it.hints.length : 0,
+    accessibility: { figureAlt: (it.accessibility && it.accessibility.figureAlt) || null, audio: !!(it.accessibility && it.accessibility.audio) },
+  };
+}
+
+// The part of an item a student sees after answering (Practice) or after the test (Full Test).
+export function explanation(it) {
+  return { answer: it.answer, explain: it.explain, hints: it.hints, distractorAnalysis: it.distractorAnalysis };
+}
+
+const norm = (s, cs) => { let v = String(s == null ? "" : s).trim().replace(/\s+/g, " "); if (!cs) v = v.toLowerCase(); return v; };
+const asNumber = (s) => (/^-?\d+(\.\d+)?$/.test(String(s).replace(/,/g, "")) ? Number(String(s).replace(/,/g, "")) : null);
+
+// Returns { valid, correct, given } — valid=false for an answer that is the wrong shape for the item type.
+export function grade(it, given) {
+  if (it.type === "mc") {
+    if (typeof given !== "string" || !it.options.some((o) => o.id === given)) return { valid: false };
+    return { valid: true, correct: given === it.answer, given };
+  }
+  if (it.type === "multi") {
+    if (!Array.isArray(given) || !given.every((g) => typeof g === "string")) return { valid: false };
+    const a = [...new Set(given)].sort(), b = [...it.answer].sort();
+    return { valid: true, correct: a.length === b.length && a.every((x, i) => x === b[i]), given: a };
+  }
+  if (it.type === "short") {
+    if (typeof given !== "string" || !given.trim() || given.length > 100) return { valid: false };
+    const cs = !!it.answer.caseSensitive, g = norm(given, cs), gn = asNumber(g);
+    const correct = it.answer.accept.some((a) => { const an = asNumber(a); return norm(a, cs) === g || (an !== null && gn !== null && an === gn); });
+    return { valid: true, correct, given: given.trim() };
+  }
+  return { valid: false }; // drag / hotspot: Phase 9
+}
+
+// The mistake note for a wrong answer (by option id, or by the typed value for short answers).
+export function mistakeFor(it, given) {
+  const d = it.distractorAnalysis || {};
+  if (typeof given === "string") return d[given] || d[norm(given, false)] || null;
+  return null;
+}
+
+// Rules for one test: { minutes, parts:[{ id, calculator, locksOnExit, tools?, audio? }] } or null.
+export function testRules(year, domain) {
+  const t = bank.rules.tests && bank.rules.tests["y" + year];
+  return (t && t[domain]) || null;
+}

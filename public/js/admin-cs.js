@@ -10,7 +10,7 @@
   const CS = window.koalaCS;
   const esc = (s) => escapeHtml(s == null ? "" : s);
 
-  const TABS = ["overview", "customers", "inbox", "coins", "system"];
+  const TABS = ["overview", "customers", "inbox", "coins", "system", "naplan"];
   let tab = "overview";
   let overview = null;
   let inboxFilter = "open";
@@ -107,6 +107,7 @@
     document.querySelectorAll("[data-admin-pane]").forEach((p) => (p.hidden = p.dataset.adminPane !== name));
     if (name === "inbox") loadInbox();
     if (name === "system") { fillNoticeCard(); loadHouseCard(); loadPromoCard(); loadPhotoCard(); }
+    if (name === "naplan" && window.NaplanAdmin) window.NaplanAdmin.load();
   }
 
   function jump(name, opts = {}) {
@@ -125,7 +126,7 @@
   /* ---------- localisation of the static bits ---------- */
 
   function localize() {
-    const tabs = { overview: L("Overview", "개요"), customers: L("Customers", "고객"), inbox: L("Inbox", "문의함"), coins: L("Coins", "코인"), system: L("System", "설정") };
+    const tabs = { overview: L("Overview", "개요"), customers: L("Customers", "고객"), inbox: L("Inbox", "문의함"), coins: L("Coins", "코인"), system: L("System", "설정"), naplan: "NAPLAN" };
     document.querySelectorAll("[data-admin-label]").forEach((el) => (el.textContent = tabs[el.dataset.adminLabel] || ""));
     $("adm-range-days").textContent = L("30 days", "최근 30일");
     $("adm-range-months").textContent = L("12 months", "최근 12개월");

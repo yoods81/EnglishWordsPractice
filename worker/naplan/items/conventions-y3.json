@@ -1,0 +1,452 @@
+[
+  {
+    "id": "col-y3-spelling-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Correct a commonly misspelt word by hearing every syllable.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nOur class is going to the __libary__ on Friday.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "library"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Say the word slowly and clap each part.",
+      "There are three parts: li – brar – y. Which part is missing a letter?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Many people say 'libary' quickly and drop a sound. The written word keeps every sound.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Our class is going to the libary on Friday.",
+              "marks": [
+                {
+                  "word": "libary",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "Break it into syllables: li + brar + y. The middle part has two r's: b-r-a-r.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "library",
+              "parts": [
+                "li",
+                "brar",
+                "y"
+              ],
+              "focus": 1,
+              "rule": "Say every syllable: li – brar – y."
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Our class is going to the library on Friday. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Our class is going to the library on Friday.",
+              "marks": [
+                {
+                  "word": "library",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "libary": "Copied the misspelling — the first r sound is dropped.",
+      "librery": "Heard the vowel in the middle part as 'e'.",
+      "liberry": "Spelt the word the way it is often said aloud."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-punctuation-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use an apostrophe to show that something belongs to one person.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Ben has one dog. Which sentence is correct?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Bens dog is called Max."
+      },
+      {
+        "id": "b",
+        "text": "Bens' dog is called Max."
+      },
+      {
+        "id": "c",
+        "text": "Ben's dog is called Max."
+      },
+      {
+        "id": "d",
+        "text": "Ben,s dog is called Max."
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "The dog belongs to Ben. What mark shows that something belongs to someone?",
+      "For one owner, add an apostrophe and then s: owner + 's."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The dog belongs to Ben, so we need to show ownership.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "For one owner, write the name, then an apostrophe, then s: Ben + 's = Ben's.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Ben's dog is called Max.",
+              "marks": [
+                {
+                  "word": "Ben's",
+                  "type": "insert",
+                  "value": "'"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Read it as 'the dog of Ben' — Ben's dog. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Left out the apostrophe, so it looks like more than one Ben.",
+      "b": "Put the apostrophe after the s. That is used when the name or noun already ends in s, or for plural owners.",
+      "d": "Used a comma instead of an apostrophe."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-grammar-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Choose the past tense of an irregular verb to match a time word.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nYesterday, we ______ to the park.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "go"
+      },
+      {
+        "id": "b",
+        "text": "goes"
+      },
+      {
+        "id": "c",
+        "text": "went"
+      },
+      {
+        "id": "d",
+        "text": "going"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "Look for the word that tells you when it happened.",
+      "'Yesterday' means the past. Some verbs change completely in the past tense."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'Yesterday' tells us the action already happened, so we need a past tense verb.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Yesterday, we ______ to the park.",
+              "marks": [
+                {
+                  "word": "Yesterday,",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "The past tense of 'go' is 'went'. It does not follow the usual -ed pattern (not 'goed').",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Yesterday, we went to the park. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Yesterday, we went to the park.",
+              "marks": [
+                {
+                  "word": "went",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Used the present tense even though 'Yesterday' shows the past.",
+      "b": "Used the present tense form for one person (he/she goes), which does not match 'we'.",
+      "d": "'going' needs a helping verb (we were going)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-punctuation-002",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "End a question with a question mark.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which punctuation mark should go at the end of this sentence?\n\nWhere did I leave my hat",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "."
+      },
+      {
+        "id": "b",
+        "text": "?"
+      },
+      {
+        "id": "c",
+        "text": "!"
+      },
+      {
+        "id": "d",
+        "text": ","
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Is the sentence telling something, or asking something?",
+      "Sentences that start with Who, What, Where, When, Why or How often ask a question."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The sentence starts with 'Where', and the speaker wants an answer. It is a question.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Where did I leave my hat",
+              "marks": [
+                {
+                  "word": "Where",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "Every question ends with a question mark.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Where did I leave my hat?",
+              "marks": [
+                {
+                  "word": "hat?",
+                  "type": "insert",
+                  "value": "?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Could someone answer it? Yes: 'On the chair.' ✓ So it is a question.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "A full stop ends a telling sentence, not a question.",
+      "c": "An exclamation mark shows strong feeling, not a question.",
+      "d": "A comma cannot end a sentence."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-wordclass-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Identify a noun in a sentence.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word in this sentence is a **noun**?\n\nThe sleepy koala climbed slowly.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "sleepy"
+      },
+      {
+        "id": "b",
+        "text": "koala"
+      },
+      {
+        "id": "c",
+        "text": "climbed"
+      },
+      {
+        "id": "d",
+        "text": "slowly"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "A noun names a person, animal, place or thing.",
+      "Ask: which word can you put 'a' or 'the' in front of?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A noun is a naming word: a person, animal, place or thing.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'koala' names an animal, so it is the noun. 'sleepy' describes the koala (adjective), 'climbed' is the action (verb), 'slowly' tells how (adverb).",
+          "figure": {
+            "kind": "posColour",
+            "props": {
+              "words": [
+                {
+                  "w": "The",
+                  "pos": null
+                },
+                {
+                  "w": "sleepy",
+                  "pos": "adjective"
+                },
+                {
+                  "w": "koala",
+                  "pos": "noun"
+                },
+                {
+                  "w": "climbed",
+                  "pos": "verb"
+                },
+                {
+                  "w": "slowly.",
+                  "pos": "adverb"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "'the koala' makes sense, 'the climbed' does not. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Chose the describing word (adjective).",
+      "c": "Chose the action word (verb).",
+      "d": "Chose the word that tells how (adverb)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  }
+]

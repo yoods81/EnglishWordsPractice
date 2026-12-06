@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="css/koala-house.css" />
   <link rel="stylesheet" href="css/themes.css" />
   <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/naplan.css" />
   <link rel="stylesheet" href="css/typing.css" />
 </head>
 <body class="on-landing">
@@ -2421,6 +2422,7 @@ to Flip!</span></div>
         <button type="button" class="admin-tab" role="tab" data-admin-tab="inbox"><span class="admin-tab-ico" aria-hidden="true">💬</span><span class="admin-tab-label" data-admin-label="inbox">Inbox</span><span class="admin-tab-badge" id="admin-inbox-badge" hidden></span></button>
         <button type="button" class="admin-tab" role="tab" data-admin-tab="coins"><span class="admin-tab-ico" aria-hidden="true"><svg class="koala-coin" viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#f6c343" stroke="#c98a12" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#e0a21a" stroke-width="1.2"/><path d="M12 7.2v9.6M9.3 9.6c0-1.2 1.2-1.9 2.7-1.9s2.7.7 2.7 1.9c0 2.7-5.4 1.5-5.4 4.2 0 1.2 1.2 2 2.7 2s2.7-.8 2.7-2" fill="none" stroke="#a86f0c" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="admin-tab-label" data-admin-label="coins">Coins</span></button>
         <button type="button" class="admin-tab" role="tab" data-admin-tab="system"><span class="admin-tab-ico" aria-hidden="true">⚙️</span><span class="admin-tab-label" data-admin-label="system">System</span></button>
+        <button type="button" class="admin-tab" role="tab" data-admin-tab="naplan"><span class="admin-tab-ico" aria-hidden="true">📝</span><span class="admin-tab-label" data-admin-label="naplan">NAPLAN</span></button>
       </div>
 
       <!-- Overview -->
@@ -2604,6 +2606,8 @@ to Flip!</span></div>
         <p class="muted" id="admin-email-log-empty" hidden data-i18n="adminEmailLogEmpty">No emails sent yet.</p>
       </div>
       </div>
+      <!-- NAPLAN Prep items: preview, approve, switch off (Phase 1). Filled in by js/naplan-admin.js. -->
+      <div class="admin-pane" data-admin-pane="naplan" id="nap-adm" hidden></div>
     </section>
 
     <!-- My Account: a signed-in user's own status + password change -->
@@ -2824,6 +2828,8 @@ to Flip!</span></div>
   <script src="js/support.js"></script>
   <script src="js/faq-data.js"></script>
   <script src="js/faq.js"></script>
+  <script src="js/naplan-figures.js"></script>
+  <script src="js/naplan-admin.js"></script>
   <script src="js/admin-cs.js"></script>
 </body>
 </html>

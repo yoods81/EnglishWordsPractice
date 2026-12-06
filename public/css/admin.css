@@ -6,6 +6,8 @@
 .admin-tab { flex: 1 1 0; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-size: .75rem; font-weight: 700; cursor: pointer; }
 .admin-tab-ico { font-size: 1.15rem; line-height: 1; display: inline-flex; }
 .admin-tab-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* Six tabs since NAPLAN (2026-12-06): a little smaller text on phones so "Customers" still fits. */
+@media (max-width: 430px) { .admin-tab { font-size: .66rem; padding: 8px 0; } .admin-tabs { gap: 2px; } }
 .admin-tab.active { background: var(--accent); color: #fff; }
 .admin-tab-badge { position: absolute; top: 3px; right: 6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #e5484d; color: #fff; font-size: .68rem; line-height: 18px; text-align: center; font-weight: 800; }
 .admin-tab-badge[hidden], .admin-pane[hidden] { display: none; }

@@ -1,0 +1,430 @@
+// NAPLAN Prep API (Phase 1, 2026-12-06). Plan: docs/naplan/plan-v2.md. Tables: migrations/0023_naplan.sql.
+// Items, forms and rules: worker/naplan/ (never under public/). The browser only ever gets publicItem()s until an
+// item is answered (Practice) or the test is over (Full Test).
+//
+// Students
+//   GET  /api/naplan/meta                                   -> { years, domains, levels, counts: { "3:numeracy": { foundation, yearlevel, advanced } } }
+//   POST /api/naplan/practice/start  { year, domain, level?, strand?, n?, slot?, exclude? }
+//        -> { attemptId|null, items:[publicItem], reason? }      (guests: attemptId null, nothing stored, exclude = ids seen today)
+//   POST /api/naplan/practice/hint   { attemptId?, itemId, n } -> { hints:[...first n], hintCount }
+//   POST /api/naplan/practice/answer { attemptId?, itemId, answer, hintsUsed?, ms? }
+//        -> { correct, hintsUsed, answer, explain, hints, distractorAnalysis, mistake, alreadyAnswered? }
+//   GET  /api/naplan/forms?year=&domain=                    -> { forms:[{ id, title, version, minutes, itemCount }] }
+//   POST /api/naplan/test/start   { formId, slot? }          -> state      (sign-in needed; resumes an open sitting)
+//   GET  /api/naplan/test/state?attemptId=                   -> state | { closed:true, status }
+//   POST /api/naplan/test/answer  { attemptId, itemId, answer?, flagged?, ms?, clientTs? } -> { saved, savedAt, remainingMs }
+//   POST /api/naplan/test/lock    { attemptId, part }        -> state
+//   POST /api/naplan/test/pause   { attemptId }              -> { ok }
+//   POST /api/naplan/test/submit  { attemptId }              -> result     (twice = same result)
+//   GET  /api/naplan/test/result?attemptId=                  -> result     (only once submitted / expired)
+//   POST /api/naplan/report       { itemId, reason }         -> { ok }     (signed-in error report)
+// Admin
+//   GET  /api/admin/naplan/items?q=&year=&domain=&status=    -> { items:[item + state + problems], forms, rulesVersion }
+//   POST /api/admin/naplan/flag   { itemId, kind, reason? }  -> { state }  kind: approve | unapprove | disable | enable | resolve
+//   GET  /api/admin/naplan/log?itemId=                       -> { rows }
+import TypingCore from "../public/js/typing-core.js";
+import { getBank, publicItem, explanation, grade, mistakeFor, testRules, YEARS, DOMAINS, LEVELS } from "./naplan/bank.js";
+import { itemProblems } from "./naplan/validate.js";
+
+const GRACE_MS = 15000;          // answers already on the way when time runs out still count
+const MAX_ROUND = 20;
+const DEFAULT_ROUND = 10;
+const MAX_REPORTS_PER_DAY = 20;
+const OPEN = ["active", "paused"];
+
+const today = (now) => TypingCore.sydneyDay(now);
+const parseIds = (s) => { try { const a = JSON.parse(s || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const int = (v, lo, hi, d) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
+
+function clampSlot(v, session) {
+  if (!session || (session.role !== "paid" && session.role !== "admin")) return 0; // child profiles are Premium
+  return int(v, 0, 3, 0);
+}
+
+// Current admin state of every item that has flags: latest approve/unapprove per version, disable/enable, open reports.
+async function itemStates(env) {
+  const { results } = await env.DB.prepare("SELECT item_id, item_version, kind, reason, created_at FROM naplan_item_flags ORDER BY id ASC").all();
+  const m = new Map();
+  for (const r of results || []) {
+    const s = m.get(r.item_id) || { approvedVersion: null, disabled: false, disabledReason: null, openReports: 0 };
+    if (r.kind === "approve") s.approvedVersion = Number(r.item_version);
+    else if (r.kind === "unapprove" && s.approvedVersion === Number(r.item_version)) s.approvedVersion = null;
+    else if (r.kind === "disable") { s.disabled = true; s.disabledReason = r.reason || null; }
+    else if (r.kind === "enable") { s.disabled = false; s.disabledReason = null; }
+    else if (r.kind === "report") s.openReports++;
+    else if (r.kind === "resolve") s.openReports = 0;
+    m.set(r.item_id, s);
+  }
+  return m;
+}
+const stateOf = (states, it) => states.get(it.id) || { approvedVersion: null, disabled: false, disabledReason: null, openReports: 0 };
+// A student only ever sees approved items (in the file, or approved by the admin for this exact version) that are not switched off.
+function isVisible(it, st) {
+  if (!it || it.status === "retired" || st.disabled) return false;
+  return it.status === "approved" || st.approvedVersion === it.version;
+}
+
+async function readBody(request) { try { const b = await request.json(); return b && typeof b === "object" ? b : null; } catch (e) { return null; } }
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+async function loadAttempt(env, id, session) {
+  if (!session || typeof id !== "string" || !id) return null;
+  const a = await env.DB.prepare("SELECT * FROM naplan_attempts WHERE id = ? AND user_id = ?").bind(id, session.id).first();
+  return a || null;
+}
+
+/* ---------------- Practice ---------------- */
+
+async function practiceStart(env, h, session, body, now) {
+  const year = Number(body.year), domain = body.domain;
+  if (!YEARS.includes(year) || !DOMAINS.includes(domain)) return h.json({ error: "bad_request" }, 400);
+  const level = LEVELS.includes(body.level) ? body.level : null;
+  const strand = typeof body.strand === "string" && body.strand ? body.strand : null;
+  const n = int(body.n, 1, MAX_ROUND, DEFAULT_ROUND);
+  const slot = clampSlot(body.slot, session);
+  const { items } = getBank();
+  const states = await itemStates(env);
+  const pool = items.filter((it) => it.year === year && it.domain === domain && it.testEligibility === "practice"
+    && (!level || it.level === level) && (!strand || it.strand === strand) && isVisible(it, stateOf(states, it)));
+  let seen;
+  if (session) {
+    const { results } = await env.DB.prepare(
+      "SELECT a.item_id FROM naplan_answers a JOIN naplan_attempts t ON t.id = a.attempt_id WHERE t.user_id = ? AND t.slot = ? AND t.mode = 'practice' AND a.day = ? AND a.answer IS NOT NULL"
+    ).bind(session.id, slot, today(now)).all();
+    seen = new Set((results || []).map((r) => r.item_id));
+  } else {
+    seen = new Set(Array.isArray(body.exclude) ? body.exclude.slice(0, 1000).filter((x) => typeof x === "string") : []);
+  }
+  const fresh = pool.filter((it) => !seen.has(it.id));
+  if (!fresh.length) return h.json({ attemptId: null, items: [], reason: pool.length ? "done_today" : "none" });
+  const pick = shuffle(fresh.slice()).slice(0, n);
+  let attemptId = null;
+  if (session) {
+    attemptId = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO naplan_attempts (id, user_id, slot, mode, year, domain, level, strand, status, item_ids, started_at, total, score, updated_at) VALUES (?, ?, ?, 'practice', ?, ?, ?, ?, 'active', ?, ?, ?, 0, ?)"
+    ).bind(attemptId, session.id, slot, year, domain, level, strand, JSON.stringify(pick.map((i) => i.id)), now, pick.length, now).run();
+  }
+  return h.json({ attemptId, items: pick.map(publicItem) });
+}
+
+// The item a Practice call is about: must be a visible Practice item, and part of the attempt when there is one.
+async function practiceItem(env, h, session, body) {
+  const it = getBank().byId.get(body.itemId);
+  const states = await itemStates(env);
+  if (!it || it.testEligibility !== "practice" || !isVisible(it, stateOf(states, it))) return { err: h.json({ error: "not_found" }, 404) };
+  let attempt = null;
+  if (body.attemptId != null) {
+    attempt = await loadAttempt(env, body.attemptId, session);
+    if (!attempt || attempt.mode !== "practice" || !parseIds(attempt.item_ids).includes(it.id)) return { err: h.json({ error: "bad_attempt" }, 400) };
+  }
+  return { it, attempt };
+}
+
+async function practiceHint(env, h, session, body, now) {
+  const { it, attempt, err } = await practiceItem(env, h, session, body);
+  if (err) return err;
+  const n = int(body.n, 1, it.hints.length, 1);
+  if (attempt) {
+    await env.DB.prepare(
+      `INSERT INTO naplan_answers (attempt_id, item_id, item_version, hints_used, day, saved_at) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(attempt_id, item_id) DO UPDATE SET hints_used = MAX(naplan_answers.hints_used, excluded.hints_used) WHERE naplan_answers.answer IS NULL`
+    ).bind(attempt.id, it.id, it.version, n, today(now), now).run();
+  }
+  return h.json({ hints: it.hints.slice(0, n), hintCount: it.hints.length });
+}
+
+async function practiceAnswer(env, h, session, body, now) {
+  const { it, attempt, err } = await practiceItem(env, h, session, body);
+  if (err) return err;
+  const g = grade(it, body.answer);
+  if (!g.valid) return h.json({ error: "bad_answer" }, 400);
+  let hintsUsed = int(body.hintsUsed, 0, it.hints.length, 0);
+  const reply = (correct, hints, given, extra) => h.json(Object.assign({ correct, hintsUsed: hints, ...explanation(it), mistake: correct ? null : mistakeFor(it, given) }, extra || {}));
+  if (attempt) {
+    const prev = await env.DB.prepare("SELECT answer, correct, hints_used FROM naplan_answers WHERE attempt_id = ? AND item_id = ?").bind(attempt.id, it.id).first();
+    if (prev && prev.answer != null) return reply(!!prev.correct, Number(prev.hints_used) || 0, JSON.parse(prev.answer), { alreadyAnswered: true });
+    hintsUsed = Math.max(hintsUsed, Number(prev && prev.hints_used) || 0);
+    await env.DB.prepare(
+      `INSERT INTO naplan_answers (attempt_id, item_id, item_version, answer, correct, hints_used, ms, day, saved_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(attempt_id, item_id) DO UPDATE SET answer = excluded.answer, correct = excluded.correct, hints_used = excluded.hints_used, ms = excluded.ms, item_version = excluded.item_version, saved_at = excluded.saved_at
+       WHERE naplan_answers.answer IS NULL`
+    ).bind(attempt.id, it.id, it.version, JSON.stringify(g.given), g.correct ? 1 : 0, hintsUsed, int(body.ms, 0, 3600000, null), today(now), now).run();
+    const agg = await env.DB.prepare("SELECT COUNT(*) AS answered, COALESCE(SUM(correct), 0) AS right FROM naplan_answers WHERE attempt_id = ? AND answer IS NOT NULL").bind(attempt.id).first();
+    const done = Number(agg.answered) >= Number(attempt.total);
+    await env.DB.prepare("UPDATE naplan_attempts SET score = ?, status = ?, submitted_at = ?, updated_at = ? WHERE id = ?")
+      .bind(Number(agg.right), done ? "submitted" : "active", done ? now : null, now, attempt.id).run();
+  }
+  return reply(g.correct, hintsUsed, g.given);
+}
+
+/* ---------------- Full Test ---------------- */
+
+function formRules(form) { return testRules(form.year, form.domain); }
+function formItemIds(form) { return form.parts.flatMap((p) => p.items); }
+function partOfItem(form, itemId) { return form.parts.findIndex((p) => p.items.includes(itemId)); }
+
+async function formVisible(env, form, states) {
+  const { byId } = getBank();
+  states = states || (await itemStates(env));
+  return !!formRules(form) && formItemIds(form).every((id) => isVisible(byId.get(id), stateOf(states, byId.get(id))));
+}
+
+// Which parts can be answered now: everything up to and including the first lockable part that is not locked yet.
+function partAccess(form, rules, locked) {
+  const cur = rules.parts.findIndex((rp) => rp.locksOnExit && !locked.includes(rp.id));
+  return form.parts.map((p, i) => ({ locked: locked.includes(p.id), reachable: !locked.includes(p.id) && (cur < 0 || i <= cur) }));
+}
+
+async function finish(env, attempt, status, at) {
+  const agg = await env.DB.prepare("SELECT COALESCE(SUM(correct), 0) AS right FROM naplan_answers WHERE attempt_id = ? AND answer IS NOT NULL").bind(attempt.id).first();
+  // Only the first finish counts: a time-out and a Submit click arriving together end the test once.
+  await env.DB.prepare("UPDATE naplan_attempts SET status = ?, submitted_at = ?, score = ?, updated_at = ? WHERE id = ? AND status IN ('active', 'paused')")
+    .bind(status, at, Number(agg.right), Date.now(), attempt.id).run();
+  return env.DB.prepare("SELECT * FROM naplan_attempts WHERE id = ?").bind(attempt.id).first();
+}
+
+async function expireIfDue(env, attempt, now) {
+  if (OPEN.includes(attempt.status) && attempt.deadline_at && now > Number(attempt.deadline_at) + GRACE_MS) return finish(env, attempt, "expired", Number(attempt.deadline_at));
+  return attempt;
+}
+
+async function testState(env, h, attempt, now) {
+  const form = getBank().formById.get(attempt.form_id);
+  const rules = form && formRules(form);
+  if (!form || !rules) return h.json({ error: "form_gone" }, 410);
+  const locked = parseIds(attempt.locked_parts);
+  const access = partAccess(form, rules, locked);
+  const { byId } = getBank();
+  const { results } = await env.DB.prepare("SELECT item_id, answer, flagged FROM naplan_answers WHERE attempt_id = ?").bind(attempt.id).all();
+  const answers = {};
+  for (const r of results || []) answers[r.item_id] = { answer: r.answer != null ? JSON.parse(r.answer) : null, flagged: !!r.flagged };
+  return h.json({
+    attemptId: attempt.id, formId: form.id, title: form.title || form.id, year: form.year, domain: form.domain,
+    status: attempt.status, serverNow: now, startedAt: Number(attempt.started_at), deadlineAt: Number(attempt.deadline_at),
+    remainingMs: Math.max(0, Number(attempt.deadline_at) - now), warnings: (getBank().rules.defaults && getBank().rules.defaults.warnings) || [10, 5],
+    parts: form.parts.map((p, i) => {
+      const rp = rules.parts[i] || {};
+      return { id: p.id, calculator: !!rp.calculator, locksOnExit: !!rp.locksOnExit, tools: rp.tools || (getBank().rules.defaults || {}).tools || [], audio: !!rp.audio,
+        count: p.items.length, locked: access[i].locked, reachable: access[i].reachable,
+        items: access[i].reachable ? p.items.map((id) => publicItem(byId.get(id))) : [] };
+    }),
+    answers: Object.fromEntries(Object.entries(answers).filter(([id]) => access[partOfItem(form, id)] && access[partOfItem(form, id)].reachable)),
+  });
+}
+
+async function testResult(env, h, attempt) {
+  const form = getBank().formById.get(attempt.form_id);
+  const { byId } = getBank();
+  const { results } = await env.DB.prepare("SELECT item_id, item_version, answer, correct, flagged FROM naplan_answers WHERE attempt_id = ?").bind(attempt.id).all();
+  const mine = new Map((results || []).map((r) => [r.item_id, r]));
+  const ids = parseIds(attempt.item_ids);
+  const items = ids.map((id) => {
+    const it = byId.get(id), r = mine.get(id);
+    const given = r && r.answer != null ? JSON.parse(r.answer) : null;
+    const correct = !!(r && r.correct);
+    return Object.assign({ item: publicItem(it), myAnswer: given, correct, flagged: !!(r && r.flagged), versionShown: r ? Number(r.item_version) : it.version },
+      explanation(it), { mistake: given != null && !correct ? mistakeFor(it, given) : null });
+  });
+  return h.json({
+    attemptId: attempt.id, formId: attempt.form_id, title: (form && form.title) || attempt.form_id, status: attempt.status,
+    score: Number(attempt.score) || 0, total: ids.length, answered: items.filter((x) => x.myAnswer != null).length,
+    timeMs: Math.max(0, Number(attempt.submitted_at) - Number(attempt.started_at)), items,
+  });
+}
+
+async function handleTest(route, request, env, url, h, session, now) {
+  if (!session) return h.json({ error: "login_required" }, 401);
+  const isGet = request.method === "GET";
+  const body = isGet ? { attemptId: url.searchParams.get("attemptId") } : await readBody(request);
+  if (!body) return h.json({ error: "bad_request" }, 400);
+
+  if (route === "/naplan/test/start" && request.method === "POST") {
+    const form = getBank().formById.get(body.formId);
+    if (!form || !(await formVisible(env, form))) return h.json({ error: "not_found" }, 404);
+    const slot = clampSlot(body.slot, session);
+    let a = await env.DB.prepare("SELECT * FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('active', 'paused') ORDER BY started_at DESC LIMIT 1")
+      .bind(session.id, slot, form.id).first();
+    if (a) a = await expireIfDue(env, a, now);
+    if (a && OPEN.includes(a.status)) {
+      if (a.status === "paused") { await env.DB.prepare("UPDATE naplan_attempts SET status = 'active', updated_at = ? WHERE id = ?").bind(now, a.id).run(); a.status = "active"; }
+      return testState(env, h, a, now);
+    }
+    const rules = formRules(form);
+    const id = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO naplan_attempts (id, user_id, slot, mode, year, domain, form_id, form_version, rules_version, status, item_ids, locked_parts, started_at, deadline_at, total, updated_at) VALUES (?, ?, ?, 'test', ?, ?, ?, ?, ?, 'active', ?, '[]', ?, ?, ?, ?)"
+    ).bind(id, session.id, slot, form.year, form.domain, form.id, form.version || 1, getBank().rules.version, JSON.stringify(formItemIds(form)), now, now + rules.minutes * 60000, formItemIds(form).length, now).run();
+    return testState(env, h, await env.DB.prepare("SELECT * FROM naplan_attempts WHERE id = ?").bind(id).first(), now);
+  }
+
+  let attempt = await loadAttempt(env, body.attemptId, session);
+  if (!attempt || attempt.mode !== "test") return h.json({ error: "not_found" }, 404);
+  attempt = await expireIfDue(env, attempt, now);
+  const closed = !OPEN.includes(attempt.status);
+
+  if (route === "/naplan/test/result" && isGet) return closed ? testResult(env, h, attempt) : h.json({ error: "not_finished" }, 409);
+  if (route === "/naplan/test/submit" && request.method === "POST") {
+    if (!closed) attempt = await finish(env, attempt, "submitted", Math.min(now, Number(attempt.deadline_at) + GRACE_MS));
+    return testResult(env, h, attempt);
+  }
+  if (closed) return h.json({ closed: true, status: attempt.status }, route === "/naplan/test/state" ? 200 : 409);
+  if (route === "/naplan/test/state" && isGet) return testState(env, h, attempt, now);
+
+  if (route === "/naplan/test/pause" && request.method === "POST") {
+    await env.DB.prepare("UPDATE naplan_attempts SET status = 'paused', updated_at = ? WHERE id = ? AND status = 'active'").bind(now, attempt.id).run();
+    return h.json({ ok: true });
+  }
+
+  const form = getBank().formById.get(attempt.form_id);
+  const rules = form && formRules(form);
+  if (!form || !rules) return h.json({ error: "form_gone" }, 410);
+  const locked = parseIds(attempt.locked_parts);
+
+  if (route === "/naplan/test/lock" && request.method === "POST") {
+    const cur = rules.parts.find((rp) => rp.locksOnExit && !locked.includes(rp.id));
+    if (!cur || cur.id !== body.part) return h.json({ error: "bad_part" }, 400);
+    await env.DB.prepare("UPDATE naplan_attempts SET locked_parts = ?, status = 'active', updated_at = ? WHERE id = ?").bind(JSON.stringify([...locked, cur.id]), now, attempt.id).run();
+    return testState(env, h, await env.DB.prepare("SELECT * FROM naplan_attempts WHERE id = ?").bind(attempt.id).first(), now);
+  }
+
+  if (route === "/naplan/test/answer" && request.method === "POST") {
+    const pi = partOfItem(form, body.itemId);
+    if (pi < 0) return h.json({ error: "not_in_test" }, 400);
+    const acc = partAccess(form, rules, locked)[pi];
+    if (acc.locked) return h.json({ error: "locked" }, 403);
+    if (!acc.reachable) return h.json({ error: "not_reached" }, 403);
+    const it = getBank().byId.get(body.itemId);
+    let answer = null, correct = null;
+    if (body.answer != null) {
+      const g = grade(it, body.answer);
+      if (!g.valid) return h.json({ error: "bad_answer" }, 400);
+      answer = JSON.stringify(g.given); correct = g.correct ? 1 : 0;
+    }
+    const clientTs = body.clientTs == null ? null : int(body.clientTs, 0, 8.64e15, null);
+    const flagOnly = body.answer === undefined;
+    // An older copy of an answer (sent again after the connection came back) never replaces a newer one.
+    await env.DB.prepare(
+      `INSERT INTO naplan_answers (attempt_id, item_id, item_version, answer, correct, flagged, ms, day, saved_at, client_ts) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(attempt_id, item_id) DO UPDATE SET
+         answer = CASE WHEN ? THEN naplan_answers.answer ELSE excluded.answer END,
+         correct = CASE WHEN ? THEN naplan_answers.correct ELSE excluded.correct END,
+         flagged = excluded.flagged, ms = COALESCE(excluded.ms, naplan_answers.ms), saved_at = excluded.saved_at, client_ts = excluded.client_ts
+       WHERE excluded.client_ts IS NULL OR naplan_answers.client_ts IS NULL OR excluded.client_ts >= naplan_answers.client_ts`
+    ).bind(attempt.id, it.id, it.version, answer, correct, body.flagged ? 1 : 0, int(body.ms, 0, 36e5, null), today(now), now, clientTs, flagOnly ? 1 : 0, flagOnly ? 1 : 0).run();
+    if (attempt.status === "paused") await env.DB.prepare("UPDATE naplan_attempts SET status = 'active', updated_at = ? WHERE id = ?").bind(now, attempt.id).run();
+    return h.json({ saved: true, savedAt: now, remainingMs: Math.max(0, Number(attempt.deadline_at) - now) });
+  }
+  return null;
+}
+
+/* ---------------- Admin ---------------- */
+
+async function handleAdmin(route, request, env, url, h, session, now) {
+  if (!session || session.role !== "admin") return h.json({ error: "forbidden" }, 403);
+  const { items, forms, byId, rules } = getBank();
+
+  if (route === "/admin/naplan/items" && request.method === "GET") {
+    const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+    const year = Number(url.searchParams.get("year")) || null, domain = url.searchParams.get("domain") || null;
+    const status = url.searchParams.get("status") || null;
+    const states = await itemStates(env);
+    const out = [];
+    for (const it of items) {
+      if (year && it.year !== year) continue;
+      if (domain && it.domain !== domain) continue;
+      const st = stateOf(states, it);
+      const visible = isVisible(it, st);
+      const eff = it.status === "retired" ? "retired" : st.disabled ? "disabled" : visible ? "live" : it.status;
+      if (status && status !== eff && !(status === "reported" && st.openReports > 0)) continue;
+      if (q && ![it.id, it.stem, it.strand, it.learningObjective].join(" ").toLowerCase().includes(q)) continue;
+      out.push(Object.assign({}, it, { state: { ...st, visible, effective: eff }, problems: itemProblems(it) }));
+    }
+    return h.json({
+      items: out, total: items.length, rulesVersion: rules.version,
+      forms: await Promise.all(forms.map(async (f) => ({ id: f.id, title: f.title, year: f.year, domain: f.domain, itemCount: formItemIds(f).length, visible: await formVisible(env, f, states) }))),
+    });
+  }
+
+  if (route === "/admin/naplan/flag" && request.method === "POST") {
+    const body = await readBody(request);
+    const it = body && byId.get(body.itemId);
+    const kinds = ["approve", "unapprove", "disable", "enable", "resolve"];
+    if (!it || !kinds.includes(body.kind)) return h.json({ error: "bad_request" }, 400);
+    const reason = typeof body.reason === "string" ? body.reason.trim().slice(0, 300) : "";
+    if (body.kind === "approve") {
+      if (it.status !== "reviewed" && it.status !== "approved") return h.json({ error: "not_reviewed" }, 400);
+      if (itemProblems(it).length) return h.json({ error: "has_problems" }, 400);
+    }
+    if (body.kind === "disable" && !reason) return h.json({ error: "reason_required" }, 400);
+    await env.DB.prepare("INSERT INTO naplan_item_flags (item_id, item_version, kind, reason, by_user, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(it.id, it.version, body.kind, reason || null, session.id, now).run();
+    const st = stateOf(await itemStates(env), it);
+    return h.json({ state: { ...st, visible: isVisible(it, st) } });
+  }
+
+  if (route === "/admin/naplan/log" && request.method === "GET") {
+    const id = url.searchParams.get("itemId") || "";
+    const { results } = await env.DB.prepare("SELECT item_version, kind, reason, by_user, created_at FROM naplan_item_flags WHERE item_id = ? ORDER BY id DESC LIMIT 200").bind(id).all();
+    return h.json({ rows: (results || []).map((r) => ({ version: Number(r.item_version), kind: r.kind, reason: r.reason, by: r.by_user, at: Number(r.created_at) })) });
+  }
+  return null;
+}
+
+/* ---------------- Router ---------------- */
+
+export function isNaplanRoute(route) { return route.startsWith("/naplan/") || route.startsWith("/admin/naplan/"); }
+
+export async function handleNaplan(route, request, env, url, h) {
+  const now = Date.now();
+  const session = await h.getSessionUser(request, env);
+
+  if (route.startsWith("/admin/naplan/")) return (await handleAdmin(route, request, env, url, h, session, now)) || h.json({ error: "not_found" }, 404);
+  if (route.startsWith("/naplan/test/")) return (await handleTest(route, request, env, url, h, session, now)) || h.json({ error: "not_found" }, 404);
+
+  if (route === "/naplan/meta" && request.method === "GET") {
+    const { items } = getBank();
+    const states = await itemStates(env);
+    const counts = {};
+    for (const it of items) {
+      if (it.testEligibility !== "practice" || !isVisible(it, stateOf(states, it))) continue;
+      const k = it.year + ":" + it.domain;
+      counts[k] = counts[k] || { foundation: 0, yearlevel: 0, advanced: 0 };
+      counts[k][it.level]++;
+    }
+    return h.json({ years: YEARS, domains: DOMAINS, levels: LEVELS, counts });
+  }
+
+  if (route === "/naplan/forms" && request.method === "GET") {
+    const year = Number(url.searchParams.get("year")), domain = url.searchParams.get("domain");
+    const states = await itemStates(env);
+    const out = [];
+    for (const f of getBank().forms) {
+      if ((year && f.year !== year) || (domain && f.domain !== domain)) continue;
+      if (!(await formVisible(env, f, states))) continue;
+      out.push({ id: f.id, title: f.title || f.id, version: f.version || 1, year: f.year, domain: f.domain, minutes: formRules(f).minutes, itemCount: formItemIds(f).length });
+    }
+    return h.json({ forms: out });
+  }
+
+  if (request.method !== "POST") return h.json({ error: "not_found" }, 404);
+  const body = await readBody(request);
+  if (!body) return h.json({ error: "bad_request" }, 400);
+  if (route === "/naplan/practice/start") return practiceStart(env, h, session, body, now);
+  if (route === "/naplan/practice/hint") return practiceHint(env, h, session, body, now);
+  if (route === "/naplan/practice/answer") return practiceAnswer(env, h, session, body, now);
+
+  if (route === "/naplan/report") {
+    if (!session) return h.json({ error: "login_required" }, 401);
+    const it = getBank().byId.get(body.itemId);
+    const reason = typeof body.reason === "string" ? body.reason.trim().slice(0, 300) : "";
+    if (!it || !reason) return h.json({ error: "bad_request" }, 400);
+    const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM naplan_item_flags WHERE by_user = ? AND kind = 'report' AND created_at > ?").bind(session.id, now - 86400000).first();
+    if (Number(c && c.n) >= MAX_REPORTS_PER_DAY) return h.json({ error: "too_many" }, 429);
+    await env.DB.prepare("INSERT INTO naplan_item_flags (item_id, item_version, kind, reason, by_user, created_at) VALUES (?, ?, 'report', ?, ?, ?)")
+      .bind(it.id, it.version, reason, session.id, now).run();
+    return h.json({ ok: true });
+  }
+  return h.json({ error: "not_found" }, 404);
+}

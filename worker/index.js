@@ -14,6 +14,7 @@ import { handleUsage } from "./usage.js";
 import { handleTyping } from "./typing.js";
 import { handleTrial, runTrialJobs, startWantedTrial } from "./trial.js";
 import { handlePhoto, photoPlan, takePhoto } from "./photo.js";
+import { handleNaplan, isNaplanRoute } from "./naplan.js";
 
 const SESSION_COOKIE = "ywp_session";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
@@ -487,6 +488,9 @@ async function purgeUser(env, userId) {
     env.DB.prepare("DELETE FROM email_tokens WHERE user_id = ?").bind(userId),
     env.DB.prepare("DELETE FROM weekly_report_prefs WHERE user_id = ?").bind(userId),
     env.DB.prepare("DELETE FROM typing_scores WHERE user_id = ?").bind(userId),
+    env.DB.prepare("DELETE FROM naplan_answers WHERE attempt_id IN (SELECT id FROM naplan_attempts WHERE user_id = ?)").bind(userId), // NAPLAN Prep records
+    env.DB.prepare("DELETE FROM naplan_attempts WHERE user_id = ?").bind(userId),
+    env.DB.prepare("UPDATE naplan_item_flags SET by_user = NULL WHERE by_user = ?").bind(userId), // keep the error report, forget who sent it
     env.DB.prepare("DELETE FROM subscriptions WHERE user_id = ?").bind(userId),
     env.DB.prepare("DELETE FROM support_messages WHERE ticket_id IN (SELECT id FROM support_tickets WHERE user_id = ?)").bind(userId),
     env.DB.prepare("DELETE FROM support_tickets WHERE user_id = ?").bind(userId),
@@ -540,6 +544,9 @@ async function handleApi(request, env, url) {
 
   // Typing page leaderboard (auto nicknames, best per child) — worker/typing.js
   if (route === "/typing/score" || route === "/typing/board") return handleTyping(route, request, env, url, { json, getSessionUser });
+
+  // NAPLAN Prep: practice, full tests, error reports, admin preview — worker/naplan.js
+  if (isNaplanRoute(route)) return handleNaplan(route, request, env, url, { json, getSessionUser });
 
   // Customer support: inquiries, admin inbox, customer notes, announcement.
   // Koala House settings (S12) and house saves (S3) — worker/house.js

@@ -1,0 +1,251 @@
+{
+  "_about": "NAPLAN Prep test rules (Phase 1). Checked 2026-12-06 against official sources; see docs/naplan/phase0-decisions.md. Re-check with 2027 material in Phase 7.",
+  "version": "2026-1",
+  "checkedAt": "2026-12-06",
+  "sources": {
+    "nap": "https://www.nap.edu.au/online-assessment/test-window (durations, test order, Year 3 writing on paper, 9-day window)",
+    "vcaa": "https://vcaa.vic.edu.au/sites/default/files/2026-01/2026NAPLANPracticetestadministrationhandbook.pdf (lock screens, tools, timer warnings, audio)",
+    "nesa": "https://www.nsw.gov.au/education-and-training/nesa/naplan/naplan-for-parents-carers (2027 dates, tailored testing)",
+    "notReachable": [
+      "QCAA online test times PDF (Cloudflare bot check)",
+      "SCSA schools page (Cloudflare bot check)"
+    ]
+  },
+  "nextWindow": {
+    "from": "2027-03-10",
+    "to": "2027-03-22",
+    "source": "nesa"
+  },
+  "testOrder": [
+    "writing",
+    "reading",
+    "conventions",
+    "numeracy"
+  ],
+  "defaults": {
+    "clock": "one timer per test; parts share it",
+    "navigation": "free-within-part",
+    "tools": [
+      "flag",
+      "progress",
+      "ruler",
+      "protractor"
+    ],
+    "audio": "item-flag-only",
+    "warnings": [
+      10,
+      5
+    ],
+    "pauseStopsClock": false
+  },
+  "tests": {
+    "y3": {
+      "writing": {
+        "minutes": 40,
+        "mode": "paper",
+        "inApp": false
+      },
+      "reading": {
+        "minutes": 45,
+        "parts": [
+          {
+            "id": "main",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "conventions": {
+        "minutes": 45,
+        "parts": [
+          {
+            "id": "spelling",
+            "calculator": false,
+            "locksOnExit": true,
+            "audio": true
+          },
+          {
+            "id": "grammar-punctuation",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "numeracy": {
+        "minutes": 45,
+        "parts": [
+          {
+            "id": "main",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      }
+    },
+    "y5": {
+      "writing": {
+        "minutes": 42,
+        "mode": "online",
+        "inApp": false
+      },
+      "reading": {
+        "minutes": 50,
+        "parts": [
+          {
+            "id": "main",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "conventions": {
+        "minutes": 45,
+        "parts": [
+          {
+            "id": "spelling",
+            "calculator": false,
+            "locksOnExit": true,
+            "audio": true
+          },
+          {
+            "id": "grammar-punctuation",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "numeracy": {
+        "minutes": 50,
+        "parts": [
+          {
+            "id": "main",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      }
+    },
+    "y7": {
+      "writing": {
+        "minutes": 42,
+        "mode": "online",
+        "inApp": false
+      },
+      "reading": {
+        "minutes": 65,
+        "parts": [
+          {
+            "id": "main",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "conventions": {
+        "minutes": 45,
+        "parts": [
+          {
+            "id": "spelling",
+            "calculator": false,
+            "locksOnExit": true,
+            "audio": true
+          },
+          {
+            "id": "grammar-punctuation",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "numeracy": {
+        "minutes": 65,
+        "parts": [
+          {
+            "id": "nocalc",
+            "calculator": false,
+            "locksOnExit": true
+          },
+          {
+            "id": "calc",
+            "calculator": true,
+            "locksOnExit": false,
+            "tools": [
+              "flag",
+              "progress",
+              "ruler",
+              "protractor",
+              "calculator"
+            ]
+          }
+        ],
+        "verify": "todo",
+        "note": "Order confirmed (non-calculator first, lock screen at its end). Time split between the parts not confirmed: plan V2 said 10 + 55 min, kept only as a guide."
+      }
+    },
+    "y9": {
+      "writing": {
+        "minutes": 42,
+        "mode": "online",
+        "inApp": false
+      },
+      "reading": {
+        "minutes": 65,
+        "parts": [
+          {
+            "id": "main",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "conventions": {
+        "minutes": 45,
+        "parts": [
+          {
+            "id": "spelling",
+            "calculator": false,
+            "locksOnExit": true,
+            "audio": true
+          },
+          {
+            "id": "grammar-punctuation",
+            "calculator": false,
+            "locksOnExit": false
+          }
+        ]
+      },
+      "numeracy": {
+        "minutes": 65,
+        "parts": [
+          {
+            "id": "nocalc",
+            "calculator": false,
+            "locksOnExit": true
+          },
+          {
+            "id": "calc",
+            "calculator": true,
+            "locksOnExit": false,
+            "tools": [
+              "flag",
+              "progress",
+              "ruler",
+              "protractor",
+              "calculator"
+            ]
+          }
+        ],
+        "verify": "todo",
+        "note": "Same as Year 7."
+      }
+    }
+  },
+  "adaptive": {
+    "enabled": false,
+    "note": "Official reading, numeracy and conventions tests are tailored: everyone starts with a similar set, the next set is harder or easier by the number correct (nesa). Ours is a fixed form until Phase 10, with our own rule, labelled as not the official algorithm."
+  },
+  "openQuestions": [
+    "Year 7/9 Numeracy: minutes per part (plan V2: 10 non-calculator + 55 calculator). Re-check in Phase 7.",
+    "Exact number of questions per real test is not used: our forms set their own length."
+  ]
+}

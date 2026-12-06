@@ -1,0 +1,93 @@
+/* NAPLAN Prep: shared explanation figures (js/naplan-figures.js) + admin preview pane (js/naplan-admin.js).
+   Phase 2+ adds the student hub here too. Colours follow the site palette and the dark theme. */
+
+/* ---------- figures ---------- */
+.nf { --nf-text: var(--text); --nf-muted: var(--muted); --nf-acc: var(--accent-dark); --nf-block: #5fe0c2; --nf-block-s: #0b7a62;
+  --nf-soft: #e3f7f0; --nf-amber: #c47f0a; --nf-amber-bg: #fff3dc; --nf-c0: #2d6cff; --nf-c1: #0fa784; --nf-c2: #8a5cf0;
+  --nf-face: #fff; --nf-ok: #159647; --nf-bad: #d93434;
+  display: block; width: 100%; max-width: 560px; margin: 6px auto 0; overflow: visible; }
+html[data-theme="dark"] .nf { --nf-acc: #5fe0c2; --nf-block: #2fb894; --nf-block-s: #9ff0da; --nf-soft: #1f3a33; --nf-amber: #f5b342;
+  --nf-amber-bg: #3a2e14; --nf-c0: #7ea6ff; --nf-c1: #4fe0bb; --nf-c2: #b79bff; --nf-face: #1b2724; --nf-ok: #4ade80; --nf-bad: #ff8080; }
+.nf text { font-family: var(--font-body); }
+.nf .nf-t { fill: var(--nf-text); }
+.nf .nf-mut { fill: var(--nf-muted); }
+.nf .nf-acc { fill: var(--nf-acc); }
+.nf .nf-acc-s { stroke: var(--nf-acc); }
+.nf .nf-amber { fill: var(--nf-amber); }
+.nf .nf-hl { fill: var(--nf-soft); stroke: var(--nf-amber); stroke-width: 3; }
+.nf .nf-block { fill: var(--nf-block); stroke: var(--nf-block-s); }
+.nf .nf-axis { stroke: var(--nf-muted); }
+.nf .nf-dot { fill: var(--nf-text); }
+.nf .nf-hand { stroke: var(--nf-text); }
+.nf .nf-face { fill: var(--nf-face); stroke: var(--nf-acc); }
+.nf .nf-shaded { fill: var(--accent); stroke: var(--nf-acc); }
+.nf .nf-empty { fill: var(--nf-face); stroke: var(--nf-acc); }
+.nf .nf-syl { fill: var(--nf-soft); stroke: var(--nf-acc); }
+.nf .nf-syl-on { fill: var(--nf-amber); stroke: var(--nf-amber); }
+.nf .nf-on-t { fill: #fff; }
+.nf .nf-c0 { --c: var(--nf-c0); } .nf .nf-c1 { --c: var(--nf-c1); } .nf .nf-c2 { --c: var(--nf-c2); }
+.nf .nf-stroke, .nf .nf-c0 .nf-stroke, .nf .nf-c1 .nf-stroke, .nf .nf-c2 .nf-stroke { stroke: var(--c); }
+.nf .nf-fill, .nf .nf-c0 .nf-fill, .nf .nf-c1 .nf-fill, .nf .nf-c2 .nf-fill { fill: var(--c); }
+.nf-anim { animation: nf-pop .45s ease both; }
+@keyframes nf-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nf-anim { animation: none; } }
+
+.nf-sent { font-size: 1.2rem; line-height: 2.4; text-align: center; padding: 6px 4px; color: var(--nf-text); }
+.nf-sent .nf-mk { font-weight: 800; position: relative; padding-bottom: 2px; }
+.nf-sent .nf-wrong { color: var(--nf-bad); text-decoration: underline wavy var(--nf-bad); text-underline-offset: 6px; }
+.nf-sent .nf-fix, .nf-sent .nf-insert { color: var(--nf-ok); border-bottom: 3px solid var(--nf-ok); }
+.nf-sent .nf-clue { color: var(--nf-amber); border-bottom: 3px solid var(--nf-amber); }
+.nf-sent .nf-ins { position: absolute; right: -4px; top: -1.3em; font-style: normal; font-size: .8rem; line-height: 1; animation: nf-pop .45s .3s ease both; }
+.nf-pos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px 0; }
+.nf-pw { display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border-radius: 12px; font-size: 1.2rem; color: var(--nf-text); }
+.nf-pw b { font-weight: 400; } .nf-pw.nf-noun b { font-weight: 800; }
+.nf-pw small { font-size: .78rem; }
+.nf-pw.nf-noun { background: rgba(45, 108, 255, .14); color: var(--nf-c0); }
+.nf-pw.nf-verb { background: rgba(255, 75, 75, .14); color: var(--nf-bad); }
+.nf-pw.nf-adjective { background: rgba(138, 92, 240, .14); color: var(--nf-c2); }
+.nf-pw.nf-adverb { background: rgba(245, 166, 35, .16); color: var(--nf-amber); }
+
+/* ---------- admin preview pane ---------- */
+.nap-adm-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.nap-adm-tools .wordlist-search { flex: 1 1 220px; min-width: 0; margin: 0; }
+.nap-adm-select { padding: 8px 10px; border: 1.5px solid var(--accent-dark); border-radius: 10px; background: var(--card-bg); color: var(--text); font: inherit; font-size: .9rem; font-weight: 700; }
+.nap-adm-sum { margin: 2px 0 12px; color: var(--muted); font-size: .88rem; }
+.nap-adm-note { margin: 0 0 12px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.nap-adm-list { display: grid; gap: 12px; }
+.nap-adm-item { background: var(--card-bg); border-radius: 16px; box-shadow: 0 3px 0 #c9efe2; padding: 12px 14px; }
+html[data-theme="dark"] .nap-adm-item { box-shadow: 0 3px 0 #23463d; }
+.nap-adm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.nap-adm-id { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.nap-adm-st { font-size: .78rem; font-weight: 800; }
+.nap-adm-st.live { color: #0b7a62; } .nap-adm-st.draft { color: #8a4a00; } .nap-adm-st.reviewed { color: #2d6cff; }
+.nap-adm-st.disabled, .nap-adm-st.retired { color: #b42318; } .nap-adm-st.rep { color: #b42318; }
+html[data-theme="dark"] .nap-adm-st.live { color: #5fe0c2; } html[data-theme="dark"] .nap-adm-st.draft { color: #f5b342; }
+html[data-theme="dark"] .nap-adm-st.reviewed { color: #7ea6ff; } html[data-theme="dark"] .nap-adm-st.disabled, html[data-theme="dark"] .nap-adm-st.rep { color: #ff8080; }
+.nap-adm-meta { margin: 4px 0 0; font-size: .8rem; color: var(--muted); }
+.nap-adm-stem { margin: 6px 0 0; white-space: pre-line; font-size: 1rem; }
+.nap-adm-toggle { margin-left: auto; }
+.nap-adm-body { margin-top: 10px; border-top: 1px dashed #c9efe2; padding-top: 10px; }
+html[data-theme="dark"] .nap-adm-body { border-color: #23463d; }
+.nap-adm-body h4 { margin: 14px 0 4px; font-size: .9rem; color: var(--accent-dark); }
+.nap-adm-body h4:first-child { margin-top: 0; }
+.nap-adm-opts { margin: 4px 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.nap-adm-opts li { padding: 6px 10px; border-radius: 10px; background: #f0faf6; font-size: .92rem; }
+html[data-theme="dark"] .nap-adm-opts li { background: #1b2b25; }
+.nap-adm-opts li.ok { background: #d6f5e8; font-weight: 800; color: #0b6b57; }
+html[data-theme="dark"] .nap-adm-opts li.ok { background: #17463c; color: #7ff0cf; }
+.nap-adm-opts small { display: block; color: var(--muted); font-weight: 400; }
+.nap-adm-body ol { margin: 4px 0; padding-left: 22px; font-size: .92rem; }
+.nap-adm-step { margin: 6px 0 10px; }
+.nap-adm-step b { color: var(--accent-dark); font-size: .85rem; }
+.nap-adm-step p { margin: 2px 0; font-size: .92rem; }
+.nap-adm-problems { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #fde4e1; color: #b42318; font-size: .85rem; }
+html[data-theme="dark"] .nap-adm-problems { background: #3a1d1b; color: #ff9b94; }
+.nap-adm-problems ul { margin: 4px 0 0; padding-left: 18px; }
+.nap-adm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.nap-adm-why { flex: 1 1 200px; min-width: 0; padding: 7px 10px; border: 1.5px solid var(--accent-dark); border-radius: 8px; background: var(--card-bg); color: var(--text); font: inherit; font-size: 16px; }
+.nap-adm-hint { font-size: .8rem; color: var(--muted); }
+.nap-adm-log { margin: 8px 0 0; padding: 0; list-style: none; font-size: .82rem; color: var(--muted); }
+.nap-adm-log li { padding: 3px 0; }
+.nap-adm-empty { padding: 24px 8px; text-align: center; color: var(--muted); }
+.nap-adm-body > p { margin: 2px 0; font-size: .92rem; }
+.nap-adm-actions .adm-sq-btn:disabled { opacity: .4; cursor: not-allowed; }

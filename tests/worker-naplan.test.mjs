@@ -1,0 +1,243 @@
+// NAPLAN Prep API (worker/naplan.js). Run: node --experimental-sqlite --test tests/worker-naplan.test.mjs
+// Uses a fixture bank (approved practice items + a Year 7 numeracy form with a lock screen) instead of the real items.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import fs from "node:fs";
+import worker from "../worker/index.js";
+import { getBank, __setBankForTests } from "../worker/naplan/bank.js";
+
+const db = new DatabaseSync(":memory:");
+db.exec(fs.readFileSync(new URL("../schema.sql", import.meta.url), "utf8"));
+const tick = () => new Promise((r) => setImmediate(r));
+const wrap = (sql) => { let a = []; const st = { bind: (...x) => { a = x; return st; }, first: async () => { await tick(); return db.prepare(sql).get(...a) ?? null; }, all: async () => { await tick(); return { results: db.prepare(sql).all(...a) }; },
+  run: async () => { await tick(); const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, _exec: () => db.prepare(sql).run(...a) }; return st; };
+const env = { SESSION_SECRET: "secret", DB: { prepare: wrap, batch: async (s) => { s.forEach((x) => x._exec()); return []; } } };
+async function cookie(id, role) { const exp = Date.now() + 1e6, p = `${id}.${role}.${exp}`; const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("secret"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return `${p}.${Buffer.from(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(p))).toString("hex")}`; }
+async function call(who, method, path, body) {
+  const h = { "content-type": "application/json" };
+  if (who) h.cookie = `ywp_session=${encodeURIComponent(await cookie(who.id, who.role))}`;
+  const res = await worker.fetch(new Request("https://x.test/api" + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined }), env);
+  return { status: res.status, data: await res.json().catch(() => null) };
+}
+const free = { id: "f1", role: "free" }, free2 = { id: "f2", role: "free" }, paid = { id: "p1", role: "paid" }, admin = { id: "admin", role: "admin" };
+for (const [id, name, role] of [["f1", "kid@x.au", "free"], ["f2", "kid2@x.au", "free"], ["p1", "prem@x.au", "paid"], ["admin", "admin", "admin"]])
+  db.prepare("INSERT INTO users (id,username,password_hash,password_salt,role,created_at,email,email_verified_at) VALUES (?,?,?,?,?,?,?,1)").run(id, name, "h", "s", role, 1, name === "admin" ? null : name);
+
+// ---- fixture bank ----
+const real = getBank().items;
+const clone = (o) => structuredClone(o);
+const mc = real.find((i) => i.id === "num-y3-placevalue-001");
+const short = real.find((i) => i.id === "num-y3-addition-001");
+const items = [
+  Object.assign(clone(mc), { status: "approved" }),                                   // live
+  Object.assign(clone(short), { status: "approved" }),                                // live
+  Object.assign(clone(real.find((i) => i.id === "num-y3-fractions-001")), { status: "draft" }),     // never shown
+  Object.assign(clone(real.find((i) => i.id === "num-y3-money-001")), { status: "reviewed" }),      // admin can approve
+  Object.assign(clone(real.find((i) => i.id === "num-y3-time-001")), { status: "approved" }),       // live
+];
+const formItem = (n, calc) => Object.assign(clone(mc), { id: `num-y7-placevalue-00${n}`, year: 7, status: "approved", calculator: calc, testEligibility: "form:y7-numeracy-t" });
+const f1 = formItem(1, false), f2 = formItem(2, false), f3 = formItem(3, true), f4 = formItem(4, true);
+items.push(f1, f2, f3, f4);
+const form = { id: "y7-numeracy-t", version: 1, year: 7, domain: "numeracy", title: "Test T", parts: [{ id: "nocalc", items: [f1.id, f2.id] }, { id: "calc", items: [f3.id, f4.id] }] };
+__setBankForTests({ items, forms: [form] });
+test.after(() => __setBankForTests(null));
+
+const SECRET_KEYS = ["answer", "explain", "hints", "distractorAnalysis", "check"];
+const noSecrets = (items) => { for (const it of items) for (const k of SECRET_KEYS) assert.ok(!(k in it), `item ${it.id} has ${k}`); };
+
+test("W1 meta counts only live practice items", async () => {
+  const r = await call(null, "GET", "/naplan/meta");
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.data.counts["3:numeracy"], { foundation: 1, yearlevel: 1, advanced: 1 });
+  assert.equal(r.data.counts["7:numeracy"], undefined, "test items are not practice items");
+});
+
+test("W2 guest practice: no answers sent, drafts never shown, exclude works", async () => {
+  const r = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy" });
+  assert.equal(r.status, 200); assert.equal(r.data.attemptId, null);
+  assert.deepEqual(r.data.items.map((i) => i.id).sort(), ["num-y3-addition-001", "num-y3-placevalue-001", "num-y3-time-001"]);
+  noSecrets(r.data.items);
+  assert.equal(r.data.items.find((i) => i.id === "num-y3-placevalue-001").hintCount, 3);
+  const r2 = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", exclude: ["num-y3-addition-001", "num-y3-placevalue-001"] });
+  assert.deepEqual(r2.data.items.map((i) => i.id), ["num-y3-time-001"]);
+  const r3 = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", level: "advanced", exclude: ["num-y3-time-001"] });
+  assert.equal(r3.data.reason, "done_today");
+  assert.equal((await call(null, "POST", "/naplan/practice/start", { year: 4, domain: "numeracy" })).status, 400);
+});
+
+test("W3 practice grading on the server, with the mistake note", async () => {
+  let r = await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-placevalue-001", answer: "c" });
+  assert.equal(r.data.correct, false); assert.equal(r.data.answer, "b");
+  assert.match(r.data.mistake, /hundreds/);
+  assert.equal(r.data.explain.steps.length, 3);
+  r = await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-addition-001", answer: " 63 " });
+  assert.equal(r.data.correct, true); assert.equal(r.data.mistake, null);
+  r = await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-addition-001", answer: "53" });
+  assert.equal(r.data.correct, false); assert.match(r.data.mistake, /carry/);
+  assert.equal((await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-placevalue-001", answer: "zz" })).status, 400);
+  assert.equal((await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-fractions-001", answer: "b" })).status, 404, "draft");
+  assert.equal((await call(null, "POST", "/naplan/practice/answer", { itemId: f1.id, answer: "b" })).status, 404, "a test item cannot be graded in Practice");
+  assert.equal((await call(null, "POST", "/naplan/practice/hint", { itemId: f1.id, n: 1 })).status, 404);
+});
+
+test("W4 signed-in practice: hints counted on the server, one answer per item, not again today", async () => {
+  const s = await call(free, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy" });
+  const id = s.data.attemptId; assert.ok(id);
+  const h = await call(free, "POST", "/naplan/practice/hint", { attemptId: id, itemId: "num-y3-placevalue-001", n: 2 });
+  assert.equal(h.data.hints.length, 2);
+  let a = await call(free, "POST", "/naplan/practice/answer", { attemptId: id, itemId: "num-y3-placevalue-001", answer: "a", hintsUsed: 0 });
+  assert.equal(a.data.correct, false); assert.equal(a.data.hintsUsed, 2, "hints seen on the server still count");
+  a = await call(free, "POST", "/naplan/practice/answer", { attemptId: id, itemId: "num-y3-placevalue-001", answer: "b" });
+  assert.equal(a.data.alreadyAnswered, true); assert.equal(a.data.correct, false, "the first answer stands");
+  assert.equal((await call(free2, "POST", "/naplan/practice/answer", { attemptId: id, itemId: "num-y3-placevalue-001", answer: "b" })).status, 400, "someone else's attempt");
+  const again = await call(free, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy" });
+  assert.ok(!again.data.items.some((i) => i.id === "num-y3-placevalue-001"), "answered today -> not drawn again");
+  const other = await call(free2, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy" });
+  assert.equal(other.data.items.length, 3, "another account is not affected");
+  for (const it of s.data.items) if (it.id !== "num-y3-placevalue-001") await call(free, "POST", "/naplan/practice/answer", { attemptId: id, itemId: it.id, answer: it.type === "short" ? "63" : "b" });
+  const row = db.prepare("SELECT status, score, total FROM naplan_attempts WHERE id = ?").get(id);
+  assert.equal(row.status, "submitted"); assert.equal(row.total, 3); assert.equal(row.score, 2);
+});
+
+test("W5 a free account's child slot is always 0; Premium keeps its slot", async () => {
+  const s = await call(free2, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", slot: 2 });
+  assert.equal(db.prepare("SELECT slot FROM naplan_attempts WHERE id = ?").get(s.data.attemptId).slot, 0);
+  const p = await call(paid, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", slot: 2 });
+  assert.equal(db.prepare("SELECT slot FROM naplan_attempts WHERE id = ?").get(p.data.attemptId).slot, 2);
+});
+
+let attemptId;
+test("W6 Full Test: sign-in needed, no answers sent, parts unlock in order", async () => {
+  assert.equal((await call(null, "POST", "/naplan/test/start", { formId: form.id })).status, 401);
+  const forms = await call(free, "GET", "/naplan/forms?year=7&domain=numeracy");
+  assert.deepEqual(forms.data.forms.map((f) => [f.id, f.minutes, f.itemCount]), [[form.id, 65, 4]]);
+  const s = await call(free, "POST", "/naplan/test/start", { formId: form.id });
+  assert.equal(s.status, 200); attemptId = s.data.attemptId;
+  assert.ok(Math.abs(s.data.deadlineAt - s.data.startedAt - 65 * 60000) < 5);
+  assert.deepEqual(s.data.parts.map((p) => [p.id, p.reachable, p.locked, p.items.length, p.calculator]), [["nocalc", true, false, 2, false], ["calc", false, false, 0, true]]);
+  assert.ok(s.data.parts[1].tools.includes("calculator") && !s.data.parts[0].tools.includes("calculator"));
+  noSecrets(s.data.parts[0].items);
+  let a = await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f1.id, answer: "b" });
+  assert.deepEqual(Object.keys(a.data).sort(), ["remainingMs", "saved", "savedAt"], "no correctness during the test");
+  a = await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f3.id, answer: "b" });
+  assert.equal(a.status, 403); assert.equal(a.data.error, "not_reached");
+  assert.equal((await call(free, "POST", "/naplan/test/lock", { attemptId, part: "calc" })).status, 400, "only the current lockable part");
+  const l = await call(free, "POST", "/naplan/test/lock", { attemptId, part: "nocalc" });
+  assert.deepEqual(l.data.parts.map((p) => [p.id, p.reachable, p.locked, p.items.length]), [["nocalc", false, true, 0], ["calc", true, false, 2]]);
+  a = await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f2.id, answer: "b" });
+  assert.equal(a.data.error, "locked");
+  assert.equal((await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f3.id, answer: "a", flagged: true })).status, 200);
+  assert.equal((await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: "num-y3-time-001", answer: "b" })).data.error, "not_in_test");
+  assert.equal((await call(free, "GET", "/naplan/test/result?attemptId=" + attemptId)).status, 409, "no result before the end");
+  assert.equal((await call(free2, "GET", "/naplan/test/state?attemptId=" + attemptId)).status, 404, "another account cannot read it");
+});
+
+test("W7 refresh / another device resumes the same sitting; a stale answer does not overwrite", async () => {
+  await call(free, "POST", "/naplan/test/pause", { attemptId });
+  assert.equal(db.prepare("SELECT status FROM naplan_attempts WHERE id = ?").get(attemptId).status, "paused");
+  const s = await call(free, "POST", "/naplan/test/start", { formId: form.id });
+  assert.equal(s.data.attemptId, attemptId); assert.equal(s.data.status, "active");
+  assert.deepEqual(s.data.answers[f3.id], { answer: "a", flagged: true });
+  assert.equal(s.data.answers[f1.id], undefined, "answers of a locked part are not sent back");
+  await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f4.id, answer: "b", clientTs: 2000 });
+  await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f4.id, answer: "c", clientTs: 1000 });
+  assert.equal(db.prepare("SELECT answer FROM naplan_answers WHERE attempt_id = ? AND item_id = ?").get(attemptId, f4.id).answer, '"b"');
+  await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f4.id, flagged: true, clientTs: 3000 });
+  assert.equal(db.prepare("SELECT answer, flagged FROM naplan_answers WHERE attempt_id = ? AND item_id = ?").get(attemptId, f4.id).flagged, 1);
+  assert.equal(db.prepare("SELECT answer FROM naplan_answers WHERE attempt_id = ? AND item_id = ?").get(attemptId, f4.id).answer, '"b"', "flag only keeps the answer");
+});
+
+test("W8 submit twice (or time-out + submit together) gives one result", async () => {
+  const [r1, r2] = await Promise.all([call(free, "POST", "/naplan/test/submit", { attemptId }), call(free, "POST", "/naplan/test/submit", { attemptId })]);
+  assert.equal(r1.status, 200); assert.deepEqual(r1.data, r2.data);
+  assert.equal(r1.data.status, "submitted"); assert.equal(r1.data.total, 4); assert.equal(r1.data.answered, 3); assert.equal(r1.data.score, 2);
+  const it3 = r1.data.items.find((x) => x.item.id === f3.id);
+  assert.equal(it3.myAnswer, "a"); assert.equal(it3.correct, false); assert.equal(it3.answer, "b"); assert.ok(it3.mistake);
+  assert.equal((await call(free, "POST", "/naplan/test/answer", { attemptId, itemId: f4.id, answer: "a" })).status, 409, "closed");
+  const r3 = await call(free, "GET", "/naplan/test/result?attemptId=" + attemptId);
+  assert.equal(r3.data.score, 2);
+});
+
+test("W9 time runs out on the server clock: no answers after the deadline", async () => {
+  const s = await call(free2, "POST", "/naplan/test/start", { formId: form.id });
+  const id = s.data.attemptId;
+  await call(free2, "POST", "/naplan/test/answer", { attemptId: id, itemId: f1.id, answer: "b" });
+  db.prepare("UPDATE naplan_attempts SET deadline_at = ? WHERE id = ?").run(Date.now() - 60000, id);
+  const a = await call(free2, "POST", "/naplan/test/answer", { attemptId: id, itemId: f2.id, answer: "b" });
+  assert.equal(a.status, 409); assert.equal(a.data.status, "expired");
+  const st = await call(free2, "GET", "/naplan/test/state?attemptId=" + id);
+  assert.deepEqual(st.data, { closed: true, status: "expired" });
+  const r = await call(free2, "GET", "/naplan/test/result?attemptId=" + id);
+  assert.equal(r.data.score, 1); assert.equal(r.data.answered, 1);
+  const again = await call(free2, "POST", "/naplan/test/start", { formId: form.id });
+  assert.notEqual(again.data.attemptId, id, "a finished sitting is not reopened");
+});
+
+test("W10 admin: preview with answers, approve only reviewed items, switch off at once, change log", async () => {
+  assert.equal((await call(free, "GET", "/admin/naplan/items")).status, 403);
+  const l = await call(admin, "GET", "/admin/naplan/items?year=3");
+  assert.equal(l.status, 200);
+  const money = l.data.items.find((i) => i.id === "num-y3-money-001");
+  assert.equal(money.answer, "c"); assert.equal(money.state.visible, false); assert.deepEqual(money.problems, []);
+  const s = await call(admin, "GET", "/admin/naplan/items?q=sticker");
+  assert.deepEqual(s.data.items.map((i) => i.id), ["num-y3-addition-001"]);
+  assert.equal((await call(admin, "POST", "/admin/naplan/flag", { itemId: "num-y3-fractions-001", kind: "approve" })).data.error, "not_reviewed");
+  let f = await call(admin, "POST", "/admin/naplan/flag", { itemId: "num-y3-money-001", kind: "approve" });
+  assert.equal(f.data.state.visible, true);
+  let p = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", n: 20 });
+  assert.ok(p.data.items.some((i) => i.id === "num-y3-money-001"), "approved -> students see it");
+  assert.equal((await call(admin, "POST", "/admin/naplan/flag", { itemId: "num-y3-time-001", kind: "disable" })).data.error, "reason_required");
+  f = await call(admin, "POST", "/admin/naplan/flag", { itemId: "num-y3-time-001", kind: "disable", reason: "Clock picture is wrong" });
+  assert.equal(f.data.state.visible, false);
+  p = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", n: 20 });
+  assert.ok(!p.data.items.some((i) => i.id === "num-y3-time-001"), "switched off -> gone at once");
+  assert.equal((await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-time-001", answer: "b" })).status, 404);
+  const dis = await call(admin, "GET", "/admin/naplan/items?status=disabled");
+  assert.deepEqual(dis.data.items.map((i) => i.id), ["num-y3-time-001"]);
+  await call(admin, "POST", "/admin/naplan/flag", { itemId: "num-y3-time-001", kind: "enable", reason: "fixed" });
+  const log = await call(admin, "GET", "/admin/naplan/log?itemId=num-y3-time-001");
+  assert.deepEqual(log.data.rows.map((r) => r.kind), ["enable", "disable"]);
+  assert.equal(log.data.rows[1].reason, "Clock picture is wrong");
+});
+
+test("W11 a switched-off test item hides the whole form", async () => {
+  await call(admin, "POST", "/admin/naplan/flag", { itemId: f2.id, kind: "disable", reason: "typo" });
+  assert.deepEqual((await call(free, "GET", "/naplan/forms")).data.forms, []);
+  assert.equal((await call(paid, "POST", "/naplan/test/start", { formId: form.id })).status, 404);
+  await call(admin, "POST", "/admin/naplan/flag", { itemId: f2.id, kind: "enable" });
+  assert.equal((await call(free, "GET", "/naplan/forms")).data.forms.length, 1);
+});
+
+test("W12 error reports: signed-in only, shown to the admin, resolvable", async () => {
+  assert.equal((await call(null, "POST", "/naplan/report", { itemId: "num-y3-addition-001", reason: "typo" })).status, 401);
+  assert.equal((await call(free, "POST", "/naplan/report", { itemId: "num-y3-addition-001", reason: "" })).status, 400);
+  assert.equal((await call(free, "POST", "/naplan/report", { itemId: "num-y3-addition-001", reason: "Stickers is spelt wrong" })).status, 200);
+  let l = await call(admin, "GET", "/admin/naplan/items?status=reported");
+  assert.deepEqual(l.data.items.map((i) => [i.id, i.state.openReports]), [["num-y3-addition-001", 1]]);
+  await call(admin, "POST", "/admin/naplan/flag", { itemId: "num-y3-addition-001", kind: "resolve" });
+  l = await call(admin, "GET", "/admin/naplan/items?status=reported");
+  assert.equal(l.data.items.length, 0);
+});
+
+test("W13 every student response is free of answers before answering", async () => {
+  const start = await call(paid, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", n: 20 });
+  const text = JSON.stringify(start.data);
+  for (const it of items) {
+    for (const st of it.explain.steps) assert.ok(!text.includes(st.text), "explanation in a start response");
+    for (const hnt of it.hints) assert.ok(!text.includes(hnt), "hint in a start response");
+  }
+  const t = await call(paid, "POST", "/naplan/test/start", { formId: form.id });
+  assert.ok(!/"answer"\s*:\s*"b"/.test(JSON.stringify(t.data.parts)), "no correct answers in the test state");
+});
+
+test("W14 closing an account removes its NAPLAN records and keeps reports without the name", async () => {
+  assert.ok(db.prepare("SELECT COUNT(*) AS n FROM naplan_attempts WHERE user_id = 'f1'").get().n > 0);
+  const r = await call(admin, "POST", "/admin/users/delete", { userId: "f1" });
+  assert.equal(r.status, 200);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM naplan_attempts WHERE user_id = 'f1'").get().n, 0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM naplan_answers WHERE attempt_id NOT IN (SELECT id FROM naplan_attempts)").get().n, 0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM naplan_item_flags WHERE by_user = 'f1'").get().n, 0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM naplan_item_flags WHERE kind = 'report'").get().n, 1);
+});

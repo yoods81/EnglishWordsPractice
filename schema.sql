@@ -301,3 +301,56 @@ CREATE TABLE IF NOT EXISTS typing_scores (
 CREATE INDEX IF NOT EXISTS idx_typing_scores_board ON typing_scores (kind, level, input, score DESC);
 CREATE INDEX IF NOT EXISTS idx_typing_scores_user ON typing_scores (user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_typing_scores_day ON typing_scores (kind, day, level);
+
+-- NAPLAN Prep attempts, answers, admin flags (see migrations/0023_naplan.sql).
+CREATE TABLE IF NOT EXISTS naplan_attempts (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  slot INTEGER NOT NULL DEFAULT 0,
+  mode TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  domain TEXT NOT NULL,
+  level TEXT,
+  strand TEXT,
+  form_id TEXT,
+  form_version INTEGER,
+  rules_version TEXT,
+  status TEXT NOT NULL DEFAULT 'active',
+  item_ids TEXT NOT NULL DEFAULT '[]',
+  locked_parts TEXT NOT NULL DEFAULT '[]',
+  started_at INTEGER NOT NULL,
+  deadline_at INTEGER,
+  submitted_at INTEGER,
+  score INTEGER,
+  total INTEGER,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_naplan_attempts_user ON naplan_attempts (user_id, slot, mode, started_at);
+CREATE INDEX IF NOT EXISTS idx_naplan_attempts_open ON naplan_attempts (user_id, slot, form_id, status);
+
+CREATE TABLE IF NOT EXISTS naplan_answers (
+  attempt_id TEXT NOT NULL,
+  item_id TEXT NOT NULL,
+  item_version INTEGER NOT NULL,
+  answer TEXT,
+  correct INTEGER,
+  hints_used INTEGER NOT NULL DEFAULT 0,
+  flagged INTEGER NOT NULL DEFAULT 0,
+  ms INTEGER,
+  day TEXT NOT NULL,
+  saved_at INTEGER NOT NULL,
+  client_ts INTEGER,
+  PRIMARY KEY (attempt_id, item_id)
+);
+CREATE INDEX IF NOT EXISTS idx_naplan_answers_day ON naplan_answers (day, item_id);
+
+CREATE TABLE IF NOT EXISTS naplan_item_flags (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  item_id TEXT NOT NULL,
+  item_version INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  reason TEXT,
+  by_user TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_naplan_flags_item ON naplan_item_flags (item_id, created_at);
