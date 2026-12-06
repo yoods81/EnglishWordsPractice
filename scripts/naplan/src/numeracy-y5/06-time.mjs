@@ -1,6 +1,6 @@
 import { table, elapsed } from "../_f.mjs";
 const BUS = [["Station", "08:15"], ["Library", "08:32"], ["School", "08:47"], ["Pool", "09:05"]];
-const bus = (hl) => table(["Stop", "Bus leaves"], BUS, { caption: "Bus timetable", ...(hl ? { hl } : {}) });
+const bus = (hl) => table(["Stop", "Time"], BUS, { caption: "Bus timetable", ...(hl ? { hl } : {}) });
 const BUS_ALT = "A bus timetable. Station 08:15, Library 08:32, School 08:47, Pool 09:05.";
 
 export default [
@@ -8,7 +8,7 @@ export default [
     stem: "What is **3:45 pm** in 24-hour time?",
     mc: ["15:45", "03:45", "13:45", "16:45"], ans: "a",
     why: { b: "03:45 is 3:45 in the morning (am).", c: "Added 10 to the hours instead of 12.", d: "Added 13 to the hours instead of 12." },
-    hints: ["For pm times after 1 pm, add 12 to the hours.", "3 + 12 = ?"],
+    hints: ["For times from 1 pm to 11:59 pm, add 12 to the hours.", "3 + 12 = ?"],
     u: "24-hour time counts the hours from midnight. After 12 noon the hours keep going: 1 pm is 13:00, 2 pm is 14:00 …",
     s: "3 pm is 3 + 12 = 15 hours. So 3:45 pm is 15:45.", sf: table(["12-hour", "24-hour"], [["1:00 pm", "13:00"], ["2:00 pm", "14:00"], ["3:45 pm", "15:45"]], { hl: { row: 2 } }),
     c: "15:45 − 12 hours = 3:45, and it is after noon, so pm. ✓" },
@@ -33,7 +33,7 @@ export default [
     fig: bus(), alt: BUS_ALT,
     mc: ["33 minutes", "73 minutes", "28 minutes", "18 minutes"], ans: "a",
     why: { b: "Subtracted the times as if an hour had 100 minutes (905 − 832 = 73).", c: "Counted from 8:32 to 9:00 and forgot the 5 minutes after 9:00.", d: "18 minutes is the time from the School to the Pool." },
-    hints: ["The bus leaves the Library at 08:32 and the Pool at 09:05.", "Count up: 08:32 → 09:00 → 09:05."],
+    hints: ["The bus is at the Library at 08:32 and at the Pool at 09:05.", "Count up: 08:32 → 09:00 → 09:05."],
     u: "Find the two times in the timetable: Library 08:32 and Pool 09:05.",
     s: "08:32 → 09:00 is 28 minutes. 09:00 → 09:05 is 5 minutes. 28 + 5 = 33 minutes.", sf: bus({ col: 1 }),
     c: "08:32 + 33 minutes = 09:05. ✓", compute: ["(60 - 32) + 5", "33"] },
@@ -44,7 +44,7 @@ export default [
     hints: ["For 24-hour times after 12:59, take away 12 from the hours.", "21 − 12 = ?"],
     u: "Hours after 12 in 24-hour time are pm times.",
     s: "21 − 12 = 9. So 21:20 is 9:20 pm.",
-    c: "9:20 pm + 12 hours on the hour number = 21:20. ✓", compute: ["21 - 12", "9"] },
+    c: "9 + 12 = 21, so 9:20 pm is 21:20. ✓", compute: ["21 - 12", "9"] },
   { n: 6, lv: "a", obj: "Use a calendar to find a date a number of weeks later.",
     stem: "Zoe has a swimming lesson every **Tuesday**. Her first lesson is on **Tuesday 4 March**. What is the date of her **5th** lesson? (March has 31 days.)",
     mc: ["1 April", "25 March", "8 April", "9 March"], ans: "a",

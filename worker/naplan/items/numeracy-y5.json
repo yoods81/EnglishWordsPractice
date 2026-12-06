@@ -1335,7 +1335,7 @@
     "distractorAnalysis": {
       "b": "Took the smaller digit from the bigger digit in each column instead of trading.",
       "d": "Added instead of subtracting.",
-      "c": "Took away 2000 to get 6000 instead of 5000."
+      "c": "Traded a thousand to work out 1000 − 450 = 550, but then took 2 away from all 7 thousands. After the trade only 6 thousands are left, so it is 6 − 2 = 4 thousands."
     },
     "accessibility": {
       "figureAlt": null,
@@ -1845,6 +1845,7 @@
             "props": {
               "head": [
                 "",
+                "TTh",
                 "Th",
                 "H",
                 "T",
@@ -1853,6 +1854,7 @@
               "rows": [
                 [
                   "",
+                  "",
                   "6",
                   "2",
                   "7",
@@ -1860,6 +1862,7 @@
                 ],
                 [
                   "+",
+                  "",
                   "3",
                   "7",
                   "2",
@@ -1867,7 +1870,8 @@
                 ],
                 [
                   "=",
-                  "10",
+                  "1",
+                  "0",
                   "0",
                   "0",
                   "0"
@@ -1888,7 +1892,7 @@
     },
     "distractorAnalysis": {
       "c": "6275 + 4725 = 11 000. The thousands digits should add to 9, because a 1 is carried.",
-      "b": "6275 + 3835 = 10 110. The tens digits should add to 9, not 10.",
+      "b": "6275 + 3835 = 10 110. The tens digits (7 + 3) and the hundreds digits (2 + 8) each add to 10, but they should add to 9.",
       "a": "6275 + 3825 = 10 100. The hundreds digits should add to 9, not 10."
     },
     "accessibility": {
@@ -2025,7 +2029,7 @@
     "learningObjective": "Find the difference between two years.",
     "level": "yearlevel",
     "type": "short",
-    "stem": "The Sydney Harbour Bridge opened in **1932**. How many years after that is **2026**?",
+    "stem": "The Sydney Harbour Bridge opened in **1932**. How many years is it from 1932 to **2026**?",
     "figure": null,
     "options": null,
     "answer": {
@@ -2522,7 +2526,7 @@
     },
     "distractorAnalysis": {
       "124": "Did 20 × 6 = 120, then added 4 instead of 4 × 6.",
-      "1224": "Wrote 12 and 24 side by side instead of adding them."
+      "1224": "Worked out 2 × 6 = 12 and 4 × 6 = 24 and wrote them side by side. The 2 means 2 tens, so it is 20 × 6 = 120, and 120 + 24 = 144."
     },
     "accessibility": {
       "figureAlt": null,
@@ -2609,7 +2613,7 @@
         },
         {
           "phase": "check",
-          "text": "5 does not divide 12 evenly, so the list stops at 4 before the pairs repeat. ✓",
+          "text": "After 3 × 4 the next factor is 4, which is already in a pair, so we have found them all. ✓",
           "figure": null
         }
       ]
@@ -3199,7 +3203,7 @@
     "learningObjective": "Find the remainder in a sharing problem.",
     "level": "advanced",
     "type": "short",
-    "stem": "Ella shares **150** stickers equally among **7** friends. She keeps the stickers that are left over. How many stickers does Ella keep?",
+    "stem": "Ella shares **150** stickers equally among **7** friends. Each friend gets as many stickers as possible. She keeps the stickers that are left over. How many stickers does Ella keep?",
     "figure": null,
     "options": null,
     "answer": {
@@ -3807,7 +3811,7 @@
     "distractorAnalysis": {
       "b": "Counted 1/4 as only 1 slice. 1/4 of 8 slices is 2 slices.",
       "c": "5/8 is the fraction that was eaten, not the fraction left.",
-      "d": "Added the top numbers and the bottom numbers. Change 1/4 into eighths first."
+      "d": "Added the top numbers and the bottom numbers (1 + 3 and 4 + 8). That is not how to add fractions, and it would be the part eaten, not the part left. Change 1/4 into 2/8 first."
     },
     "accessibility": {
       "figureAlt": null,
@@ -4271,7 +4275,7 @@
       ]
     },
     "distractorAnalysis": {
-      "d": "Put the one-piece fractions from largest to smallest. A bigger bottom number means a smaller piece.",
+      "d": "Put the fractions with 1 on top from largest to smallest. A bigger bottom number means a smaller piece.",
       "a": "This list goes from largest to smallest.",
       "c": "Thought 1/4 is smaller than 1/5. Fifths are smaller pieces than quarters."
     },
@@ -5101,7 +5105,7 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Took $12 from $20 to get $8, then took 40c away as 60c. A dollar is needed to make up the cents.",
+      "c": "Took $12 from $20 to get $8, then added the 60c that makes $12.40 up to $13. Going up to $13 uses one of those dollars, so the change is $7 + 60c.",
       "b": "Added the 40c instead of taking it away.",
       "d": "Added instead of subtracting."
     },
@@ -5308,7 +5312,7 @@
     ],
     "answer": "b",
     "hints": [
-      "For pm times after 1 pm, add 12 to the hours.",
+      "For times from 1 pm to 11:59 pm, add 12 to the hours.",
       "3 + 12 = ?"
     ],
     "explain": {
@@ -5525,7 +5529,7 @@
       "props": {
         "head": [
           "Stop",
-          "Bus leaves"
+          "Time"
         ],
         "rows": [
           [
@@ -5568,7 +5572,7 @@
     ],
     "answer": "c",
     "hints": [
-      "The bus leaves the Library at 08:32 and the Pool at 09:05.",
+      "The bus is at the Library at 08:32 and at the Pool at 09:05.",
       "Count up: 08:32 → 09:00 → 09:05."
     ],
     "explain": {
@@ -5586,7 +5590,7 @@
             "props": {
               "head": [
                 "Stop",
-                "Bus leaves"
+                "Time"
               ],
               "rows": [
                 [
@@ -5688,7 +5692,7 @@
         },
         {
           "phase": "check",
-          "text": "9:20 pm + 12 hours on the hour number = 21:20. ✓",
+          "text": "9 + 12 = 21, so 9:20 pm is 21:20. ✓",
           "figure": null
         }
       ]

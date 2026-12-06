@@ -73,7 +73,7 @@ export default [
   { n: 9, lv: "f", form: "A", obj: "Calculate change from $20.",
     stem: "Grace buys a book for **$12.40** and pays with a **$20** note. How much change does she get?",
     mc: ["$7.60", "$8.60", "$8.40", "$32.40"], ans: "a",
-    why: { b: "Took $12 from $20 to get $8, then took 40c away as 60c. A dollar is needed to make up the cents.", c: "Added the 40c instead of taking it away.", d: "Added instead of subtracting." },
+    why: { b: "Took $12 from $20 to get $8, then added the 60c that makes $12.40 up to $13. Going up to $13 uses one of those dollars, so the change is $7 + 60c.", c: "Added the 40c instead of taking it away.", d: "Added instead of subtracting." },
     hints: ["Count up from $12.40 to $20.", "$12.40 → $13 → $20."],
     u: "Count up from the price to the amount paid.",
     s: "$12.40 + 60c = $13. $13 + $7 = $20. Change = $7.60.", sf: nl(12, 20, 1, [[12.4, 13, "+60c"], [13, 20, "+$7"]], 0.2, { money: true }),
