@@ -53,13 +53,14 @@
     const ids = guestSeen(); if (!ids.includes(id)) ids.push(id);
     try { localStorage.setItem(SEEN_KEY, JSON.stringify({ day: today(), ids: ids.slice(-1000) })); } catch (e) { /* ignore */ }
   }
-  function fig(f, cls) {
-    const node = f && window.NaplanFigures ? NaplanFigures.render(f) : null;
+  function fig(f, cls, alt) {
+    const node = f && window.NaplanFigures ? NaplanFigures.render(f, alt) : null;
     if (!node) return "";
     const id = "npf" + Math.random().toString(36).slice(2, 9);
     figQueue.push([id, node]);
     return `<div class="np-fig ${cls || ""}" id="${id}"></div>`;
   }
+  const altOf = (it) => (it && it.accessibility && it.accessibility.figureAlt) || "";
   let figQueue = [];
   function paint(html) {
     figQueue = figQueue || [];
@@ -209,7 +210,7 @@
       <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(it.level))}</p>
       <div class="np-card">
         <div class="np-stem-row"><p class="np-stem" id="np-stem">${md(it.stem)}</p><button type="button" class="np-say" data-np-say aria-label="${esc(L("Read the question aloud", "문제 읽어 주기"))}">🔊</button></div>
-        ${fig(it.figure)}
+        ${fig(it.figure, "", altOf(it))}
         ${optionsHtml(it, null)}
         <div class="np-hintbar">${hintBtn}${it.type === "mc" ? `<button type="button" class="np-btn" data-np-check${S.picked ? "" : " disabled"}>${esc(L("Check", "확인"))}</button>` : ""}</div>
         ${hintsHtml(it)}
@@ -284,7 +285,7 @@
     paint(`<div class="np">${topBar()}
       <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(it.level))}</p>
       <div class="np-card">
-        <p class="np-stem">${md(it.stem)}</p>${fig(it.figure)}
+        <p class="np-stem">${md(it.stem)}</p>${fig(it.figure, "", altOf(it))}
         ${optionsHtml(it, a)}
         ${hintsHtml(it)}
       </div>
@@ -333,7 +334,7 @@
     const a = Object.assign({ given: r.given }, r.exp);
     paint(`<div class="np">
       <button type="button" class="np-back" data-np-results>← ${esc(L("Back to my results", "결과로 돌아가기"))}</button>
-      <div class="np-card"><p class="np-meta">${esc(strandName(r.item.strand))} · ${esc(levelName(r.item.level))}</p><p class="np-stem">${md(r.item.stem)}</p>${fig(r.item.figure)}${optionsHtml(r.item, a)}</div>
+      <div class="np-card"><p class="np-meta">${esc(strandName(r.item.strand))} · ${esc(levelName(r.item.level))}</p><p class="np-stem">${md(r.item.stem)}</p>${fig(r.item.figure, "", altOf(r.item))}${optionsHtml(r.item, a)}</div>
       <div class="np-card np-explain">${resultBlock(r.item, a)}<button type="button" class="np-btn wide ghost" data-np-results>${esc(L("Back to my results", "결과로 돌아가기"))}</button></div></div>`);
     focusFirst("[data-np-results]");
   }

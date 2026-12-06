@@ -23,9 +23,13 @@
 //   GET  /api/admin/naplan/items?q=&year=&domain=&status=    -> { items:[item + state + problems], forms, rulesVersion }
 //   POST /api/admin/naplan/flag   { itemId, kind, reason? }  -> { state }  kind: approve | unapprove | disable | enable | resolve
 //   GET  /api/admin/naplan/log?itemId=                       -> { rows }
+//   GET  /api/admin/naplan/topics?year=&domain=              -> { topics:[{ strand, practice, reviewed, live, sample, form, formLive }] }   (Phase 4)
+//   POST /api/admin/naplan/bulk-approve { year, domain, strand } -> { approved }  reviewed practice items of a topic whose
+//        sample the admin approved one by one (decision 8). Test-form items are never bulk-approved.
+//   GET  /api/admin/naplan/examples?year=&domain=            -> { examples:[example + state + problems] }   (approve via /flag with the example id)
 import TypingCore from "../public/js/typing-core.js";
 import { getBank, publicItem, explanation, grade, mistakeFor, testRules, YEARS, DOMAINS, LEVELS } from "./naplan/bank.js";
-import { itemProblems } from "./naplan/validate.js";
+import { itemProblems, exampleProblems } from "./naplan/validate.js";
 
 const GRACE_MS = 15000;          // answers already on the way when time runs out still count
 const MAX_ROUND = 20;
@@ -47,9 +51,9 @@ async function itemStates(env) {
   const { results } = await env.DB.prepare("SELECT item_id, item_version, kind, reason, created_at FROM naplan_item_flags ORDER BY id ASC").all();
   const m = new Map();
   for (const r of results || []) {
-    const s = m.get(r.item_id) || { approvedVersion: null, disabled: false, disabledReason: null, openReports: 0 };
-    if (r.kind === "approve") s.approvedVersion = Number(r.item_version);
-    else if (r.kind === "unapprove" && s.approvedVersion === Number(r.item_version)) s.approvedVersion = null;
+    const s = m.get(r.item_id) || { approvedVersion: null, approvedBulk: false, disabled: false, disabledReason: null, openReports: 0 };
+    if (r.kind === "approve") { s.approvedVersion = Number(r.item_version); s.approvedBulk = r.reason === "bulk"; }
+    else if (r.kind === "unapprove" && s.approvedVersion === Number(r.item_version)) { s.approvedVersion = null; s.approvedBulk = false; }
     else if (r.kind === "disable") { s.disabled = true; s.disabledReason = r.reason || null; }
     else if (r.kind === "enable") { s.disabled = false; s.disabledReason = null; }
     else if (r.kind === "report") s.openReports++;
@@ -58,15 +62,18 @@ async function itemStates(env) {
   }
   return m;
 }
-const stateOf = (states, it) => states.get(it.id) || { approvedVersion: null, disabled: false, disabledReason: null, openReports: 0 };
+const stateOf = (states, it) => states.get(it.id) || { approvedVersion: null, approvedBulk: false, disabled: false, disabledReason: null, openReports: 0 };
 // A student only ever sees approved items (in the file, or approved by the admin for this exact version) that are not switched off.
 // devDrafts: local testing only (wrangler dev --var NAPLAN_DEV_DRAFTS:on, visitor 127.0.0.1) — drafts and reviewed items show too.
 let devDrafts = false;
-function isVisible(it, st) {
+// isLive: really live for students (what the admin tab shows and approves against); isVisible adds local drafts.
+function isLive(it, st) {
   if (!it || it.status === "retired" || st.disabled) return false;
-  return it.status === "approved" || st.approvedVersion === it.version || devDrafts;
+  return it.status === "approved" || st.approvedVersion === it.version;
 }
-const exampleVisible = (ex) => !!ex && (ex.status === "approved" || (devDrafts && ex.status !== "retired"));
+function isVisible(it, st) { return isLive(it, st) || (devDrafts && !!it && it.status !== "retired" && !st.disabled); }
+// Worked examples follow the same rule (Phase 4: the admin approves them in the NAPLAN tab, by example id).
+const exampleVisible = (ex, st) => isVisible(ex, st || { approvedVersion: null, disabled: false });
 
 async function readBody(request) { try { const b = await request.json(); return b && typeof b === "object" ? b : null; } catch (e) { return null; } }
 
@@ -332,14 +339,17 @@ async function handleAdmin(route, request, env, url, h, session, now) {
   if (route === "/admin/naplan/items" && request.method === "GET") {
     const q = (url.searchParams.get("q") || "").trim().toLowerCase();
     const year = Number(url.searchParams.get("year")) || null, domain = url.searchParams.get("domain") || null;
-    const status = url.searchParams.get("status") || null;
+    const status = url.searchParams.get("status") || null, use = url.searchParams.get("use") || null, strand = url.searchParams.get("strand") || null;
     const states = await itemStates(env);
     const out = [];
     for (const it of items) {
       if (year && it.year !== year) continue;
       if (domain && it.domain !== domain) continue;
+      if (strand && it.strand !== strand) continue;
+      if (use === "practice" && it.testEligibility !== "practice") continue;
+      if (use === "form" && it.testEligibility === "practice") continue;
       const st = stateOf(states, it);
-      const visible = isVisible(it, st);
+      const visible = isLive(it, st);
       const eff = it.status === "retired" ? "retired" : st.disabled ? "disabled" : visible ? "live" : it.status;
       if (status && status !== eff && !(status === "reported" && st.openReports > 0)) continue;
       if (q && ![it.id, it.stem, it.strand, it.learningObjective].join(" ").toLowerCase().includes(q)) continue;
@@ -353,19 +363,64 @@ async function handleAdmin(route, request, env, url, h, session, now) {
 
   if (route === "/admin/naplan/flag" && request.method === "POST") {
     const body = await readBody(request);
-    const it = body && byId.get(body.itemId);
+    const ex = body && !byId.get(body.itemId) ? getBank().examples.find((e) => e.id === body.itemId) : null;
+    const it = body && (byId.get(body.itemId) || ex);
     const kinds = ["approve", "unapprove", "disable", "enable", "resolve"];
     if (!it || !kinds.includes(body.kind)) return h.json({ error: "bad_request" }, 400);
-    const reason = typeof body.reason === "string" ? body.reason.trim().slice(0, 300) : "";
+    // "bulk" is the bulk-approve marker; a one-by-one approval never carries it (the topic sample rule counts on that)
+    const reason = typeof body.reason === "string" && body.reason.trim() !== "bulk" ? body.reason.trim().slice(0, 300) : "";
     if (body.kind === "approve") {
       if (it.status !== "reviewed" && it.status !== "approved") return h.json({ error: "not_reviewed" }, 400);
-      if (itemProblems(it).length) return h.json({ error: "has_problems" }, 400);
+      if ((ex ? exampleProblems(it) : itemProblems(it)).length) return h.json({ error: "has_problems" }, 400);
     }
     if (body.kind === "disable" && !reason) return h.json({ error: "reason_required" }, 400);
     await env.DB.prepare("INSERT INTO naplan_item_flags (item_id, item_version, kind, reason, by_user, created_at) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(it.id, it.version, body.kind, reason || null, session.id, now).run();
     const st = stateOf(await itemStates(env), it);
-    return h.json({ state: { ...st, visible: isVisible(it, st) } });
+    return h.json({ state: { ...st, visible: isLive(it, st) } });
+  }
+
+  // Topic overview for approval (decision 8): per strand, how many practice items are reviewed / live, whether a
+  // sample was approved one by one (needed before bulk approval), and the test-form items (always one by one).
+  if (route === "/admin/naplan/topics" && request.method === "GET") {
+    const year = Number(url.searchParams.get("year")), domain = url.searchParams.get("domain");
+    const states = await itemStates(env), map = new Map();
+    for (const it of items) {
+      if (it.year !== year || it.domain !== domain || it.status === "retired") continue;
+      const t = map.get(it.strand) || { strand: it.strand, practice: 0, reviewed: 0, live: 0, sample: false, form: 0, formLive: 0 };
+      const st = stateOf(states, it), live = isLive(it, st);
+      if (it.testEligibility === "practice") {
+        t.practice++;
+        if (it.status === "reviewed" && !live) t.reviewed++;
+        if (live) { t.live++; if (it.status === "approved" || !st.approvedBulk) t.sample = true; }
+      } else { t.form++; if (live) t.formLive++; }
+      map.set(it.strand, t);
+    }
+    return h.json({ topics: [...map.values()] });
+  }
+
+  if (route === "/admin/naplan/bulk-approve" && request.method === "POST") {
+    const body = await readBody(request) || {};
+    const year = Number(body.year), domain = body.domain, strand = body.strand;
+    const states = await itemStates(env);
+    const list = items.filter((it) => it.year === year && it.domain === domain && it.strand === strand && it.testEligibility === "practice");
+    if (!list.length) return h.json({ error: "bad_request" }, 400);
+    const approvedNow = isLive;
+    const sample = list.some((it) => { const st = stateOf(states, it); return approvedNow(it, st) && (it.status === "approved" || !st.approvedBulk); });
+    if (!sample) return h.json({ error: "need_sample" }, 400);
+    const todo = list.filter((it) => { const st = stateOf(states, it); return it.status === "reviewed" && !approvedNow(it, st) && !st.disabled && !itemProblems(it).length; });
+    if (todo.length) await env.DB.batch(todo.map((it) => env.DB.prepare("INSERT INTO naplan_item_flags (item_id, item_version, kind, reason, by_user, created_at) VALUES (?, ?, 'approve', 'bulk', ?, ?)").bind(it.id, it.version, session.id, now)));
+    return h.json({ approved: todo.length });
+  }
+
+  if (route === "/admin/naplan/examples" && request.method === "GET") {
+    const year = Number(url.searchParams.get("year")) || null, domain = url.searchParams.get("domain") || null;
+    const states = await itemStates(env);
+    const out = getBank().examples.filter((ex) => (!year || ex.year === year) && (!domain || ex.domain === domain)).map((ex) => {
+      const st = stateOf(states, ex), live = isLive(ex, st);
+      return Object.assign({}, ex, { state: { ...st, visible: live, effective: ex.status === "retired" ? "retired" : st.disabled ? "disabled" : live ? "live" : ex.status }, problems: exampleProblems(ex) });
+    });
+    return h.json({ examples: out });
   }
 
   if (route === "/admin/naplan/log" && request.method === "GET") {
@@ -417,7 +472,8 @@ export async function handleNaplan(route, request, env, url, h) {
   if (route === "/naplan/example" && request.method === "GET") {
     const year = Number(url.searchParams.get("year")), domain = url.searchParams.get("domain"), strand = url.searchParams.get("strand"), level = url.searchParams.get("level");
     const order = { foundation: 0, yearlevel: 1, advanced: 2 };
-    const list = getBank().examples.filter((ex) => ex.year === year && ex.domain === domain && ex.strand === strand && exampleVisible(ex));
+    const states = await itemStates(env);
+    const list = getBank().examples.filter((ex) => ex.year === year && ex.domain === domain && ex.strand === strand && exampleVisible(ex, stateOf(states, ex)));
     list.sort((a, b) => Math.abs((order[a.level] ?? 1) - (order[level] ?? 1)) - Math.abs((order[b.level] ?? 1) - (order[level] ?? 1)));
     const ex = list[0];
     return h.json({ example: ex ? { id: ex.id, version: ex.version, strand: ex.strand, level: ex.level, title: ex.title, stem: ex.stem, figure: ex.figure || null, answerText: ex.answerText, steps: ex.steps } : null });

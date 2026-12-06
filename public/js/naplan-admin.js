@@ -9,7 +9,7 @@
   const esc = (s) => escapeHtml(s == null ? "" : String(s));
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__([A-Za-z][^_]*?)__/g, "<u>$1</u>");
   const pane = () => $("nap-adm");
-  let items = [], meta = null, open = new Set(), loading = false, timer = null;
+  let items = [], meta = null, open = new Set(), loading = false, timer = null, topics = [], strand = "";
 
   const STATUS = () => ({ live: L("Live", "학생에게 보임"), draft: L("Draft", "초안"), reviewed: L("Reviewed", "검토 완료"),
     disabled: L("Switched off", "꺼짐"), retired: L("Retired", "은퇴"), approved: L("Approved", "승인") });
@@ -32,13 +32,17 @@
           <select id="nap-adm-year" class="nap-adm-select"><option value="">Year 3·5</option><option value="3">Year 3</option><option value="5">Year 5</option></select>
           <select id="nap-adm-domain" class="nap-adm-select"><option value=""></option><option value="numeracy">Numeracy</option><option value="conventions">Conventions</option></select>
           <select id="nap-adm-status" class="nap-adm-select"></select>
+          <select id="nap-adm-use" class="nap-adm-select"></select>
         </div>
+        <div class="nap-adm-topics" id="nap-adm-topics" hidden></div>
         <p class="nap-adm-sum" id="nap-adm-sum" aria-live="polite"></p>
         <div class="nap-adm-list" id="nap-adm-list"></div>
       </div>`;
     $("nap-adm-q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(load, 250); });
-    ["nap-adm-year", "nap-adm-domain", "nap-adm-status"].forEach((id) => $(id).addEventListener("change", load));
+    ["nap-adm-year", "nap-adm-domain"].forEach((id) => $(id).addEventListener("change", () => { strand = ""; load(); }));
+    ["nap-adm-status", "nap-adm-use"].forEach((id) => $(id).addEventListener("change", load));
     $("nap-adm-list").addEventListener("click", onClick);
+    $("nap-adm-topics").addEventListener("click", onTopic);
   }
 
   function localize() {
@@ -56,6 +60,50 @@
       .map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
     st.value = cur;
     st.setAttribute("aria-label", L("Status", "상태"));
+    const u = $("nap-adm-use"), cu = u.value;
+    u.innerHTML = [["", L("Practice + tests", "연습 + 시험지")], ["practice", L("Practice only", "연습 문제만")], ["form", L("Test forms only", "시험지 문제만")], ["examples", L("Worked examples", "풀이 예시")]]
+      .map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
+    u.value = cu;
+    u.setAttribute("aria-label", L("Kind", "종류"));
+  }
+
+  // Topic panel (decision 8): approve one sample per topic yourself, then the topic's other reviewed practice items at once.
+  async function loadTopics() {
+    const box = $("nap-adm-topics"), year = $("nap-adm-year").value, domain = $("nap-adm-domain").value;
+    if (!year || !domain || $("nap-adm-use").value === "examples") { box.hidden = true; topics = []; return; }
+    try { topics = (await api(`/admin/naplan/topics?year=${year}&domain=${domain}`)).topics || []; } catch (e) { topics = []; }
+    if (!topics.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<h4>${esc(L("Approve by topic", "주제별 승인"))}</h4>
+      <p class="nap-adm-hint">${esc(L("1) Open one practice question of the topic and approve it yourself (the sample). 2) Then approve the topic's other reviewed practice questions at once. Test-form questions are always approved one by one.",
+        "① 주제마다 연습 문제 하나를 직접 열어 보고 승인(샘플) ② 그다음 그 주제의 나머지 검토 완료 연습 문제를 한 번에 승인. 시험지 문제는 늘 하나씩 승인합니다."))}</p>
+      <div class="nap-adm-tt">${topics.map((t) => `<div class="nap-adm-trow${strand === t.strand ? " on" : ""}">
+        <button type="button" class="nap-adm-tname" data-strand="${esc(t.strand)}" aria-pressed="${strand === t.strand}">${esc(t.strand)}</button>
+        <span>${esc(L(`Practice ${t.live}/${t.practice} live`, `연습 ${t.practice}개 중 ${t.live}개 공개`))}</span>
+        <span class="${t.sample ? "ok" : "no"}">${t.sample ? "✓ " + esc(L("sample approved", "샘플 승인")) : esc(L("needs a sample", "샘플 필요"))}</span>
+        <span>${esc(L(`Test ${t.formLive}/${t.form}`, `시험지 ${t.form}개 중 ${t.formLive}개`))}</span>
+        ${!t.reviewed ? `<span class="nap-adm-tdone">${esc(t.live === t.practice ? L("All practice live", "연습 문제 모두 공개") : L("Nothing reviewed to approve", "승인할 검토 완료 문제 없음"))}</span>`
+          : `<button type="button" class="adm-sq-btn adm-sq-go" data-bulk="${esc(t.strand)}" ${t.sample ? "" : "disabled"}>${esc(t.sample ? L(`Approve ${t.reviewed} reviewed`, `검토 완료 ${t.reviewed}개 승인`) : L(`Approve a sample first (${t.reviewed} waiting)`, `샘플 먼저 승인 (${t.reviewed}개 대기)`))}</button>`}
+      </div>`).join("")}</div>`;
+  }
+
+  async function onTopic(e) {
+    const n = e.target.closest("[data-strand]"), b = e.target.closest("[data-bulk]");
+    if (n) { strand = strand === n.dataset.strand ? "" : n.dataset.strand; load(); return; }
+    if (!b) return;
+    const t = topics.find((x) => x.strand === b.dataset.bulk);
+    if (!t || !confirm(L(`Approve ${t.reviewed} reviewed practice questions in "${t.strand}"? Students will see them straight away.`,
+      `'${t.strand}' 주제의 검토 완료 연습 문제 ${t.reviewed}개를 승인할까요? 학생에게 바로 보입니다.`))) return;
+    b.disabled = true;
+    try {
+      const r = await api("/admin/naplan/bulk-approve", { method: "POST", body: JSON.stringify({ year: Number($("nap-adm-year").value), domain: $("nap-adm-domain").value, strand: t.strand }) });
+      alert(L(`${r.approved} approved.`, `${r.approved}개 승인했어요.`));
+      await load();
+    } catch (err) {
+      alert(err.data && err.data.error === "need_sample" ? L("Approve one sample question of this topic yourself first.", "이 주제의 샘플 문제 하나를 먼저 직접 승인해 주세요.")
+        : L("Could not save that. Please try again.", "저장하지 못했어요. 다시 시도해 주세요."));
+      b.disabled = false;
+    }
   }
 
   async function load() {
@@ -63,10 +111,21 @@
     if (loading) return;
     loading = true;
     const qs = new URLSearchParams();
-    for (const [k, id] of [["q", "nap-adm-q"], ["year", "nap-adm-year"], ["domain", "nap-adm-domain"], ["status", "nap-adm-status"]]) if ($(id).value) qs.set(k, $(id).value.trim());
+    for (const [k, id] of [["q", "nap-adm-q"], ["year", "nap-adm-year"], ["domain", "nap-adm-domain"], ["status", "nap-adm-status"], ["use", "nap-adm-use"]]) if ($(id).value) qs.set(k, $(id).value.trim());
+    if (strand) qs.set("strand", strand);
+    const ex = $("nap-adm-use").value === "examples";
     try {
-      const r = await api("/admin/naplan/items?" + qs);
-      items = r.items || []; meta = r;
+      await loadTopics();
+      if (ex) {
+        const r = await api("/admin/naplan/examples?" + qs);
+        const q = $("nap-adm-q").value.trim().toLowerCase(), want = $("nap-adm-status").value;
+        const all = (r.examples || []).map((x) => Object.assign(x, { isExample: true }));
+        items = all.filter((x) => (!q || (x.id + " " + x.title + " " + x.stem).toLowerCase().includes(q)) && (!want || x.state.effective === want));
+        meta = { total: all.length, rulesVersion: "", forms: [] };
+      } else {
+        const r = await api("/admin/naplan/items?" + qs);
+        items = r.items || []; meta = r;
+      }
       render();
     } catch (e) {
       $("nap-adm-list").innerHTML = `<div class="nap-adm-empty">${esc(L("Could not load the items. Please try again.", "문제를 불러오지 못했어요. 다시 시도해 주세요."))}</div>`;
@@ -76,8 +135,10 @@
   function render() {
     const S = STATUS();
     const live = items.filter((i) => i.state.visible).length;
-    $("nap-adm-sum").textContent = L(`${items.length} shown of ${meta.total} · ${live} live · rules ${meta.rulesVersion} · ${meta.forms.length} test forms`,
-      `전체 ${meta.total}개 중 ${items.length}개 · 학생에게 보임 ${live}개 · 규칙 ${meta.rulesVersion} · 시험지 ${meta.forms.length}개`);
+    const exView = $("nap-adm-use").value === "examples";
+    $("nap-adm-sum").textContent = exView ? L(`${items.length} worked examples shown of ${meta.total} · ${live} live`, `풀이 예시 ${meta.total}개 중 ${items.length}개 · 학생에게 보임 ${live}개`)
+      : L(`${items.length} shown of ${meta.total} · ${live} live · rules ${meta.rulesVersion} · ${meta.forms.length} test forms${strand ? " · topic " + strand : ""}`,
+      `전체 ${meta.total}개 중 ${items.length}개 · 학생에게 보임 ${live}개 · 규칙 ${meta.rulesVersion} · 시험지 ${meta.forms.length}개${strand ? " · 주제 " + strand : ""}`);
     if (!items.length) { $("nap-adm-list").innerHTML = `<div class="nap-adm-empty">${esc(L("No items match.", "맞는 문제가 없어요."))}</div>`; return; }
     $("nap-adm-list").innerHTML = items.map((it) => {
       const eff = it.state.effective, isOpen = open.has(it.id);
@@ -89,7 +150,8 @@
           <span class="nap-adm-id">${esc(it.id)} · v${esc(it.version)}</span>
           <button type="button" class="adm-manage-btn nap-adm-toggle" data-act="toggle" aria-expanded="${isOpen}">${esc(isOpen ? L("Close", "닫기") : L("Preview", "미리보기"))}</button>
         </div>
-        <p class="nap-adm-meta">Year ${esc(it.year)} · ${esc(DOMAIN()[it.domain] || it.domain)} · ${esc(it.strand)} · ${esc(LEVEL()[it.level] || it.level)} · ${esc(it.type)} · ${esc(it.testEligibility)}</p>
+        <p class="nap-adm-meta">Year ${esc(it.year)} · ${esc(DOMAIN()[it.domain] || it.domain)} · ${esc(it.strand)} · ${esc(LEVEL()[it.level] || it.level)} · ${it.isExample ? esc(L("worked example", "풀이 예시")) : esc(it.type) + " · " + esc(it.testEligibility)}${it.state.approvedBulk ? " · " + esc(L("bulk approved", "한꺼번에 승인")) : ""}</p>
+        ${it.isExample ? `<p class="nap-adm-stem"><b>${esc(it.title)}</b></p>` : ""}
         <p class="nap-adm-stem">${md(it.stem)}</p>
         ${isOpen ? body(it) : ""}
       </article>`;
@@ -99,13 +161,14 @@
       if (!it || !open.has(it.id)) return;
       const put = (sel, fig) => { const host = card.querySelector(sel), f = window.NaplanFigures && NaplanFigures.render(fig); if (host && f) host.appendChild(f); };
       put(".nap-adm-qfig", it.figure);
-      (it.explain.steps || []).forEach((s, i) => put(`[data-step="${i}"]`, s.figure));
+      ((it.isExample ? it.steps : it.explain.steps) || []).forEach((s, i) => put(`[data-step="${i}"]`, s.figure));
     });
   }
 
   function body(it) {
     const P = PHASE(), st = it.state;
-    let answer = "";
+    if (it.isExample) it = Object.assign({}, it, { options: [], hints: [], learningObjective: "", explain: { steps: it.steps }, distractorAnalysis: {} });
+    let answer = it.isExample ? `<ul class="nap-adm-opts"><li class="ok">✓ ${esc(it.answerText)}</li></ul>` : "";
     if (it.type === "mc" || it.type === "multi") {
       const right = it.type === "mc" ? [it.answer] : it.answer;
       answer = `<ul class="nap-adm-opts">${it.options.map((o) => `<li class="${right.includes(o.id) ? "ok" : ""}">${right.includes(o.id) ? "✓ " : ""}${esc(o.id)}. ${esc(o.text)}${!right.includes(o.id) && it.distractorAnalysis[o.id] ? `<small>${esc(L("Mistake: ", "실수: "))}${esc(it.distractorAnalysis[o.id])}</small>` : ""}</li>`).join("")}</ul>`;
@@ -118,9 +181,9 @@
     return `<div class="nap-adm-body">
       <div class="nap-adm-qfig"></div>
       <h4>${esc(L("Answer", "정답"))}</h4>${answer}
-      <h4>${esc(L("Learning objective", "학습 목표"))}</h4><p>${esc(it.learningObjective)}</p>
-      <h4>${esc(L("Hints", "힌트"))}</h4><ol>${it.hints.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
-      <h4>${esc(L("Explanation", "해설"))}</h4>
+      ${it.isExample ? "" : `<h4>${esc(L("Learning objective", "학습 목표"))}</h4><p>${esc(it.learningObjective)}</p>
+      <h4>${esc(L("Hints", "힌트"))}</h4><ol>${it.hints.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>`}
+      <h4>${esc(it.isExample ? L("Steps", "풀이 단계") : L("Explanation", "해설"))}</h4>
       ${it.explain.steps.map((s, i) => `<div class="nap-adm-step"><b>${esc(P[s.phase] || s.phase)}</b><p>${md(s.text)}</p><div data-step="${i}"></div></div>`).join("")}
       ${it.accessibility && it.accessibility.figureAlt ? `<h4>${esc(L("Picture description", "그림 설명(화면 읽기용)"))}</h4><p>${esc(it.accessibility.figureAlt)}</p>` : ""}
       ${it.problems.length ? `<div class="nap-adm-problems"><b>${esc(L("Automatic check problems", "자동 검사 문제"))}</b><ul>${it.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}

@@ -47,6 +47,9 @@ const exDraft = Object.assign(clone(exAdd), { id: "ex-num-y3-addition-advanced",
 __setBankForTests({ items, forms: [form], examples: [exAdd, exDraft] });
 test.after(() => __setBankForTests(null));
 
+// option letters come from the build (balanced answer positions), so look them up instead of hard-coding them
+const hundredsSlip = Object.keys(mc.distractorAnalysis).find((k) => /hundreds/.test(mc.distractorAnalysis[k]));
+const keyOf = (id) => items.find((i) => i.id === id).answer;
 const SECRET_KEYS = ["answer", "explain", "hints", "distractorAnalysis", "check"];
 const noSecrets = (items) => { for (const it of items) for (const k of SECRET_KEYS) assert.ok(!(k in it), `item ${it.id} has ${k}`); };
 
@@ -78,8 +81,8 @@ test("W2 guest practice: no answers sent, drafts never shown, exclude works", as
 });
 
 test("W3 practice grading on the server, with the mistake note", async () => {
-  let r = await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-placevalue-001", answer: "c" });
-  assert.equal(r.data.correct, false); assert.equal(r.data.answer, "b");
+  let r = await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-placevalue-001", answer: hundredsSlip });
+  assert.equal(r.data.correct, false); assert.equal(r.data.answer, mc.answer);
   assert.match(r.data.mistake, /hundreds/);
   assert.equal(r.data.explain.steps.length, 3);
   r = await call(null, "POST", "/naplan/practice/answer", { itemId: "num-y3-addition-001", answer: " 63 " });
@@ -106,7 +109,7 @@ test("W4 signed-in practice: hints counted on the server, one answer per item, n
   assert.ok(!again.data.items.some((i) => i.id === "num-y3-placevalue-001"), "answered today -> not drawn again");
   const other = await call(free2, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy" });
   assert.equal(other.data.items.length, 3, "another account is not affected");
-  for (const it of s.data.items) if (it.id !== "num-y3-placevalue-001") await call(free, "POST", "/naplan/practice/answer", { attemptId: id, itemId: it.id, answer: it.type === "short" ? "63" : "b" });
+  for (const it of s.data.items) if (it.id !== "num-y3-placevalue-001") await call(free, "POST", "/naplan/practice/answer", { attemptId: id, itemId: it.id, answer: it.type === "short" ? "63" : keyOf(it.id) });
   const row = db.prepare("SELECT status, score, total FROM naplan_attempts WHERE id = ?").get(id);
   assert.equal(row.status, "submitted"); assert.equal(row.total, 3); assert.equal(row.score, 2);
 });
@@ -190,7 +193,7 @@ test("W10 admin: preview with answers, approve only reviewed items, switch off a
   const l = await call(admin, "GET", "/admin/naplan/items?year=3");
   assert.equal(l.status, 200);
   const money = l.data.items.find((i) => i.id === "num-y3-money-001");
-  assert.equal(money.answer, "c"); assert.equal(money.state.visible, false); assert.deepEqual(money.problems, []);
+  assert.equal(money.answer, keyOf("num-y3-money-001")); assert.equal(money.state.visible, false); assert.deepEqual(money.problems, []);
   const s = await call(admin, "GET", "/admin/naplan/items?q=sticker");
   assert.deepEqual(s.data.items.map((i) => i.id), ["num-y3-addition-001"]);
   assert.equal((await call(admin, "POST", "/admin/naplan/flag", { itemId: "num-y3-fractions-001", kind: "approve" })).data.error, "not_reviewed");
@@ -274,4 +277,43 @@ test("W16 NAPLAN_DEV_DRAFTS shows drafts only to a visitor on this machine", asy
     assert.ok((await at("127.0.0.1")).includes("num-y3-fractions-001"), "drafts show locally");
   } finally { delete env.NAPLAN_DEV_DRAFTS; }
   assert.ok(!(await at("127.0.0.1")).includes("num-y3-fractions-001"), "off again without the var");
+});
+
+test("W17 admin topics + bulk approve (sample first, practice only) + worked-example approval", async () => {
+  const pick = (id, st) => Object.assign(clone(real.find((i) => i.id === id)), { status: st });
+  const m2 = pick("num-y3-money-002", "reviewed"), m3 = pick("num-y3-money-003", "reviewed"), m4 = pick("num-y3-money-004", "reviewed"),
+    m5 = pick("num-y3-money-005", "draft"), m9 = pick("num-y3-money-009", "reviewed");
+  const exR = Object.assign(clone(realEx.find((e) => e.id === "ex-num-y3-money-yearlevel")), { status: "reviewed" });
+  __setBankForTests({ items: [m2, m3, m4, m5, m9], forms: [], examples: [exR] });
+  try {
+    assert.equal((await call(free, "POST", "/admin/naplan/bulk-approve", { year: 3, domain: "numeracy", strand: "money" })).status, 403);
+    let t = (await call(admin, "GET", "/admin/naplan/topics?year=3&domain=numeracy")).data.topics.find((x) => x.strand === "money");
+    assert.deepEqual(t, { strand: "money", practice: 4, reviewed: 3, live: 0, sample: false, form: 1, formLive: 0 });
+    assert.equal((await call(admin, "POST", "/admin/naplan/bulk-approve", { year: 3, domain: "numeracy", strand: "money" })).data.error, "need_sample");
+    // a "bulk" reason cannot fake a one-by-one sample
+    await call(admin, "POST", "/admin/naplan/flag", { itemId: m2.id, kind: "approve", reason: "bulk" });
+    t = (await call(admin, "GET", "/admin/naplan/topics?year=3&domain=numeracy")).data.topics.find((x) => x.strand === "money");
+    assert.equal(t.sample, true); assert.equal(t.live, 1); assert.equal(t.reviewed, 2);
+    const b = await call(admin, "POST", "/admin/naplan/bulk-approve", { year: 3, domain: "numeracy", strand: "money" });
+    assert.equal(b.data.approved, 2, "m3 + m4; the draft and the test-form item stay out");
+    const list = (await call(admin, "GET", "/admin/naplan/items?year=3&strand=money")).data.items;
+    const st = Object.fromEntries(list.map((i) => [i.id, i.state]));
+    assert.equal(st[m3.id].visible, true); assert.equal(st[m3.id].approvedBulk, true); assert.equal(st[m2.id].approvedBulk, false);
+    assert.equal(st[m5.id].visible, false); assert.equal(st[m9.id].visible, false);
+    assert.deepEqual((await call(admin, "GET", "/admin/naplan/items?year=3&use=form")).data.items.map((i) => i.id), [m9.id]);
+    assert.equal((await call(admin, "GET", "/admin/naplan/items?year=3&use=practice")).data.items.length, 4);
+    // the sample was taken back -> no new bulk approvals until another one-by-one approval
+    await call(admin, "POST", "/admin/naplan/flag", { itemId: m2.id, kind: "unapprove" });
+    t = (await call(admin, "GET", "/admin/naplan/topics?year=3&domain=numeracy")).data.topics.find((x) => x.strand === "money");
+    assert.equal(t.sample, false, "bulk-approved items are not samples");
+    // worked example: hidden until approved in the admin tab
+    const exUrl = "/naplan/example?year=3&domain=numeracy&strand=money";
+    assert.equal((await call(null, "GET", exUrl)).data.example, null);
+    const exs = (await call(admin, "GET", "/admin/naplan/examples?year=3&domain=numeracy")).data.examples;
+    assert.equal(exs[0].state.effective, "reviewed"); assert.deepEqual(exs[0].problems, []);
+    assert.equal((await call(admin, "POST", "/admin/naplan/flag", { itemId: exR.id, kind: "approve" })).status, 200);
+    assert.equal((await call(null, "GET", exUrl)).data.example.id, exR.id);
+    await call(admin, "POST", "/admin/naplan/flag", { itemId: exR.id, kind: "disable", reason: "check wording" });
+    assert.equal((await call(null, "GET", exUrl)).data.example, null, "switched off at once");
+  } finally { __setBankForTests({ items, forms: [form], examples: [exAdd, exDraft] }); }
 });

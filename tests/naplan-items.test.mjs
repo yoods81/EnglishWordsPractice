@@ -4,7 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { getBank, publicItem } from "../worker/naplan/bank.js";
+import { execFileSync } from "node:child_process";
+import { getBank, publicItem, grade } from "../worker/naplan/bank.js";
 import { bankProblems, itemProblems, exampleProblems } from "../worker/naplan/validate.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -110,4 +111,28 @@ test("N7 worked examples pass their checks, are all loaded, and have unique ids"
   }
   assert.ok(exampleProblems({ id: "ex-num-y3-x", version: 1, status: "draft", year: 3, domain: "numeracy", strand: "addition", level: "foundation", title: "t", stem: "s", answerText: "a", steps: [{ text: "one" }] }).length > 0, "one step is too few");
   assert.ok(exampleProblems({ id: "ex-num-y3-x", version: 1, status: "draft", year: 3, domain: "numeracy", strand: "addition", level: "foundation", title: "My favorite color", stem: "s", answerText: "a", steps: [{ text: "one" }, { text: "two" }] }).some((x) => x.startsWith("US spelling")));
+});
+
+test("N8 item, form and example JSON are built from scripts/naplan/src (no hand edits)", () => {
+  const out = execFileSync(process.execPath, [path.join(ROOT, "scripts/naplan/build.mjs"), "--check"], { encoding: "utf8" });
+  assert.match(out, /up to date/);
+});
+
+test("N9 the correct option is spread over A–D (no position gives the answer away)", () => {
+  const groups = {};
+  for (const it of items.filter((i) => i.type === "mc")) (groups[`${it.domain}-y${it.year} ${it.testEligibility}`] ??= []).push(it);
+  for (const [g, list] of Object.entries(groups)) {
+    if (list.length < 12) continue; // too few to judge
+    const n = { a: 0, b: 0, c: 0, d: 0 };
+    for (const it of list) if (it.options.length === 4) n[it.answer]++;
+    const total = Object.values(n).reduce((a, b) => a + b, 0);
+    for (const [k, v] of Object.entries(n)) {
+      assert.ok(v / total <= 0.4, `${g}: answer ${k.toUpperCase()} in ${v} of ${total}`);
+      assert.ok(v / total >= 0.1, `${g}: answer ${k.toUpperCase()} only ${v} of ${total}`);
+    }
+  }
+});
+
+test("N10 short answers accept their own worked result (check.equals)", () => {
+  for (const it of items.filter((i) => i.type === "short" && i.check)) assert.ok(grade(it, String(it.check.equals)).correct, `${it.id}: ${it.check.equals} is not accepted`);
 });

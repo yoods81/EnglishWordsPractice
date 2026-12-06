@@ -1,0 +1,174 @@
+// NAPLAN Prep item builder (Phase 4). Source: scripts/naplan/src/<domain>-y<year>/*.mjs (compact, hand-written).
+// Output: worker/naplan/items/<domain>-y<year>.json, forms/y<year>-<domain>-<form>.json, examples/<domain>-y<year>.json.
+// Run: node scripts/naplan/build.mjs            (all banks)
+//      node scripts/naplan/build.mjs numeracy-y3
+//
+// Versioning: each built item is compared with the one already in the JSON (content hash). Same content keeps
+// version, status and review notes. Changed content of a reviewed/approved item gets version + 1 and status
+// "draft" (review and approval start again, so an admin approval never covers text it did not see). A draft
+// that was never reviewed keeps its version.
+//
+// Compact item (one object in a strand file's default export):
+//   { n: 2, lv: "f"|"y"|"a", obj, stem, fig?, alt?, mc?: [4 texts], ans?: "a".."d", short?: [accepted…], cs?,
+//     why: { b: "…" } | { "53": "…" }, hints: [...], u, uf?, s, sf?, c, cf?, compute?: ["38+25", "63"], form?: "A", audio? }
+// Example (worked example) object in the file's `examples` export:
+//   { lv, title, stem, fig?, answer, steps: [[phase, text, fig?], …] }
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+// --check: build in memory and report files that differ from what is on disk (used by npm test N8).
+const CHECK = process.argv.includes("--check");
+const stale = [];
+function write(file, text) {
+  if (CHECK) { if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== text) stale.push(path.relative(ROOT, file)); return; }
+  fs.writeFileSync(file, text);
+}
+
+const ROOT = new URL("../..", import.meta.url).pathname;
+const SRC = path.join(ROOT, "scripts/naplan/src");
+const CODE = { numeracy: "num", conventions: "col", reading: "rd" };
+const LV = { f: "foundation", y: "yearlevel", a: "advanced" };
+const PH = { u: "understand", s: "solve", c: "check" };
+
+const readJson = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : d);
+// key-order independent JSON, so moving a field in the source is not a "change"
+const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canon(v[k])).join(",")}}` : JSON.stringify(v);
+const hash = (o) => crypto.createHash("sha1").update(canon(o)).digest("hex").slice(0, 12);
+
+// Option order. Authors write the correct option anywhere (often first); the built item must not give the answer
+// away by position. All-number options (e.g. "35", "$12", "7 cm") are sorted small → large, as NAPLAN does;
+// other options get a fixed shuffle seeded by the item id (same result every build). Options that name figure
+// labels ("A", "B", …) keep their order, `fixed: true` keeps the authored order, `last: true` keeps the last
+// option last ("They are all the same."). Ids are re-lettered a, b, c … in the new order; answer and why follow.
+const NUM_RE = /^\$?(\d+(?:\.\d+)?)\s*(c|cm|m|mm|km|mL|L|g|kg|minutes|days|hours)?$/;
+function seeded(id) { let h = 2166136261; for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+// Fixed order (labels / fixed / all numbers) or null when the order is free to choose.
+function fixedOrder(x) {
+  const n = x.mc.length, idx = [...Array(n).keys()];
+  if (x.fixed || x.mc.every((t, i) => String(t) === "ABCDE"[i])) return idx;
+  const nums = x.mc.map((t) => { const m = NUM_RE.exec(String(t).trim()); return m ? Number(m[1]) : null; });
+  if (nums.every((v) => v !== null)) return idx.sort((a, b) => nums[a] - nums[b]);
+  return null;
+}
+// Free order: put the correct option at `target` (the least-used answer position so far, so A–D come out about
+// even across a bank or a test), the others in a seeded shuffle around it.
+function freeOrder(id, x, target) {
+  const n = x.mc.length, ans = "abcde".indexOf(x.ans), rnd = seeded(id);
+  const others = [...Array(n).keys()].filter((k) => k !== ans && !(x.last && k === n - 1));
+  for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
+  const slots = x.last ? n - 1 : n, t = Math.min(target, slots - 1), out = [];
+  for (let pos = 0, o = 0; pos < slots; pos++) out.push(pos === t ? ans : others[o++]);
+  if (x.last) out.push(n - 1);
+  return out;
+}
+// Decide option orders for all mc items of one group (practice, or one test form).
+function planOrders(list) {
+  const count = [0, 0, 0, 0, 0], plan = new Map();
+  for (const { id, x } of list) { const f = fixedOrder(x); if (f) { plan.set(id, f); count[f.indexOf("abcde".indexOf(x.ans))]++; } }
+  for (const { id, x } of list) {
+    if (plan.has(id)) continue;
+    const slots = x.last ? x.mc.length - 1 : x.mc.length, rnd = seeded(id + "#pos");
+    let best = 0;
+    for (let k = 1; k < slots; k++) if (count[k] < count[best] || (count[k] === count[best] && rnd() < 0.5)) best = k;
+    const o = freeOrder(id, x, best); plan.set(id, o); count[best]++;
+  }
+  return plan;
+}
+
+const makeId = (domain, year, strand, x) => `${CODE[domain]}-y${year}-${strand}-${String(x.n).padStart(3, "0")}`;
+function expand(domain, year, strand, x, plan) {
+  const id = makeId(domain, year, strand, x);
+  if (x.mc) {
+    const order = plan.get(id), L = "abcde", from = (k) => L[order.indexOf(k)];
+    const why = {};
+    for (const [k, v] of Object.entries(x.why)) why[from(L.indexOf(k))] = v;
+    x = { ...x, mc: order.map((k) => x.mc[k]), ans: from(L.indexOf(x.ans)), why };
+  }
+  const type = x.mc ? "mc" : "short";
+  const steps = [["understand", x.u, x.uf], ["solve", x.s, x.sf], ["check", x.c, x.cf]]
+    .concat(x.more || [])
+    .filter((s) => s[1])
+    .map(([phase, text, figure]) => ({ phase: PH[phase] || phase, text, figure: figure || null }));
+  const it = {
+    id, version: 1, status: "draft", year, domain, strand,
+    learningObjective: x.obj, level: LV[x.lv], type, stem: x.stem, figure: x.fig || null,
+    options: x.mc ? x.mc.map((t, i) => ({ id: "abcde"[i], text: String(t) })) : null,
+    answer: x.mc ? x.ans : { accept: x.short.map(String), caseSensitive: !!x.cs },
+    hints: x.hints, explain: { steps }, distractorAnalysis: x.why,
+    accessibility: { figureAlt: x.alt || null, audio: !!x.audio },
+    testEligibility: x.form ? `form:y${year}-${domain}-${x.form}` : "practice",
+    calculator: year >= 7 && domain === "numeracy" ? !!x.calc : null,
+    curriculumCode: null, difficultyScore: null, estimatedTime: null,
+  };
+  if (x.compute) it.check = { compute: x.compute[0], equals: String(x.compute[1]) };
+  if (x.ko) it.ko = x.ko;
+  return it;
+}
+
+// fields that make up "the content" (what a reviewer and the admin approved)
+const contentOf = (it) => { const { version, status, review, ...rest } = it; return rest; };
+
+async function buildBank(name) {
+  const [domain, y] = name.split("-y"), year = Number(y), dir = path.join(SRC, name);
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".mjs") && !f.startsWith("_")).sort();
+  const items = [], examples = [], formOrder = {}, raw = [];
+  for (const f of files) {
+    const strand = f.replace(/^\d+-/, "").replace(/\.mjs$/, "");
+    const mod = await import(path.join(dir, f) + "?t=" + Date.now());
+    for (const x of mod.default || []) raw.push({ strand: x.strand || strand, x, id: makeId(domain, year, x.strand || strand, x) });
+    for (const e of mod.examples || []) examples.push({
+      id: `ex-${CODE[domain]}-y${year}-${strand}-${LV[e.lv]}`, version: 1, status: "draft", year, domain, strand, level: LV[e.lv],
+      title: e.title, stem: e.stem, figure: e.fig || null, answerText: e.answer,
+      steps: e.steps.map(([phase, text, figure]) => ({ phase: PH[phase] || phase, text, figure: figure || null })),
+    });
+    if (mod.formOrder) Object.assign(formOrder, mod.formOrder);
+  }
+  // option orders, balanced per group: practice, and each test form on its own
+  const plan = new Map(), groups = {};
+  for (const r of raw) if (r.x.mc) (groups[r.x.form || "practice"] = groups[r.x.form || "practice"] || []).push(r);
+  for (const g of Object.values(groups)) for (const [k, v] of planOrders(g)) plan.set(k, v);
+  for (const r of raw) items.push(expand(domain, year, r.strand, r.x, plan));
+  // keep version/status/review for unchanged content; bump + reset when content changed
+  const keep = (outFile, list) => {
+    const old = new Map(readJson(outFile, []).map((o) => [o.id, o]));
+    let changed = 0;
+    for (const it of list) {
+      const o = old.get(it.id);
+      if (!o) continue;
+      if (hash(contentOf(o)) === hash(contentOf(it))) { it.version = o.version; it.status = o.status; if (o.review) it.review = o.review; }
+      else if (o.status === "draft" && !o.review) { it.version = o.version; changed++; } // never reviewed: nothing to protect yet
+      else { it.version = o.version + 1; it.status = "draft"; changed++; }
+    }
+    return changed;
+  };
+  const itemsFile = path.join(ROOT, `worker/naplan/items/${name}.json`), exFile = path.join(ROOT, `worker/naplan/examples/${name}.json`);
+  const ch = keep(itemsFile, items), che = keep(exFile, examples);
+  write(itemsFile, JSON.stringify(items, null, 2) + "\n");
+  write(exFile, JSON.stringify(examples, null, 2) + "\n");
+  // forms: items with form "A" → forms/y3-numeracy-A.json, in formOrder (strand order) then source order
+  const byForm = {};
+  for (const it of items) { const m = /^form:(.+)$/.exec(it.testEligibility); if (m) (byForm[m[1]] = byForm[m[1]] || []).push(it); }
+  for (const [fid, list] of Object.entries(byForm)) {
+    const file = path.join(ROOT, `worker/naplan/forms/${fid}.json`), old = readJson(file, null);
+    const rank = { foundation: 0, yearlevel: 1, advanced: 2 };
+    const order = (formOrder[fid] || []);
+    const sorted = order.length ? order.map((short) => list.find((it) => it.id.endsWith(short)) || (() => { throw new Error(`${fid}: no item ${short}`); })())
+      : [...list].sort((a, b) => rank[a.level] - rank[b.level]);
+    if (sorted.length !== list.length) throw new Error(`${fid}: formOrder lists ${sorted.length} of ${list.length} items`);
+    const parts = domain === "conventions" ? [
+      { id: "spelling", items: sorted.filter((it) => it.strand === "spelling").map((it) => it.id) },
+      { id: "grammar-punctuation", items: sorted.filter((it) => it.strand !== "spelling").map((it) => it.id) },
+    ] : [{ id: "main", items: sorted.map((it) => it.id) }];
+    const form = { id: fid, title: `Test ${fid.split("-").pop()}`, year, domain, version: 1, rulesVersion: "2026-1", parts };
+    if (old) { const same = JSON.stringify(old.parts) === JSON.stringify(parts) && old.title === form.title; form.version = same ? old.version : old.version + 1; }
+    write(file, JSON.stringify(form, null, 2) + "\n");
+  }
+  const lv = (l) => items.filter((i) => i.testEligibility === "practice" && i.level === l).length;
+  if (!CHECK) console.log(`${name}: ${items.length} items (practice f/y/a ${lv("foundation")}/${lv("yearlevel")}/${lv("advanced")}, forms ${Object.entries(byForm).map(([k, v]) => k + " " + v.length).join(", ") || "none"}), ${examples.length} examples; content changed: ${ch} items, ${che} examples`);
+}
+
+const arg = process.argv.slice(2).find((a) => !a.startsWith("--"));
+const want = arg ? [arg] : fs.readdirSync(SRC).filter((d) => fs.statSync(path.join(SRC, d)).isDirectory());
+for (const n of want) await buildBank(n);
+if (CHECK) { if (stale.length) { console.log("out of date (run node scripts/naplan/build.mjs): " + stale.join(", ")); process.exit(1); } else console.log("up to date"); }

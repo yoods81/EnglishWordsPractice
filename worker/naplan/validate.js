@@ -12,7 +12,7 @@ const STATUSES = ["draft", "reviewed", "approved", "retired"];
 const LEVELS = ["foundation", "yearlevel", "advanced"];
 const TYPES = ["mc", "short", "multi", "drag", "hotspot"];
 const PHASES = ["understand", "solve", "check"];
-const FIGURES = ["numberLine", "placeValue", "barModel", "fraction", "clock", "coins", "sentence", "punctuation", "posColour", "syllables", "table", "graph", "grid"];
+const FIGURES = ["numberLine", "placeValue", "barModel", "fraction", "clock", "coins", "sentence", "punctuation", "posColour", "syllables", "table", "graph", "grid", "shape", "ruler", "array", "jug"];
 // American spellings that should be Australian in our text (whole words, case-insensitive).
 const US_WORDS = ["color", "colors", "colored", "favorite", "favorites", "center", "centers", "centimeter", "centimeters", "meter", "meters", "liter", "liters", "neighbor", "neighbors", "behavior", "organize", "organized", "realize", "realized", "recognize", "practice\\b(?= (?:the|my|your|his|her|our|their))", "gray", "mom", "math", "candy", "cookie", "cookies", "soccer", "fall\\b(?= (?:season|leaves))", "jello", "traveling", "traveled", "jewelry", "theater"];
 const US_RE = new RegExp("\\b(" + US_WORDS.join("|") + ")\\b", "i");
@@ -47,7 +47,7 @@ export function itemProblems(it, opts = {}) {
   need("type", TYPES.includes(it.type));
   need("stem", isStr(it.stem));
   need("accessibility", it.accessibility && typeof it.accessibility === "object" && typeof it.accessibility.audio === "boolean");
-  need("testEligibility", it.testEligibility === "practice" || /^form:[a-z0-9-]+$/.test(String(it.testEligibility)));
+  need("testEligibility", it.testEligibility === "practice" || /^form:[a-zA-Z0-9-]+$/.test(String(it.testEligibility)));
   if (isStr(it.id) && DOMAIN_CODE[it.domain]) {
     const re = new RegExp(`^${DOMAIN_CODE[it.domain]}-y${it.year}-${it.strand}-\\d{3}$`);
     if (!re.test(it.id)) p.push(`id should look like ${DOMAIN_CODE[it.domain]}-y${it.year}-${it.strand}-001`);

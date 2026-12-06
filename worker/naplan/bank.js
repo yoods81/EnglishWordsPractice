@@ -2,19 +2,21 @@
 // nothing under worker/ is published (wrangler serves ./public only), so answers never reach a browser
 // except through grading responses. See docs/naplan/item-format.md.
 //
+// Items, forms and examples are generated from scripts/naplan/src by scripts/naplan/build.mjs (Phase 4).
 // Add a new item file: import it below and list it in ITEM_FILES. Add a form: import it into FORM_FILES.
 import numeracyY3 from "./items/numeracy-y3.json" with { type: "json" };
 import numeracyY5 from "./items/numeracy-y5.json" with { type: "json" };
 import conventionsY3 from "./items/conventions-y3.json" with { type: "json" };
 import conventionsY5 from "./items/conventions-y5.json" with { type: "json" };
 import rules2026 from "./rules-2026.json" with { type: "json" };
+import formY3NumA from "./forms/y3-numeracy-A.json" with { type: "json" };
 import exNumeracyY3 from "./examples/numeracy-y3.json" with { type: "json" };
 import exNumeracyY5 from "./examples/numeracy-y5.json" with { type: "json" };
 import exConventionsY3 from "./examples/conventions-y3.json" with { type: "json" };
 import exConventionsY5 from "./examples/conventions-y5.json" with { type: "json" };
 
 const ITEM_FILES = [numeracyY3, numeracyY5, conventionsY3, conventionsY5];
-const FORM_FILES = []; // forms/*.json, from Phase 4 (Test A)
+const FORM_FILES = [formY3NumA]; // forms/*.json (Phase 4: Test A per year and domain), built by scripts/naplan/build.mjs
 const EXAMPLE_FILES = [exNumeracyY3, exNumeracyY5, exConventionsY3, exConventionsY5]; // worked examples (Phase 3)
 
 export const YEARS = [3, 5];

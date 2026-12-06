@@ -1,8 +1,60 @@
 [
   {
+    "id": "ex-num-y3-placevalue-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "level": "yearlevel",
+    "title": "Finding what a digit is worth",
+    "stem": "What is the value of the 6 in 3625?",
+    "figure": null,
+    "answerText": "600",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Name the places from the right: ones, tens, hundreds, thousands.",
+        "figure": {
+          "kind": "table",
+          "props": {
+            "head": [
+              "Thousands",
+              "Hundreds",
+              "Tens",
+              "Ones"
+            ],
+            "rows": [
+              [
+                "3",
+                "6",
+                "2",
+                "5"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "The 6 is the 3rd digit from the right, so it is in the hundreds place. 6 hundreds = 600.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "3000 + 600 + 20 + 5 = 3625. ✓ The 6 is worth 600.",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
     "id": "ex-num-y3-addition-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "addition",
@@ -12,9 +64,568 @@
     "figure": null,
     "answerText": "73 marbles",
     "steps": [
-      { "phase": "understand", "text": "Leo gets more marbles, so the number gets bigger. We add: 47 + 26.", "figure": null },
-      { "phase": "solve", "text": "Start at 47. Jump +3 to reach the next ten, 50. Then jump +20 to 70, and +3 more to 73.", "figure": { "kind": "numberLine", "props": { "from": 45, "to": 75, "tick": 5, "jumps": [ { "from": 47, "to": 50, "label": "+3" }, { "from": 50, "to": 70, "label": "+20" }, { "from": 70, "to": 73, "label": "+3" } ] } } },
-      { "phase": "check", "text": "3 + 20 + 3 = 26, so we added exactly 26. Leo has 73 marbles.", "figure": { "kind": "barModel", "props": { "rows": [ { "parts": [ { "value": 47, "label": "47" }, { "value": 26, "label": "26" } ] } ], "total": "73" } } }
-    ]
+      {
+        "phase": "understand",
+        "text": "Leo gets more marbles, so the number gets bigger. We add: 47 + 26.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Start at 47. Jump +3 to reach the next ten, 50. Then jump +20 to 70, and +3 more to 73.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": 45,
+            "to": 75,
+            "tick": 5,
+            "jumps": [
+              {
+                "from": 47,
+                "to": 50,
+                "label": "+3"
+              },
+              {
+                "from": 50,
+                "to": 70,
+                "label": "+20"
+              },
+              {
+                "from": 70,
+                "to": 73,
+                "label": "+3"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "3 + 20 + 3 = 26, so we added exactly 26. Leo has 73 marbles.",
+        "figure": {
+          "kind": "barModel",
+          "props": {
+            "rows": [
+              {
+                "parts": [
+                  {
+                    "value": 47,
+                    "label": "47"
+                  },
+                  {
+                    "value": 26,
+                    "label": "26"
+                  }
+                ]
+              }
+            ],
+            "total": "73"
+          }
+        }
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-multiplication-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "level": "yearlevel",
+    "title": "Equal groups make multiplication",
+    "stem": "There are 5 bags with 4 apples in each bag. How many apples are there?",
+    "figure": null,
+    "answerText": "20 apples",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Each bag is a group of 4. There are 5 groups, so this is 5 × 4.",
+        "figure": {
+          "kind": "array",
+          "props": {
+            "rows": 5,
+            "cols": 4,
+            "icon": "🍎"
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "Count by 4s, once for each bag: 4, 8, 12, 16, 20.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "4 + 4 + 4 + 4 + 4 = 20. ✓ There are 20 apples.",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-fractions-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "level": "yearlevel",
+    "title": "Naming a fraction of a shape",
+    "stem": "A circle is cut into 4 equal parts and 3 parts are shaded. What fraction is shaded?",
+    "figure": null,
+    "answerText": "3/4",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "First count all the equal parts. That is the bottom number.",
+        "figure": {
+          "kind": "fraction",
+          "props": {
+            "shape": "circle",
+            "parts": 4,
+            "shaded": 3
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "4 equal parts, 3 shaded. The fraction is 3 out of 4 = 3/4 (three quarters).",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "3 shaded + 1 not shaded = 4 parts. ✓ 3/4 is shaded.",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-money-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "money",
+    "level": "yearlevel",
+    "title": "Counting up to find change",
+    "stem": "A pie costs $3.40. Tia pays with a $5 note. How much change does she get?",
+    "figure": null,
+    "answerText": "$1.60",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Change is the gap between the price ($3.40) and what Tia paid ($5).",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Count up from $3.40: +60c makes $4, then +$1 makes $5. 60c + $1 = $1.60.",
+        "figure": {
+          "kind": "barModel",
+          "props": {
+            "rows": [
+              {
+                "parts": [
+                  {
+                    "value": 340,
+                    "label": "$3.40 pie"
+                  },
+                  {
+                    "value": 160,
+                    "label": "change",
+                    "unknown": true
+                  }
+                ]
+              }
+            ],
+            "total": "$5.00 paid"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "$3.40 + $1.60 = $5.00. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-time-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "time",
+    "level": "yearlevel",
+    "title": "Counting time to the next hour",
+    "stem": "Art class starts at 1:35 and ends at 2:20. How long is the class?",
+    "figure": null,
+    "answerText": "45 minutes",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Count from the start time to the end time. Jump to the next hour first.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "1:35 → 2:00 is 25 minutes. 2:00 → 2:20 is 20 minutes. 25 + 20 = 45 minutes.",
+        "figure": {
+          "kind": "clock",
+          "props": {
+            "from": "1:35",
+            "to": "2:20",
+            "steps": [
+              "2:00"
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "1:35 + 45 minutes = 2:20. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-measurement-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "level": "yearlevel",
+    "title": "Measuring when the object does not start at 0",
+    "stem": "A crayon starts at the 3 cm mark and ends at the 8 cm mark. How long is it?",
+    "figure": null,
+    "answerText": "5 cm",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The crayon does not start at 0, so we cannot just read the end number.",
+        "figure": {
+          "kind": "ruler",
+          "props": {
+            "to": 10,
+            "item": {
+              "from": 3,
+              "to": 8,
+              "label": "crayon"
+            }
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "Length = end − start = 8 − 3 = 5 cm.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Count the 1 cm spaces from 3: 4, 5, 6, 7, 8. That is 5. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-shape-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "shape",
+    "level": "yearlevel",
+    "title": "Counting the faces of a 3D object",
+    "stem": "How many faces does a square-based pyramid have?",
+    "figure": null,
+    "answerText": "5 faces",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "A face is a flat surface. A square-based pyramid has a square at the bottom and triangles that meet at a point.",
+        "figure": {
+          "kind": "shape",
+          "props": {
+            "items": [
+              {
+                "kind": "pyramid"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "1 square base + 4 triangle faces = 5 faces.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Each side of the square has one triangle standing on it: 4 triangles, plus the base. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-location-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "location",
+    "level": "yearlevel",
+    "title": "Reading a grid reference",
+    "stem": "On this map, what is in square E1?",
+    "figure": {
+      "kind": "grid",
+      "props": {
+        "cols": 5,
+        "rows": 4,
+        "colLabels": true,
+        "rowLabels": true,
+        "cells": [
+          {
+            "c": 2,
+            "r": 1,
+            "text": "🐨"
+          },
+          {
+            "c": 0,
+            "r": 2,
+            "text": "🌳"
+          },
+          {
+            "c": 4,
+            "r": 0,
+            "text": "🏠"
+          },
+          {
+            "c": 1,
+            "r": 3,
+            "text": "🏫"
+          }
+        ]
+      }
+    },
+    "answerText": "the house",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "A grid reference is a letter then a number. The letter is the column, the number is the row.",
+        "figure": {
+          "kind": "grid",
+          "props": {
+            "cols": 5,
+            "rows": 4,
+            "colLabels": true,
+            "rowLabels": true,
+            "cells": [
+              {
+                "c": 2,
+                "r": 1,
+                "text": "🐨"
+              },
+              {
+                "c": 0,
+                "r": 2,
+                "text": "🌳"
+              },
+              {
+                "c": 4,
+                "r": 0,
+                "text": "🏠"
+              },
+              {
+                "c": 1,
+                "r": 3,
+                "text": "🏫"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "Go across to column E, then down to row 1. The house is there.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "E is the 5th column and 1 is the top row. The house is in that square. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-data-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "data",
+    "level": "yearlevel",
+    "title": "Reading a column graph",
+    "stem": "In the Favourite fruit graph, how many students chose grapes?",
+    "figure": {
+      "kind": "graph",
+      "props": {
+        "type": "column",
+        "labels": [
+          "Apple",
+          "Banana",
+          "Mango",
+          "Grapes"
+        ],
+        "values": [
+          6,
+          9,
+          4,
+          7
+        ],
+        "title": "Favourite fruit",
+        "step": 1,
+        "max": 10,
+        "yLabel": "Students"
+      }
+    },
+    "answerText": "7 students",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Find the Grapes column and look at the top of it.",
+        "figure": {
+          "kind": "graph",
+          "props": {
+            "type": "column",
+            "labels": [
+              "Apple",
+              "Banana",
+              "Mango",
+              "Grapes"
+            ],
+            "values": [
+              6,
+              9,
+              4,
+              7
+            ],
+            "title": "Favourite fruit",
+            "step": 1,
+            "max": 10,
+            "yLabel": "Students",
+            "hl": 3
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "Follow the top of the column across to the scale. It lines up with 7.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "The Grapes column is taller than Apple (6) and shorter than Banana (9), so 7 makes sense. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
+  },
+  {
+    "id": "ex-num-y3-patterns-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "patterns",
+    "level": "yearlevel",
+    "title": "Finding the rule in a number pattern",
+    "stem": "What is the next number? 4, 9, 14, 19, ☐",
+    "figure": null,
+    "answerText": "24",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Find how much the pattern changes each time: 4 → 9 is +5, 9 → 14 is +5, 14 → 19 is +5.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The rule is add 5. 19 + 5 = 24.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": 4,
+            "to": 24,
+            "tick": 5,
+            "jumps": [
+              {
+                "from": 4,
+                "to": 9,
+                "label": "+5"
+              },
+              {
+                "from": 9,
+                "to": 14,
+                "label": "+5"
+              },
+              {
+                "from": 14,
+                "to": 19,
+                "label": "+5"
+              },
+              {
+                "from": 19,
+                "to": 24,
+                "label": "+5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "14 + 5 = 19 matches the pattern, so add 5 is the right rule. 19 + 5 = 24. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    }
   }
 ]
