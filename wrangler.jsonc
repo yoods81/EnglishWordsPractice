@@ -35,7 +35,9 @@
 		"APP_URL": "https://koalastudymate.com",
 		// Stripe publishable key (public by design, pk_live_...): shows Stripe's checkout inside the site.
 		// The secret key stays a Worker secret (STRIPE_SECRET_KEY) — never put it here.
-		"STRIPE_PUBLISHABLE_KEY": "pk_live_51URpQORseogsMezsteKbMmep2xROVwPAu4oisjZMPEfhlDGBBItjRCB1sz6eYA6FmJtMcYE2II3pYuTJh0AclEVr00h8H9D5Jy"
+		"STRIPE_PUBLISHABLE_KEY": "pk_live_51URpQORseogsMezsteKbMmep2xROVwPAu4oisjZMPEfhlDGBBItjRCB1sz6eYA6FmJtMcYE2II3pYuTJh0AclEVr00h8H9D5Jy",
+		// NAPLAN Prep launched 2026-12-07: entrances open for everyone (not only admin).
+		"NAPLAN_PUBLIC": "on"
 	},
 	// Weekly parent report e-mails (for accounts that switched it on): Mondays 00:00 UTC.
 	// Free-trial first-week report + "ends soon" reminders (worker/trial.js): daily 22:00 UTC (9am Sydney).
