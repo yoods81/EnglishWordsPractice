@@ -204,6 +204,7 @@
     </div>`;
   }
 
+  let approveAsked = false;
   async function onClick(e) {
     const b = e.target.closest("[data-act]");
     if (!b) return;
@@ -223,7 +224,11 @@
     }
     const reason = card.querySelector(".nap-adm-why") ? card.querySelector(".nap-adm-why").value.trim() : "";
     if (act === "disable" && !reason) { card.querySelector(".nap-adm-why").focus(); alert(L("Write why you are switching it off.", "끄는 이유를 적어 주세요.")); return; }
-    if (act === "approve" && !confirm(L(`Approve ${id}? Students will see it straight away.`, `${id} 문제를 승인할까요? 학생에게 바로 보입니다.`))) return;
+    // ask once per page visit: test forms are approved one question at a time, so 40+ pop-ups would be too many
+    if (act === "approve" && !approveAsked) {
+      if (!confirm(L(`Approve ${id}? Students will see it straight away.\n\n(Other questions you approve on this page will not ask again until you reload.)`, `${id} 문제를 승인할까요? 학생에게 바로 보입니다.\n\n(이 페이지를 새로 고치기 전까지 다른 문제는 다시 묻지 않아요.)`))) return;
+      approveAsked = true;
+    }
     b.disabled = true;
     try {
       await api("/admin/naplan/flag", { method: "POST", body: JSON.stringify({ itemId: id, kind: act, reason }) });

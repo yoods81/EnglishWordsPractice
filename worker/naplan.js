@@ -514,10 +514,13 @@ export async function handleNaplan(route, request, env, url, h) {
     // Test lengths for the hub's Full Test tiles (all four years, so "coming soon" years can show them too).
     const minutes = {};
     for (const y of [3, 5, 7, 9]) for (const d of DOMAINS) { const t = testRules(y, d); if (t && t.minutes) minutes[y + ":" + d] = t.minutes; }
+    // Full Test forms students can open now (every item approved), so the hub can lock the Full Test tile until then.
+    const tests = {};
+    for (const f of getBank().forms) if (await formVisible(env, f, states)) tests[f.year + ":" + f.domain] = (tests[f.year + ":" + f.domain] || 0) + 1;
     const rules = getBank().rules || {};
     // Entrances (home card, menu, Study link) stay admin-only until launch (Phase 7): set the NAPLAN_PUBLIC var to "on" to open them for everyone.
     const open = env.NAPLAN_PUBLIC === "on" || !!(session && session.role === "admin");
-    return h.json({ open, years: YEARS, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
+    return h.json({ open, years: YEARS, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, tests, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
   }
 
   // Worked example for a strand (shown before its first question): same level if there is one, else the nearest.

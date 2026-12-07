@@ -101,6 +101,8 @@
       ? `다음 NAPLAN: ${a.getFullYear()}년 ${a.getMonth() + 1}월 ${a.getDate()}일 ~ ${b.getMonth() + 1}월 ${b.getDate()}일`
       : `Next NAPLAN: ${a.getDate()}–${b.getDate()} ${mon(b)} ${b.getFullYear()}`;
   }
+  // tests missing from meta (older server) = treat as ready, the test screen then explains
+  const testReady = (y, d) => !(meta && meta.tests) || (meta.tests[y + ":" + d] || 0) > 0;
   function render() {
     const box = $("nap-hub");
     if (!box) return;
@@ -116,7 +118,7 @@
       const ready = live && practiceCount(year, d) > 0;
       const tiles = live
         ? tile({ ico: "✏️", title: L("Practice", "연습"), desc: ready ? L(...info.practice) : L("Questions coming soon", "문제 준비 중"), attrs: `data-nap-start="practice" data-domain="${d}"`, locked: !ready })
-          + tile({ ico: "⏱️", title: L("Full Test", "실전 시험"), desc: mins ? L(`${mins} min · like the real test`, `${mins}분 · 실제 시험처럼`) : L("Like the real test", "실제 시험처럼"), attrs: `data-nap-start="test" data-domain="${d}"` })
+          + tile({ ico: "⏱️", title: L("Full Test", "실전 시험"), desc: !testReady(year, d) ? L("Test coming soon", "시험 준비 중") : mins ? L(`${mins} min · like the real test`, `${mins}분 · 실제 시험처럼`) : L("Like the real test", "실제 시험처럼"), attrs: `data-nap-start="test" data-domain="${d}"`, locked: !testReady(year, d) })
         : tile({ ico: "🔒", title: L("Coming soon", "준비 중"), desc: L(`Year ${year} comes after Years 3 & 5`, `${year}학년은 3·5학년 다음에 나와요`), attrs: "data-nap-soon", locked: true });
       return `<h3 class="nap-sec"><span class="nap-sec-ico" aria-hidden="true">${info.ico}</span>${esc(L(info.en, info.ko))}</h3><div class="nap-tiles">${tiles}</div>`;
     }).join("");

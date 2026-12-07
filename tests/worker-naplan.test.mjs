@@ -60,6 +60,12 @@ test("W1 meta counts only live practice items", async () => {
   assert.equal(r.data.counts["7:numeracy"], undefined, "test items are not practice items");
   assert.equal(typeof r.data.minutes["3:numeracy"], "number", "Full Test tiles show the test length");
   assert.equal(r.data.open, false, "entrances stay hidden for guests until NAPLAN_PUBLIC is on");
+  // Full Test tile locks until every item of a form is approved: meta.tests matches /naplan/forms
+  for (const k of ["3:numeracy", "7:numeracy"]) {
+    const [y, d] = k.split(":");
+    const n = (await call(null, "GET", `/naplan/forms?year=${y}&domain=${d}`)).data.forms.length;
+    assert.equal(r.data.tests[k] || 0, n, `tests count for ${k}`);
+  }
   assert.equal((await call(free, "GET", "/naplan/meta")).data.open, false);
   assert.equal((await call(admin, "GET", "/naplan/meta")).data.open, true, "admin sees the entrances before launch");
   env.NAPLAN_PUBLIC = "on";
