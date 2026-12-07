@@ -626,7 +626,7 @@
   {
     "id": "col-y5-spelling-008",
     "version": 2,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -711,7 +711,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · Phase 7 re-review fixes"
+    }
   },
   {
     "id": "col-y5-spelling-009",
@@ -9901,7 +9905,7 @@
   {
     "id": "col-y5-wordclass-008",
     "version": 2,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9991,7 +9995,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · Phase 7 re-review fixes"
+    }
   },
   {
     "id": "col-y5-wordclass-009",
@@ -10737,7 +10745,7 @@
   {
     "id": "col-y5-wordclass-016",
     "version": 2,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10839,7 +10847,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · Phase 7 re-review fixes"
+    }
   },
   {
     "id": "col-y5-wordclass-017",

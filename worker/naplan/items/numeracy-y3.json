@@ -8374,7 +8374,7 @@
   {
     "id": "num-y3-shape-011",
     "version": 2,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "shape",
@@ -8457,6 +8457,10 @@
     "check": {
       "compute": "3 * 3 + 2 * 4 + 5",
       "equals": "22"
+    },
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · Phase 7 re-review fixes"
     }
   },
   {
