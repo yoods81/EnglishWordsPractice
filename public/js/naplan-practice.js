@@ -135,7 +135,7 @@
         renderStart(r.reason === "done_today" ? L("You've done every question here today. Try another level or topic, or come back tomorrow!", "오늘 여기 문제를 모두 풀었어요. 다른 난이도나 주제를 고르거나 내일 다시 와요!") : L("No questions here yet.", "아직 문제가 없어요."));
         return;
       }
-      Object.assign(S, { items: r.items, attemptId: r.attemptId, i: 0, res: [] });
+      Object.assign(S, { items: r.items, attemptId: r.attemptId, i: 0, res: [], exShown: false });
       nextItem();
     } catch (e) {
       S.busy = false;
@@ -186,9 +186,10 @@
     const it = S.items[S.i];
     if (!it) return renderResult();
     Object.assign(S, { hints: [], picked: null, answered: null, t0: Date.now() });
-    if (!exampleSeen(it.strand)) {
+    // a new topic gets its worked example first; in an All-topics round only one example per round (the rest come in later rounds)
+    if (!exampleSeen(it.strand) && !S.exShown) {
       const ex = await getExample(it.strand);
-      if (ex) { S.pendingExample = it.strand; return renderExample(ex); }
+      if (ex) { S.pendingExample = it.strand; S.exShown = true; return renderExample(ex); }
     }
     renderQuestion();
   }
