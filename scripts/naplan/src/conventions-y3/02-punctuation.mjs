@@ -38,7 +38,7 @@ export default [
     s: "On (first word), Monday (a day), I (always a capital).", sf: fix("On Monday I went to the dentist.", "On", "Monday", "I"),
     c: "On Monday I went to the dentist. ✓" },
   { n: 5, lv: "f", obj: "End a warning or strong feeling with an exclamation mark.",
-    stem: `${END}\n\nWatch out for that car`,
+    stem: `Mum shouted a warning to Sam. ${END}\n\nWatch out for that car`,
     mc: [".", "?", "!", ","], ans: "c", fixed: true,
     why: { a: "A full stop makes it sound calm. A warning like this is said urgently, so it needs an exclamation mark.", b: "The sentence is not asking anything.", d: "A comma cannot end a sentence." },
     hints: ["How would you say this sentence: calmly, or loudly and quickly?", "Warnings and strong feelings end with an exclamation mark."],

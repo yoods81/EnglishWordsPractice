@@ -247,7 +247,7 @@ export default [
     stem: "Which word is spelt correctly?",
     mc: ["said", "sed", "siad", "sayd"], ans: "a",
     why: { b: "Wrote the word the way it sounds.", c: "Swapped the a and i.", d: "Used ay." },
-    hints: ["This word does not sound the way it is spelt.", "It is spelt like 'say' + 'd', but with ai."],
+    hints: ["This word does not sound the way it is spelt.", "It starts like 'sail': s-a-i, then d."],
     u: "'said' is a word we must remember. It sounds like 'sed'.",
     s: "It is spelt s-a-i-d.", c: "'Hello,' said Mum. ✓" },
   { n: 37, lv: "f", form: "A", obj: "Find a misspelt word in a sentence.",

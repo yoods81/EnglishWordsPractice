@@ -3077,8 +3077,8 @@
   },
   {
     "id": "col-y3-spelling-036",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "conventions",
     "strand": "spelling",
@@ -3108,7 +3108,7 @@
     "answer": "b",
     "hints": [
       "This word does not sound the way it is spelt.",
-      "It is spelt like 'say' + 'd', but with ai."
+      "It starts like 'sail': s-a-i, then d."
     ],
     "explain": {
       "steps": [
@@ -3142,11 +3142,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y3-spelling-037",
@@ -4745,15 +4741,15 @@
   },
   {
     "id": "col-y3-punctuation-005",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "conventions",
     "strand": "punctuation",
     "learningObjective": "End a warning or strong feeling with an exclamation mark.",
     "level": "foundation",
     "type": "mc",
-    "stem": "Which punctuation mark should go at the end of this sentence?\n\nWatch out for that car",
+    "stem": "Mum shouted a warning to Sam. Which punctuation mark should go at the end of this sentence?\n\nWatch out for that car",
     "figure": null,
     "options": [
       {
@@ -4822,11 +4818,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y3-punctuation-006",
@@ -7168,8 +7160,8 @@
   },
   {
     "id": "col-y3-grammar-009",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "conventions",
     "strand": "grammar",
@@ -7244,7 +7236,7 @@
     },
     "distractorAnalysis": {
       "b": "When a word ends in consonant + y, change the y to i before -er.",
-      "a": "Short words like heavy add -er. We do not say 'more heavy'.",
+      "a": "Words like heavy that end in y add -er (heavier). We do not say 'more heavy'.",
       "d": "-est is for comparing three or more things. 'than' compares two."
     },
     "accessibility": {
@@ -7255,11 +7247,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y3-grammar-010",
@@ -9327,8 +9315,8 @@
   },
   {
     "id": "col-y3-wordclass-008",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9392,7 +9380,7 @@
                 },
                 {
                   "w": "outside,",
-                  "pos": null
+                  "pos": "adverb"
                 },
                 {
                   "w": "but",
@@ -9434,16 +9422,12 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y3-wordclass-009",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9491,7 +9475,7 @@
               "words": [
                 {
                   "w": "We",
-                  "pos": null
+                  "pos": "pronoun"
                 },
                 {
                   "w": "went",
@@ -9541,16 +9525,12 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y3-wordclass-010",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9614,7 +9594,7 @@
                 },
                 {
                   "w": "home",
-                  "pos": null
+                  "pos": "adverb"
                 },
                 {
                   "w": "slowly.",
@@ -9644,11 +9624,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y3-wordclass-011",
@@ -10038,8 +10014,8 @@
   },
   {
     "id": "col-y3-wordclass-015",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10087,7 +10063,7 @@
               "words": [
                 {
                   "w": "We",
-                  "pos": null
+                  "pos": "pronoun"
                 },
                 {
                   "w": "will",
@@ -10137,11 +10113,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y3-wordclass-016",

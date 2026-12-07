@@ -66,7 +66,7 @@ export default [
   { n: 9, lv: "a", obj: "Use -er to compare two things.",
     stem: FILL(`My school bag is ${GAP} than yours.`),
     mc: ["heavier", "heavyer", "more heavy", "heaviest"], ans: "a",
-    why: { b: "When a word ends in consonant + y, change the y to i before -er.", c: "Short words like heavy add -er. We do not say 'more heavy'.", d: "-est is for comparing three or more things. 'than' compares two." },
+    why: { b: "When a word ends in consonant + y, change the y to i before -er.", c: "Words like heavy that end in y add -er (heavier). We do not say 'more heavy'.", d: "-est is for comparing three or more things. 'than' compares two." },
     hints: ["The word 'than' means we compare two things.", "heavy → change y to i → add -er."],
     u: "'than yours' compares two bags.", uf: clue(`My school bag is ${GAP} than yours.`, "than"),
     s: "Comparing two → -er. heavy → heavi + er = heavier.", ...done(`My school bag is ${GAP} than yours.`, "heavier") },

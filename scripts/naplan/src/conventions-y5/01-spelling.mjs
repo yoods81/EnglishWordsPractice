@@ -65,7 +65,7 @@ export default [
     hints: ["This word ends with a letter you cannot hear.", "Think of 'thumb' and 'lamb'."],
     u: "Some words end in a silent b after m: lamb, thumb, comb.",
     s: "Write c-l-i-m and then the silent b: climb.", sf: syl("climb", ["cl", "i", "mb"], 2, "Silent b after m") }),
-  P(8, "f", "wich", "which", "@ hat is yours?", {
+  P(8, "f", "wich", "which", "Do you know @ hat is yours?", {
     obj: "Spell a question word with wh.",
     why: { wich: "Left out the h after w.", witch: "'witch' is a person in fairy tales. The question word is spelt differently." },
     hints: ["Question words often start with wh: what, where, when …", "This word sounds like 'witch' but is spelt with wh."],

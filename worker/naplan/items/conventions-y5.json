@@ -625,15 +625,15 @@
   },
   {
     "id": "col-y5-spelling-008",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
     "learningObjective": "Spell a question word with wh.",
     "level": "foundation",
     "type": "short",
-    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\n__wich__ hat is yours?",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nDo you know __wich__ hat is yours?",
     "figure": null,
     "options": null,
     "answer": {
@@ -654,7 +654,7 @@
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "wich hat is yours?",
+              "text": "Do you know wich hat is yours?",
               "marks": [
                 {
                   "word": "wich",
@@ -683,11 +683,11 @@
         },
         {
           "phase": "check",
-          "text": "which hat is yours? ✓",
+          "text": "Do you know which hat is yours? ✓",
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "which hat is yours?",
+              "text": "Do you know which hat is yours?",
               "marks": [
                 {
                   "word": "which",
@@ -711,11 +711,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y5-spelling-009",
@@ -9904,8 +9900,8 @@
   },
   {
     "id": "col-y5-wordclass-008",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9983,7 +9979,7 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "'Her' shows who it belongs to (a pronoun/determiner).",
+      "a": "'Her' shows who it belongs to (a possessive pronoun).",
       "c": "'made' is the action (verb).",
       "d": "Here 'smile' is what everyone did (verb)."
     },
@@ -9995,11 +9991,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y5-wordclass-009",
@@ -10744,8 +10736,8 @@
   },
   {
     "id": "col-y5-wordclass-016",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10769,7 +10761,7 @@
       },
       {
         "id": "d",
-        "text": "final"
+        "text": "showed"
       }
     ],
     "answer": "a",
@@ -10837,7 +10829,7 @@
     "distractorAnalysis": {
       "b": "'in' is a preposition.",
       "c": "'the' is an article. It points to the noun.",
-      "d": "Here 'final' names the last game. It is a noun, but a thing, not an idea."
+      "d": "'showed' is what the team did (verb)."
     },
     "accessibility": {
       "figureAlt": null,
@@ -10847,11 +10839,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
-    }
+    "estimatedTime": null
   },
   {
     "id": "col-y5-wordclass-017",
