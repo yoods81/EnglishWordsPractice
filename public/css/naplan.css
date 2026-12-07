@@ -150,7 +150,7 @@ html[data-theme="dark"] .nap-adm-problems { background: #3a1d1b; color: #ff9b94;
 /* flat mint bar, only the chosen year filled (design rule) */
 .nap-yearbar { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: #d4f3e8; margin: 0 0 6px; }
 .nap-year { flex: 1; min-width: 0; min-height: 46px; border: 0; background: transparent; border-radius: 12px; padding: 8px 4px; font-family: var(--font-heading); font-weight: 700; font-size: .92rem; color: #0b6b57; cursor: pointer; line-height: 1.15; }
-.nap-year.soon { color: #6f8f86; }
+.nap-year.soon { color: #557a70; }
 .nap-year.on { background: var(--accent); color: #fff; box-shadow: 0 2px 0 var(--accent-dark); }
 .nap-year small { display: block; font-size: .64rem; font-family: var(--font-body); font-weight: 600; }
 .nap-year:focus-visible { outline: 3px solid #f5a623; outline-offset: 1px; }
@@ -258,7 +258,7 @@ html[data-theme="dark"] .np-playword { background: #1fae8c; box-shadow: 0 3px 0 
 .np-step-tx h4 { margin: 5px 0 2px; font-family: var(--font-heading); font-size: .9rem; color: #0b6b57; }
 .np-step-tx p { margin: 0; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
 .np-step-fig { grid-column: 1 / -1; margin: 0; }
-.np-ex-tag { margin: 0 0 4px; font-size: .85rem; font-weight: 700; color: #2d6cff; }
+.np-ex-tag { margin: 0 0 4px; font-size: .85rem; font-weight: 700; color: #2457d6; }
 .np-ex-title { margin: 0 0 10px; font-family: var(--font-heading); font-size: 1.2rem; }
 .np-ex-ans { margin: 0 0 14px; font-size: 1.05rem; }
 .np-ex-ans b { color: #0b6b57; }
@@ -475,7 +475,7 @@ html[data-theme="dark"] .nt-it { border-color: #23463d; }
 .nr-st { display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; font-weight: 800; white-space: nowrap; }
 .nr-cells { display: flex; gap: 3px; margin-top: 4px; }
 .nr-cells i { width: 16px; height: 6px; border-radius: 3px; background: #e1e9e6; }
-.nr-sq { color: #7d8b87; font-weight: 600; }
+.nr-sq { color: #5c6965; font-weight: 600; }
 .nr-s1 { color: #c0472a; } .nr-s1 .on { background: #d05a3c; }
 .nr-s2 { color: #9a6200; } .nr-s2 .on { background: #d68a10; }
 .nr-s3 { color: #2569b5; } .nr-s3 .on { background: #2f7fd0; }
@@ -523,3 +523,9 @@ html[data-theme="dark"] .nr-ans .no { color: #ff9a8f; } html[data-theme="dark"] 
 html[data-theme="dark"] .nr-nextbtn { background: #1f3a33; color: #9ff0da; box-shadow: 0 2px 0 #10201c; }
 html[data-theme="dark"] .nr-spark i { background: #2b5148; } html[data-theme="dark"] .nr-spark i.none { background: #2a3633; } html[data-theme="dark"] .nr-spark i:last-child { background: #2fb894; }
 html[data-theme="dark"] .np-coin { color: #f5b342; }
+
+/* Text on mint (Phase 7 site evaluation): white on #22c9a3 is 2.1:1, so mint-filled NAPLAN buttons and chosen tabs
+   use the site's dark green (--on-mint, 6.2:1), in both themes, like the rest of the app. */
+html body :is(.np-btn:not(.ghost), .np-seg-btn.on, .np-cat.on, .nap-year.on, .nr-open),
+html body :is(.np-btn:not(.ghost), .np-seg-btn.on, .np-cat.on, .nap-year.on, .nr-open) :is(small, span, b) { color: var(--on-mint, #06382d); }
+html body .np-seg-btn.on small { opacity: 1; }

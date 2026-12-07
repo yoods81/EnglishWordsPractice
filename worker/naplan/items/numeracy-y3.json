@@ -3822,7 +3822,7 @@
   },
   {
     "id": "num-y3-fractions-004",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
@@ -3836,7 +3836,7 @@
       "props": {
         "rows": 1,
         "cols": 10,
-        "split": 7
+        "split": 3
       }
     },
     "options": [
@@ -3877,7 +3877,7 @@
             "props": {
               "rows": 1,
               "cols": 10,
-              "split": 7,
+              "split": 3,
               "label": "3 out of 10"
             }
           }
@@ -3895,7 +3895,7 @@
       "b": "Put the numbers the wrong way round."
     },
     "accessibility": {
-      "figureAlt": "A row of 10 dots. 7 are one colour and the last 3 are a different colour.",
+      "figureAlt": "A row of 10 dots. The first 3 are one colour and the other 7 are a different colour.",
       "audio": false
     },
     "testEligibility": "practice",
@@ -3904,8 +3904,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · Phase 7 site evaluation: figure colours match the stem"
     }
   },
   {

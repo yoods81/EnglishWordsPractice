@@ -71,7 +71,8 @@
       b.textContent = L("Getting ready for NAPLAN? NAPLAN Prep →", "NAPLAN 준비 중이라면? NAPLAN 준비 →");
     });
     const d = $("nap-home-desc");
-    if (d) d.textContent = L(`Year ${targetYear()} · Numeracy & Conventions practice and full tests`, `${targetYear()}학년 · 수리력·언어 규칙 연습과 실전 시험`);
+    if (d) d.textContent = liveYears().includes(targetYear()) ? L(`Year ${targetYear()} · Numeracy & Conventions practice and full tests`, `${targetYear()}학년 · 수리력·언어 규칙 연습과 실전 시험`)
+      : L(`Years 3 & 5 practice and full tests · Year ${targetYear()} coming soon`, `3·5학년 연습과 실전 시험 · ${targetYear()}학년은 준비 중`);
     // Someone who lost access (reload with the hub open, switch turned off) goes back home.
     if (!open && meta && typeof currentViewName === "function" && currentViewName() === "naplan") goToTab("landing");
   }

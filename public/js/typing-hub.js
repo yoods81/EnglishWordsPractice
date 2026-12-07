@@ -28,7 +28,7 @@
   const slot = () => { try { return typeof activeProfileNum === "function" ? activeProfileNum() : 0; } catch (e) { return 0; } };
   const signedIn = () => { try { return !!currentUser; } catch (e) { return false; } };
   const topicOf = (id) => TC.TOPICS.find((x) => x.id === id);
-  const topicName = (id) => { const x = topicOf(id); return x ? `${x.ico} ${L(x.en, x.ko)}` : L("🎲 All topics", "🎲 모든 주제"); };
+  const topicName = (id) => { const x = topicOf(id); return x ? `${x.ico} ${L(x.en, x.ko)}` : L("📚 All topics", "📚 모든 주제"); };
   const fmtTime = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
   const fmtWpm = (n) => (Math.round(n * 10) / 10).toFixed(n >= 100 ? 0 : 1).replace(/\.0$/, "");
 
@@ -40,7 +40,7 @@
   function renderTopicGrid() {
     const box = $("tp-topic-box");
     if (!box) return;
-    const list = [{ id: "all", ico: "🎲", en: "All topics", ko: "모든 주제" }].concat(TC.TOPICS);
+    const list = [{ id: "all", ico: "📚", en: "All topics", ko: "모든 주제" }].concat(TC.TOPICS);
     const wide = window.innerWidth >= 700;
     const SHOWN = 8;
     const idx = list.findIndex((x) => x.id === topic);

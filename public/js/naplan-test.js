@@ -463,7 +463,7 @@
       <h3 class="np-sec-title">${esc(L("Every question", "문제별"))}</h3>
       <div class="np-card"><div class="np-seg nt-tabs" role="radiogroup"><button type="button" class="np-seg-btn${T.filter === "all" ? " on" : ""}" role="radio" aria-checked="${T.filter === "all"}" data-nt-filter="all">${esc(L(`All ${r.total}`, `전체 ${r.total}`))}</button><button type="button" class="np-seg-btn${T.filter === "wrong" ? " on" : ""}" role="radio" aria-checked="${T.filter === "wrong"}" data-nt-filter="wrong">${esc(L(`To look at ${wrong}`, `다시 볼 문제 ${wrong}`))}</button></div>
         <div class="nt-items">${itemRows(r)}</div></div>
-      <div class="np-btns"><button type="button" class="np-btn wide" data-nt-again>${esc(L("Take this test again", "이 시험 다시 치기"))}</button>
+      <div class="np-btns">${typeof canUsePaidFeatures !== "function" || canUsePaidFeatures() ? `<button type="button" class="np-btn wide" data-nt-again>${esc(L("Take this test again", "이 시험 다시 치기"))}</button>` : `<button type="button" class="np-btn wide" data-rw-upgrade>${esc(L("Retakes come with Premium", "다시 치기는 프리미엄에서"))}</button>`}
         <button type="button" class="np-btn wide ghost" data-nt-hub>${esc(L("Back to NAPLAN Prep", "NAPLAN 준비로 돌아가기"))}</button></div>
       <p class="np-disc">${esc(L("Scores here are for practice only. They are not NAPLAN results and do not predict a NAPLAN proficiency level.", "여기 점수는 연습용이에요. NAPLAN 결과가 아니고, NAPLAN 성취 수준을 예측하지 않아요."))} ${esc(U.DISCLAIMER())}</p></div>`);
   }

@@ -36,9 +36,9 @@
     if (!res.ok) { const e = new Error((data && data.error) || "http_" + res.status); e.status = res.status; e.data = data; throw e; }
     return data;
   }
-  // **bold**, line breaks kept by CSS (pre-line); everything else is plain text
-  const md = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-  const plain = (s) => String(s || "").replace(/\*\*/g, "").replace(/_{3,}/g, " blank ");
+  // **bold** and __underlined word__ (spelling and grammar questions point at a word this way), line breaks kept by CSS (pre-line); everything else is plain text
+  const md = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/__([A-Za-z][^_]*?)__/g, "<u>$1</u>");
+  const plain = (s) => String(s || "").replace(/\*\*/g, "").replace(/__([A-Za-z][^_]*?)__/g, "$1").replace(/_{3,}/g, " blank ");
   const slot = () => { try { return activeProfileNum(); } catch (e) { return 0; } };
   const today = () => (window.TypingCore ? TypingCore.sydneyDay(Date.now()) : new Date().toISOString().slice(0, 10));
   const prefs = () => { try { return (progress.naplanPrefs = progress.naplanPrefs || {}); } catch (e) { return {}; } };
@@ -93,7 +93,7 @@
     if (!countFor(S.year, S.domain, S.level, S.strand)) { const l = LEVELS.find((x) => countFor(S.year, S.domain, x[0], S.strand)); if (l) S.level = l[0]; }
     show(true); setScreen("start"); renderStart();
   }
-  function renderStart(msg) {
+  function renderStart(msg, limited) {
     const strands = Object.keys(strandsFor(S.year, S.domain));
     const segs = LEVELS.map(([k]) => {
       const n = countFor(S.year, S.domain, k, S.strand);
@@ -112,7 +112,7 @@
         <p class="np-lbl" id="np-tp-l">${esc(L("Topic", "주제"))}</p>
         <div class="np-cats" role="group" aria-labelledby="np-tp-l"><button type="button" class="np-arr" data-np-scroll="-1" aria-label="${esc(L("Previous topics", "이전 주제"))}">‹</button><div class="np-cat-row" id="np-cat-row">${cats}</div><button type="button" class="np-arr" data-np-scroll="1" aria-label="${esc(L("More topics", "다음 주제"))}">›</button></div>
         ${msg ? `<p class="np-msg" role="status">${esc(msg)}</p>` : ""}
-        <button type="button" class="np-go" data-np-go${total ? "" : " disabled"}>${esc(L("Start practice", "연습 시작"))} <span aria-hidden="true">→</span></button>
+        <button type="button" class="np-go" data-np-go${total && !limited ? "" : " disabled"}>${esc(L("Start practice", "연습 시작"))} <span aria-hidden="true">→</span></button>
         <p class="np-note">${esc(L("Needs the internet · questions you did today won't come back", "인터넷이 필요해요 · 오늘 푼 문제는 다시 나오지 않아요"))}</p>
       </div></div>`);
     const row = $("np-cat-row"), on = row && row.querySelector(".np-cat.on");
@@ -131,7 +131,7 @@
       const r = await api("/naplan/practice/start", { year: S.year, domain: S.domain, level: S.level, strand: S.strand || undefined, n: 10, slot: slot(), exclude: currentUser ? undefined : guestSeen() });
       S.busy = false;
       if (!r.items || !r.items.length) {
-        if (r.reason === "limit") return renderStart(limitMsg(r.limit));
+        if (r.reason === "limit") return renderStart(limitMsg(r.limit), true);
         renderStart(r.reason === "done_today" ? L("You've done every question here today. Try another level or topic, or come back tomorrow!", "오늘 여기 문제를 모두 풀었어요. 다른 난이도나 주제를 고르거나 내일 다시 와요!") : L("No questions here yet.", "아직 문제가 없어요."));
         return;
       }
@@ -284,7 +284,7 @@
       if (e.status === 429) { // today's allowance ran out mid-round
         S.limitNote = limitMsg(e.data && e.data.limit);
         if (S.res.filter(Boolean).length) return renderResult();
-        return renderStart(S.limitNote);
+        return renderStart(S.limitNote, true);
       }
       if (btn) btn.disabled = false;
       const err = $("np-err");
