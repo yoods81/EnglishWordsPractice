@@ -912,7 +912,7 @@
   {
     "id": "col-y5-spelling-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -988,7 +988,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-012",
@@ -1086,7 +1090,7 @@
   {
     "id": "col-y5-spelling-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -1161,7 +1165,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-014",
@@ -1343,7 +1351,7 @@
   {
     "id": "col-y5-spelling-016",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -1418,7 +1426,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-017",
@@ -1624,7 +1636,7 @@
   {
     "id": "col-y5-spelling-019",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -1699,7 +1711,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-020",
@@ -1798,7 +1814,7 @@
   {
     "id": "col-y5-spelling-021",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -1874,7 +1890,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-022",
@@ -1973,7 +1993,7 @@
   {
     "id": "col-y5-spelling-023",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -2049,7 +2069,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-024",
@@ -2256,7 +2280,7 @@
   {
     "id": "col-y5-spelling-026",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -2331,7 +2355,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-027",
@@ -2431,7 +2459,7 @@
   {
     "id": "col-y5-spelling-028",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -2506,7 +2534,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-029",
@@ -2712,7 +2744,7 @@
   {
     "id": "col-y5-spelling-031",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -2788,12 +2820,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-032",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -2868,7 +2904,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-033",
@@ -2966,7 +3006,7 @@
   {
     "id": "col-y5-spelling-034",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -3042,7 +3082,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-035",
@@ -3246,7 +3290,7 @@
   {
     "id": "col-y5-spelling-037",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -3321,12 +3365,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-038",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -3401,12 +3449,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-039",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -3483,7 +3535,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-040",
@@ -3581,7 +3637,7 @@
   {
     "id": "col-y5-spelling-041",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -3656,7 +3712,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-042",
@@ -3861,7 +3921,7 @@
   {
     "id": "col-y5-spelling-044",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -3937,7 +3997,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-045",
@@ -4037,7 +4101,7 @@
   {
     "id": "col-y5-spelling-046",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -4114,7 +4178,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-047",
@@ -4214,7 +4282,7 @@
   {
     "id": "col-y5-spelling-048",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -4292,7 +4360,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-049",
@@ -4500,7 +4572,7 @@
   {
     "id": "col-y5-spelling-051",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -4577,7 +4649,11 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-07",
+      "reviewer": "2026-12-07 · review agent · audio recorded (ElevenLabs Charlie), review fixes done earlier"
+    }
   },
   {
     "id": "col-y5-spelling-052",
