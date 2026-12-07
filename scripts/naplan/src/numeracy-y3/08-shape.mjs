@@ -95,7 +95,7 @@ export default [
   { n: 11, lv: "a", form: "A", obj: "Add the sides of several 2D shapes.",
     stem: "Ella has **3 triangles**, **2 squares** and **1 pentagon**. How many sides do all the shapes have altogether?",
     mc: ["22", "17", "21", "24"], ans: "a",
-    why: { b: "Counted one of each shape only (3 + 4 + 5 = 12) and then added 5.", c: "Gave the pentagon 4 sides.", d: "Gave every shape 4 sides." },
+    why: { b: "Forgot to add the pentagon's 5 sides (9 + 8 = 17).", c: "Gave the pentagon 4 sides.", d: "Gave every shape 4 sides." },
     hints: ["A triangle has 3 sides, a square has 4 and a pentagon has 5.", "Find the sides for each kind of shape, then add the three totals."],
     u: "Triangle: 3 sides. Square: 4 sides. Pentagon: 5 sides.", uf: shapes(["triangle", "square", "pentagon"]),
     s: "3 triangles: 3 × 3 = 9. 2 squares: 2 × 4 = 8. 1 pentagon: 5. 9 + 8 + 5 = 22 sides.",

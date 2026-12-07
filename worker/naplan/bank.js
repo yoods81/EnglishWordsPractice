@@ -47,6 +47,8 @@ export function publicItem(it) {
     stem: it.stem, figure: it.figure || null,
     options: Array.isArray(it.options) ? it.options.map((o) => ({ id: o.id, text: o.text })) : null,
     hintCount: Array.isArray(it.hints) ? it.hints.length : 0,
+    // short answers that are numbers get the number keypad on phones; letters (E2, circle) need the full keyboard
+    numeric: it.type === "short" && Array.isArray(it.answer && it.answer.accept) && it.answer.accept.some((a) => asNumber(norm(a, false)) !== null),
     accessibility: { figureAlt: (it.accessibility && it.accessibility.figureAlt) || null, audio: !!(it.accessibility && it.accessibility.audio),
       // listen-and-write mp3 (name does not show the word); never audioText, which spells the answer
       audioUrl: it.accessibility && it.accessibility.audioFile ? "/naplan-audio/" + it.accessibility.audioFile : null },
@@ -63,6 +65,18 @@ const norm = (s, cs) => { let v = String(s == null ? "" : s).trim().replace(/\s+
 // "24 500", "24,500" and "24500" are the same number (Australian style groups thousands with a space)
 const plainNum = (s) => String(s).replace(/(\d)[ ,](?=\d{3}(?!\d))/g, "$1");
 const asNumber = (s) => (/^-?\d+(\.\d+)?$/.test(plainNum(s)) ? Number(plainNum(s)) : null);
+// A unit word typed after a correct number ("100 cm", "45 mins", "12 edges") is fine when it is the unit the question
+// asks for ("How many centimetres …?"): words are compared after plurals and common short forms are folded together.
+const UNIT = { cm: "centimetre", mm: "millimetre", m: "metre", km: "kilometre", g: "gram", kg: "kilogram", ml: "millilitre", l: "litre",
+  min: "minute", mins: "minute", h: "hour", hr: "hour", hrs: "hour", sec: "second", secs: "second", centimeter: "centimetre",
+  millimeter: "millimetre", meter: "metre", kilometer: "kilometre", milliliter: "millilitre", liter: "litre" };
+const unitWord = (w) => { w = w.toLowerCase(); if (UNIT[w]) return UNIT[w]; if (w.length > 3 && w.endsWith("s")) w = w.slice(0, -1); return UNIT[w] || w; };
+function numberWithUnit(it, g) {
+  const m = /^(-?[\d.]+) ?([a-z]+)$/i.exec(plainNum(g));
+  if (!m) return null;
+  const asked = /how many \**([a-z]+)/i.exec(String(it.stem || ""));
+  return asked && unitWord(asked[1]) === unitWord(m[2]) ? Number(m[1]) : null;
+}
 
 // Returns { valid, correct, given } — valid=false for an answer that is the wrong shape for the item type.
 export function grade(it, given) {
@@ -77,7 +91,7 @@ export function grade(it, given) {
   }
   if (it.type === "short") {
     if (typeof given !== "string" || !given.trim() || given.length > 100) return { valid: false };
-    const cs = !!it.answer.caseSensitive, g = norm(given, cs), gn = asNumber(g);
+    const cs = !!it.answer.caseSensitive, g = norm(given, cs), gn = asNumber(g) ?? numberWithUnit(it, String(given).trim().replace(/\s+/g, " "));
     const correct = it.answer.accept.some((a) => { const an = asNumber(a); return norm(a, cs) === g || (an !== null && gn !== null && an === gn); });
     return { valid: true, correct, given: given.trim() };
   }

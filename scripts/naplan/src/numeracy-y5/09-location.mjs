@@ -2,13 +2,15 @@ import { grid, table } from "../_f.mjs";
 // Town map: columns A–F, rows 1–5
 const CELLS = [{ c: 0, r: 0, text: "🏫" }, { c: 4, r: 0, text: "🏥" }, { c: 2, r: 2, text: "⛲" }, { c: 5, r: 3, text: "🏠" }, { c: 1, r: 4, text: "🌳" }];
 const town = (o = {}) => grid({ cols: 6, rows: 5, colLabels: true, rowLabels: true, compass: true, cells: CELLS, ...o });
+// for questions that ask for a grid reference or what is in a square: the places without their squares (the alt must not give the answer)
+const TOWN_ALT_NOREF = "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. It shows a school, a hospital, a fountain, a house and a park tree.";
 const TOWN_ALT = "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. A school is in A1, a hospital in E1, a fountain in C3, a house in F4 and a park tree in B5.";
 const hl = (c, r) => CELLS.map((x) => (x.c === c && x.r === r ? { ...x, hl: true } : x));
 
 export default [
   { n: 1, lv: "f", obj: "Give the grid reference of a place on a map.",
     stem: "Look at the map. Which square is the **fountain** in?",
-    fig: town(), alt: TOWN_ALT,
+    fig: town(), alt: TOWN_ALT_NOREF,
     mc: ["C3", "3C", "B3", "C2"], ans: "a",
     why: { b: "A grid reference gives the column letter first, then the row number.", c: "B3 is one column to the left of the fountain.", d: "C2 is one row above the fountain." },
     hints: ["Look straight up from the fountain to find the letter.", "Look across to the side to find the number."],
@@ -70,7 +72,7 @@ export default [
   // Test A
   { n: 8, lv: "f", form: "A", obj: "Find a place on a map from its grid reference.",
     stem: "Look at the map. What is in square **B5**?",
-    fig: town(), alt: TOWN_ALT,
+    fig: town(), alt: TOWN_ALT_NOREF,
     mc: ["the park tree", "the school", "the house", "the hospital"], ans: "a",
     why: { b: "The school is in A1.", c: "The house is in F4.", d: "The hospital is in E1." },
     hints: ["Find column B along the top.", "Go down to row 5."],

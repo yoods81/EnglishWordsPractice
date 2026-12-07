@@ -68,7 +68,7 @@ export default [
     why: { b: "February and April make 70 + 35 = 105 mm.", c: "March and April make 55 + 35 = 90 mm.", d: "January and April make 40 + 35 = 75 mm." },
     hints: ["Read each column. Some are halfway between two lines.", "Try adding pairs until you get 95."],
     u: "Jan 40, Feb 70, Mar 55, Apr 35. Columns that stop halfway between lines are 5 more than the line below.",
-    s: "January + March = 40 + 55 = 95 mm.", sf: rain(2),
+    s: "January + March = 40 + 55 = 95 mm.", sf: rain(),
     c: "The other pairs make 105, 90 and 75. Only January and March make 95. ✓", compute: ["40 + 55", "95"] },
   { n: 8, lv: "a", obj: "Find the difference between the highest and lowest values in a data set.",
     stem: "The table shows the top temperature each day. What is the difference between the **highest** and the **lowest** temperature? Write the number of degrees.",

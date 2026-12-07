@@ -255,7 +255,7 @@
     if (it.type === "mc") {
       return `<div class="np-opts" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => `<button type="button" class="np-opt${a.answer === o.id ? " pick" : ""}" role="radio" aria-checked="${a.answer === o.id}" data-nt-opt="${esc(o.id)}"><b aria-hidden="true">${"ABCD"[k] || k + 1}</b><span>${md(o.text)}</span></button>`).join("")}</div>`;
     }
-    return `<div class="np-input"><input id="nt-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" placeholder="${esc(L("Type your answer", "답을 쓰세요"))}" value="${esc(a.answer || "")}" maxlength="40"></div>`;
+    return `<div class="np-input"><input id="nt-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" placeholder="${esc(L("Type your answer", "답을 쓰세요"))}" value="${esc(a.answer || "")}" maxlength="40"></div>`;
   }
   function renderQuestion() {
     if (!T || !T.st) return;

@@ -202,7 +202,7 @@
       }).join("")}</div>`;
     }
     const v = a ? a.given : (S.typed || "");
-    return `<div class="np-input"><input id="np-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" value="${esc(v)}"${a ? " disabled" : ""} maxlength="40">${a ? "" : `<button type="button" class="np-btn" data-np-check>${esc(L("Check", "확인"))}</button>`}</div>`;
+    return `<div class="np-input"><input id="np-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" value="${esc(v)}"${a ? " disabled" : ""} maxlength="40">${a ? "" : `<button type="button" class="np-btn" data-np-check>${esc(L("Check", "확인"))}</button>`}</div>`;
   }
   function hintsHtml(it) {
     const shown = S.hints.map((h, k) => `<p><b>${esc(L("Hint", "힌트"))} ${k + 1}</b>${md(h)}</p>`).join("");

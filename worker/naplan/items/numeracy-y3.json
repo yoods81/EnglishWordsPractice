@@ -8373,8 +8373,8 @@
   },
   {
     "id": "num-y3-shape-011",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 3,
     "domain": "numeracy",
     "strand": "shape",
@@ -8441,7 +8441,7 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "Counted one of each shape only (3 + 4 + 5 = 12) and then added 5.",
+      "a": "Forgot to add the pentagon's 5 sides (9 + 8 = 17).",
       "b": "Gave the pentagon 4 sides.",
       "d": "Gave every shape 4 sides."
     },
@@ -8457,10 +8457,6 @@
     "check": {
       "compute": "3 * 3 + 2 * 4 + 5",
       "equals": "22"
-    },
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
     }
   },
   {

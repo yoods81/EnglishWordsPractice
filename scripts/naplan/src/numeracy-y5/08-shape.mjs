@@ -39,7 +39,7 @@ export default [
     c: "Faces 5, edges 9, vertices 6. ✓", compute: ["3 + 3", "6"] },
   { n: 5, lv: "y", obj: "Describe a reflection (flip) of a shape.",
     stem: "Leo reflects (flips) the letter **b** in a **vertical** mirror line. Which letter does he see?",
-    mc: ["d", "p", "q", "b"], ans: "a",
+    mc: ["the letter d", "the letter p", "the letter q", "the letter b"], ans: "a",
     why: { b: "p is b flipped over a horizontal line (top to bottom).", c: "q is b turned a half turn.", d: "A reflection changes which way the letter faces." },
     hints: ["A vertical mirror flips left and right.", "The round part of b is on the right. Where does it go?"],
     u: "In a vertical mirror, left and right swap. Top and bottom stay the same.",

@@ -9086,8 +9086,8 @@
   },
   {
     "id": "num-y5-shape-005",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 5,
     "domain": "numeracy",
     "strand": "shape",
@@ -9099,19 +9099,19 @@
     "options": [
       {
         "id": "a",
-        "text": "d"
+        "text": "the letter d"
       },
       {
         "id": "b",
-        "text": "b"
+        "text": "the letter b"
       },
       {
         "id": "c",
-        "text": "q"
+        "text": "the letter q"
       },
       {
         "id": "d",
-        "text": "p"
+        "text": "the letter p"
       }
     ],
     "answer": "a",
@@ -9151,11 +9151,7 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
-    }
+    "estimatedTime": null
   },
   {
     "id": "num-y5-shape-006",
@@ -9832,8 +9828,8 @@
   },
   {
     "id": "num-y5-location-001",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -9963,18 +9959,14 @@
       "d": "C2 is one row above the fountain."
     },
     "accessibility": {
-      "figureAlt": "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. A school is in A1, a hospital in E1, a fountain in C3, a house in F4 and a park tree in B5.",
+      "figureAlt": "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. It shows a school, a hospital, a fountain, a house and a park tree.",
       "audio": false
     },
     "testEligibility": "practice",
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
-    }
+    "estimatedTime": null
   },
   {
     "id": "num-y5-location-002",
@@ -10706,8 +10698,8 @@
   },
   {
     "id": "num-y5-location-008",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 5,
     "domain": "numeracy",
     "strand": "location",
@@ -10837,18 +10829,14 @@
       "d": "The hospital is in E1."
     },
     "accessibility": {
-      "figureAlt": "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. A school is in A1, a hospital in E1, a fountain in C3, a house in F4 and a park tree in B5.",
+      "figureAlt": "A town map grid with columns A to F and rows 1 to 5, and a compass with north at the top. It shows a school, a hospital, a fountain, a house and a park tree.",
       "audio": false
     },
     "testEligibility": "form:y5-numeracy-A",
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null,
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
-    }
+    "estimatedTime": null
   },
   {
     "id": "num-y5-location-009",
@@ -11750,8 +11738,8 @@
   },
   {
     "id": "num-y5-data-007",
-    "version": 1,
-    "status": "reviewed",
+    "version": 2,
+    "status": "draft",
     "year": 5,
     "domain": "numeracy",
     "strand": "data",
@@ -11833,8 +11821,7 @@
               "title": "Rainfall",
               "step": 10,
               "max": 80,
-              "yLabel": "mm",
-              "hl": 2
+              "yLabel": "mm"
             }
           }
         },
@@ -11862,10 +11849,6 @@
     "check": {
       "compute": "40 + 55",
       "equals": "95"
-    },
-    "review": {
-      "autoCheck": "2026-12-06",
-      "reviewer": "2026-12-06 · review agent · Y5 numeracy: 2 review agents, 27 fixes applied (2026-12-06)"
     }
   },
   {

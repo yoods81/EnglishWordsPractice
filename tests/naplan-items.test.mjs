@@ -161,3 +161,15 @@ test("N12 short answers: unit spacing, cm2 and thousands spaces do not matter", 
   for (const g of ["26 409", "26,409", "26409"]) assert.ok(grade(big, g).correct, g);
   assert.ok(!grade(big, "264 09").correct);
 });
+
+test("N12 a unit word after the number is fine only when it is the unit the question asks for; letter answers get the full keyboard", () => {
+  const cm = { type: "short", stem: "How many **centimetres** are in **1 metre**?", answer: { accept: ["100"], caseSensitive: false } };
+  for (const g of ["100 cm", "100cm", "100 centimetres", "100 centimeters"]) assert.ok(grade(cm, g).correct, g);
+  for (const g of ["100 m", "100 apples", "10 cm"]) assert.ok(!grade(cm, g).correct, g);
+  const min = { type: "short", stem: "A show starts at 6:40 pm. How many minutes long is it?", answer: { accept: ["45"], caseSensitive: false } };
+  for (const g of ["45 min", "45 mins", "45 minutes"]) assert.ok(grade(min, g).correct, g);
+  assert.ok(!grade(min, "45 hours").correct);
+  const items = getBank().items;
+  assert.equal(publicItem(items.find((i) => i.id === "num-y3-location-007")).numeric, false, "E2 needs letters");
+  assert.equal(publicItem(items.find((i) => i.id === "num-y3-time-003")).numeric, true);
+});
