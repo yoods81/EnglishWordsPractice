@@ -37,7 +37,9 @@
         <div class="nap-adm-topics" id="nap-adm-topics" hidden></div>
         <p class="nap-adm-sum" id="nap-adm-sum" aria-live="polite"></p>
         <div class="nap-adm-list" id="nap-adm-list"></div>
-      </div>`;
+      </div>
+      <div class="card" id="nap-adm-set"></div>`;
+    loadSettings();
     $("nap-adm-q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(load, 250); });
     ["nap-adm-year", "nap-adm-domain"].forEach((id) => $(id).addEventListener("change", () => { strand = ""; load(); }));
     ["nap-adm-status", "nap-adm-use"].forEach((id) => $(id).addEventListener("change", load));
@@ -233,6 +235,38 @@
         : L("Could not save that. Please try again.", "저장하지 못했어요. 다시 시도해 주세요."));
       b.disabled = false;
     }
+  }
+
+  /* ---- Phase 6: daily limits and coins (site_settings "naplan_settings", change log kept) ---- */
+  const SET_FIELDS = () => [
+    ["guestDaily", L("Guests: Practice questions a day, per area", "비회원: 영역별 하루 연습 문제 수")],
+    ["freeDaily", L("Free accounts: Practice questions a day, per area", "무료 회원: 영역별 하루 연습 문제 수")],
+    ["coinCorrect", L("Coins for a first-time right answer (half with a hint)", "처음 푼 문제 정답 코인(힌트 쓰면 절반)")],
+    ["coinDailyCap", L("Most Practice coins a day", "하루 연습 코인 최대")],
+    ["testBonus", L("Full Test finished: bonus coins (once per test)", "실전 시험 완료 보너스(시험마다 한 번)")],
+    ["testBonusMinPct", L("…when at least this % of questions are answered", "…문제를 이 % 이상 답했을 때")],
+  ];
+  async function loadSettings(msg) {
+    const box = $("nap-adm-set");
+    if (!box) return;
+    let d;
+    try { d = await api("/admin/naplan/settings"); } catch (e) { box.innerHTML = `<p>${esc(L("Couldn't load the NAPLAN settings.", "NAPLAN 설정을 불러오지 못했어요."))}</p>`; return; }
+    const perDay = d.settings.coinCorrect ? Math.ceil(d.settings.coinDailyCap / d.settings.coinCorrect) : 0;
+    box.innerHTML = `<h3>${esc(L("NAPLAN limits and coins", "NAPLAN 이용 제한·코인"))}</h3>
+      <p class="nap-adm-note">${esc(L("Premium and admin accounts have no daily limit. Free accounts sit Test A of each area once; other tests and retakes are Premium (fixed in code).", "프리미엄·관리자는 하루 제한이 없어요. 무료 회원은 영역마다 Test A를 한 번 칠 수 있고, 다른 시험·재응시는 프리미엄이에요(코드 규칙)."))}</p>
+      <div class="nap-adm-setgrid">${SET_FIELDS().map(([k, label]) => `<label><span>${esc(label)}</span><input type="number" inputmode="numeric" min="${d.ranges[k][0]}" max="${d.ranges[k][1]}" data-nap-set="${k}" value="${d.settings[k]}"><small>${esc(L(`default ${d.defaults[k]} · ${d.ranges[k][0]}–${d.ranges[k][1]}`, `기본 ${d.defaults[k]} · ${d.ranges[k][0]}–${d.ranges[k][1]}`))}</small></label>`).join("")}</div>
+      <p class="nap-adm-note">${esc(L(`Preview: a child reaches today's coin cap after about ${perDay} first-time right answers without hints.`, `미리 보기: 힌트 없이 처음 맞힌 문제 약 ${perDay}개면 오늘 코인 한도에 닿아요.`))}</p>
+      ${msg ? `<p class="nap-adm-note" role="status"><b>${esc(msg)}</b></p>` : ""}
+      <button type="button" class="pill accent small" id="nap-adm-save">${esc(L("Save", "저장"))}</button>
+      ${d.log.length ? `<details class="nap-adm-setlog"><summary>${esc(L("Change log", "변경 기록"))} (${d.log.length})</summary><ul>${d.log.map((x) => `<li>${esc(new Date(x.at).toLocaleString())} — ${esc(Object.keys(x.after).filter((k) => x.before[k] !== x.after[k]).map((k) => `${k}: ${x.before[k]} → ${x.after[k]}`).join(", ") || L("no change", "변경 없음"))} <button type="button" class="nt-link" data-nap-undo="${encodeURIComponent(JSON.stringify(x.before))}">${esc(L("Restore before", "이전 값으로"))}</button></li>`).join("")}</ul></details>` : ""}`;
+    $("nap-adm-save").onclick = () => saveSettings(Object.fromEntries([...box.querySelectorAll("[data-nap-set]")].map((i) => [i.dataset.napSet, Number(i.value)])));
+    box.querySelectorAll("[data-nap-undo]").forEach((b) => { b.onclick = () => saveSettings(JSON.parse(decodeURIComponent(b.dataset.napUndo))); });
+  }
+  async function saveSettings(body) {
+    try {
+      await api("/admin/naplan/settings", { method: "PUT", body: JSON.stringify(body) });
+      loadSettings(L("Saved.", "저장했어요."));
+    } catch (e) { loadSettings(L("Not saved: a number is outside its range.", "저장 안 됨: 범위를 벗어난 숫자가 있어요.")); }
   }
 
   window.NaplanAdmin = { load };

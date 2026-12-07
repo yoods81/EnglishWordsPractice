@@ -17144,7 +17144,17 @@ const KOALA_REASON_LABELS = () => ({
   badge: rwL("New badge", "새 배지"),
   adminGift: rwL("Gift from Koala Study Mate", "코알라 스터디 메이트의 선물"),
   adminAdjust: rwL("Coins adjusted", "코인 조정"),
+  naplan: rwL("NAPLAN Prep practice", "NAPLAN 연습"),
+  naplanTest: rwL("NAPLAN Full Test finished", "NAPLAN 실전 시험 완료"),
 });
+// NAPLAN Prep coins (Phase 6): the server decides each amount once (naplan_coins); the wallet key ("nap:<slot>:<what>")
+// makes a re-sent answer or a reopened result pay only once. Returns the coins added now.
+window.naplanCoins = function (c, why) {
+  if (!c || !c.n || !c.key || !canUseAccountFeatures()) return 0;
+  const n = KoalaCore.awardCoins(progress, c.n, why || "naplan", Object.assign({ key: c.key }, koalaOpts()));
+  if (n) { saveProgress(); try { checkLevelUp(); } catch (e) { /* reward UI not ready */ } }
+  return n;
+};
 const KOALA_SLOT_EMOJI = { headwear: "🎩", face: "👓", clothing: "👕", bottoms: "👖", jewelry: "💍", shoes: "👟", accessory: "🎒", wallpaper: "🎨", rug: "🟡", poster: "🖼️", desk: "📚", lamp: "💡", shelf: "📖", plant: "🌿", window: "🌅", garland: "🎏", pet: "🐾", toy: "🧸" };
 let koalaDim = "3d"; // 2026-11-15: the 2D Sticker Koala is gone — the 3D (Pop-out) Koala is the only one, free for everyone
 let koalaTab = "character"; // "character" | "room" | "coins" | "badges"
@@ -17957,7 +17967,7 @@ function findWordInfo(word) {
   return null;
 }
 
-let wrongSubTab = "en"; // "en" | "math" — which Wrong-notes list is showing
+let wrongSubTab = "en"; // "en" | "math" | "naplan" — which Wrong-notes list is showing
 
 function wrongEntries() {
   return Object.entries(progress.wrong)
@@ -17974,20 +17984,29 @@ function renderWrongPanel() {
   }
   const view = QuizCore.wrongNotebookView(progress.wrong, wrongTrial, WRONG_TRIAL_MAX);
   const all = view.visible;
-  if (!all.length) {
-    el.innerHTML = `<div class="wrong-empty"><div class="wrong-empty-koala"><span class="kface" aria-hidden="true"></span>✨</div><p>${rwL(
-      "No mistakes to review. Great job!", "복습할 오답이 없어요. 잘했어요!")}</p></div>`;
-    return;
-  }
   // English = vocabulary / spelling / typing words. Math = times-table facts
   // (and any future maths activity — extend reviewKindMatch / isMath for it).
   const enItems = all.filter((it) => reviewKindMatch(it.key, "en"));
   const mathItems = all.filter((it) => reviewKindMatch(it.key, "math"));
-  const items = wrongSubTab === "math" ? mathItems : enItems;
+  // NAPLAN Prep mistakes (Phase 6) come from the server: their own sub-tab, shown once NAPLAN Prep is open for this account.
+  const napOn = !!(window.NaplanRecords && NaplanRecords.available());
+  if (!napOn && wrongSubTab === "naplan") wrongSubTab = "en";
   const subTabs = `<div class="wrong-subtabs" role="tablist">
     <button type="button" class="wrong-subtab${wrongSubTab === "en" ? " on" : ""}" role="tab" aria-selected="${wrongSubTab === "en"}" data-wrong-tab="en">${rwL("English", "영어")}<span class="wrong-subtab-count">${enItems.length}</span></button>
     <button type="button" class="wrong-subtab${wrongSubTab === "math" ? " on" : ""}" role="tab" aria-selected="${wrongSubTab === "math"}" data-wrong-tab="math">${rwL("Math", "수학")}<span class="wrong-subtab-count">${mathItems.length}</span></button>
+    ${napOn ? `<button type="button" class="wrong-subtab${wrongSubTab === "naplan" ? " on" : ""}" role="tab" aria-selected="${wrongSubTab === "naplan"}" data-wrong-tab="naplan">NAPLAN</button>` : ""}
   </div>`;
+  if (wrongSubTab === "naplan") {
+    el.innerHTML = `${subTabs}<div id="nap-mistakes"></div>`;
+    NaplanRecords.renderMistakes(document.getElementById("nap-mistakes"));
+    return;
+  }
+  if (!all.length) {
+    el.innerHTML = `${napOn ? subTabs : ""}<div class="wrong-empty"><div class="wrong-empty-koala"><span class="kface" aria-hidden="true"></span>✨</div><p>${rwL(
+      "No mistakes to review. Great job!", "복습할 오답이 없어요. 잘했어요!")}</p></div>`;
+    return;
+  }
+  const items = wrongSubTab === "math" ? mathItems : enItems;
   if (!items.length) {
     el.innerHTML = `${subTabs}<div class="wrong-empty"><div class="wrong-empty-koala"><span class="kface" aria-hidden="true"></span>✨</div><p>${wrongSubTab === "math"
       ? rwL("No maths mistakes to review. Great job!", "복습할 수학 오답이 없어요. 잘했어요!")
@@ -18026,7 +18045,7 @@ function renderWrongPanel() {
 statsPanels.wrong.addEventListener("click", (e) => {
   const sub = e.target.closest("[data-wrong-tab]");
   if (sub) {
-    wrongSubTab = sub.dataset.wrongTab === "math" ? "math" : "en";
+    wrongSubTab = ["math", "naplan"].includes(sub.dataset.wrongTab) ? sub.dataset.wrongTab : "en";
     renderWrongPanel();
     return;
   }
@@ -18405,6 +18424,7 @@ document.getElementById("stats-panel-overview").addEventListener("click", (e) =>
 function renderStatsCharts() {
   ensureRewardData();
   renderSkillsCard();
+  if (window.NaplanRecords) NaplanRecords.renderProgress(document.getElementById("nap-progress")); // NAPLAN card (Phase 6)
 }
 
 /* ---- Tap a stat card → a friendly chart sheet (replaces the old "Last 7 days"

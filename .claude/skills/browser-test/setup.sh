@@ -19,7 +19,8 @@ for f in schema.sql migrations/0006_koala_coins.sql migrations/0007_koala_accoun
          migrations/0014_koala_items.sql migrations/0015_item_fit.sql migrations/0016_item_fit2d.sql \
          migrations/0017_koala_sync_rev.sql migrations/0018_koala_house.sql migrations/0019_site_visits.sql \
          migrations/0020_daily_usage.sql migrations/0021_trial.sql migrations/0022_typing_scores.sql \
-         migrations/0023_naplan.sql; do
+         migrations/0023_naplan.sql \
+         migrations/0024_naplan_coins.sql; do
   npx wrangler d1 execute englishwordspractice --local --file="./$f" >/dev/null 2>&1 || echo "note: $f had errors (usually 'already exists' — fine)"
 done
 

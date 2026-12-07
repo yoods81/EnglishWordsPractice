@@ -76,11 +76,19 @@
         <li>🔍 ${esc(L("Answers and explanations come after you submit.", "정답과 해설은 제출한 뒤에 나와요."))}</li>
       </ul>
       ${msg ? `<p class="np-msg" role="status">${esc(msg)}</p>` : ""}
-      ${resume ? `<button type="button" class="np-btn wide" data-nt-start>${esc(L(`Resume test (${minsLeft(resume.remainingMs)} min left)`, `이어서 치기 (${minsLeft(resume.remainingMs)}분 남음)`))}</button>`
+      ${!resume && f.locked ? `<p class="np-msg" role="status">${esc(lockMsg(f.locked))}</p><button type="button" class="np-btn wide" data-rw-upgrade>${esc(L("See what Premium adds", "프리미엄 알아보기"))}</button>`
+        : resume ? `<button type="button" class="np-btn wide" data-nt-start>${esc(L(`Resume test (${minsLeft(resume.remainingMs)} min left)`, `이어서 치기 (${minsLeft(resume.remainingMs)}분 남음)`))}</button>`
         : `<button type="button" class="np-btn wide" data-nt-start>${esc(L("Start test", "시험 시작"))}</button>`}
       ${f.last ? `<p class="nt-last">${esc(L(`Last time: ${f.last.score} / ${f.last.total}`, `지난번: ${f.last.score} / ${f.last.total}`))} · <button type="button" class="nt-link" data-nt-lastres="${esc(f.last.attemptId)}">${esc(L("See results", "결과 보기"))}</button></p>` : ""}
     </div><p class="np-disc">${esc(U.DISCLAIMER())}</p></div>`);
     const b = box.querySelector("[data-nt-start]"); if (b) b.focus({ preventScroll: true });
+  }
+
+  // Phase 6 tiers: free accounts sit Test A of each domain once; other tests and retakes are Premium
+  function lockMsg(why) {
+    return why === "retake"
+      ? L("You've taken this test. Premium lets you take it again and try every other test too.", "이 시험은 이미 쳤어요. 프리미엄이면 다시 칠 수 있고 다른 시험도 모두 칠 수 있어요.")
+      : L("This test is part of Premium. With a free account you can take Test A once.", "이 시험은 프리미엄용이에요. 무료 계정은 Test A를 한 번 칠 수 있어요.");
   }
 
   /* ---------- sitting ---------- */
@@ -92,6 +100,7 @@
       load(st, true);
     } catch (e) {
       T.busy = false;
+      if (e.status === 403 && e.data && e.data.error === "premium_needed") { T.form.locked = e.data.reason; return renderIntro(); }
       renderIntro(e.status === 404 ? L("This test isn't open right now.", "이 시험은 지금 열려 있지 않아요.") : L("Couldn't start the test. Check the internet and try again.", "시험을 시작하지 못했어요. 인터넷을 확인하고 다시 해 보세요."));
     }
   }
@@ -440,11 +449,15 @@
     const weakHtml = weak.map((k) => `<div class="nt-go"><span>${esc(L("Practise", "연습하기:"))} <b>${esc(U.strandName(k))}</b></span><button type="button" class="np-btn" data-nt-practice="${esc(k)}">${esc(L("Practice →", "연습 →"))}</button></div>`).join("");
     const wrong = r.items.filter((x) => !x.correct).length;
     const status = r.status === "expired" || timedOut ? `<p class="nt-sub">${esc(L("Time ran out — your saved answers were marked.", "시간이 끝나서 저장된 답으로 채점했어요."))}</p>` : "";
+    // Phase 6: completion bonus once per test (the server decides; the wallet key pays once)
+    const bonus = r.bonus && window.naplanCoins ? naplanCoins(r.bonus, "naplanTest") : 0;
+    const bonusHtml = r.bonus ? `<p class="np-coin">🪙 ${esc(L(`+${r.bonus.n} Koala Coins for finishing this test!`, `시험을 끝내서 +${r.bonus.n} 코알라 코인!`))}</p>` : "";
+    void bonus;
     const prev = r.previous ? ` · ${esc(L(`last time ${r.previous.score} / ${r.previous.total}`, `지난번 ${r.previous.score} / ${r.previous.total}`))}` : "";
     paint(`<div class="np nt">${backLink()}
       <div class="np-card nt-score"><p class="nt-sub">${esc(L(`Year ${r.year} ${domainName(r.domain)}`, `${r.year}학년 ${domainName(r.domain)}`))} · ${esc(r.title)}</p>
         <div class="np-big">${r.score}<small> / ${r.total}</small></div>
-        <p class="nt-sub">${esc(L(`${r.answered} answered · ${mins} min ${secs} s`, `${r.answered}문제 답함 · ${mins}분 ${secs}초`))}${prev}</p>${status}</div>
+        <p class="nt-sub">${esc(L(`${r.answered} answered · ${mins} min ${secs} s`, `${r.answered}문제 답함 · ${mins}분 ${secs}초`))}${prev}</p>${status}${bonusHtml}</div>
       <h3 class="np-sec-title">${esc(L("By topic", "주제별"))}</h3>
       <div class="np-card">${bars}${weakHtml}</div>
       <h3 class="np-sec-title">${esc(L("Every question", "문제별"))}</h3>

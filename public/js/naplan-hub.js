@@ -127,8 +127,12 @@
       ${when ? `<p class="nap-sub">${esc(when)}</p>` : ""}
       <p class="nap-label" id="nap-year-label">${esc(L("Preparing for", "목표 학년"))}</p>
       <div class="nap-yearbar" role="radiogroup" aria-labelledby="nap-year-label">${bar}</div>
+      <div id="nap-review" hidden></div>
       ${meta ? sections + reading : `<p class="nap-empty">${esc(L("Loading…", "불러오는 중…"))}</p>`}
+      <p class="nap-left" id="nap-left" hidden></p>
       <p class="nap-disc">${esc(currentLang === "ko" ? DISCLAIMER.ko : DISCLAIMER.en)}</p>`;
+    // Phase 6: review card (Premium) + today's Practice allowance (guests / free) — naplan-records.js
+    if (meta && live && window.NaplanRecords) NaplanRecords.renderHubExtras($("nap-review"), $("nap-left"));
   }
 
   /* ---------- clicks ---------- */

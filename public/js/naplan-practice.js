@@ -33,7 +33,7 @@
     const res = await fetch("/api" + path, body === undefined ? { credentials: "same-origin", cache: "no-store" }
       : { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const data = await res.json().catch(() => null);
-    if (!res.ok) { const e = new Error((data && data.error) || "http_" + res.status); e.status = res.status; throw e; }
+    if (!res.ok) { const e = new Error((data && data.error) || "http_" + res.status); e.status = res.status; e.data = data; throw e; }
     return data;
   }
   // **bold**, line breaks kept by CSS (pre-line); everything else is plain text
@@ -131,6 +131,7 @@
       const r = await api("/naplan/practice/start", { year: S.year, domain: S.domain, level: S.level, strand: S.strand || undefined, n: 10, slot: slot(), exclude: currentUser ? undefined : guestSeen() });
       S.busy = false;
       if (!r.items || !r.items.length) {
+        if (r.reason === "limit") return renderStart(limitMsg(r.limit));
         renderStart(r.reason === "done_today" ? L("You've done every question here today. Try another level or topic, or come back tomorrow!", "오늘 여기 문제를 모두 풀었어요. 다른 난이도나 주제를 고르거나 내일 다시 와요!") : L("No questions here yet.", "아직 문제가 없어요."));
         return;
       }
@@ -140,6 +141,13 @@
       S.busy = false;
       renderStart(L("Couldn't reach the server. Check the internet and try again.", "서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해 보세요."));
     }
+  }
+
+  // Phase 6: today's Practice allowance is used up (guests 10, free 30 per domain — admin NAPLAN settings)
+  function limitMsg(l) {
+    const cap = l && l.cap != null ? l.cap + " " : "";
+    if (l && l.tier === "guest") return L(`That's today's ${cap}free ${DOMAIN[S.domain][0]} questions. Sign up free for more every day, or come back tomorrow!`, `오늘 ${DOMAIN[S.domain][1]} 무료 ${String(cap).trim()}문제를 다 풀었어요. 무료 가입하면 하루에 더 풀 수 있어요. 아니면 내일 다시 와요!`);
+    return L(`That's today's ${cap}${DOMAIN[S.domain][0]} questions. Premium has no daily limit — or come back tomorrow!`, `오늘 ${DOMAIN[S.domain][1]} ${String(cap).trim()}문제를 다 풀었어요. 프리미엄은 하루 제한이 없어요. 아니면 내일 다시 와요!`);
   }
 
   /* ---------- worked example ---------- */
@@ -264,12 +272,20 @@
       const r = await api("/naplan/practice/answer", { attemptId: S.attemptId, itemId: it.id, answer: given, hintsUsed: S.hints.length, ms: Date.now() - S.t0 });
       S.busy = false;
       S.answered = Object.assign({ given }, r);
-      S.res[S.i] = { item: it, given, correct: !!r.correct, hintsUsed: r.hintsUsed || S.hints.length, exp: r };
+      // Phase 6 coins: the server says how much (first answer only, half with a hint, daily cap); the wallet key pays once
+      const coins = window.naplanCoins ? naplanCoins(r.coins, "naplan") : 0;
+      S.answered.coinsNow = coins;
+      S.res[S.i] = { item: it, given, correct: !!r.correct, hintsUsed: r.hintsUsed || S.hints.length, exp: r, coins };
       addGuestSeen(it.id);
       try { if (r.correct) playCorrectSfx(); else playWrongSfx(); } catch (e) { /* sounds are optional */ }
       renderAnswered();
     } catch (e) {
       S.busy = false;
+      if (e.status === 429) { // today's allowance ran out mid-round
+        S.limitNote = limitMsg(e.data && e.data.limit);
+        if (S.res.filter(Boolean).length) return renderResult();
+        return renderStart(S.limitNote);
+      }
       if (btn) btn.disabled = false;
       const err = $("np-err");
       if (err) { err.hidden = false; err.textContent = L("Couldn't check your answer. Check the internet and try again.", "답을 확인하지 못했어요. 인터넷을 확인하고 다시 해 보세요."); }
@@ -309,12 +325,17 @@
         ${optionsHtml(it, a)}
         ${hintsHtml(it)}
       </div>
-      <div class="np-card np-explain" aria-live="polite">${resultBlock(it, a)}
+      <div class="np-card np-explain" aria-live="polite">${resultBlock(it, a)}${coinLine(a)}
         <button type="button" class="np-btn wide" data-np-next>${esc(last ? L("See my results", "결과 보기") : L("Next question →", "다음 문제 →"))}</button>
       </div></div>`);
     const ex = play.querySelector(".np-explain");
     if (ex) setTimeout(() => ex.scrollIntoView({ block: "start", behavior: "smooth" }), 60);
     focusFirst("[data-np-next]", true);
+  }
+  function coinLine(a) {
+    if (a.coinsNow) return `<p class="np-coin">🪙 ${esc(L(`+${a.coinsNow} Koala Coins`, `+${a.coinsNow} 코알라 코인`))}</p>`;
+    if (a.coins && a.coins.capped) return `<p class="np-coin np-coin-off">${esc(L("You've earned all of today's NAPLAN coins. Keep practising!", "오늘 NAPLAN 코인은 다 모았어요. 연습은 계속할 수 있어요!"))}</p>`;
+    return "";
   }
   function focusFirst(sel, noScroll) { const b = play.querySelector(sel); if (b) b.focus({ preventScroll: !!noScroll }); }
 
@@ -333,10 +354,13 @@
     const wrong = res.map((r, k) => ({ r, k: S.res.indexOf(r) })).filter((x) => !x.r.correct);
     const weakest = Object.keys(byStrand).sort((a, b) => byStrand[b].filter((r) => !r.correct).length - byStrand[a].filter((r) => !r.correct).length)[0];
     const weakWrong = weakest && byStrand[weakest].some((r) => !r.correct);
+    const coins = res.reduce((t, r) => t + (r.coins || 0), 0);
     const cheer = n && right.length === n ? L("Perfect round! 🌟", "모두 맞혔어요! 🌟") : right.length >= n * 0.7 ? L("Great effort! 🐨", "아주 잘했어요! 🐨") : L("Good practice — every try helps! 🐨", "좋은 연습이었어요. 하나씩 늘고 있어요! 🐨");
     paint(`<div class="np">
       <div class="np-card np-score-card"><div class="np-score"><div class="np-big">${right.length}<small> / ${n}</small></div><p>${esc(cheer)}</p></div>
-        <div class="np-split"><div><b>${noHint}</b><span>${esc(L("right without hints", "힌트 없이 맞힘"))}</span></div><div class="h"><b>${withHint}</b><span>${esc(L("right with a hint", "힌트 쓰고 맞힘"))}</span></div></div></div>
+        <div class="np-split"><div><b>${noHint}</b><span>${esc(L("right without hints", "힌트 없이 맞힘"))}</span></div><div class="h"><b>${withHint}</b><span>${esc(L("right with a hint", "힌트 쓰고 맞힘"))}</span></div></div>
+        ${coins ? `<p class="np-coin">🪙 ${esc(L(`+${coins} Koala Coins this round`, `이번 라운드 +${coins} 코알라 코인`))}</p>` : ""}
+        ${S.limitNote ? `<p class="np-msg" role="status">${esc(S.limitNote)}</p>` : ""}</div>
       <h3 class="np-sec-title">${esc(L("Topics", "주제별"))}</h3>
       <div class="np-card np-topics">${topics}<p class="np-key"><i class="ok"></i>${esc(L("no hint", "힌트 없이"))} <i class="h"></i>${esc(L("with a hint", "힌트 씀"))} <i class="x"></i>${esc(L("not yet", "다시 해 봐요"))}</p></div>
       ${wrong.length ? `<h3 class="np-sec-title">${esc(L(`Look again (${wrong.length})`, `다시 보기 (${wrong.length})`))}</h3><div class="np-wrongs">${wrong.map(({ r, k }) => `<button type="button" class="np-wrong" data-np-review="${k}"><span>${esc(plain(r.item.stem).replace(/\s+/g, " ").slice(0, 70))}${plain(r.item.stem).length > 70 ? "…" : ""}</span><em>${esc(L("See how →", "풀이 보기 →"))}</em></button>`).join("")}</div>` : ""}

@@ -164,7 +164,7 @@ export function indicator(seq) {
 // Every answered question of a child (Practice + finished Full Tests — an open test never shows), oldest first.
 async function history(env, userId, slot) {
   const { results } = await env.DB.prepare(
-    `SELECT a.item_id, a.answer, a.correct, a.hints_used, a.saved_at, a.day, t.mode, t.form_id, t.id AS attempt_id, t.submitted_at
+    `SELECT a.item_id, a.item_version, a.answer, a.correct, a.hints_used, a.saved_at, a.day, t.mode, t.form_id, t.id AS attempt_id, t.submitted_at
      FROM naplan_answers a JOIN naplan_attempts t ON t.id = a.attempt_id
      WHERE t.user_id = ? AND t.slot = ? AND a.answer IS NOT NULL AND (t.mode = 'practice' OR t.status IN ('submitted', 'expired'))
      ORDER BY a.saved_at DESC LIMIT ?`
@@ -176,7 +176,7 @@ async function history(env, userId, slot) {
     if (!it) continue;
     const f = r.form_id ? formById.get(r.form_id) : null;
     out.push({ it, id: it.id, year: it.year, domain: it.domain, strand: it.strand, level: it.level, correct: !!r.correct, hints: Number(r.hints_used) || 0,
-      at: Number(r.saved_at), day: r.day, mode: r.mode, formTitle: f ? f.title || f.id : null, attemptId: r.attempt_id, answer: r.answer });
+      at: Number(r.saved_at), day: r.day, mode: r.mode, formTitle: f ? f.title || f.id : null, attemptId: r.attempt_id, answer: r.answer, sameVersion: Number(r.item_version) === Number(it.version) });
   }
   return out;
 }
@@ -185,7 +185,8 @@ async function history(env, userId, slot) {
 function mistakesOf(hist) {
   const last = new Map();
   for (const a of hist) last.set(a.id, a);
-  return [...last.values()].filter((a) => !a.correct).sort((x, y) => y.at - x.at);
+  // an answer given to an older version of a question (options or wording changed since) can't be shown against today's version
+  return [...last.values()].filter((a) => !a.correct && a.sameVersion).sort((x, y) => y.at - x.at);
 }
 
 // Review card (Premium): a mistake asks for review on the day it happened, the next day and 3 days later. Any Practice
