@@ -30,6 +30,7 @@
 import TypingCore from "../public/js/typing-core.js";
 import { getBank, publicItem, explanation, grade, mistakeFor, testRules, YEARS, DOMAINS, LEVELS } from "./naplan/bank.js";
 import { itemProblems, exampleProblems } from "./naplan/validate.js";
+import { readNapSettings, tierOf, isPremium, napWho, napCap, napLimit, napTake, practiceCoins, testBonus, handleNaplanProgress } from "./naplan-progress.js";
 
 const GRACE_MS = 15000;          // answers already on the way when time runs out still count
 const MAX_ROUND = 20;
@@ -87,12 +88,20 @@ async function loadAttempt(env, id, session) {
 
 /* ---------------- Practice ---------------- */
 
-async function practiceStart(env, h, session, body, now) {
+async function practiceStart(env, h, session, body, now, request) {
   const year = Number(body.year), domain = body.domain;
   if (!YEARS.includes(year) || !DOMAINS.includes(domain)) return h.json({ error: "bad_request" }, 400);
   const level = LEVELS.includes(body.level) ? body.level : null;
   const strand = typeof body.strand === "string" && body.strand ? body.strand : null;
-  const n = int(body.n, 1, MAX_ROUND, DEFAULT_ROUND);
+  let n = int(body.n, 1, MAX_ROUND, DEFAULT_ROUND);
+  // Phase 6: guests and free accounts have a daily number of Practice questions per domain (admin NAPLAN settings).
+  const { settings } = await readNapSettings(env);
+  const tier = tierOf(session);
+  const { who, setCookie } = await napWho(request, env, session);
+  const json = (data, status) => h.json(data, status || 200, setCookie ? { "set-cookie": setCookie } : {});
+  const limit = await napLimit(env, who, tier, settings, domain, now);
+  if (limit && limit.left <= 0) return json({ attemptId: null, items: [], reason: "limit", limit });
+  if (limit) n = Math.min(n, limit.left);
   const slot = clampSlot(body.slot, session);
   const { items } = getBank();
   const states = await itemStates(env);
@@ -108,7 +117,7 @@ async function practiceStart(env, h, session, body, now) {
     seen = new Set(Array.isArray(body.exclude) ? body.exclude.slice(0, 1000).filter((x) => typeof x === "string") : []);
   }
   const fresh = pool.filter((it) => !seen.has(it.id));
-  if (!fresh.length) return h.json({ attemptId: null, items: [], reason: pool.length ? "done_today" : "none" });
+  if (!fresh.length) return json({ attemptId: null, items: [], reason: pool.length ? "done_today" : "none", limit });
   const pick = shuffle(fresh.slice()).slice(0, n);
   let attemptId = null;
   if (session) {
@@ -117,7 +126,7 @@ async function practiceStart(env, h, session, body, now) {
       "INSERT INTO naplan_attempts (id, user_id, slot, mode, year, domain, level, strand, status, item_ids, started_at, total, score, updated_at) VALUES (?, ?, ?, 'practice', ?, ?, ?, ?, 'active', ?, ?, ?, 0, ?)"
     ).bind(attemptId, session.id, slot, year, domain, level, strand, JSON.stringify(pick.map((i) => i.id)), now, pick.length, now).run();
   }
-  return h.json({ attemptId, items: pick.map(publicItem) });
+  return json({ attemptId, items: pick.map(publicItem), limit });
 }
 
 // The item a Practice call is about: must be a visible Practice item, and part of the attempt when there is one.
@@ -146,16 +155,31 @@ async function practiceHint(env, h, session, body, now) {
   return h.json({ hints: it.hints.slice(0, n), hintCount: it.hints.length });
 }
 
-async function practiceAnswer(env, h, session, body, now) {
+async function practiceAnswer(env, h, session, body, now, request) {
   const { it, attempt, err } = await practiceItem(env, h, session, body);
   if (err) return err;
   const g = grade(it, body.answer);
   if (!g.valid) return h.json({ error: "bad_answer" }, 400);
   let hintsUsed = int(body.hintsUsed, 0, it.hints.length, 0);
-  const reply = (correct, hints, given, extra) => h.json(Object.assign({ correct, hintsUsed: hints, ...explanation(it), mistake: correct ? null : mistakeFor(it, given) }, extra || {}));
+  const { settings } = await readNapSettings(env);
+  const tier = tierOf(session);
+  const { who, setCookie } = await napWho(request, env, session);
+  const reply = (correct, hints, given, extra) => h.json(Object.assign({ correct, hintsUsed: hints, ...explanation(it), mistake: correct ? null : mistakeFor(it, given) }, extra || {}), 200, setCookie ? { "set-cookie": setCookie } : {});
+  const slot = attempt ? Number(attempt.slot) || 0 : 0;
   if (attempt) {
     const prev = await env.DB.prepare("SELECT answer, correct, hints_used FROM naplan_answers WHERE attempt_id = ? AND item_id = ?").bind(attempt.id, it.id).first();
-    if (prev && prev.answer != null) return reply(!!prev.correct, Number(prev.hints_used) || 0, JSON.parse(prev.answer), { alreadyAnswered: true });
+    if (prev && prev.answer != null) {
+      const c = await practiceCoins(env, session, slot, it, !!prev.correct, Number(prev.hints_used) || 0, attempt.id, settings, now);
+      return reply(!!prev.correct, Number(prev.hints_used) || 0, JSON.parse(prev.answer), { alreadyAnswered: true, coins: c.n ? { n: c.n, key: c.key } : null });
+    }
+  }
+  // one question from today's allowance (guests / free); none left = the round stops here
+  if (!(await napTake(env, who, it.domain, napCap(tier, settings), now))) {
+    return h.json({ error: "limit", limit: await napLimit(env, who, tier, settings, it.domain, now) }, 429, setCookie ? { "set-cookie": setCookie } : {});
+  }
+  let coins = null;
+  if (attempt) {
+    const prev = await env.DB.prepare("SELECT hints_used FROM naplan_answers WHERE attempt_id = ? AND item_id = ?").bind(attempt.id, it.id).first();
     hintsUsed = Math.max(hintsUsed, Number(prev && prev.hints_used) || 0);
     await env.DB.prepare(
       `INSERT INTO naplan_answers (attempt_id, item_id, item_version, answer, correct, hints_used, ms, day, saved_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -166,8 +190,12 @@ async function practiceAnswer(env, h, session, body, now) {
     const done = Number(agg.answered) >= Number(attempt.total);
     await env.DB.prepare("UPDATE naplan_attempts SET score = ?, status = ?, submitted_at = ?, updated_at = ? WHERE id = ?")
       .bind(Number(agg.right), done ? "submitted" : "active", done ? now : null, now, attempt.id).run();
+    // Phase 6 coins: first time this child answers the question, full when right, half with a hint, daily cap
+    const c = await practiceCoins(env, session, slot, it, g.correct, hintsUsed, attempt.id, settings, now);
+    coins = { n: c.n, key: c.key || null, first: c.first, capped: !!c.capped };
   }
-  return reply(g.correct, hintsUsed, g.given);
+  const limit = await napLimit(env, who, tier, settings, it.domain, now);
+  return reply(g.correct, hintsUsed, g.given, { coins, limit });
 }
 
 /* ---------------- Full Test ---------------- */
@@ -201,6 +229,15 @@ async function expireIfDue(env, attempt, now) {
   return attempt;
 }
 
+// Phase 6 tiers: a free account sits Test A of each domain once; other forms and retakes are Premium. null = may start.
+const isFormA = (form) => /-A$/.test(form.id);
+async function testBlock(env, session, slot, form) {
+  if (isPremium(tierOf(session))) return null;
+  if (!isFormA(form)) return "form";
+  const done = await env.DB.prepare("SELECT 1 FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('submitted', 'expired') LIMIT 1").bind(session.id, slot, form.id).first();
+  return done ? "retake" : null;
+}
+
 async function testState(env, h, attempt, now) {
   const form = getBank().formById.get(attempt.form_id);
   const rules = form && formRules(form);
@@ -225,7 +262,7 @@ async function testState(env, h, attempt, now) {
   });
 }
 
-async function testResult(env, h, attempt) {
+async function testResult(env, h, attempt, now) {
   const form = getBank().formById.get(attempt.form_id);
   const { byId } = getBank();
   const { results } = await env.DB.prepare("SELECT item_id, item_version, answer, correct, flagged FROM naplan_answers WHERE attempt_id = ?").bind(attempt.id).all();
@@ -241,11 +278,14 @@ async function testResult(env, h, attempt) {
   // Score change is shown only against an earlier sitting of the same test (plan: Test A and B are not compared).
   const prev = await env.DB.prepare("SELECT score, total, submitted_at FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('submitted', 'expired') AND id != ? AND submitted_at < ? ORDER BY submitted_at DESC LIMIT 1")
     .bind(attempt.user_id, attempt.slot, attempt.form_id, attempt.id, Number(attempt.submitted_at) || Date.now()).first();
+  const answered = items.filter((x) => x.myAnswer != null).length;
+  // Phase 6: completion bonus, once per form per child (the app adds it to the wallet with this key)
+  const bonus = await testBonus(env, attempt, answered, (await readNapSettings(env)).settings, now || Date.now());
   return h.json({
-    attemptId: attempt.id, formId: attempt.form_id, title: (form && form.title) || attempt.form_id, status: attempt.status,
+    attemptId: attempt.id, formId: attempt.form_id, title: (form && form.title) || attempt.form_id, status: attempt.status, bonus,
     year: form ? form.year : attempt.year, domain: form ? form.domain : attempt.domain,
     previous: prev ? { score: Number(prev.score) || 0, total: Number(prev.total) || 0, at: Number(prev.submitted_at) } : null,
-    score: Number(attempt.score) || 0, total: ids.length, answered: items.filter((x) => x.myAnswer != null).length,
+    score: Number(attempt.score) || 0, total: ids.length, answered,
     timeMs: Math.max(0, Number(attempt.submitted_at) - Number(attempt.started_at)), items,
   });
 }
@@ -263,6 +303,10 @@ async function handleTest(route, request, env, url, h, session, now) {
     let a = await env.DB.prepare("SELECT * FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('active', 'paused') ORDER BY started_at DESC LIMIT 1")
       .bind(session.id, slot, form.id).first();
     if (a) a = await expireIfDue(env, a, now);
+    if (!(a && OPEN.includes(a.status))) {
+      const why = await testBlock(env, session, slot, form);
+      if (why) return h.json({ error: "premium_needed", reason: why }, 403);
+    }
     if (a && OPEN.includes(a.status)) {
       if (a.status === "paused") { await env.DB.prepare("UPDATE naplan_attempts SET status = 'active', updated_at = ? WHERE id = ?").bind(now, a.id).run(); a.status = "active"; }
       return testState(env, h, a, now);
@@ -280,10 +324,10 @@ async function handleTest(route, request, env, url, h, session, now) {
   attempt = await expireIfDue(env, attempt, now);
   const closed = !OPEN.includes(attempt.status);
 
-  if (route === "/naplan/test/result" && isGet) return closed ? testResult(env, h, attempt) : h.json({ error: "not_finished" }, 409);
+  if (route === "/naplan/test/result" && isGet) return closed ? testResult(env, h, attempt, now) : h.json({ error: "not_finished" }, 409);
   if (route === "/naplan/test/submit" && request.method === "POST") {
     if (!closed) attempt = await finish(env, attempt, "submitted", Math.min(now, Number(attempt.deadline_at) + GRACE_MS));
-    return testResult(env, h, attempt);
+    return testResult(env, h, attempt, now);
   }
   if (closed) return h.json({ closed: true, status: attempt.status }, route === "/naplan/test/state" ? 200 : 409);
   if (route === "/naplan/test/state" && isGet) return testState(env, h, attempt, now);
@@ -447,6 +491,9 @@ export async function handleNaplan(route, request, env, url, h) {
   devDrafts = env.NAPLAN_DEV_DRAFTS === "on" && ["127.0.0.1", "::1"].includes(request.headers.get("cf-connecting-ip") || "");
   const session = await h.getSessionUser(request, env);
 
+  // Phase 6: limits, progress, mistakes, admin NAPLAN settings — worker/naplan-progress.js
+  const prog = await handleNaplanProgress(route, request, env, url, h, session, (v) => clampSlot(v, session));
+  if (prog) return prog;
   if (route.startsWith("/admin/naplan/")) return (await handleAdmin(route, request, env, url, h, session, now)) || h.json({ error: "not_found" }, 404);
   if (route.startsWith("/naplan/test/")) return (await handleTest(route, request, env, url, h, session, now)) || h.json({ error: "not_found" }, 404);
 
@@ -504,6 +551,7 @@ export async function handleNaplan(route, request, env, url, h) {
         f.open = a && OPEN.includes(a.status) ? { attemptId: a.id, remainingMs: Math.max(0, Number(a.deadline_at) - now) } : null;
         const last = await env.DB.prepare("SELECT id, score, total, submitted_at FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('submitted', 'expired') ORDER BY submitted_at DESC LIMIT 1").bind(session.id, slot, f.id).first();
         f.last = last ? { attemptId: last.id, score: Number(last.score) || 0, total: Number(last.total) || 0, at: Number(last.submitted_at) } : null;
+        f.locked = f.open ? null : await testBlock(env, session, slot, getBank().formById.get(f.id)); // "form" | "retake" = Premium
       }
     }
     return h.json({ forms: out });
@@ -512,9 +560,9 @@ export async function handleNaplan(route, request, env, url, h) {
   if (request.method !== "POST") return h.json({ error: "not_found" }, 404);
   const body = await readBody(request);
   if (!body) return h.json({ error: "bad_request" }, 400);
-  if (route === "/naplan/practice/start") return practiceStart(env, h, session, body, now);
+  if (route === "/naplan/practice/start") return practiceStart(env, h, session, body, now, request);
   if (route === "/naplan/practice/hint") return practiceHint(env, h, session, body, now);
-  if (route === "/naplan/practice/answer") return practiceAnswer(env, h, session, body, now);
+  if (route === "/naplan/practice/answer") return practiceAnswer(env, h, session, body, now, request);
 
   if (route === "/naplan/report") {
     if (!session) return h.json({ error: "login_required" }, 401);

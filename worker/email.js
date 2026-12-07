@@ -114,6 +114,11 @@ export const templates = {
     const ko = r.lang === "ko";
     const str = (v, n) => String(v == null ? "" : v).slice(0, n);
     const AV = { koala: "🐨", kangaroo: "🦘", parrot: "🦜", turtle: "🐢", dolphin: "🐬", owl: "🦉" };
+    // NAPLAN Prep (Phase 6): questions this week, share right, tests finished — no official NAPLAN level names.
+    const np = r.naplan && typeof r.naplan === "object" ? { n: num(r.naplan.n, 100000), right: num(r.naplan.right, 100000), tests: num(r.naplan.tests, 1000) } : null;
+    const npLine = np && (np.n || np.tests) ? (ko
+      ? `NAPLAN 대비: ${np.n}문제 중 ${Math.min(np.right, np.n)}개 맞힘${np.tests ? ` · 실전 테스트 ${np.tests}번` : ""}`
+      : `NAPLAN Prep: ${Math.min(np.right, np.n)} of ${np.n} questions right${np.tests ? ` · ${np.tests} full test${np.tests > 1 ? "s" : ""}` : ""}`) : "";
     const L = ko
       ? { title: "주간 학습 리포트", none: "이번 주에는 활동 기록이 없어 리포트를 반영할 수 없어요.", open: "앱 열기" }
       : { title: "Weekly report", none: "No activity this week, so a report can't be included.", open: "Open the app" };
@@ -157,6 +162,11 @@ export const templates = {
     const tyLine = ty && ty.n ? (ko
       ? `타이핑: 평균 ${ty.avg} WPM · 최고 ${ty.best} WPM · 정확도 ${ty.acc}% (${ty.n}번)${ty.prev === null ? "" : ` · 지난주 평균 ${ty.prev} WPM`}`
       : `Typing: average ${ty.avg} WPM · best ${ty.best} WPM · accuracy ${ty.acc}% (${ty.n} texts)${ty.prev === null ? "" : ` · last week ${ty.prev} WPM`}`) : "";
+    // NAPLAN Prep (Phase 6): questions this week, share right, tests finished — no official NAPLAN level names.
+    const np = r.naplan && typeof r.naplan === "object" ? { n: num(r.naplan.n, 100000), right: num(r.naplan.right, 100000), tests: num(r.naplan.tests, 1000) } : null;
+    const npLine = np && (np.n || np.tests) ? (ko
+      ? `NAPLAN 대비: ${np.n}문제 중 ${Math.min(np.right, np.n)}개 맞힘${np.tests ? ` · 실전 테스트 ${np.tests}번` : ""}`
+      : `NAPLAN Prep: ${Math.min(np.right, np.n)} of ${np.n} questions right${np.tests ? ` · ${np.tests} full test${np.tests > 1 ? "s" : ""}` : ""}`) : "";
     const L = ko
       ? { title: "주간 학습 리포트", days: "학습 기간", ans: "학습 문제", acc: "정답률", streak: "연속 학습", known: "완료 단어", act: "활동별", tricky: "어려운 단어", tips: "조언", open: "앱 열기", right: "맞음", miss: "틀림", noteDays: "막대가 있는 날은 공부한 날이에요.", noteAns: "초록은 맞은 문제, 회색은 틀린 문제예요.", noteAcc: "하루에 맞힌 문제의 비율이에요.", noteStreak: "✓ 표시는 공부한 날이에요.", noteKnown: "3단계부터는 완료(잘 아는) 단어예요.", lv: "단계 " }
       : { title: "Weekly report", days: "Study days", ans: "Questions", acc: "Accuracy", streak: "Day streak", known: "Words mastered", act: "By activity", tricky: "Tricky words", tips: "Tips", open: "Open the app", right: "right", miss: "missed", noteDays: "A bar means a day with practice.", noteAns: "Green = right, grey = missed.", noteAcc: "Share of answers that were right each day.", noteStreak: "A ✓ marks a day with practice.", noteKnown: "Stage 3 and up counts as mastered.", lv: "Lv " };
@@ -185,6 +195,7 @@ export const templates = {
       ${charts}${knownChart}
       ${modeRows ? `<h3 style="margin:18px 0 6px;font-size:15px">${escapeHtml(L.act)}</h3><table style="width:100%;border-collapse:collapse">${modeRows}</table>` : ""}
       ${tyLine ? `<p style="margin:14px 0 0;padding:10px 12px;background:#eef6ff;border-radius:10px">⌨️ ${escapeHtml(tyLine)}</p>` : ""}
+      ${npLine ? `<p style="margin:10px 0 0;padding:10px 12px;background:#f3efff;border-radius:10px">📝 ${escapeHtml(npLine)}</p>` : ""}
       ${tricky.length ? `<h3 style="margin:18px 0 6px;font-size:15px">${escapeHtml(L.tricky)}</h3><p style="margin:0">${tricky.map(escapeHtml).join(", ")}</p>` : ""}
       ${tips.length ? `<h3 style="margin:18px 0 6px;font-size:15px">${escapeHtml(L.tips)}</h3>${tips.map((t) => `<p style="margin:0 0 8px;padding:10px 12px;background:#fff7dc;border-radius:10px">💡 ${escapeHtml(t)}</p>`).join("")}` : ""}
 `;
@@ -201,6 +212,7 @@ export const templates = {
       ...(stages.length ? [`${L.known}: ` + stages.map((n, i) => `${L.lv}${i + 1}=${n}`).join(" ")] : []),
       ...modes.map((m) => `• ${m.name}: ${m.c}/${m.t}`),
       ...(tyLine ? [tyLine] : []),
+      ...(npLine ? [npLine] : []),
       ...(tricky.length ? [`${L.tricky}: ${tricky.join(", ")}`] : []),
       ...tips.map((t) => `- ${t}`),
       ...(embedded ? [] : [appUrl]),

@@ -21,8 +21,8 @@ async function call(who, method, path, body) {
   const res = await worker.fetch(new Request("https://x.test/api" + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined }), env);
   return { status: res.status, data: await res.json().catch(() => null) };
 }
-const free = { id: "f1", role: "free" }, free2 = { id: "f2", role: "free" }, paid = { id: "p1", role: "paid" }, admin = { id: "admin", role: "admin" };
-for (const [id, name, role] of [["f1", "kid@x.au", "free"], ["f2", "kid2@x.au", "free"], ["p1", "prem@x.au", "paid"], ["admin", "admin", "admin"]])
+const free = { id: "f1", role: "free" }, free2 = { id: "f2", role: "free" }, paid = { id: "p1", role: "paid" }, admin = { id: "admin", role: "admin" }, paid2 = { id: "p2", role: "paid" };
+for (const [id, name, role] of [["f1", "kid@x.au", "free"], ["f2", "kid2@x.au", "free"], ["p1", "prem@x.au", "paid"], ["p2", "prem2@x.au", "paid"], ["admin", "admin", "admin"]])
   db.prepare("INSERT INTO users (id,username,password_hash,password_salt,role,created_at,email,email_verified_at) VALUES (?,?,?,?,?,?,?,1)").run(id, name, "h", "s", role, 1, name === "admin" ? null : name);
 
 // ---- fixture bank ----
@@ -37,10 +37,10 @@ const items = [
   Object.assign(clone(real.find((i) => i.id === "num-y3-money-001")), { status: "reviewed" }),      // admin can approve
   Object.assign(clone(real.find((i) => i.id === "num-y3-time-001")), { status: "approved" }),       // live
 ];
-const formItem = (n, calc) => Object.assign(clone(mc), { id: `num-y7-placevalue-00${n}`, year: 7, status: "approved", calculator: calc, testEligibility: "form:y7-numeracy-t" });
+const formItem = (n, calc) => Object.assign(clone(mc), { id: `num-y7-placevalue-00${n}`, year: 7, status: "approved", calculator: calc, testEligibility: "form:y7-numeracy-A" });
 const f1 = formItem(1, false), f2 = formItem(2, false), f3 = formItem(3, true), f4 = formItem(4, true);
 items.push(f1, f2, f3, f4);
-const form = { id: "y7-numeracy-t", version: 1, year: 7, domain: "numeracy", title: "Test T", parts: [{ id: "nocalc", items: [f1.id, f2.id] }, { id: "calc", items: [f3.id, f4.id] }] };
+const form = { id: "y7-numeracy-A", version: 1, year: 7, domain: "numeracy", title: "Test T", parts: [{ id: "nocalc", items: [f1.id, f2.id] }, { id: "calc", items: [f3.id, f4.id] }] };
 const realEx = getBank().examples;
 const exAdd = Object.assign(clone(realEx.find((e) => e.id === "ex-num-y3-addition-yearlevel")), { status: "approved" });
 const exDraft = Object.assign(clone(exAdd), { id: "ex-num-y3-addition-advanced", level: "advanced", status: "draft" });
@@ -174,17 +174,17 @@ test("W8 submit twice (or time-out + submit together) gives one result", async (
 });
 
 test("W9 time runs out on the server clock: no answers after the deadline", async () => {
-  const s = await call(free2, "POST", "/naplan/test/start", { formId: form.id });
+  const s = await call(paid2, "POST", "/naplan/test/start", { formId: form.id });
   const id = s.data.attemptId;
-  await call(free2, "POST", "/naplan/test/answer", { attemptId: id, itemId: f1.id, answer: "b" });
+  await call(paid2, "POST", "/naplan/test/answer", { attemptId: id, itemId: f1.id, answer: "b" });
   db.prepare("UPDATE naplan_attempts SET deadline_at = ? WHERE id = ?").run(Date.now() - 60000, id);
-  const a = await call(free2, "POST", "/naplan/test/answer", { attemptId: id, itemId: f2.id, answer: "b" });
+  const a = await call(paid2, "POST", "/naplan/test/answer", { attemptId: id, itemId: f2.id, answer: "b" });
   assert.equal(a.status, 409); assert.equal(a.data.status, "expired");
-  const st = await call(free2, "GET", "/naplan/test/state?attemptId=" + id);
+  const st = await call(paid2, "GET", "/naplan/test/state?attemptId=" + id);
   assert.deepEqual(st.data, { closed: true, status: "expired" });
-  const r = await call(free2, "GET", "/naplan/test/result?attemptId=" + id);
+  const r = await call(paid2, "GET", "/naplan/test/result?attemptId=" + id);
   assert.equal(r.data.score, 1); assert.equal(r.data.answered, 1);
-  const again = await call(free2, "POST", "/naplan/test/start", { formId: form.id });
+  const again = await call(paid2, "POST", "/naplan/test/start", { formId: form.id });
   assert.notEqual(again.data.attemptId, id, "a finished sitting is not reopened");
 });
 
@@ -322,13 +322,13 @@ test("W18 Full Test list: Resume and last score per account; result compares onl
   const guest = await call(null, "GET", "/naplan/forms?year=7&domain=numeracy");
   assert.equal(guest.data.forms[0].open, undefined, "guests get no sitting info");
   assert.deepEqual(guest.data.forms[0].parts.map((p) => [p.id, p.count]), [["nocalc", 2], ["calc", 2]]);
-  const l1 = (await call(free2, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
+  const l1 = (await call(paid2, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
   assert.ok(l1.open && l1.open.attemptId && l1.open.remainingMs > 0, "the sitting started in W9 can be resumed");
   assert.equal(l1.last.score, 1, "the expired sitting is the last result");
-  const r = await call(free2, "POST", "/naplan/test/submit", { attemptId: l1.open.attemptId });
+  const r = await call(paid2, "POST", "/naplan/test/submit", { attemptId: l1.open.attemptId });
   assert.deepEqual([r.data.previous.score, r.data.previous.total], [1, 4]);
   assert.equal(r.data.year, 7); assert.equal(r.data.domain, "numeracy");
-  const l2 = (await call(free2, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
+  const l2 = (await call(paid2, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
   assert.equal(l2.open, null); assert.equal(l2.last.attemptId, l1.open.attemptId);
   const other = (await call(paid, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
   assert.equal(other.last, null, "another account sees none of it");

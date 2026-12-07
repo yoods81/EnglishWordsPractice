@@ -15,6 +15,7 @@ import { handleTyping } from "./typing.js";
 import { handleTrial, runTrialJobs, startWantedTrial } from "./trial.js";
 import { handlePhoto, photoPlan, takePhoto } from "./photo.js";
 import { handleNaplan, isNaplanRoute } from "./naplan.js";
+import { naplanWeek } from "./naplan-progress.js";
 
 const SESSION_COOKIE = "ywp_session";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
@@ -77,13 +78,15 @@ async function childrenReports(env, userId, tzOffset, lang, override) {
   if (profiles.length < 2) return [];
   const out = [];
   for (const p of profiles) {
-    if (override && override.slot === p.slot) { out.push({ name: p.name, avatar: p.avatar, report: override.report }); continue; }
+    if (override && override.slot === p.slot) { override.report.naplan = await naplanWeek(env, userId, p.slot); out.push({ name: p.name, avatar: p.avatar, report: override.report }); continue; }
     let progress = null;
     try {
       const row = await env.DB.prepare("SELECT progress_json FROM user_progress WHERE account_key = ?").bind(p.slot === 0 ? userId : `${userId}:p${p.slot}`).first();
       if (row) progress = JSON.parse(row.progress_json);
     } catch (e) { /* treated as no activity */ }
-    out.push({ name: p.name, avatar: p.avatar, report: reportFromProgress(progress, tzOffset, lang) });
+    const rep = reportFromProgress(progress, tzOffset, lang);
+    rep.naplan = await naplanWeek(env, userId, p.slot); // NAPLAN Prep one line (Phase 6)
+    out.push({ name: p.name, avatar: p.avatar, report: rep });
   }
   return out;
 }
@@ -107,6 +110,7 @@ async function sendWeeklyReports(env) {
       if (row) progress = JSON.parse(row.progress_json);
     } catch (e) { /* send an empty-week report rather than nothing */ }
     const report = reportFromProgress(progress, Number(r.tz_offset) || 0, r.lang);
+    report.naplan = await naplanWeek(env, r.user_id, 0);
     const kids = await childrenReports(env, r.user_id, Number(r.tz_offset) || 0, r.lang, null);
     if (kids.length > 1) report.children = kids;
     const sent = await sendEmail(env, { to: r.email, kind: "weekly_report_auto", ...templates.weeklyReport(report, r.username) });
@@ -126,6 +130,7 @@ async function trialReportFor(env, userId, lang) {
     if (row) progress = JSON.parse(row.progress_json);
   } catch (e) { /* an empty-week report rather than nothing */ }
   const report = reportFromProgress(progress, tz, lang);
+  report.naplan = await naplanWeek(env, userId, 0);
   const kids = await childrenReports(env, userId, tz, lang, null);
   if (kids.length > 1) report.children = kids;
   return report;
@@ -490,6 +495,7 @@ async function purgeUser(env, userId) {
     env.DB.prepare("DELETE FROM typing_scores WHERE user_id = ?").bind(userId),
     env.DB.prepare("DELETE FROM naplan_answers WHERE attempt_id IN (SELECT id FROM naplan_attempts WHERE user_id = ?)").bind(userId), // NAPLAN Prep records
     env.DB.prepare("DELETE FROM naplan_attempts WHERE user_id = ?").bind(userId),
+    env.DB.prepare("DELETE FROM naplan_coins WHERE user_id = ?").bind(userId),
     env.DB.prepare("UPDATE naplan_item_flags SET by_user = NULL WHERE by_user = ?").bind(userId), // keep the error report, forget who sent it
     env.DB.prepare("DELETE FROM subscriptions WHERE user_id = ?").bind(userId),
     env.DB.prepare("DELETE FROM support_messages WHERE ticket_id IN (SELECT id FROM support_tickets WHERE user_id = ?)").bind(userId),
@@ -861,6 +867,7 @@ async function handleApi(request, env, url) {
     const prefs = await env.DB.prepare("SELECT tz_offset FROM weekly_report_prefs WHERE user_id = ?").bind(user.id).first().catch(() => null);
     const tz = Number.isFinite(Number(body.tzOffset)) ? Math.max(-840, Math.min(840, Number(body.tzOffset))) : Number(prefs && prefs.tz_offset) || 0;
     const slot = Number.isInteger(Number(body.activeSlot)) ? Number(body.activeSlot) : 0;
+    body.naplan = await naplanWeek(env, user.id, slot); // server numbers only, never the browser's
     const kids = await childrenReports(env, user.id, tz, body.lang === "ko" ? "ko" : "en", { slot, report: body });
     if (kids.length > 1) body.children = kids;
     const sent = await sendEmail(env, { to: user.email, kind: "weekly_report", ...templates.weeklyReport(body, user.username) });

@@ -354,3 +354,16 @@ CREATE TABLE IF NOT EXISTS naplan_item_flags (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_naplan_flags_item ON naplan_item_flags (item_id, created_at);
+
+-- NAPLAN Prep coins (migration 0024)
+CREATE TABLE IF NOT EXISTS naplan_coins (
+  user_id TEXT NOT NULL,
+  slot INTEGER NOT NULL DEFAULT 0,
+  key TEXT NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  day TEXT NOT NULL,
+  ref TEXT,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, slot, key)
+);
+CREATE INDEX IF NOT EXISTS idx_naplan_coins_day ON naplan_coins (user_id, slot, day);
