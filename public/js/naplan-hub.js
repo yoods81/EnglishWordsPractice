@@ -179,7 +179,13 @@
     if (st) {
       const req = { mode: st.dataset.napStart, year: targetYear(), domain: st.dataset.domain };
       if (st.classList.contains("nap-tile-lock")) {
-        showNotice("warn", L("Coming soon", "준비 중이에요"), L("Questions for this part are on their way. Please check back soon!", "이 부분 문제를 준비하고 있어요. 곧 다시 와 주세요!"));
+        // the tile may be out of date (questions approved after this page loaded): ask the server again first
+        loadMeta(true).then(() => {
+          render();
+          const ready = req.mode === "test" ? testReady(req.year, req.domain) : practiceCount(req.year, req.domain) > 0;
+          if (ready && typeof NaplanHub.onStart === "function") return NaplanHub.onStart(req);
+          showNotice("warn", L("Coming soon", "준비 중이에요"), L("Questions for this part are on their way. Please check back soon!", "이 부분 문제를 준비하고 있어요. 곧 다시 와 주세요!"));
+        });
         return;
       }
       if (typeof NaplanHub.onStart === "function") { NaplanHub.onStart(req); return; }
