@@ -35,8 +35,8 @@
             "ko": "NAPLAN 준비에 도움이 되나요?"
           },
           "a": {
-            "en": "It gives regular practice with spelling and vocabulary, which are part of NAPLAN-style literacy. It is a practice tool and is not affiliated with or endorsed by NAPLAN or ACARA.",
-            "ko": "스펠링과 어휘를 꾸준히 연습할 수 있어서 NAPLAN 스타일의 문해력 준비에 도움이 돼요. 연습용 도구이며 NAPLAN이나 ACARA와는 관련이 없어요."
+            "en": "Yes. NAPLAN Prep (Years 3 and 5) has NAPLAN-style Practice for Numeracy and Conventions of Language (spelling, grammar and punctuation), with hints and step-by-step explanations, and a timed Full Test like the online test. All questions are written by us. It is not affiliated with, endorsed by or operated by ACARA or any Australian government education authority, and practice results are not official NAPLAN results.",
+            "ko": "네. NAPLAN 준비(3·5학년)에서 수리력과 언어 규칙(철자·문법·구두점)을 NAPLAN 형식으로 연습할 수 있어요. 힌트와 단계별 해설이 있고, 온라인 시험처럼 시간을 재는 실전 시험도 있어요. 문제는 모두 저희가 직접 만들었어요. ACARA나 호주 정부 교육 기관과 관련이 없고, 연습 결과는 공식 NAPLAN 결과가 아니에요."
           },
           "featured": true
         },
@@ -255,6 +255,65 @@
           "a": {
             "en": "Check the device volume and that silent mode is off, then try the sound button in the activity. The voice comes from your device, so a different browser may sound different.",
             "ko": "기기 음량과 무음 모드를 확인한 뒤 활동 화면의 소리 버튼을 눌러 보세요. 목소리는 기기에서 나오기 때문에 브라우저에 따라 다르게 들릴 수 있어요."
+          }
+        }
+      ]
+    },
+    {
+      "id": "naplan",
+      "title": {
+        "en": "NAPLAN Prep",
+        "ko": "NAPLAN 준비"
+      },
+      "items": [
+        {
+          "q": {
+            "en": "Where is NAPLAN Prep?",
+            "ko": "NAPLAN 준비는 어디에 있나요?"
+          },
+          "a": {
+            "en": "Tap the Test prep card on the home screen (on a computer it is also in the top menu). Choose Year 3 or Year 5, then Practice or Full Test for Numeracy or Conventions of Language. Reading, Writing and Years 7 and 9 are coming later.",
+            "ko": "홈 화면의 Test prep 카드를 누르세요(컴퓨터에서는 위쪽 메뉴에도 있어요). 3학년이나 5학년을 고른 뒤 수리력 또는 언어 규칙의 연습이나 실전 시험을 고르면 돼요. 읽기·쓰기와 7·9학년은 나중에 나와요."
+          }
+        },
+        {
+          "q": {
+            "en": "What can Free and Premium do in NAPLAN Prep?",
+            "ko": "NAPLAN 준비에서 무료와 프리미엄은 무엇이 다른가요?"
+          },
+          "a": {
+            "en": "Without an account you can try 10 Practice questions a day in each area. A free account gets 30 a day in each area, sits Test A in each area once, sees the latest 10 NAPLAN mistakes and earns coins. Premium adds unlimited Practice, every test and retakes, all mistakes, review reminders for missed topics, suggested topics and a 6-week trend.",
+            "ko": "가입하지 않으면 영역마다 하루 연습 10문제를 해 볼 수 있어요. 무료 계정은 영역마다 하루 30문제, 영역별 Test A 한 번, 최근 NAPLAN 오답 10개, 코인 받기가 돼요. 프리미엄은 연습 무제한, 모든 시험과 다시 치기, 오답 전체, 틀린 주제 복습 알림, 추천 주제, 최근 6주 추이가 더해져요."
+          }
+        },
+        {
+          "q": {
+            "en": "How does the Full Test work?",
+            "ko": "실전 시험은 어떻게 하나요?"
+          },
+          "a": {
+            "en": "It has the same time limit and number of parts as the online test (for example 45 minutes for Year 3 Conventions). The clock keeps going if you leave, every answer saves straight away, and you can flag questions to come back to. In Conventions, the spelling part locks when you finish it, like the real test. Answers and explanations appear after you submit. You need to be signed in.",
+            "ko": "온라인 시험과 같은 시간·파트로 되어 있어요(예: 3학년 언어 규칙 45분). 나가도 시간은 계속 가고, 답은 바로 저장되며, 깃발로 다시 볼 문제를 표시할 수 있어요. 언어 규칙은 실제 시험처럼 철자 파트를 끝내면 잠겨요. 정답과 해설은 제출한 뒤에 나와요. 로그인해야 칠 수 있어요."
+          }
+        },
+        {
+          "q": {
+            "en": "What do Starting out, Practising, Nearly there and Got it! mean?",
+            "ko": "첫걸음·연습 중·거의 다 왔어요·익혔어요는 무슨 뜻인가요?"
+          },
+          "a": {
+            "en": "They show how your child is doing in each topic, based on their last 10 answers (a correct answer with a hint counts half). Got it! needs at least 8 answers, mostly right without hints, including questions at year level or harder. They are our own practice markers, not NAPLAN proficiency levels.",
+            "ko": "주제마다 최근 10문제를 바탕으로 아이가 어디쯤인지 보여 줘요(힌트를 쓰고 맞히면 반만 쳐요). 익혔어요는 8문제 이상, 힌트 없이도 대부분 맞히고, 학년 수준 이상 문제도 풀어야 해요. 저희가 만든 연습 표시이고 NAPLAN 성취 수준이 아니에요."
+          }
+        },
+        {
+          "q": {
+            "en": "Do I get coins for NAPLAN Prep?",
+            "ko": "NAPLAN 준비에서도 코인을 받나요?"
+          },
+          "a": {
+            "en": "Yes, when you are signed in. You earn coins the first time you answer a Practice question (fewer if you used a hint, none if it was wrong), up to a daily limit, and a bonus for finishing a Full Test once per test.",
+            "ko": "네, 로그인하면 받아요. 연습 문제를 처음 풀 때 받고(힌트를 쓰면 조금, 틀리면 없음) 하루 최대치가 있어요. 실전 시험을 끝내면 시험마다 한 번 보너스를 받아요."
           }
         }
       ]

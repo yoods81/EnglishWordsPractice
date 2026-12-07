@@ -1,7 +1,7 @@
 {
-  "_about": "NAPLAN Prep test rules (Phase 1). Checked 2026-12-06 against official sources; see docs/naplan/phase0-decisions.md. Re-check with 2027 material in Phase 7.",
+  "_about": "NAPLAN Prep test rules (Phase 1). Checked 2026-12-06 against official sources; see docs/naplan/phase0-decisions.md. Re-checked 2026-12-07 (Phase 7): nap.edu.au test window (durations, order unchanged), nap.edu.au key dates and NESA (2027 period 10-22 March). Spelling audio/lock and Y7-9 calculator split are not on those pages (still from the VCAA handbook).",
   "version": "2026-1",
-  "checkedAt": "2026-12-06",
+  "checkedAt": "2026-12-07",
   "sources": {
     "nap": "https://www.nap.edu.au/online-assessment/test-window (durations, test order, Year 3 writing on paper, 9-day window)",
     "vcaa": "https://vcaa.vic.edu.au/sites/default/files/2026-01/2026NAPLANPracticetestadministrationhandbook.pdf (lock screens, tools, timer warnings, audio)",
