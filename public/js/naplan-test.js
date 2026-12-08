@@ -253,7 +253,7 @@
   function optionsHtml(it) {
     const a = T.ans[it.id] || {};
     if (it.type === "mc") {
-      return `<div class="np-opts" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => `<button type="button" class="np-opt${a.answer === o.id ? " pick" : ""}" role="radio" aria-checked="${a.answer === o.id}" data-nt-opt="${esc(o.id)}"><b aria-hidden="true">${"ABCD"[k] || k + 1}</b><span>${md(o.text)}</span></button>`).join("")}</div>`;
+      return `<div class="np-opts${U.optCls(it)}" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => `<button type="button" class="np-opt${a.answer === o.id ? " pick" : ""}" role="radio" aria-checked="${a.answer === o.id}" data-nt-opt="${esc(o.id)}"><b aria-hidden="true">${"ABCD"[k] || k + 1}</b><span>${md(o.text)}</span></button>`).join("")}</div>`;
     }
     return `<div class="np-input"><input id="nt-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" placeholder="${esc(L("Type your answer", "답을 쓰세요"))}" value="${esc(a.answer || "")}" maxlength="40"></div>`;
   }
@@ -483,7 +483,7 @@
     setScreen("review");
     const it = x.item, given = x.myAnswer;
     const opts = it.type === "mc"
-      ? `<div class="np-opts">${it.options.map((o, j) => `<button type="button" class="np-opt${o.id === x.answer ? " ok" : o.id === given ? " bad" : ""}" disabled><b aria-hidden="true">${"ABCD"[j]}</b><span>${md(o.text)}</span></button>`).join("")}</div>`
+      ? `<div class="np-opts${U.optCls(it)}">${it.options.map((o, j) => `<button type="button" class="np-opt${o.id === x.answer ? " ok" : o.id === given ? " bad" : ""}" disabled><b aria-hidden="true">${"ABCD"[j]}</b><span>${md(o.text)}</span></button>`).join("")}</div>`
       : `<div class="np-input"><input type="text" value="${esc(given || "")}" disabled aria-label="${esc(L("Your answer", "내 답"))}"></div>`;
     const a = Object.assign({ given, hintsUsed: 0 }, x);
     const block = given == null

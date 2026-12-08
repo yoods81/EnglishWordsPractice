@@ -193,9 +193,11 @@
     }
     renderQuestion();
   }
+  // long choices -> one per row (see longOptions in app.js)
+  function optCls(it) { return window.longOptions && window.longOptions((it.options || []).map((o) => o.text), 24) ? " one-col" : ""; }
   function optionsHtml(it, a) {
     if (it.type === "mc") {
-      return `<div class="np-opts" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => {
+      return `<div class="np-opts${optCls(it)}" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => {
         let cls = "";
         if (a) cls = o.id === a.answer ? " ok" : o.id === a.given ? " bad" : "";
         else if (S.picked === o.id) cls = " pick";
@@ -451,7 +453,7 @@
   });
 
   // shared with the Full Test player (naplan-test.js): same question text, pictures and explanation blocks
-  window.NaplanUI = { api, md, esc, plain, fig, flushFigs, altOf, audioOf, stepHtml, resultBlock, answerText, givenText, strandName, slot, DOMAIN, DISCLAIMER, L };
+  window.NaplanUI = { optCls, api, md, esc, plain, fig, flushFigs, altOf, audioOf, stepHtml, resultBlock, answerText, givenText, strandName, slot, DOMAIN, DISCLAIMER, L };
   window.NaplanPractice = {
     open: openStart,
     leave() { if (S) toHub(); },

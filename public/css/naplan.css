@@ -317,6 +317,7 @@ html[data-theme="dark"] .np-playword { background: #1fae8c; box-shadow: 0 3px 0 
 @media (min-width: 700px) {
   .np-btns { grid-template-columns: 1fr 1fr; }
   .np-opts { grid-template-columns: 1fr 1fr; }
+  .np-opts.one-col { grid-template-columns: 1fr; } /* long choices: 1×4 */
 }
 /* phone: a round takes the whole screen (header, menus and footer step aside) */
 @media (max-width: 699px) {

@@ -12324,6 +12324,7 @@ html body #flash-report[data-check="1"] .sp-report-card > :not(h3):not(.flash-ch
 .fc-prog{text-align:center;font-weight:700;opacity:.65;margin-bottom:6px}
 .fc-q{font-size:1.15rem;font-weight:800;text-align:center;padding:14px 10px;border-radius:16px;background:#f2fbf8;color:#17463c;margin-bottom:12px}
 .fc-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc-opts.one-col{grid-template-columns:1fr}
 .fc-opt{min-height:48px;font-weight:800}
 .fc-opt.fc-right{background:#c9f2dd !important;border-color:#2fb37a !important;color:#0b5a3b !important}
 .fc-opt.fc-wrong{background:#ffe0dc !important;border-color:#e0574a !important;color:#8a1f15 !important}
@@ -14874,3 +14875,6 @@ html body .scope-pick > .town-box { flex: 0 0 auto; width: 100%; min-width: 0; }
 }
 .ico-review { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h10l4 4v12H5z'/%3E%3Cpath d='M15 4v4h4'/%3E%3Cpath d='M8.5 14.5l2.2 2.2 4.8-5'/%3E%3C/svg%3E"); }
 .ico-redo { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 0 1 13.66-5.66M20 12a8 8 0 0 1-13.66 5.66'/%3E%3Cpath d='M17 3v4.5h-4.5M7 21v-4.5h4.5'/%3E%3C/svg%3E"); }
+
+/* Long answer choices (2026-12-08): one per row instead of 2×2. */
+.options.one-col { grid-template-columns: 1fr; }

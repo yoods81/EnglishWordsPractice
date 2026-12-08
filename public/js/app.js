@@ -6876,6 +6876,18 @@ function finishFlashRound() {
   flashReport.dataset.check = "1"; flashReport.hidden = false;
   renderFlashCheck();
 }
+// Answer choices (2026-12-08): when any choice is long, lay them out one per row (1×4) instead of 2×2 so the
+// sentences wrap as little as possible. Width units: CJK / Hangul count 2, everything else 1; markdown marks ignored.
+function longOptions(texts, max) {
+  return (texts || []).some((t) => {
+    const s = String(t == null ? "" : t).replace(/__|\*\*/g, "");
+    let n = 0;
+    for (const ch of s) n += /[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 2 : 1;
+    return n > max;
+  });
+}
+window.longOptions = longOptions;
+
 function renderFlashCheck() {
   const box = document.getElementById("flash-check");
   const c = flashCheck;
@@ -6884,7 +6896,7 @@ function renderFlashCheck() {
   box.innerHTML = `<p class="fc-note">${rwL("Quiz time on the cards you just flipped — right answers earn Coins!", "방금 본 카드로 퀴즈 — 맞히면 코인이 쌓여요!")}</p>
     <div class="fc-prog">${c.i + 1} / ${c.qs.length}</div>
     <div class="fc-q">${escapeHtml(q.card.definition)}</div>
-    <div class="fc-opts">${q.opts.map((o) => `<button type="button" class="pill neutral fc-opt" data-fc="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}</div>`;
+    <div class="fc-opts${longOptions(q.opts, 14) ? " one-col" : ""}">${q.opts.map((o) => `<button type="button" class="pill neutral fc-opt" data-fc="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}</div>`;
 }
 document.getElementById("flash-check")?.addEventListener("click", (e) => {
   const b = e.target.closest("[data-fc]");
@@ -8019,6 +8031,7 @@ function renderQuizQuestion() {
 
   quizOptionsEl.innerHTML = "";
   quizOptionsEl.hidden = q.kind !== "choice";
+  quizOptionsEl.classList.toggle("one-col", q.kind === "choice" && longOptions(q.options, 20));
   quizTypingBox.hidden = q.kind !== "typing";
   if (q.kind === "choice") {
     q.options.forEach((opt, i) => {
