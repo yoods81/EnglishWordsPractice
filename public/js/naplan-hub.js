@@ -70,11 +70,39 @@
     document.querySelectorAll(".nap-study-btn").forEach((b) => {
       b.textContent = L("Getting ready for NAPLAN? NAPLAN Prep →", "NAPLAN 준비 중이라면? NAPLAN 준비 →");
     });
+    renderHomeHero();
     const d = $("nap-home-desc");
     if (d) d.textContent = liveYears().includes(targetYear()) ? L(`Year ${targetYear()} · Numeracy & Conventions practice and full tests`, `${targetYear()}학년 · 수리력·언어 규칙 연습과 실전 시험`)
       : L(`Years 3 & 5 practice and full tests · Year ${targetYear()} coming soon`, `3·5학년 연습과 실전 시험 · ${targetYear()}학년은 준비 중`);
     // Someone who lost access (reload with the hub open, switch turned off) goes back home.
     if (!open && meta && typeof currentViewName === "function" && currentViewName() === "naplan") goToTab("landing");
+  }
+
+  /* ---------- home hero card: gold card + D-day to the next NAPLAN (mockups 4 + 2, 2026-12-08) ---------- */
+  function sydneyToday() {
+    try { return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" }); } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function daysTo(ymd) {
+    const a = Date.parse(sydneyToday() + "T00:00:00Z"), b = Date.parse(ymd + "T00:00:00Z");
+    return isNaN(a) || isNaN(b) ? null : Math.round((b - a) / 86400000);
+  }
+  function renderHomeHero() {
+    const box = $("nap-hero");
+    if (!box) return;
+    const w = meta && meta.nextWindow;
+    const n = w && w.from ? daysTo(w.from) : null;
+    const end = w && w.to ? daysTo(w.to) : null;
+    const yr = w && w.from ? w.from.slice(0, 4) : "";
+    let dday = "";
+    if (n != null && n > 0) {
+      dday = `<div class="nap-hero-dd"><span class="nap-hero-num">D-${n}<small>NAPLAN ${esc(yr)}</small></span><span class="nap-hero-left">${currentLang === "ko" ? `NAPLAN까지<br>${n}일 남았어요!` : esc(`${n} day${n > 1 ? "s" : ""} to NAPLAN!`)}</span></div>`;
+    } else if (n != null && end != null && end >= 0) {
+      dday = `<div class="nap-hero-dd"><span class="nap-hero-num">D-DAY<small>NAPLAN ${esc(yr)}</small></span><span class="nap-hero-left">${esc(L("NAPLAN is on now — good luck!", "지금 NAPLAN 기간이에요. 힘내요!"))}</span></div>`;
+    }
+    box.innerHTML = `${dday}
+      <div class="nap-hero-t">${esc(L("Practise like the real test", "실제 시험처럼 연습하는"))}<br><b>${esc(L("NAPLAN Prep", "NAPLAN 준비"))}</b></div>
+      <ul class="nap-hero-f"><li>✏️ ${esc(L("Hints & picture answers", "힌트·그림 해설"))}</li><li>⏱️ ${esc(L("Timed full tests", "실전 타이머 시험"))}</li><li>📈 ${esc(L("Progress by topic", "주제별 실력 확인"))}</li></ul>
+      <button type="button" class="nap-hero-go" data-nap-go>${esc(L("Start →", "시작하기 →"))}</button>`;
   }
 
   /* ---------- hub ---------- */
