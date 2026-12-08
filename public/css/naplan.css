@@ -510,7 +510,24 @@ html[data-theme="dark"] .nt-it { border-color: #23463d; }
 .nr-rev-tx small { color: var(--muted); font-size: 13px; }
 .nr-rev-go { flex: 0 0 auto; }
 .nap-left { margin: 14px 2px 0; font-size: 13px; color: var(--muted); }
-.np-coin { margin: 12px 0 0; font-weight: 800; color: #9a6200; font-size: 15px; }
+.np-coin { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 0; padding: 8px 10px; border-radius: 14px; background: #fffbea; font-weight: 800; color: #9a6200; font-size: 15px; }
+.np-coin-ico { display: inline-flex; width: 30px; height: 30px; flex: none; }
+.np-coin-ico .koala-coin, .np-coin-fly .koala-coin { width: 100%; height: 100%; vertical-align: 0; }
+.np-coin-n { font-size: 1.3em; margin: 0 2px; font-variant-numeric: tabular-nums; }
+.np-coin-ico.bump { animation: npCoinBump .35s ease; }
+.np-coin-fly { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; opacity: 0; pointer-events: none; animation: npCoinFly .9s cubic-bezier(.3,1.3,.5,1) forwards; }
+@keyframes npCoinFly { 0% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(.5) rotate(-120deg); } 20% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(0, 0) scale(1) rotate(0); } }
+@keyframes npCoinBump { 50% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .np-coin-fly { display: none; } .np-coin-ico.bump { animation: none; } }
+/* round result: score + "no hint" + "with a hint" in one row (design A, 2026-12-08) */
+.np-split3 { grid-template-columns: 1.15fr 1fr 1fr; margin: 0; align-items: stretch; }
+.np-split3 > div { display: flex; flex-direction: column; justify-content: center; }
+.np-split3 > .np-score { background: none; padding: 4px 2px; }
+.np-split3 .np-score div { background: none; padding: 0; border-radius: 0; }
+html[data-theme="dark"] .np-split3 .np-score, html[data-theme="dark"] .np-split3 .np-score div { background: none; }
+.np-split3 .np-big { font-size: 2.5rem; }
+.np-split3 .np-big small { font-size: 1.15rem; }
+.np-split3 .np-score p { margin: 6px 0 0; font-size: .78rem; line-height: 1.3; }
 .np-coin-off { color: var(--muted); font-weight: 600; font-size: 13px; }
 .nap-adm-setgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
 .nap-adm-setgrid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
@@ -525,7 +542,8 @@ html[data-theme="dark"] .nr-s3 { color: #8cc0ff; } html[data-theme="dark"] .nr-s
 html[data-theme="dark"] .nr-ans .no { color: #ff9a8f; } html[data-theme="dark"] .nr-ans .ok, html[data-theme="dark"] .nr-why { color: #5fe0c2; }
 html[data-theme="dark"] .nr-nextbtn { background: #1f3a33; color: #9ff0da; box-shadow: 0 2px 0 #10201c; }
 html[data-theme="dark"] .nr-spark i { background: #2b5148; } html[data-theme="dark"] .nr-spark i.none { background: #2a3633; } html[data-theme="dark"] .nr-spark i:last-child { background: #2fb894; }
-html[data-theme="dark"] .np-coin { color: #f5b342; }
+html[data-theme="dark"] .np-coin { color: #f5b342; background: #2e2812; }
+html[data-theme="dark"] .np-split3 > .np-score { background: none; }
 
 /* Text on mint (Phase 7 site evaluation): white on #22c9a3 is 2.1:1, so mint-filled NAPLAN buttons and chosen tabs
    use the site's dark green (--on-mint, 6.2:1), in both themes, like the rest of the app. */

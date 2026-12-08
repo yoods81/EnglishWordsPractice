@@ -67,6 +67,41 @@
     play.innerHTML = html;
     flushFigs();
   }
+  /* ---------- coins: koala coin line + "coins fly in and the number counts up" (2026-12-08, design 1) ---------- */
+  function coinHtml(n, before, after) {
+    const ico = typeof COIN_SVG !== "undefined" ? COIN_SVG : "";
+    return `<p class="np-coin" data-np-coin="${Number(n) || 0}"><span class="np-coin-ico">${ico}</span><span>${esc(before)}<b class="np-coin-n">+${Number(n) || 0}</b>${esc(after)}</span></p>`;
+  }
+  function animateCoins(root) {
+    const line = root && root.querySelector("[data-np-coin]");
+    if (!line) return;
+    const n = Number(line.dataset.npCoin) || 0;
+    const ico = line.querySelector(".np-coin-ico"), num = line.querySelector(".np-coin-n");
+    if (!n || !ico || !num) return;
+    try { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) { /* ignore */ }
+    const cx = ico.offsetLeft + ico.offsetWidth / 2, cy = ico.offsetTop + ico.offsetHeight / 2;
+    for (let k = 0; k < 6; k++) {
+      const f = document.createElement("span");
+      f.className = "np-coin-fly";
+      f.setAttribute("aria-hidden", "true");
+      f.innerHTML = ico.innerHTML;
+      f.style.left = cx + "px"; f.style.top = cy + "px";
+      f.style.setProperty("--sx", Math.round(Math.random() * 280 - 120) + "px");
+      f.style.setProperty("--sy", Math.round(-30 - Math.random() * 60) + "px");
+      f.style.animationDelay = k * 0.08 + "s";
+      line.appendChild(f);
+      setTimeout(() => f.remove(), 1500);
+    }
+    num.textContent = "+0";
+    const step = Math.max(1, Math.ceil(n / 10));
+    let v = 0;
+    setTimeout(function tick() {
+      v = Math.min(n, v + step);
+      num.textContent = "+" + v;
+      if (v < n) setTimeout(tick, 70);
+      else { ico.classList.remove("bump"); void ico.offsetWidth; ico.classList.add("bump"); }
+    }, 650);
+  }
   function flushFigs() { figQueue.splice(0).forEach(([id, node]) => { const d = $(id); if (d) d.appendChild(node); }); }
 
   /* ---------- state ---------- */
@@ -336,7 +371,7 @@
     focusFirst("[data-np-next]", true);
   }
   function coinLine(a) {
-    if (a.coinsNow) return `<p class="np-coin">🪙 ${esc(L(`+${a.coinsNow} Koala Coins`, `+${a.coinsNow} 코알라 코인`))}</p>`;
+    if (a.coinsNow) return coinHtml(a.coinsNow, "", L(" Koala Coins", " 코알라 코인"));
     if (a.coins && a.coins.capped) return `<p class="np-coin np-coin-off">${esc(L("You've earned all of today's NAPLAN coins. Keep practising!", "오늘 NAPLAN 코인은 다 모았어요. 연습은 계속할 수 있어요!"))}</p>`;
     return "";
   }
@@ -360,9 +395,8 @@
     const coins = res.reduce((t, r) => t + (r.coins || 0), 0);
     const cheer = n && right.length === n ? L("Perfect round! 🌟", "모두 맞혔어요! 🌟") : right.length >= n * 0.7 ? L("Great effort! 🐨", "아주 잘했어요! 🐨") : L("Good practice — every try helps! 🐨", "좋은 연습이었어요. 하나씩 늘고 있어요! 🐨");
     paint(`<div class="np">
-      <div class="np-card np-score-card"><div class="np-score"><div class="np-big">${right.length}<small> / ${n}</small></div><p>${esc(cheer)}</p></div>
-        <div class="np-split"><div><b>${noHint}</b><span>${esc(L("right without hints", "힌트 없이 맞힘"))}</span></div><div class="h"><b>${withHint}</b><span>${esc(L("right with a hint", "힌트 쓰고 맞힘"))}</span></div></div>
-        ${coins ? `<p class="np-coin">🪙 ${esc(L(`+${coins} Koala Coins this round`, `이번 라운드 +${coins} 코알라 코인`))}</p>` : ""}
+      <div class="np-card np-score-card"><div class="np-split np-split3"><div class="np-score"><div class="np-big">${right.length}<small>/${n}</small></div><p>${esc(cheer)}</p></div><div><b>${noHint}</b><span>${esc(L("right without hints", "힌트 없이 맞힘"))}</span></div><div class="h"><b>${withHint}</b><span>${esc(L("right with a hint", "힌트 쓰고 맞힘"))}</span></div></div>
+        ${coins ? coinHtml(coins, L("This round ", "이번 라운드 "), L(" Koala Coins", " 코알라 코인")) : ""}
         ${S.limitNote ? `<p class="np-msg" role="status">${esc(S.limitNote)}</p>` : ""}</div>
       <h3 class="np-sec-title">${esc(L("Topics", "주제별"))}</h3>
       <div class="np-card np-topics">${topics}<p class="np-key"><i class="ok"></i>${esc(L("no hint", "힌트 없이"))} <i class="h"></i>${esc(L("with a hint", "힌트 씀"))} <i class="x"></i>${esc(L("not yet", "다시 해 봐요"))}</p></div>
@@ -372,7 +406,10 @@
         <button type="button" class="np-btn wide ghost" data-np-hub>${esc(L("Back to NAPLAN Prep", "NAPLAN 준비로 돌아가기"))}</button>
       </div>
       <p class="np-disc">${esc(DISCLAIMER())}</p></div>`);
-    focusFirst(".np-btns .np-btn");
+    // start at the top so the score and the coins flying in are seen (the buttons still get keyboard focus)
+    focusFirst(".np-btns .np-btn", true);
+    try { play.scrollIntoView({ block: "start" }); } catch (e) { /* ignore */ }
+    if (coins && !S.coinsShown) { S.coinsShown = true; animateCoins(play); } // once per round (not again after "Back to my results")
   }
   function renderReview(k) {
     const r = S.res[k]; if (!r) return;
@@ -453,7 +490,7 @@
   });
 
   // shared with the Full Test player (naplan-test.js): same question text, pictures and explanation blocks
-  window.NaplanUI = { optCls, api, md, esc, plain, fig, flushFigs, altOf, audioOf, stepHtml, resultBlock, answerText, givenText, strandName, slot, DOMAIN, DISCLAIMER, L };
+  window.NaplanUI = { coinHtml, animateCoins, optCls, api, md, esc, plain, fig, flushFigs, altOf, audioOf, stepHtml, resultBlock, answerText, givenText, strandName, slot, DOMAIN, DISCLAIMER, L };
   window.NaplanPractice = {
     open: openStart,
     leave() { if (S) toHub(); },

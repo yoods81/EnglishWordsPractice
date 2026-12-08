@@ -451,8 +451,7 @@
     const status = r.status === "expired" || timedOut ? `<p class="nt-sub">${esc(L("Time ran out — your saved answers were marked.", "시간이 끝나서 저장된 답으로 채점했어요."))}</p>` : "";
     // Phase 6: completion bonus once per test (the server decides; the wallet key pays once)
     const bonus = r.bonus && window.naplanCoins ? naplanCoins(r.bonus, "naplanTest") : 0;
-    const bonusHtml = r.bonus ? `<p class="np-coin">🪙 ${esc(L(`+${r.bonus.n} Koala Coins for finishing this test!`, `시험을 끝내서 +${r.bonus.n} 코알라 코인!`))}</p>` : "";
-    void bonus;
+    const bonusHtml = r.bonus ? U.coinHtml(r.bonus.n, L("", "시험을 끝내서 "), L(" Koala Coins for finishing this test!", " 코알라 코인!")) : "";
     const prev = r.previous ? ` · ${esc(L(`last time ${r.previous.score} / ${r.previous.total}`, `지난번 ${r.previous.score} / ${r.previous.total}`))}` : "";
     paint(`<div class="np nt">${backLink()}
       <div class="np-card nt-score"><p class="nt-sub">${esc(L(`Year ${r.year} ${domainName(r.domain)}`, `${r.year}학년 ${domainName(r.domain)}`))} · ${esc(r.title)}</p>
@@ -466,6 +465,7 @@
       <div class="np-btns">${typeof canUsePaidFeatures !== "function" || canUsePaidFeatures() ? `<button type="button" class="np-btn wide" data-nt-again>${esc(L("Take this test again", "이 시험 다시 치기"))}</button>` : `<button type="button" class="np-btn wide" data-rw-upgrade>${esc(L("Retakes come with Premium", "다시 치기는 프리미엄에서"))}</button>`}
         <button type="button" class="np-btn wide ghost" data-nt-hub>${esc(L("Back to NAPLAN Prep", "NAPLAN 준비로 돌아가기"))}</button></div>
       <p class="np-disc">${esc(L("Scores here are for practice only. They are not NAPLAN results and do not predict a NAPLAN proficiency level.", "여기 점수는 연습용이에요. NAPLAN 결과가 아니고, NAPLAN 성취 수준을 예측하지 않아요."))} ${esc(U.DISCLAIMER())}</p></div>`);
+    if (bonus) U.animateCoins(box); // coins fly in only when this bonus was just added (not on a reopened result)
   }
   function itemRows(r) {
     let off = 0;
