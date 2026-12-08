@@ -170,7 +170,7 @@
     if (!n) return;
     const first = topics[0];
     el.hidden = false;
-    el.innerHTML = `<div class="nr-rev"><span class="nr-rev-ico" aria-hidden="true">🔁</span><div class="nr-rev-tx"><b>${esc(L(`${n} question${n > 1 ? "s" : ""} to review`, `복습할 문제 ${n}개`))}</b><small>${esc(topics.slice(0, 3).map((t) => `${strandName(t.strand)} ${t.count}`).join(" · "))}</small></div>
+    el.innerHTML = `<div class="nr-rev"><span class="nr-rev-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/><path d="M8.5 14.5l2.2 2.2 4.8-5"/></svg></span><div class="nr-rev-tx"><b>${esc(L(`${n} question${n > 1 ? "s" : ""} to review`, `복습할 문제 ${n}개`))}</b><small>${esc(topics.slice(0, 3).map((t) => `${strandName(t.strand)} ${t.count}`).join(" · "))}</small></div>
       <button type="button" class="np-btn nr-rev-go" data-nr-practise="${esc(first.domain)}" data-strand="${esc(first.strand)}">${esc(L("Review", "복습"))}</button></div>`;
   }
 

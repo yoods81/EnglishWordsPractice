@@ -176,7 +176,7 @@ const TRANSLATIONS = {
     landingDescTimesTable: "Practise your times tables",
     landingDescSpelling: "Type each word from memory",
     landingDescTypeGame: "Catch the falling words",
-    navNaplan: "📝 NAPLAN Prep",
+    navNaplan: "📝 NAPLAN",
     homeTestPrep: "Test prep",
     naplanTitle: "NAPLAN Prep",
     naplanGo: "Start →",
@@ -837,12 +837,12 @@ const TRANSLATIONS = {
     storageNoteLocal: "Not signed in to the server — words you add are saved in this browser only.",
     editBtn: "Edit",
     deleteBtn: "Delete",
-    retryBtn: "🔄 Retry",
+    retryBtn: "Retry",
     deleteConfirm: "Delete this word?",
     deleteConfirmYesBtn: "🗑️ Delete",
     deleteConfirmNoBtn: "Cancel",
     failedWordsBanner: (n) => (n === 1 ? "⚠️ 1 word still needs a meaning." : `⚠️ ${n} words still need a meaning.`),
-    retryAllBtn: "🔄 Retry All",
+    retryAllBtn: "Retry All",
     deleteAllFailedBtn: "🗑️ Delete All Failed",
     deleteAllFailedConfirm: (n) => (n === 1 ? "Delete 1 word that still has no meaning?" : `Delete ${n} words that still have no meaning?`),
     retryingOne: "Retrying...",
@@ -1184,7 +1184,7 @@ const TRANSLATIONS = {
     landingDescTimesTable: "구구단 연습하기",
     landingDescSpelling: "기억으로 단어 철자 쓰기",
     landingDescTypeGame: "떨어지는 단어 받아치기",
-    navNaplan: "📝 NAPLAN 준비",
+    navNaplan: "📝 NAPLAN",
     homeTestPrep: "시험 준비",
     naplanTitle: "NAPLAN 준비",
     naplanGo: "시작 →",
@@ -1841,12 +1841,12 @@ const TRANSLATIONS = {
     storageNoteLocal: "서버에 로그인되지 않아, 추가한 단어가 이 브라우저에만 저장돼요.",
     editBtn: "수정",
     deleteBtn: "삭제",
-    retryBtn: "🔄 다시 찾기",
+    retryBtn: "다시 찾기",
     deleteConfirm: "이 단어를 삭제할까요?",
     deleteConfirmYesBtn: "🗑️ 삭제하기",
     deleteConfirmNoBtn: "취소",
     failedWordsBanner: (n) => `⚠️ 아직 뜻을 찾지 못한 단어 ${n}개가 있어요.`,
-    retryAllBtn: "🔄 전체 다시 찾기",
+    retryAllBtn: "전체 다시 찾기",
     deleteAllFailedBtn: "🗑️ 실패한 단어 전체 삭제",
     deleteAllFailedConfirm: (n) => `뜻을 찾지 못한 단어 ${n}개를 삭제할까요?`,
     retryingOne: "다시 찾는 중...",
@@ -2368,7 +2368,7 @@ function renderNewLeft(mode, total, left, anchor, scopeEn, scopeKo) {
   }
   if (!total) { el.hidden = true; return; }
   const due = reviewDueList().length;
-  const rev = due ? ` <button type="button" class="pill small neutral newleft-review" data-start-review>${rwL(`🔁 Review (${due})`, `🔁 복습하기 (${due})`)}</button>` : "";
+  const rev = due ? ` <button type="button" class="pill small neutral newleft-review ico-review" data-start-review>${rwL(`Review (${due})`, `복습하기 (${due})`)}</button>` : "";
   el.hidden = false;
   el.classList.toggle("is-empty", left === 0);
   // Quiz / Spelling also have a daily limit (guest / free). Show ONE number: whichever runs out first.
@@ -8359,7 +8359,7 @@ function showQuizResult() {
           ${quizMissed.length ? `<button type="button" class="pill accent new-quiz-btn sp-report-restart qz-result-retry" data-qz-act="retry">${retryIcon}<span>${escapeHtml(String(t("qzRetryBtn", quizMissed.length)).replace(/^[↻▶]\s*/, ""))}</span></button>` : ""}
           ${allDone ? "" : `<button type="button" class="pill accent new-quiz-btn sp-report-restart qz-result-new" data-qz-act="again">${newQuizIcon}<span>${escapeHtml(String(t("qzAgainBtn")).replace(/^[↻▶]\s*/, ""))}</span></button>`}
           ${allDone ? `<p class="qz-result-note">${rwL("🎉 You finished all the new questions here for today! Change the level or category, or come back tomorrow.", "🎉 오늘 이 설정의 새 문제를 모두 풀었어요! 레벨·카테고리를 바꾸거나 내일 다시 만나요.")}</p>` : ""}
-          ${dueForReview ? `<button type="button" class="pill neutral small" data-start-review>${rwL(`🔁 Review (${dueForReview})`, `🔁 복습하기 (${dueForReview})`)}</button>` : ""}
+          ${dueForReview ? `<button type="button" class="pill neutral small ico-review" data-start-review>${rwL(`Review (${dueForReview})`, `복습하기 (${dueForReview})`)}</button>` : ""}
         </div>
         <div class="sp-report-next">
           <button type="button" class="pill neutral small qz-report-btn" data-qz-act="settings">${escapeHtml(String(t("qzSettingsBtn")))}</button>
@@ -9491,7 +9491,7 @@ function renderSpellingReport() {
   if (!sNote) { sNote = document.createElement("p"); sNote.id = "spelling-report-note"; sNote.className = "qz-result-note"; spellingReportRestartBtn.parentElement.appendChild(sNote); }
   sNote.hidden = leftNow !== 0;
   const dueRev = reviewDueList().length;
-  sNote.innerHTML = leftNow === 0 ? `${rwL("🎉 You finished all the new words for this level today! Try another level or come back tomorrow.", "🎉 오늘 이 레벨의 새 단어를 모두 끝냈어요! 다른 레벨에 도전하거나 내일 다시 만나요.")}${dueRev ? ` <button type="button" class="pill small neutral" data-start-review>${rwL(`🔁 Review (${dueRev})`, `🔁 복습하기 (${dueRev})`)}</button>` : ""}` : "";
+  sNote.innerHTML = leftNow === 0 ? `${rwL("🎉 You finished all the new words for this level today! Try another level or come back tomorrow.", "🎉 오늘 이 레벨의 새 단어를 모두 끝냈어요! 다른 레벨에 도전하거나 내일 다시 만나요.")}${dueRev ? ` <button type="button" class="pill small neutral ico-review" data-start-review>${rwL(`Review (${dueRev})`, `복습하기 (${dueRev})`)}</button>` : ""}` : "";
   const newLab = spellingReportRestartBtn.querySelector("span:last-child");
   if (newLab) newLab.textContent = rwL("New words", "새로운 단어 풀기");
   spellingReport.classList.toggle("sr-big", state === "perfect" && big);
@@ -14449,7 +14449,7 @@ function renderCustomWords({ resetPaging = true } = {}) {
 
       if (cwNoDefinition(w)) {
         const retryBtn = document.createElement("button");
-        retryBtn.className = "retry-btn";
+        retryBtn.className = "retry-btn ico-redo";
         retryBtn.textContent = t("retryBtn");
         retryBtn.addEventListener("click", () => {
           retryBtn.disabled = true;

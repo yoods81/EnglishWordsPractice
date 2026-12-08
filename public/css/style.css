@@ -14856,3 +14856,21 @@ html body .scope-pick > .town-box { flex: 0 0 auto; width: 100%; min-width: 0; }
 /* Photo card: photos left (worker/photo.js limits) */
 .ocr-allowance { margin: 2px 0 8px; font-size: .85rem; }
 .ocr-allowance.is-out { color: #b4570a; font-weight: 700; }
+
+/* Review / retry icons (2026-12-08): the old 🔁 / 🔄 emoji drew as a blue square on most devices and
+   clashed with the mint site. A text-colored SVG mask instead: .ico-review = note with a tick (same as the
+   NAPLAN review card), .ico-redo = two arrows (retry / search again). */
+.ico-review::before,
+.ico-redo::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.35em;
+  vertical-align: -0.17em;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+.ico-review { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h10l4 4v12H5z'/%3E%3Cpath d='M15 4v4h4'/%3E%3Cpath d='M8.5 14.5l2.2 2.2 4.8-5'/%3E%3C/svg%3E"); }
+.ico-redo { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 0 1 13.66-5.66M20 12a8 8 0 0 1-13.66 5.66'/%3E%3Cpath d='M17 3v4.5h-4.5M7 21v-4.5h4.5'/%3E%3C/svg%3E"); }

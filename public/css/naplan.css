@@ -502,7 +502,8 @@ html[data-theme="dark"] .nt-it { border-color: #23463d; }
 .nr-why { margin-top: 6px; border: 0; background: none; padding: 8px 0; min-height: 40px; color: #0b7a62; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
 .nr-exp { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(120, 150, 140, .2); }
 .nr-rev { display: flex; align-items: center; gap: 12px; background: var(--card-bg, #fff); border-radius: 18px; padding: 14px 16px; margin: 12px 0 4px; box-shadow: 0 3px 0 #f1dca6; }
-.nr-rev-ico { font-size: 28px; }
+.nr-rev-ico { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #d9f6ee; color: #0b7a62; display: flex; align-items: center; justify-content: center; }
+.nr-rev-ico svg { width: 24px; height: 24px; }
 .nr-rev-tx { flex: 1; min-width: 0; }
 .nr-rev-tx b { display: block; font-size: 16px; }
 .nr-rev-tx small { color: var(--muted); font-size: 13px; }
@@ -516,6 +517,7 @@ html[data-theme="dark"] .nt-it { border-color: #23463d; }
 .nap-adm-setgrid small { color: var(--muted); }
 .nap-adm-setlog { margin-top: 12px; font-size: 13px; }
 html[data-theme="dark"] .nr-card, html[data-theme="dark"] .nr-mist, html[data-theme="dark"] .nr-rev { background: #1c2a27; box-shadow: 0 3px 0 #10201c; }
+html[data-theme="dark"] .nr-rev-ico { background: #12443a; color: #7fe6cc; }
 html[data-theme="dark"] .nr-cells i:not(.on) { background: #33443f; }
 html[data-theme="dark"] .nr-s1 { color: #ff9a80; } html[data-theme="dark"] .nr-s2 { color: #f5b342; }
 html[data-theme="dark"] .nr-s3 { color: #8cc0ff; } html[data-theme="dark"] .nr-s4 { color: #5fe0c2; }
