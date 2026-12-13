@@ -6820,6 +6820,21 @@ const flashcardEl = document.getElementById("flashcard");
 const flashWordEl = document.getElementById("flash-word");
 const flashDefEl = document.getElementById("flash-definition");
 const flashExampleEl = document.getElementById("flash-example");
+// Picture on the back of the card (only for words that have one — see js/word-images.js).
+const flashPicEl = document.getElementById("flash-pic");
+function setFlashPicture(word) {
+  if (!flashPicEl) return;
+  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word) : "";
+  flashcardEl.classList.toggle("has-pic", !!url);
+  flashPicEl.hidden = !url;
+  if (url) { if (flashPicEl.getAttribute("src") !== url) flashPicEl.src = url; }
+  else flashPicEl.removeAttribute("src");
+}
+// Fetch the next card's picture early so flipping it never waits.
+function preloadFlashPicture(word) {
+  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word) : "";
+  if (url) { const im = new Image(); im.decoding = "async"; im.src = url; }
+}
 const flashSpeakBtn = document.getElementById("flash-speak");
 const flashKnowBtn = document.getElementById("flash-know");
 const flashDontKnowBtn = document.getElementById("flash-dont-know");
@@ -7178,6 +7193,7 @@ function renderFlashcard() {
     flashWordEl.textContent = usingMyDeck() ? t("myDeckEmptyCard") : t("flashEmptyWord");
     flashDefEl.textContent = usingMyDeck() ? t("myDeckEmptyHint") : t("flashEmptyDef", levelLabel(currentLevel));
     flashExampleEl.textContent = "";
+    setFlashPicture("");
     const fpl0 = document.getElementById("flash-progress-label");
     if (fpl0) fpl0.textContent = "";
     fitFlashWord();
@@ -7200,6 +7216,8 @@ function renderFlashcard() {
   flashWordEl.textContent = meaningFirst ? item.definition : item.word;
   flashDefEl.textContent = meaningFirst ? item.word : item.definition;
   flashExampleEl.textContent = item.example;
+  setFlashPicture(item.word);
+  if (flashDeck[flashIndex + 1]) preloadFlashPicture(flashDeck[flashIndex + 1].word);
   fitFlashWord();
 }
 
