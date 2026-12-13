@@ -222,6 +222,7 @@ export const SCENE = {
   wall: "a red brick wall",
   leaf: "a single green leaf",
   bottle: "a plastic water bottle",
+  fast: "a cheetah running very fast with speed lines",
   toy: "a pile of colourful toys: a teddy bear, a toy car and building blocks",
   yard: "a backyard with grass and a clothesline",
   grocery: "a bag of groceries with fruit, bread and milk",
