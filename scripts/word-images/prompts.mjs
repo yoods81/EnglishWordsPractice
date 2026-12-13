@@ -220,6 +220,8 @@ export const SCENE = {
   zoo: "a zoo with a giraffe and an elephant behind a fence",
   gate: "a wooden garden gate",
   wall: "a red brick wall",
+  leaf: "a single green leaf",
+  bottle: "a plastic water bottle",
   toy: "a pile of colourful toys: a teddy bear, a toy car and building blocks",
   yard: "a backyard with grass and a clothesline",
   grocery: "a bag of groceries with fruit, bread and milk",
