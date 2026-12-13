@@ -25,3 +25,23 @@ test("every picture is a small 160x160 WebP with a plain slug name", () => {
     assert.ok(statSync(new URL(f, DIR)).size <= 12 * 1024, `${f} is over 12 KB`);
   }
 });
+
+test("pictures follow the word's meaning and slug rules", async () => {
+  const vm = await import("node:vm");
+  const ctx = { window: {} }; vm.createContext(ctx);
+  vm.runInContext(readFileSync(new URL("../public/js/word-images.js", import.meta.url), "utf8"), ctx);
+  const url = ctx.window.wordImageUrl;
+  // Apostrophes are dropped from the file name the same way the app looks it up.
+  assert.equal(url("Mother's Day"), "/img/words/mothers-day.webp");
+  // A picture that shows one meaning is hidden on cards with another meaning (senses.json).
+  assert.ok(url("ruler", "A flat strip used to measure length and draw straight lines."));
+  assert.equal(url("ruler", "A person who governs."), "");
+  assert.ok(url("ruler", "자"));
+  assert.equal(url("ruler", "통치자, 지배자"), "");
+  assert.equal(url("patient", "참을성 있는, 환자"), "");
+  assert.ok(url("patient", "환자"));
+  assert.equal(url("bill", "A paper that shows how much you have to pay."), "");
+  // Without a definition (or for a word with one meaning) the picture is used as before.
+  assert.ok(url("ruler"));
+  assert.ok(url("apron", "Anything at all"));
+});

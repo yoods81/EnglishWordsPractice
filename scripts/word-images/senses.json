@@ -1,0 +1,21 @@
+{
+  "_about": "Words whose picture shows only one of their meanings. The card's definition must match: 'en' is tested on an English definition, 'ko' on the first part (before , or ;) of a Korean one. Otherwise no picture is shown. Regexes are case-insensitive.",
+  "bill": { "en": "paper money|banknote", "ko": "^지폐" },
+  "card": { "en": "plastic|tap|swipe|pay", "ko": "^카드" },
+  "cast": { "en": "bone", "ko": "깁스" },
+  "cold": { "en": "low temperature|not warm|chilly", "ko": "^(추운|차가운|추위)" },
+  "comic": { "en": "picture|bubble|comic book", "ko": "^만화" },
+  "cover": { "en": "place something over|put something over|blanket", "ko": "^덮" },
+  "cream": { "en": "milk", "ko": "^크림" },
+  "full": { "en": "containing|as much as|filled", "ko": "^가득" },
+  "light": { "en": "brightness|lamp|see", "ko": "^빛" },
+  "patient": { "en": "doctor|nurse|care|treatment", "ko": "^환자" },
+  "reception": { "en": "desk|arrived|entrance", "ko": "접수" },
+  "report": { "en": "^(?!.*police).*(writing|account|school)", "ko": "^(성적표|보고)" },
+  "rise": { "en": "upward|go up|move up", "ko": "^(오르|올라)" },
+  "roll": { "en": "bread", "ko": "빵" },
+  "ruler": { "en": "measure|straight line", "ko": "^자$" },
+  "safe": { "en": "danger", "ko": "^안전" },
+  "scale": { "en": "heavy|weigh", "ko": "^(저울|체중계)" },
+  "sign": { "en": "board|symbol|mark", "ko": "^(표지|신호)" }
+}

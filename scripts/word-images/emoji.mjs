@@ -20,7 +20,7 @@ for (const l of lines) {
   const [word, spec] = l.split("="); if (!spec) continue;
   const side = spec.includes("|");
   const parts = spec.split(/[+|]/);
-  const slug = word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const slug = word.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   let img;
   if (parts.length === 1) {
     img = await sharp({ create: { width: 160, height: 160, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })

@@ -6822,17 +6822,17 @@ const flashDefEl = document.getElementById("flash-definition");
 const flashExampleEl = document.getElementById("flash-example");
 // Picture on the back of the card (only for words that have one — see js/word-images.js).
 const flashPicEl = document.getElementById("flash-pic");
-function setFlashPicture(word) {
+function setFlashPicture(word, definition) {
   if (!flashPicEl) return;
-  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word) : "";
+  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word, definition) : "";
   flashcardEl.classList.toggle("has-pic", !!url);
   flashPicEl.hidden = !url;
   if (url) { if (flashPicEl.getAttribute("src") !== url) flashPicEl.src = url; }
   else flashPicEl.removeAttribute("src");
 }
 // Fetch the next card's picture early so flipping it never waits.
-function preloadFlashPicture(word) {
-  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word) : "";
+function preloadFlashPicture(word, definition) {
+  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word, definition) : "";
   if (url) { const im = new Image(); im.decoding = "async"; im.src = url; }
 }
 const flashSpeakBtn = document.getElementById("flash-speak");
@@ -7216,8 +7216,8 @@ function renderFlashcard() {
   flashWordEl.textContent = meaningFirst ? item.definition : item.word;
   flashDefEl.textContent = meaningFirst ? item.word : item.definition;
   flashExampleEl.textContent = item.example;
-  setFlashPicture(item.word);
-  if (flashDeck[flashIndex + 1]) preloadFlashPicture(flashDeck[flashIndex + 1].word);
+  setFlashPicture(item.word, item.definition);
+  if (flashDeck[flashIndex + 1]) preloadFlashPicture(flashDeck[flashIndex + 1].word, flashDeck[flashIndex + 1].definition);
   fitFlashWord();
 }
 
