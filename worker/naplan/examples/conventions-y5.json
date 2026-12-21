@@ -43,6 +43,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    },
+    "ko": {
+      "title": "y를 i로 바꾸기",
+      "steps": [
+        "'city'는 자음(t) 다음에 y로 끝나요.",
+        "자음 + y로 끝나는 단어는 y를 i로 바꾸고 -es를 붙여요: city → citi + es = cities.",
+        "'day'와 비교해 보세요. 'day'는 모음 + y로 끝나서 s만 붙여요: days. ✓"
+      ],
+      "answerText": "cities"
     }
   },
   {
@@ -83,6 +92,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    },
+    "ko": {
+      "title": "주인이 한 명일 때와 여러 명일 때의 아포스트로피",
+      "steps": [
+        "자전거는 소녀 두 명의 것이에요. 주인이 여러 명이에요.",
+        "복수형 'girls'가 이미 s로 끝나니까 s 뒤에 아포스트로피만 붙여요.",
+        "소녀 한 명 → girl's bike. 소녀 두 명 → girls' bikes. ✓"
+      ],
+      "answerText": "The two girls' bikes were parked outside."
     }
   },
   {
@@ -128,6 +146,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    },
+    "ko": {
+      "title": "주어와 동사의 수 일치",
+      "steps": [
+        "중심 명사를 찾아요. 바닥에 있는 것은 가방이에요. 'of marbles'는 안에 무엇이 들었는지만 알려 줘요.",
+        "'The bag'은 하나니까 동사는 'is'예요.",
+        "꾸미는 말을 빼고 말해 보세요: 'The bag is on the floor.' ✓"
+      ],
+      "answerText": "is"
     }
   },
   {
@@ -184,6 +211,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    },
+    "ko": {
+      "title": "품사 찾기",
+      "steps": [
+        "부사는 동작이 어떻게, 언제, 어디서 일어나는지 알려 줘요.",
+        "동작은 'laughed'예요. 어떻게 웃었나요? Loudly(크게).",
+        "많은 부사가 -ly로 끝나요: quickly, softly, loudly. ✓"
+      ],
+      "answerText": "loudly"
     }
   },
   {
@@ -229,6 +265,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · Y5 conventions: 2 review agents (spelling/punctuation, grammar/wordclass/sentence), 17 fixes applied"
+    },
+    "ko": {
+      "title": "알맞은 이어 주는 말 고르기",
+      "steps": [
+        "두 부분이 어떻게 이어지는지 생각해요. 하늘이 흐린 것이 우산을 챙긴 이유예요.",
+        "이유 → 'because'. (결과 → 'so'. 반대 → 'but'이나 'although'.)",
+        "소리 내어 읽어 보세요. 뜻이 통해요. ✓"
+      ],
+      "answerText": "because"
     }
   }
 ]

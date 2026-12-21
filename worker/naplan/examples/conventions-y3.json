@@ -54,6 +54,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "짧은 단어에 -ing 붙이기",
+      "steps": [
+        "기본 단어는 'sit'이에요. 모음이 하나(i)이고 자음 하나(t)로 끝나요.",
+        "마지막 자음을 두 번 쓰고 -ing를 붙여요: sit → sitt → sitting.",
+        "t를 두 번 쓰지 않으면 'site-ing'처럼 읽혀요. The children were sitting in a circle. ✓"
+      ],
+      "answerText": "sitting"
     }
   },
   {
@@ -94,6 +103,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "목록에 쉼표 찍기",
+      "steps": [
+        "목록에 나오는 것들을 찾아요: shells, crabs, seagulls, a dolphin.",
+        "하나하나 사이에 쉼표를 찍어요. 마지막 것 앞에는 쉼표 대신 'and'를 써요.",
+        "쉼표마다 살짝 쉬면서 읽어 보세요. 모두 잘 나뉘어 있어요. ✓"
+      ],
+      "answerText": "At the beach we saw shells, crabs, seagulls and a dolphin."
     }
   },
   {
@@ -154,6 +172,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "과거형: 때를 나타내는 말을 찾아요",
+      "steps": [
+        "'Last week'는 이미 지난 일이라는 뜻이니까 동사도 과거형이어야 해요.",
+        "'make'의 과거형은 'made'예요. -ed를 붙이지 않아요('maked'가 아니에요).",
+        "다시 읽어 보세요: Last week, my sister made a kite. 자연스럽게 들려요."
+      ],
+      "answerText": "made"
     }
   },
   {
@@ -222,6 +249,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "품사 찾기",
+      "steps": [
+        "형용사는 명사를 꾸며 줘요. 먼저 명사를 찾아요: firefighter, ladder.",
+        "이제 명사를 꾸며 주는 단어를 찾아요: brave firefighter, tall ladder.",
+        "'어떤 소방관?'이라고 물어보세요: brave. ('tall'도 형용사지만 사다리를 꾸며 줘요.) ✓"
+      ],
+      "answerText": "brave"
     }
   },
   {
@@ -267,6 +303,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "잇는 말 고르기",
+      "steps": [
+        "두 부분이 어떻게 이어지는지 생각해 보세요: 점퍼를 입은 것, 그리고 추웠던 것.",
+        "추웠던 것이 이유니까 이유를 나타내는 말이 필요해요: because.",
+        "'왜?'라고 물어보세요: 왜 점퍼를 입었나요? Because it was cold. ✓"
+      ],
+      "answerText": "because"
     }
   }
 ]

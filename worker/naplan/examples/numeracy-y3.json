@@ -49,6 +49,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "숫자가 나타내는 값 찾기",
+      "steps": [
+        "오른쪽부터 자리 이름을 붙여요: 일의 자리, 십의 자리, 백의 자리, 천의 자리.",
+        "6은 오른쪽에서 3번째 숫자니까 백의 자리에 있어요. 백이 6개 = 600.",
+        "3000 + 600 + 20 + 5 = 3625. ✓ 6이 나타내는 값은 600이에요."
+      ],
+      "answerText": "600"
     }
   },
   {
@@ -126,6 +135,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "다음 십까지 뛰어서 더하기",
+      "steps": [
+        "Leo의 구슬이 늘어나니까 수가 커져요. 47 + 26을 더해요.",
+        "47에서 시작해요. +3 뛰면 다음 십인 50. 그다음 +20 뛰면 70, +3 더 뛰면 73.",
+        "3 + 20 + 3 = 26이니까 정확히 26을 더했어요. Leo의 구슬은 73개예요."
+      ],
+      "answerText": "구슬 73개"
     }
   },
   {
@@ -167,6 +185,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "똑같은 묶음은 곱셈이 돼요",
+      "steps": [
+        "봉지 하나는 4개짜리 묶음이에요. 묶음이 5개니까 5 × 4예요.",
+        "봉지마다 한 번씩 4씩 뛰어 세요: 4, 8, 12, 16, 20.",
+        "4 + 4 + 4 + 4 + 4 = 20. ✓ 사과는 20개예요."
+      ],
+      "answerText": "사과 20개"
     }
   },
   {
@@ -208,6 +235,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "도형의 분수 말하기",
+      "steps": [
+        "먼저 똑같이 나눈 전체 조각 수를 세요. 그게 아래쪽 수(분모)예요.",
+        "똑같은 조각 4개 중 3개가 색칠됐어요. 분수는 4개 중 3개 = 3/4(4분의 3)이에요.",
+        "색칠한 3조각 + 색칠 안 한 1조각 = 4조각. ✓ 3/4이 색칠됐어요."
+      ],
+      "answerText": "3/4"
     }
   },
   {
@@ -262,6 +298,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "이어 세어서 거스름돈 구하기",
+      "steps": [
+        "거스름돈은 가격($3.40)과 Tia가 낸 돈($5)의 차이예요.",
+        "$3.40부터 이어 세기: +60c 하면 $4, +$1 하면 $5. 60c + $1 = $1.60.",
+        "$3.40 + $1.60 = $5.00. ✓"
+      ],
+      "answerText": "$1.60"
     }
   },
   {
@@ -305,6 +350,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "다음 정각까지 세어서 시간 구하기",
+      "steps": [
+        "시작 시각부터 끝나는 시각까지 세요. 먼저 다음 정각까지 뛰어요.",
+        "1:35 → 2:00은 25분. 2:00 → 2:20은 20분. 25 + 20 = 45분.",
+        "1:35 + 45분 = 2:20. ✓"
+      ],
+      "answerText": "45분"
     }
   },
   {
@@ -349,6 +403,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "물건이 0에서 시작하지 않을 때 길이 재기",
+      "steps": [
+        "크레파스가 0에서 시작하지 않으니까 끝 숫자만 읽으면 안 돼요.",
+        "길이 = 끝 − 시작 = 8 − 3 = 5 cm.",
+        "3부터 1 cm 칸을 세어 봐요: 4, 5, 6, 7, 8. 5칸이에요. ✓"
+      ],
+      "answerText": "5 cm"
     }
   },
   {
@@ -392,6 +455,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "입체도형의 면 세기",
+      "steps": [
+        "면은 평평한 겉면이에요. 사각뿔은 아래에 정사각형이 있고, 삼각형들이 위의 한 점에서 만나요.",
+        "정사각형 밑면 1개 + 삼각형 면 4개 = 면 5개.",
+        "정사각형의 변마다 삼각형이 하나씩 서 있어요: 삼각형 4개, 그리고 밑면. ✓"
+      ],
+      "answerText": "면 5개"
     }
   },
   {
@@ -486,6 +558,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "칸 위치(grid reference) 읽기",
+      "steps": [
+        "칸 위치는 글자 다음에 숫자를 써요. 글자는 열, 숫자는 행이에요.",
+        "E 열로 간 다음 1 행으로 내려가요. 거기에 집이 있어요.",
+        "E는 5번째 열이고 1은 맨 위 행이에요. 집이 그 칸에 있어요. ✓"
+      ],
+      "answerText": "집"
     }
   },
   {
@@ -563,6 +644,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "막대그래프 읽기",
+      "steps": [
+        "Grapes(포도) 막대를 찾아 막대 꼭대기를 보세요.",
+        "막대 꼭대기에서 옆으로 따라가 눈금을 봐요. 7과 맞아요.",
+        "Grapes 막대는 Apple(6)보다 높고 Banana(9)보다 낮으니까 7이 말이 돼요. ✓"
+      ],
+      "answerText": "학생 7명"
     }
   },
   {
@@ -626,6 +716,15 @@
     "review": {
       "autoCheck": "2026-12-06",
       "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, figure and alt; 22 findings fixed"
+    },
+    "ko": {
+      "title": "수 규칙에서 규칙 찾기",
+      "steps": [
+        "규칙이 매번 얼마씩 바뀌는지 찾아요: 4 → 9는 +5, 9 → 14는 +5, 14 → 19는 +5.",
+        "규칙은 5를 더하는 거예요. 19 + 5 = 24.",
+        "14 + 5 = 19도 규칙과 맞으니까 '5 더하기'가 맞는 규칙이에요. 19 + 5 = 24. ✓"
+      ],
+      "answerText": "24"
     }
   }
 ]
