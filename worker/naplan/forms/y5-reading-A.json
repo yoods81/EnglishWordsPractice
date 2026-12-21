@@ -1,0 +1,50 @@
+{
+  "id": "y5-reading-A",
+  "title": "Test A",
+  "year": 5,
+  "domain": "reading",
+  "version": 1,
+  "rulesVersion": "2026-1",
+  "parts": [
+    {
+      "id": "main",
+      "items": [
+        "rd-y5-detail-211",
+        "rd-y5-vocab-212",
+        "rd-y5-structure-213",
+        "rd-y5-inference-214",
+        "rd-y5-main-idea-215",
+        "rd-y5-detail-221",
+        "rd-y5-vocab-222",
+        "rd-y5-detail-223",
+        "rd-y5-structure-224",
+        "rd-y5-main-idea-225",
+        "rd-y5-structure-231",
+        "rd-y5-inference-232",
+        "rd-y5-vocab-233",
+        "rd-y5-purpose-234",
+        "rd-y5-detail-235",
+        "rd-y5-purpose-241",
+        "rd-y5-vocab-242",
+        "rd-y5-inference-243",
+        "rd-y5-detail-244",
+        "rd-y5-inference-245",
+        "rd-y5-main-idea-251",
+        "rd-y5-purpose-252",
+        "rd-y5-detail-253",
+        "rd-y5-structure-254",
+        "rd-y5-inference-255",
+        "rd-y5-vocab-261",
+        "rd-y5-detail-262",
+        "rd-y5-inference-263",
+        "rd-y5-structure-264",
+        "rd-y5-main-idea-265",
+        "rd-y5-vocab-271",
+        "rd-y5-inference-272",
+        "rd-y5-inference-273",
+        "rd-y5-structure-274",
+        "rd-y5-main-idea-275"
+      ]
+    }
+  ]
+}

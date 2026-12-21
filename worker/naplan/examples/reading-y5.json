@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ex-rd-y5-detail-foundation",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "reading",
+    "strand": "detail",
+    "level": "foundation",
+    "title": "Finding a fact in the text",
+    "stem": "Read the text.\n\nOn Friday the class went on an excursion to the museum. Ben's favourite part was the dinosaur room, but Asha liked the old trains best.\n\nWhat did Asha like best?",
+    "figure": null,
+    "answerText": "the old trains",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The question asks about Asha, so find her name in the text. The answer will be close by.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The second sentence says 'Asha liked the old trains best.' The dinosaur room was Ben's favourite, not Asha's.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Check the name: the sentence with 'Asha' and 'best' says the old trains. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-rd-y5-inference-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "reading",
+    "strand": "inference",
+    "level": "yearlevel",
+    "title": "Working out a feeling from clues",
+    "stem": "Read the text.\n\nMia stared at the spelling test. She tapped her pencil on the desk, chewed her lip and kept looking at the clock.\n\nHow was Mia most likely feeling?",
+    "figure": null,
+    "answerText": "worried or nervous",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The text does not name Mia's feeling, so we look at what she does and think about why someone might act like that.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Tapping a pencil, chewing your lip and checking the clock are things people often do when they are worried. Put the clues together: Mia was most likely nervous about the test.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Test another feeling: if Mia were bored, she might yawn, not chew her lip. 'Nervous' fits all three clues. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-rd-y5-purpose-advanced",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "reading",
+    "strand": "purpose",
+    "level": "advanced",
+    "title": "Why a writer starts with a question",
+    "stem": "Read the text.\n\nHave you ever wondered why koalas sleep so much? Koalas eat gum leaves, which give them very little energy. Sleeping for up to 20 hours a day helps them save that energy.\n\nWhy does the writer begin with a question?",
+    "figure": null,
+    "answerText": "to make the reader curious, so they keep reading to find the answer",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The question is about the writer's purpose — why they chose to write it this way — not about koalas.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The opening question does not give information. It makes the reader wonder 'Why do they?' The next two sentences then answer it: gum leaves give little energy, and sleep saves energy.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Check: the writer clearly knows the answer, because it is given straight away. So the question is there to hook the reader, not because the writer is unsure. ✓",
+        "figure": null
+      }
+    ]
+  }
+]
