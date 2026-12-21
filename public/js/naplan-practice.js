@@ -128,10 +128,13 @@
     const st = strandsFor(year, domain);
     return Object.keys(st).filter((k) => !strand || k === strand).reduce((a, k) => a + (st[k][level] || 0), 0);
   }
+  // Phase 10: the Auto level (adaptive) — shown when the admin switched it on (admins always), not for Reading
+  const autoOk = () => !!(NaplanHub.meta && NaplanHub.meta.adaptive) && S && S.domain !== "reading";
   function openStart(req) {
     const p = prefs();
     S = { year: req.year, domain: req.domain, strand: req.strand || null, level: req.level || p.level || "yearlevel", items: [], i: 0, res: [], examples: {}, heard: {}, screen: "start" };
-    if (!countFor(S.year, S.domain, S.level, S.strand)) { const l = LEVELS.find((x) => countFor(S.year, S.domain, x[0], S.strand)); if (l) S.level = l[0]; }
+    if (S.level === "auto" && !autoOk()) S.level = "yearlevel";
+    if (S.level !== "auto" && !countFor(S.year, S.domain, S.level, S.strand)) { const l = LEVELS.find((x) => countFor(S.year, S.domain, x[0], S.strand)); if (l) S.level = l[0]; }
     show(true); setScreen("start"); renderStart();
   }
   function renderStart(msg, limited) {
@@ -139,15 +142,16 @@
     const segs = LEVELS.map(([k]) => {
       const n = countFor(S.year, S.domain, k, S.strand);
       return `<button type="button" class="np-seg-btn${k === S.level ? " on" : ""}" role="radio" aria-checked="${k === S.level}" data-np-level="${k}"${n ? "" : " disabled"}>${esc(levelName(k))}<small>${n ? esc(L(n === 1 ? "1 question" : `${n} questions`, `${n}문제`)) : esc(L("none yet", "준비 중"))}</small></button>`;
-    }).join("");
+    }).join("") + (autoOk() ? `<button type="button" class="np-seg-btn${S.level === "auto" ? " on" : ""}" role="radio" aria-checked="${S.level === "auto"}" data-np-level="auto">${esc(L("Auto", "자동"))}<small>${esc(L("adjusts to you", "실력에 맞춤"))}</small></button>` : "");
     const cats = [`<button type="button" class="np-cat${!S.strand ? " on" : ""}" data-np-strand="">${esc(L("All topics", "전체 주제"))}</button>`]
       .concat(strands.map((k) => `<button type="button" class="np-cat${S.strand === k ? " on" : ""}" data-np-strand="${esc(k)}">${esc(strandName(k))}</button>`)).join("");
-    const total = countFor(S.year, S.domain, S.level, S.strand);
+    const total = S.level === "auto" ? LEVELS.reduce((a, [k]) => a + countFor(S.year, S.domain, k, S.strand), 0) : countFor(S.year, S.domain, S.level, S.strand);
     paint(`<div class="np">
       <button type="button" class="np-back" data-np-hub>← ${esc(L("NAPLAN Prep", "NAPLAN 준비"))}</button>
       <div class="np-start">
         <h2 class="np-start-title">✏️ ${esc(L(DOMAIN[S.domain][0] + " Practice", DOMAIN[S.domain][1] + " 연습"))}</h2>
         <p class="np-start-sub">${esc(L(`Year ${S.year} · 10 questions · hints and picture answers`, `${S.year}학년 · 10문제 · 힌트와 그림 해설`))}</p>
+        ${S.level === "auto" ? `<p class="np-auto-note">${esc(L("Auto: 5 year-level questions first, then 5 more that are easier or harder depending on how you went. This is Koala Study Mate's own rule, not the real NAPLAN test's.", "자동: 먼저 학년 수준 5문제를 풀고, 결과에 따라 더 쉬운 문제나 더 어려운 문제 5개가 나와요. 코알라 스터디 메이트가 정한 규칙이고, 실제 NAPLAN 방식과는 달라요."))}</p>` : ""}
         <p class="np-lbl" id="np-lv-l">${esc(L("Level", "난이도"))}</p>
         <div class="np-seg" role="radiogroup" aria-labelledby="np-lv-l">${segs}</div>
         <p class="np-lbl" id="np-tp-l">${esc(L("Topic", "주제"))}</p>
@@ -169,14 +173,14 @@
     if (S.busy) return; S.busy = true;
     const p = prefs(); p.level = S.level; savePrefs();
     try {
-      const r = await api("/naplan/practice/start", { year: S.year, domain: S.domain, level: S.level, strand: S.strand || undefined, n: 10, slot: slot(), exclude: currentUser ? undefined : guestSeen() });
+      const r = await api("/naplan/practice/start", { year: S.year, domain: S.domain, level: S.level, strand: S.strand || undefined, n: S.level === "auto" ? 5 : 10, slot: slot(), exclude: currentUser ? undefined : guestSeen() });
       S.busy = false;
       if (!r.items || !r.items.length) {
         if (r.reason === "limit") return renderStart(limitMsg(r.limit), true);
         renderStart(r.reason === "done_today" ? L("You've done every question here today. Try another level or topic, or come back tomorrow!", "오늘 여기 문제를 모두 풀었어요. 다른 난이도나 주제를 고르거나 내일 다시 와요!") : L("No questions here yet.", "아직 문제가 없어요."));
         return;
       }
-      Object.assign(S, { items: r.items, attemptId: r.attemptId, i: 0, res: [], exShown: false });
+      Object.assign(S, { items: r.items, attemptId: r.attemptId, i: 0, res: [], exShown: false, adaptive: r.adaptive ? { stage: 1, path: ["yearlevel"] } : null });
       nextItem();
     } catch (e) {
       S.busy = false;
@@ -218,7 +222,7 @@
 
   /* ---------- question ---------- */
   function topBar() {
-    const n = S.items.length, k = Math.min(S.i + (S.screen === "answered" ? 1 : 0), n);
+    const n = S.adaptive && S.adaptive.stage === 1 ? S.items.length * 2 : S.items.length, k = Math.min(S.i + (S.screen === "answered" ? 1 : 0), n);
     return `<div class="np-top"><button type="button" class="np-x" data-np-close aria-label="${esc(L("Stop practice", "연습 그만하기"))}">✕</button>
       <div class="np-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${k}" aria-label="${esc(L("Progress", "진행"))}"><i style="width:${(k / n) * 100}%"></i></div>
       <span class="np-count">${Math.min(S.i + 1, n)} / ${n}</span></div>`;
@@ -402,6 +406,28 @@
   function focusFirst(sel, noScroll) { const b = play.querySelector(sel); if (b) b.focus({ preventScroll: !!noScroll }); }
 
   /* ---------- round result ---------- */
+  // Phase 10: after stage 1, ask the server for 5 more at the level the result points to
+  async function adaptiveNext() {
+    if (S.busy) return; S.busy = true;
+    const res = S.res.filter(Boolean);
+    const score = res.reduce((a, r) => a + (r.correct ? (r.hintsUsed ? 0.5 : 1) : 0), 0);
+    let r = null;
+    try { r = await api("/naplan/practice/next", { attemptId: S.attemptId, year: S.year, domain: S.domain, strand: S.strand || undefined, score, stage1: S.items.map((x) => x.id), exclude: currentUser ? undefined : guestSeen() }); }
+    catch (e) { r = null; }
+    S.busy = false;
+    S.adaptive.stage = 2;
+    if (!r || !r.items || !r.items.length) { if (r && r.limit && r.limit.left <= 0) S.limitNote = limitMsg(r.limit); return renderResult(); }
+    S.adaptive.path.push(r.level);
+    S.items = S.items.concat(r.items);
+    setScreen("example");
+    const up = r.level === "advanced", down = r.level === "foundation";
+    paint(`<div class="np">${topBar()}<div class="np-card np-stage">
+      <p class="np-ex-tag">${esc(L("Part 2", "2단계"))}</p>
+      <h3 class="np-ex-title">${esc(up ? L("Great work — here come some harder ones!", "잘했어요! 이번엔 조금 더 어려운 문제예요.") : down ? L("Let's build up with some easier ones.", "조금 쉬운 문제로 차근차근 다져 봐요.") : L("Nice — 5 more at this level.", "좋아요! 같은 수준으로 5문제 더 풀어요."))}</h3>
+      <p>${esc(L(`Part 1: ${score} out of 5. Next: ${levelName(r.level)}.`, `1단계: 5문제 중 ${score}점 · 다음: ${levelName(r.level)}`))}</p>
+      <button type="button" class="np-btn wide" data-np-stage2>${esc(L("Keep going →", "계속하기 →"))}</button></div></div>`);
+    focusFirst("[data-np-stage2]");
+  }
   function renderResult() {
     setScreen("result");
     const res = S.res.filter(Boolean), n = res.length;
@@ -421,6 +447,7 @@
     paint(`<div class="np">
       <div class="np-card np-score-card"><div class="np-split np-split3"><div class="np-score"><div class="np-big">${right.length}<small>/${n}</small></div><p>${esc(cheer)}</p></div><div><b>${noHint}</b><span>${esc(L("right without hints", "힌트 없이 맞힘"))}</span></div><div class="h"><b>${withHint}</b><span>${esc(L("right with a hint", "힌트 쓰고 맞힘"))}</span></div></div>
         ${coins ? coinHtml(coins, L("This round ", "이번 라운드 "), L(" Koala Coins", " 코알라 코인")) : ""}
+        ${S.adaptive ? `<p class="np-auto-note">${esc(L("Auto path: ", "자동 경로: "))}${S.adaptive.path.map((l) => esc(levelName(l))).join(" → ")}</p>` : ""}
         ${S.limitNote ? `<p class="np-msg" role="status">${esc(S.limitNote)}</p>` : ""}</div>
       <h3 class="np-sec-title">${esc(L("Topics", "주제별"))}</h3>
       <div class="np-card np-topics">${topics}<p class="np-key"><i class="ok"></i>${esc(L("no hint", "힌트 없이"))} <i class="h"></i>${esc(L("with a hint", "힌트 씀"))} <i class="x"></i>${esc(L("not yet", "다시 해 봐요"))}</p></div>
@@ -486,7 +513,7 @@
     if (t.dataset.npLevel) { S.level = t.dataset.npLevel; return renderStart(); }
     if (t.dataset.npStrand !== undefined) {
       S.strand = t.dataset.npStrand || null;
-      if (!countFor(S.year, S.domain, S.level, S.strand)) { const l = LEVELS.find((x) => countFor(S.year, S.domain, x[0], S.strand)); if (l) S.level = l[0]; }
+      if (S.level !== "auto" && !countFor(S.year, S.domain, S.level, S.strand)) { const l = LEVELS.find((x) => countFor(S.year, S.domain, x[0], S.strand)); if (l) S.level = l[0]; }
       return renderStart();
     }
     if (t.dataset.npScroll) { const row = $("np-cat-row"); if (row) { row.scrollBy({ left: Number(t.dataset.npScroll) * row.clientWidth * 0.7, behavior: "smooth" }); setTimeout(syncArrows, 350); } return; }
@@ -498,7 +525,8 @@
     if (t.hasAttribute("data-np-check")) return check();
     if (t.hasAttribute("data-np-audio")) { const e2 = $("np-audio-err"); if (e2) e2.hidden = true; return playWord(S.items[S.i]); }
     if (t.hasAttribute("data-np-say")) { try { speak(plain(S.items[S.i].stem)); } catch (err) { /* no speech */ } return; }
-    if (t.hasAttribute("data-np-next")) { S.i++; S.typed = ""; return nextItem(); }
+    if (t.hasAttribute("data-np-next")) { S.i++; S.typed = ""; if (S.adaptive && S.adaptive.stage === 1 && S.i >= S.items.length) return adaptiveNext(); return nextItem(); }
+    if (t.hasAttribute("data-np-stage2")) return nextItem();
     if (t.dataset.npReview) return renderReview(Number(t.dataset.npReview));
     if (t.hasAttribute("data-np-results")) return renderResult();
     if (t.dataset.npAgain !== undefined) { const req = { year: S.year, domain: S.domain, level: S.level, strand: t.dataset.npAgain || S.strand }; openStart(req); return startRound(); }
@@ -516,7 +544,7 @@
       if (onOpt && S.screen === "question" && S.picked != null) { e.preventDefault(); check(); return; }
       if (e.target && e.target.tagName === "BUTTON" && !inInput && !onOpt) return;
       if (S.screen === "question") { e.preventDefault(); check(); }
-      else if (S.screen === "answered") { e.preventDefault(); S.i++; S.typed = ""; nextItem(); }
+      else if (S.screen === "answered") { e.preventDefault(); S.i++; S.typed = ""; if (S.adaptive && S.adaptive.stage === 1 && S.i >= S.items.length) adaptiveNext(); else nextItem(); }
       return;
     }
     if (inInput || S.screen !== "question") return;

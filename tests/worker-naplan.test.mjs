@@ -390,3 +390,16 @@ test("W20 admin editor: edit -> new version waits for approval, history, revert 
   r = await call(admin, "POST", "/admin/naplan/edit", { itemId: id, revertTo: "file" });
   assert.equal(r.data.version, it0.version); assert.equal(getBank().byId.get(id).stem, it0.stem);
 });
+
+test("W21 adaptive practice (Phase 10): stage 1 year-level, stage 2 picked by the score; Auto hidden from students while off", async () => {
+  const { adaptLevel } = await import("../worker/naplan.js");
+  assert.equal(adaptLevel(5), "advanced"); assert.equal(adaptLevel(4), "advanced"); assert.equal(adaptLevel(3), "yearlevel"); assert.equal(adaptLevel(1.5), "yearlevel"); assert.equal(adaptLevel(1), "foundation");
+  assert.equal((await call(null, "GET", "/naplan/meta")).data.adaptive, false);
+  assert.equal((await call(admin, "GET", "/naplan/meta")).data.adaptive, true);
+  const r = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "numeracy", level: "auto", n: 10 });
+  assert.equal(r.status, 200); assert.ok(r.data.items.length <= 5); assert.ok(r.data.adaptive);
+  const n = await call(null, "POST", "/naplan/practice/next", { year: 3, domain: "numeracy", score: 5, stage1: r.data.items.map((i) => i.id) });
+  assert.equal(n.status, 200); assert.equal(n.data.level, "advanced");
+  for (const it of n.data.items) assert.ok(!r.data.items.some((x) => x.id === it.id), "stage 2 does not repeat stage 1");
+  assert.equal((await call(null, "POST", "/naplan/practice/next", { year: 3, domain: "reading", score: 5 })).status, 400);
+});

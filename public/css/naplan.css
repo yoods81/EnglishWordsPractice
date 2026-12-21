@@ -634,3 +634,7 @@ html[data-theme="dark"] .ni-word:hover, html[data-theme="dark"] .ni-word.pick { 
 .nap-ed-row > b { font-size: .82rem; padding-top: 8px; color: #0b7a62; word-break: break-all; }
 .nap-ed h4 { margin: 14px 0 4px; }
 .nap-adm-edits { margin-top: 8px; }
+/* Phase 10 adaptive practice */
+.np-auto-note { margin: 8px 0 0; font-size: .88rem; line-height: 1.45; color: var(--muted, #5c6965); }
+.np-stage { text-align: center; }
+.np-stage p { margin: 6px 0 14px; }

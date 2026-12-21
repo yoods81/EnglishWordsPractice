@@ -29,7 +29,7 @@
         <p class="nap-adm-note" id="nap-adm-note"></p>
         <div class="nap-adm-tools">
           <input type="search" id="nap-adm-q" class="wordlist-search" autocomplete="off" />
-          <select id="nap-adm-year" class="nap-adm-select"><option value="">Year 3·5</option><option value="3">Year 3</option><option value="5">Year 5</option></select>
+          <select id="nap-adm-year" class="nap-adm-select"><option value="">All years</option><option value="3">Year 3</option><option value="5">Year 5</option><option value="7">Year 7</option><option value="9">Year 9</option></select>
           <select id="nap-adm-domain" class="nap-adm-select"><option value=""></option><option value="numeracy">Numeracy</option><option value="conventions">Conventions</option><option value="reading">Reading</option></select>
           <select id="nap-adm-status" class="nap-adm-select"></select>
           <select id="nap-adm-use" class="nap-adm-select"></select>
@@ -183,7 +183,12 @@
     const P = PHASE(), st = it.state;
     if (it.isExample) it = Object.assign({}, it, { options: [], hints: [], learningObjective: "", explain: { steps: it.steps }, distractorAnalysis: {} });
     let answer = it.isExample ? `<ul class="nap-adm-opts"><li class="ok">✓ ${esc(it.answerText)}</li></ul>` : "";
-    if (it.type === "mc" || it.type === "multi") {
+    if (it.type === "drag") {
+      const t = (id) => (it.options.find((o) => o.id === id) || {}).text || id;
+      answer = `<p class="nap-adm-hint">${esc(L("Shown to students in this order:", "학생에게 보이는 순서:"))} ${it.options.map((o) => esc(o.id + ". " + o.text)).join(" / ")}</p><ol class="nap-adm-opts">${it.answer.map((id) => `<li class="ok">${esc(t(id))}</li>`).join("")}</ol>${it.distractorAnalysis["*"] ? `<p><small>${esc(L("Mistake: ", "실수: "))}${esc(it.distractorAnalysis["*"])}</small></p>` : ""}`;
+    } else if (it.type === "hotspot") {
+      answer = `<p>${it.options.map((o) => o.id === it.answer ? `<b class="nap-adm-hot">✓ ${esc(o.text)}</b>` : esc(o.text)).join(" ")}</p><ul class="nap-adm-opts">${Object.entries(it.distractorAnalysis).map(([k, v]) => `<li>${esc(k === "*" ? L("any other word", "다른 낱말") : (it.options.find((o) => o.id === k) || {}).text || k)}<small>${esc(L("Mistake: ", "실수: "))}${esc(v)}</small></li>`).join("")}</ul>`;
+    } else if (it.type === "mc" || it.type === "multi") {
       const right = it.type === "mc" ? [it.answer] : it.answer;
       answer = `<ul class="nap-adm-opts">${it.options.map((o) => `<li class="${right.includes(o.id) ? "ok" : ""}">${right.includes(o.id) ? "✓ " : ""}${esc(o.id)}. ${esc(o.text)}${!right.includes(o.id) && it.distractorAnalysis[o.id] ? `<small>${esc(L("Mistake: ", "실수: "))}${esc(it.distractorAnalysis[o.id])}</small>` : ""}</li>`).join("")}</ul>`;
     } else if (it.type === "short") {
@@ -193,6 +198,7 @@
     const approveHint = it.status === "draft" ? L("Draft: run the review agent first (status: reviewed).", "초안: 먼저 검토 에이전트를 통과해야 해요(status: reviewed).")
       : it.problems.length ? L("Fix the check problems first.", "검사 문제를 먼저 고쳐야 해요.") : "";
     return `<div class="nap-adm-body">
+      ${it.passage ? `<details class="nap-adm-ko"><summary>📖 ${esc(it.passage.title || it.passage.id)} (${esc(it.passage.kind || "")}, ${esc(String(it.passage.text.split(/\s+/).length))} ${esc(L("words", "낱말"))})</summary>${it.passage.text.split(/\n\s*\n/).map((x) => `<p>${esc(x)}</p>`).join("")}</details>` : ""}
       <div class="nap-adm-qfig"></div>
       ${it.accessibility && it.accessibility.audioFile ? `<h4>${esc(L("Recorded word (students hear this)", "녹음된 단어 (학생이 듣는 소리)"))}</h4><p>${esc(it.accessibility.audioText || "")}</p><audio controls preload="none" src="/naplan-audio/${esc(it.accessibility.audioFile)}"></audio>` : ""}
       <h4>${esc(L("Answer", "정답"))}</h4>${answer}
@@ -314,7 +320,7 @@
       b.disabled = true;
       try {
         const r = await api("/admin/naplan/edit", { method: "POST", body: JSON.stringify(payload) });
-        alert(L(`Saved as v${r.version}. Approve it to show it to students.`, `v${r.version}(으)로 저장했어요. 승인해야 학생에게 보여요.`));
+        alert(payload.revertTo === "file" ? L(`Back to the file text (v${r.version}).`, `파일 원문(v${r.version})으로 되돌렸어요.`) : L(`Saved as v${r.version}. Approve it to show it to students.`, `v${r.version}(으)로 저장했어요. 승인해야 학생에게 보여요.`));
         await load();
       } catch (err) {
         const pr = err.data && err.data.problems;
@@ -351,6 +357,7 @@
     ["coinDailyCap", L("Most Practice coins a day", "하루 연습 코인 최대")],
     ["testBonus", L("Full Test finished: bonus coins (once per test)", "실전 시험 완료 보너스(시험마다 한 번)")],
     ["testBonusMinPct", L("…when at least this % of questions are answered", "…문제를 이 % 이상 답했을 때")],
+    ["adaptive", L("Adaptive practice 'Auto' level for students (0 = off, 1 = on; admins always see it)", "학생에게 적응형 연습 'Auto' 난이도 보이기 (0 = 끔, 1 = 켬, 관리자는 항상 보임)")],
   ];
   async function loadSettings(msg) {
     const box = $("nap-adm-set");

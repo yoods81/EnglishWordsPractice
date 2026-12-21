@@ -1,0 +1,45 @@
+{
+  "id": "y3-reading-A",
+  "title": "Test A",
+  "year": 3,
+  "domain": "reading",
+  "version": 1,
+  "rulesVersion": "2026-1",
+  "parts": [
+    {
+      "id": "main",
+      "items": [
+        "rd-y3-detail-211",
+        "rd-y3-vocab-212",
+        "rd-y3-structure-213",
+        "rd-y3-inference-214",
+        "rd-y3-main-idea-215",
+        "rd-y3-detail-221",
+        "rd-y3-vocab-222",
+        "rd-y3-detail-223",
+        "rd-y3-main-idea-224",
+        "rd-y3-purpose-225",
+        "rd-y3-purpose-231",
+        "rd-y3-detail-232",
+        "rd-y3-vocab-233",
+        "rd-y3-structure-234",
+        "rd-y3-inference-235",
+        "rd-y3-purpose-241",
+        "rd-y3-detail-242",
+        "rd-y3-vocab-243",
+        "rd-y3-inference-244",
+        "rd-y3-detail-245",
+        "rd-y3-inference-251",
+        "rd-y3-vocab-252",
+        "rd-y3-inference-253",
+        "rd-y3-main-idea-254",
+        "rd-y3-inference-255",
+        "rd-y3-structure-261",
+        "rd-y3-main-idea-262",
+        "rd-y3-purpose-263",
+        "rd-y3-vocab-264",
+        "rd-y3-inference-265"
+      ]
+    }
+  ]
+}

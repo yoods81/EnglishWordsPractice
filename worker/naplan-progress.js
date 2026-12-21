@@ -16,8 +16,9 @@ import TypingCore from "../public/js/typing-core.js";
 import { getBank, publicItem, explanation, mistakeFor, langOf, DOMAINS } from "./naplan/bank.js";
 import { guestId } from "./usage.js";
 
-export const NAP_DEFAULTS = { guestDaily: 10, freeDaily: 30, coinCorrect: 2, coinDailyCap: 40, testBonus: 30, testBonusMinPct: 80 };
-const RANGE = { guestDaily: [0, 100], freeDaily: [0, 500], coinCorrect: [0, 20], coinDailyCap: [0, 500], testBonus: [0, 500], testBonusMinPct: [0, 100] };
+// adaptive (Phase 10): 0 = the Auto level is hidden from students (admins still see it to try it), 1 = shown to everyone
+export const NAP_DEFAULTS = { guestDaily: 10, freeDaily: 30, coinCorrect: 2, coinDailyCap: 40, testBonus: 30, testBonusMinPct: 80, adaptive: 0 };
+const RANGE = { guestDaily: [0, 100], freeDaily: [0, 500], coinCorrect: [0, 20], coinDailyCap: [0, 500], testBonus: [0, 500], testBonusMinPct: [0, 100], adaptive: [0, 1] };
 const KEY = "naplan_settings";
 const FREE_MISTAKES = 10, MAX_MISTAKES = 200, HISTORY = 3000;
 const REVIEW_GAPS = [0, 1, 3]; // a mistake asks for review the same day, the next day and 3 days later

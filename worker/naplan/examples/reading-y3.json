@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "ex-rd-y3-inference-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "inference",
+    "level": "yearlevel",
+    "title": "Using clues to work something out",
+    "stem": "Read the text.\n\n\"Sam pulled on his raincoat and picked up his umbrella. He looked out the window and frowned.\"\n\nWhat is the weather probably like?",
+    "figure": null,
+    "answerText": "It is probably raining.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The text does not tell us the weather, so we look for clues and use what we already know.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Clue 1: Sam puts on a raincoat. Clue 2: he takes an umbrella. Clue 3: he frowns when he looks outside. People need raincoats and umbrellas when it rains, and they often frown at bad weather.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "All three clues point the same way: it is probably raining. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-rd-y3-main-idea-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "main-idea",
+    "level": "yearlevel",
+    "title": "Finding the main idea",
+    "stem": "Read the text.\n\n\"Magpies build nests high in tall trees. In spring, the parents work hard to feed their chicks. They bring worms and beetles many times a day.\"\n\nWhat is the text mostly about?",
+    "figure": null,
+    "answerText": "How magpies look after their young.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The main idea is what the whole text is about, not just one sentence or one detail.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Sentence 1: magpies build nests. Sentence 2: parents feed their chicks. Sentence 3: they bring food many times a day. Worms and beetles are only details. Every sentence is about how magpies care for their babies.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Check: does 'How magpies look after their young' fit all three sentences? Nests, feeding, bringing food — yes. ✓",
+        "figure": null
+      }
+    ]
+  }
+]

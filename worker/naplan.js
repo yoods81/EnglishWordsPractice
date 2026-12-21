@@ -91,7 +91,9 @@ async function loadAttempt(env, id, session) {
 async function practiceStart(env, h, session, body, now, request) {
   const year = Number(body.year), domain = body.domain;
   if (!YEARS.includes(year) || !DOMAINS.includes(domain)) return h.json({ error: "bad_request" }, 400);
-  const level = LEVELS.includes(body.level) ? body.level : null;
+  // Phase 10 adaptive ("auto"): stage 1 is 5 year-level questions; /naplan/practice/next picks stage 2 from the result
+  const auto = body.level === "auto" && domain !== "reading";
+  const level = auto ? null : LEVELS.includes(body.level) ? body.level : null;
   const strand = typeof body.strand === "string" && body.strand ? body.strand : null;
   let n = int(body.n, 1, MAX_ROUND, DEFAULT_ROUND);
   // Phase 6: guests and free accounts have a daily number of Practice questions per domain (admin NAPLAN settings).
@@ -118,15 +120,73 @@ async function practiceStart(env, h, session, body, now, request) {
   }
   const fresh = pool.filter((it) => !seen.has(it.id));
   if (!fresh.length) return json({ attemptId: null, items: [], reason: pool.length ? "done_today" : "none", limit });
-  const pick = domain === "reading" ? pickByPassage(fresh, n) : shuffle(fresh.slice()).slice(0, n);
+  if (auto) n = Math.min(n, ADAPT_STAGE);
+  const pick = domain === "reading" ? pickByPassage(fresh, n) : auto ? pickAuto(fresh, n, "yearlevel") : shuffle(fresh.slice()).slice(0, n);
   let attemptId = null;
   if (session) {
     attemptId = crypto.randomUUID();
     await env.DB.prepare(
       "INSERT INTO naplan_attempts (id, user_id, slot, mode, year, domain, level, strand, status, item_ids, started_at, total, score, updated_at) VALUES (?, ?, ?, 'practice', ?, ?, ?, ?, 'active', ?, ?, ?, 0, ?)"
-    ).bind(attemptId, session.id, slot, year, domain, level, strand, JSON.stringify(pick.map((i) => i.id)), now, pick.length, now).run();
+    ).bind(attemptId, session.id, slot, year, domain, auto ? "auto" : level, strand, JSON.stringify(pick.map((i) => i.id)), now, pick.length, now).run();
   }
-  return json({ attemptId, items: pick.map(publicItem), limit });
+  return json({ attemptId, items: pick.map(publicItem), limit, ...(auto ? { adaptive: { stage: 1, rule: ADAPT_RULE } } : {}) });
+}
+
+/* ---------- Phase 10: adaptive practice (our own branching rule, not the real NAPLAN algorithm) ----------
+   Stage 1: 5 year-level questions. Stage 2 (5 more): 4–5 right -> advanced, 2–3 -> year-level, 0–1 -> foundation.
+   Hints count as half right. When the chosen level has too few new questions, the nearest level fills in. */
+const ADAPT_STAGE = 5;
+export const ADAPT_RULE = { size: ADAPT_STAGE, up: 4, down: 1 };
+export function adaptLevel(score) { return score >= ADAPT_RULE.up ? "advanced" : score <= ADAPT_RULE.down ? "foundation" : "yearlevel"; }
+function pickAuto(fresh, n, want) {
+  const order = { foundation: ["foundation", "yearlevel", "advanced"], yearlevel: ["yearlevel", "foundation", "advanced"], advanced: ["advanced", "yearlevel", "foundation"] }[want];
+  const out = [];
+  for (const lv of order) { if (out.length >= n) break; out.push(...shuffle(fresh.filter((it) => it.level === lv)).slice(0, n - out.length)); }
+  return out;
+}
+async function practiceNext(env, h, session, body, now, request) {
+  const year = Number(body.year), domain = body.domain;
+  if (!YEARS.includes(year) || !DOMAINS.includes(domain) || domain === "reading") return h.json({ error: "bad_request" }, 400);
+  const strand = typeof body.strand === "string" && body.strand ? body.strand : null;
+  const { settings } = await readNapSettings(env);
+  const tier = tierOf(session);
+  const { who, setCookie } = await napWho(request, env, session);
+  const json = (data, status) => h.json(data, status || 200, setCookie ? { "set-cookie": setCookie } : {});
+  let score, stage1 = [], attempt = null;
+  if (session) {
+    attempt = await loadAttempt(env, body.attemptId, session);
+    if (!attempt || attempt.mode !== "practice" || attempt.level !== "auto") return json({ error: "not_found" }, 404);
+    stage1 = JSON.parse(attempt.item_ids || "[]");
+    if (stage1.length > ADAPT_STAGE) return json({ error: "already" }, 409);
+    const { results } = await env.DB.prepare("SELECT item_id, correct, hints_used FROM naplan_answers WHERE attempt_id = ?").bind(attempt.id).all();
+    score = (results || []).filter((r) => stage1.includes(r.item_id) && r.correct).reduce((a, r) => a + (Number(r.hints_used) > 0 ? 0.5 : 1), 0);
+  } else {
+    // guests: the round result kept in the browser (nothing is stored for guests anyway)
+    score = Math.max(0, Math.min(ADAPT_STAGE, Number(body.score) || 0));
+    stage1 = Array.isArray(body.stage1) ? body.stage1.slice(0, ADAPT_STAGE).filter((x) => typeof x === "string") : [];
+  }
+  const want = adaptLevel(score);
+  const limit = await napLimit(env, who, tier, settings, domain, now);
+  let n = ADAPT_STAGE;
+  if (limit) n = Math.min(n, Math.max(0, limit.left));
+  const states = await itemStates(env);
+  const slot = attempt ? attempt.slot : 0;
+  let seen;
+  if (session) {
+    const { results } = await env.DB.prepare(
+      "SELECT a.item_id FROM naplan_answers a JOIN naplan_attempts t ON t.id = a.attempt_id WHERE t.user_id = ? AND t.slot = ? AND t.mode = 'practice' AND a.day = ? AND a.answer IS NOT NULL"
+    ).bind(session.id, slot, today(now)).all();
+    seen = new Set((results || []).map((r) => r.item_id));
+  } else seen = new Set(Array.isArray(body.exclude) ? body.exclude.slice(0, 1000).filter((x) => typeof x === "string") : []);
+  for (const id of stage1) seen.add(id);
+  const fresh = getBank().items.filter((it) => it.year === year && it.domain === domain && it.testEligibility === "practice" && (!strand || it.strand === strand)
+    && isVisible(it, stateOf(states, it)) && !seen.has(it.id));
+  const pick = n > 0 ? pickAuto(fresh, n, want) : [];
+  if (attempt && pick.length) {
+    const ids = stage1.concat(pick.map((i) => i.id));
+    await env.DB.prepare("UPDATE naplan_attempts SET item_ids = ?, total = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(ids), ids.length, now, attempt.id).run();
+  }
+  return json({ items: pick.map(publicItem), level: want, score, rule: ADAPT_RULE, limit });
 }
 
 // Reading (Phase 9): a round is whole texts — random texts, each with its questions in the order they were written,
@@ -577,7 +637,9 @@ export async function handleNaplan(route, request, env, url, h) {
     const liveYears = YEARS.filter((y) => y <= 5 || Object.keys(counts).some((k) => k.startsWith(y + ":")) || Object.keys(tests).some((k) => k.startsWith(y + ":")));
     const liveDomains = {};
     for (const y of YEARS) liveDomains[y] = DOMAINS.filter((d) => counts[y + ":" + d] || tests[y + ":" + d]);
-    return h.json({ open, years: liveYears, liveDomains, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, tests, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
+    const nap = await readNapSettings(env);
+    const adaptive = nap.settings.adaptive === 1 || !!(session && session.role === "admin");
+    return h.json({ open, adaptive, years: liveYears, liveDomains, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, tests, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
   }
 
   // Worked example for a strand (shown before its first question): same level if there is one, else the nearest.
@@ -623,6 +685,7 @@ export async function handleNaplan(route, request, env, url, h) {
   if (route === "/naplan/practice/start") return practiceStart(env, h, session, body, now, request);
   if (route === "/naplan/practice/hint") return practiceHint(env, h, session, body, now, langOf(request, url));
   if (route === "/naplan/practice/answer") return practiceAnswer(env, h, session, body, now, request);
+  if (route === "/naplan/practice/next") return practiceNext(env, h, session, body, now, request);
 
   if (route === "/naplan/report") {
     if (!session) return h.json({ error: "login_required" }, 401);
