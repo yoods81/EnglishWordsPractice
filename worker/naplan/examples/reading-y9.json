@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ex-rd-y9-purpose-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "reading",
+    "strand": "purpose",
+    "level": "yearlevel",
+    "title": "Why a writer uses a comparison",
+    "stem": "Read the text.\n\nA bee's waggle dance works like a map drawn in the air. The angle of the dance shows the direction of the flowers, and the length of the waggle shows how far away they are.\n\nWhy does the writer compare the waggle dance to 'a map drawn in the air'?",
+    "figure": null,
+    "answerText": "to help readers quickly understand that the dance gives directions, using something familiar",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "A purpose question asks why the writer made a choice, not what the bees do. Here the choice is a comparison.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Most readers have never seen a waggle dance, but everyone knows what a map does: it shows direction and distance. The next sentence confirms this — the dance shows 'the direction' and 'how far away'. The comparison turns something unfamiliar into something familiar.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Check: the writer is explaining, not persuading or entertaining, so a comparison that makes the idea clearer fits the text's purpose. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-rd-y9-inference-advanced",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "reading",
+    "strand": "inference",
+    "level": "advanced",
+    "title": "Reading between a narrator's lines",
+    "stem": "Read the text.\n\nI wasn't nervous about the speech at all. I just read my cards fourteen times on the bus, and I wasn't hungry at lunch, which happens to everyone.\n\nHow does the narrator most likely feel about the speech?",
+    "figure": null,
+    "answerText": "nervous, even though he says he is not",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "This narrator tells us how he feels, but we should check that against what he does. When the two do not match, trust the actions.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "He says he 'wasn't nervous at all'. But reading cards fourteen times and losing his appetite are classic signs of nerves. The excuse 'which happens to everyone' sounds like he is explaining it away.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Test the other reading: if he were truly calm, he would have no reason to reread his cards so often. The clues point to nerves. ✓",
+        "figure": null
+      }
+    ]
+  }
+]

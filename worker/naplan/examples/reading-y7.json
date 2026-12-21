@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ex-rd-y7-purpose-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "reading",
+    "strand": "purpose",
+    "level": "yearlevel",
+    "title": "Working out an author's purpose",
+    "stem": "Read the text.\n\nBring a hat, bring water and bring a friend — the Coastal Cliff Walk reopens this Saturday, and the views have never been better!\n\nWhat is the main purpose of this text?",
+    "figure": null,
+    "answerText": "to persuade people to go on the Coastal Cliff Walk",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Purpose means why the text was written: to tell a story, to inform, to explain or to persuade. Look at how the writer talks to the reader.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The writer gives commands ('Bring a hat … bring a friend') and uses an exciting claim ('the views have never been better!'). Commands and enthusiastic claims are signs of persuasion.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "It does give one fact (the walk reopens on Saturday), but the fact is there to get people to come. So the main purpose is to persuade. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-rd-y7-vocab-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "reading",
+    "strand": "vocab",
+    "level": "yearlevel",
+    "title": "Working out a word from context",
+    "stem": "Read the text.\n\nThe old footbridge was so rickety that its boards wobbled under every step, and the council closed it until repairs could be done.\n\nWhat does 'rickety' mean?",
+    "figure": null,
+    "answerText": "weak and likely to fall apart",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "If you don't know a word, look for clues in the same sentence: what happens because of it?",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Two clues: the boards 'wobbled under every step', and the bridge was closed 'until repairs could be done'. Something that wobbles and needs repairs is weak and unsafe.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Swap it in: 'The old footbridge was so weak and likely to fall apart that …' — it makes sense. ✓",
+        "figure": null
+      }
+    ]
+  }
+]
