@@ -16,7 +16,7 @@
   const U = window.NaplanUI;
   const L = (en, ko) => (currentLang === "ko" ? ko : en);
   const esc = U.esc, md = U.md;
-  const PART = { spelling: ["Spelling", "철자"], "grammar-punctuation": ["Grammar & punctuation", "문법·문장 부호"], main: ["Questions", "문제"] };
+  const PART = { spelling: ["Spelling", "철자"], "grammar-punctuation": ["Grammar & punctuation", "문법·문장 부호"], main: ["Questions", "문제"], nocalc: ["No calculator", "계산기 없이"], calc: ["Calculator allowed", "계산기 사용"] };
   const partName = (id) => (PART[id] ? L(PART[id][0], PART[id][1]) : id);
   const domainName = (d) => (U.DOMAIN[d] ? L(U.DOMAIN[d][0], U.DOMAIN[d][1]) : d);
   const WIDE = () => matchMedia("(min-width: 768px)").matches;
