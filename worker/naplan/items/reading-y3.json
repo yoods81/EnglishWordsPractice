@@ -1,0 +1,536 @@
+[
+  {
+    "id": "rd-y3-detail-011",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "detail",
+    "learningObjective": "Find a fact that is stated in a story.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "When did Lena see the animal?",
+    "figure": null,
+    "passage": {
+      "id": "y3-wombat-hole",
+      "title": "The Hole Under the Fence",
+      "text": "Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.\n\nLena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.\n\nJust as the sky turned pink, a round, furry shape waddled out from the bush. It had short legs, tiny ears and a nose like a soft brown button. It squeezed under the fence and began to dig, throwing dirt behind it with its strong front paws.\n\n\"A wombat!\" Lena whispered. She did not move a muscle.\n\nAt breakfast, Lena told her family what she had seen. Dad smiled and put down his toast. \"Then we'd better leave that part of the garden alone,\" he said. Kai looked a little disappointed. He had really wanted a monster.",
+      "kind": "narrative"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "in the afternoon"
+      },
+      {
+        "id": "b",
+        "text": "late at night"
+      },
+      {
+        "id": "c",
+        "text": "after breakfast"
+      },
+      {
+        "id": "d",
+        "text": "just as the sun was coming up"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Find the part where the animal comes out.",
+      "Look at the words just before 'a round, furry shape'."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The question asks when Lena saw the animal, so find the sentence where it first appears.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Paragraph 3 begins: 'Just as the sky turned pink, a round, furry shape waddled out.' The sky turns pink when the sun is coming up.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "She got up 'before the sun', so seeing it at sunrise fits. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Lena waited in the dark, but she saw the animal when the sky turned pink — that is sunrise.",
+      "c": "She told her family at breakfast, after she had seen it.",
+      "a": "The story never mentions the afternoon."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "rd-y3-inference-012",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "inference",
+    "learningObjective": "Work out a character's feeling from what they do.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Why did Lena 'not move a muscle'?",
+    "figure": null,
+    "passage": {
+      "id": "y3-wombat-hole",
+      "title": "The Hole Under the Fence",
+      "text": "Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.\n\nLena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.\n\nJust as the sky turned pink, a round, furry shape waddled out from the bush. It had short legs, tiny ears and a nose like a soft brown button. It squeezed under the fence and began to dig, throwing dirt behind it with its strong front paws.\n\n\"A wombat!\" Lena whispered. She did not move a muscle.\n\nAt breakfast, Lena told her family what she had seen. Dad smiled and put down his toast. \"Then we'd better leave that part of the garden alone,\" he said. Kai looked a little disappointed. He had really wanted a monster.",
+      "kind": "narrative"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "She was too cold to move."
+      },
+      {
+        "id": "b",
+        "text": "She was angry with Kai."
+      },
+      {
+        "id": "c",
+        "text": "She did not want to scare the wombat away."
+      },
+      {
+        "id": "d",
+        "text": "She had fallen asleep."
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "What had Lena been waiting to see?",
+      "Animals often run away when people move suddenly."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The story does not tell us why, so we use clues to work it out.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Lena had waited a long time to find out what was digging. When she finally saw the wombat she whispered and stayed still — so it would keep digging and not run off.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Whispering and keeping still are both ways to avoid scaring an animal. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "She had a blanket, and the story does not say she was cold.",
+      "d": "She whispered, so she was awake.",
+      "b": "Kai is not with her in this part of the story."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "rd-y3-vocab-013",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "vocab",
+    "learningObjective": "Work out the meaning of a word from the sentence around it.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "The wombat **waddled** out from the bush. What does 'waddled' mean here?",
+    "figure": null,
+    "passage": {
+      "id": "y3-wombat-hole",
+      "title": "The Hole Under the Fence",
+      "text": "Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.\n\nLena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.\n\nJust as the sky turned pink, a round, furry shape waddled out from the bush. It had short legs, tiny ears and a nose like a soft brown button. It squeezed under the fence and began to dig, throwing dirt behind it with its strong front paws.\n\n\"A wombat!\" Lena whispered. She did not move a muscle.\n\nAt breakfast, Lena told her family what she had seen. Dad smiled and put down his toast. \"Then we'd better leave that part of the garden alone,\" he said. Kai looked a little disappointed. He had really wanted a monster.",
+      "kind": "narrative"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "ran very fast"
+      },
+      {
+        "id": "b",
+        "text": "walked with short steps, rocking from side to side"
+      },
+      {
+        "id": "c",
+        "text": "jumped high"
+      },
+      {
+        "id": "d",
+        "text": "crawled on its tummy"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Think about the wombat's body: round with short legs.",
+      "How would an animal shaped like that walk?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Use clues near the word to work out its meaning.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The wombat is 'round' with 'short legs'. An animal like that walks slowly, rocking from side to side — that is a waddle.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Try it in the sentence: 'a round, furry shape walked with short rocking steps out from the bush.' It makes sense. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Short legs and a round body do not make a fast runner.",
+      "c": "Nothing in the story says it jumped.",
+      "d": "It walked on its legs; it was not on its tummy."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "rd-y3-structure-014",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "structure",
+    "learningObjective": "Put the events of a story in order.",
+    "level": "yearlevel",
+    "type": "drag",
+    "stem": "Put these events in the order they happen in the story.",
+    "figure": null,
+    "passage": {
+      "id": "y3-wombat-hole",
+      "title": "The Hole Under the Fence",
+      "text": "Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.\n\nLena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.\n\nJust as the sky turned pink, a round, furry shape waddled out from the bush. It had short legs, tiny ears and a nose like a soft brown button. It squeezed under the fence and began to dig, throwing dirt behind it with its strong front paws.\n\n\"A wombat!\" Lena whispered. She did not move a muscle.\n\nAt breakfast, Lena told her family what she had seen. Dad smiled and put down his toast. \"Then we'd better leave that part of the garden alone,\" he said. Kai looked a little disappointed. He had really wanted a monster.",
+      "kind": "narrative"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Dad says to leave that part of the garden alone."
+      },
+      {
+        "id": "b",
+        "text": "Lena waits on the back step."
+      },
+      {
+        "id": "c",
+        "text": "The wombat digs under the fence."
+      },
+      {
+        "id": "d",
+        "text": "Lena finds dirt beside the fence."
+      }
+    ],
+    "answer": [
+      "d",
+      "b",
+      "c",
+      "a"
+    ],
+    "hints": [
+      "Find each event in the story.",
+      "The story goes from the morning piles of dirt, to Saturday morning, to breakfast."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A story usually tells events in the order they happen. Time words help.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Paragraph 1: the dirt. Paragraph 2: Lena waits. Paragraph 3: the wombat digs. Last paragraph: Dad speaks at breakfast.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Each event happens before the next one in the story. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "Use the story's time words — every morning, on Saturday, just as the sky turned pink, at breakfast — to check the order."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "rd-y3-inference-015",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "inference",
+    "learningObjective": "Explain why a character feels a certain way.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Why did Kai look **a little disappointed** at the end?",
+    "figure": null,
+    "passage": {
+      "id": "y3-wombat-hole",
+      "title": "The Hole Under the Fence",
+      "text": "Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.\n\nLena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.\n\nJust as the sky turned pink, a round, furry shape waddled out from the bush. It had short legs, tiny ears and a nose like a soft brown button. It squeezed under the fence and began to dig, throwing dirt behind it with its strong front paws.\n\n\"A wombat!\" Lena whispered. She did not move a muscle.\n\nAt breakfast, Lena told her family what she had seen. Dad smiled and put down his toast. \"Then we'd better leave that part of the garden alone,\" he said. Kai looked a little disappointed. He had really wanted a monster.",
+      "kind": "narrative"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "He had hoped the digger was a monster."
+      },
+      {
+        "id": "b",
+        "text": "Dad ate his toast."
+      },
+      {
+        "id": "c",
+        "text": "He wanted to see the wombat too."
+      },
+      {
+        "id": "d",
+        "text": "He was scared of wombats."
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Read the very last sentence.",
+      "What did Kai say the digger was at the start?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The last sentence explains Kai's feeling.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "At the start Kai said it was a monster. The last sentence says he 'had really wanted a monster'. A wombat is not a monster, so he was a little disappointed.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "The start and the end of the story match this reason. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "That might be true in real life, but the story gives a different reason in the last sentence.",
+      "b": "Dad put down his own toast; nothing happened to Kai's.",
+      "d": "The story does not say Kai is scared."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "rd-y3-vocab-016",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "vocab",
+    "learningObjective": "Find the word that shows how a character speaks.",
+    "level": "foundation",
+    "type": "hotspot",
+    "stem": "Tap the word that tells you **how** Lena spoke.",
+    "figure": null,
+    "passage": {
+      "id": "y3-wombat-hole",
+      "title": "The Hole Under the Fence",
+      "text": "Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.\n\nLena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.\n\nJust as the sky turned pink, a round, furry shape waddled out from the bush. It had short legs, tiny ears and a nose like a soft brown button. It squeezed under the fence and began to dig, throwing dirt behind it with its strong front paws.\n\n\"A wombat!\" Lena whispered. She did not move a muscle.\n\nAt breakfast, Lena told her family what she had seen. Dad smiled and put down his toast. \"Then we'd better leave that part of the garden alone,\" he said. Kai looked a little disappointed. He had really wanted a monster.",
+      "kind": "narrative"
+    },
+    "options": [
+      {
+        "id": "w1",
+        "text": "\"A"
+      },
+      {
+        "id": "w2",
+        "text": "wombat!\""
+      },
+      {
+        "id": "w3",
+        "text": "Lena"
+      },
+      {
+        "id": "w4",
+        "text": "whispered."
+      }
+    ],
+    "answer": "w4",
+    "hints": [
+      "Who is speaking? Now find the word right after her name.",
+      "Some speaking words are said, shouted and whispered."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Writers use speaking words like 'said', 'shouted' or 'whispered' to show how someone talks.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'Whispered' means Lena spoke very softly — she did not want to scare the wombat.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "\"A wombat!\" Lena **whispered**. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "Look for the word that describes the voice Lena used.",
+      "w3": "'Lena' tells us who spoke, not how."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "rd-y3-detail-017",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "reading",
+    "strand": "detail",
+    "learningObjective": "Find two facts that are stated in a story.",
+    "level": "advanced",
+    "type": "multi",
+    "stem": "Which **two** things does the story say about the wombat?",
+    "figure": null,
+    "passage": {
+      "id": "y3-wombat-hole",
+      "title": "The Hole Under the Fence",
+      "text": "Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.\n\nLena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.\n\nJust as the sky turned pink, a round, furry shape waddled out from the bush. It had short legs, tiny ears and a nose like a soft brown button. It squeezed under the fence and began to dig, throwing dirt behind it with its strong front paws.\n\n\"A wombat!\" Lena whispered. She did not move a muscle.\n\nAt breakfast, Lena told her family what she had seen. Dad smiled and put down his toast. \"Then we'd better leave that part of the garden alone,\" he said. Kai looked a little disappointed. He had really wanted a monster.",
+      "kind": "narrative"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "It had tiny ears."
+      },
+      {
+        "id": "b",
+        "text": "It was very noisy."
+      },
+      {
+        "id": "c",
+        "text": "It dug with its front paws."
+      },
+      {
+        "id": "d",
+        "text": "It ate Dad's toast."
+      },
+      {
+        "id": "e",
+        "text": "It lived in the house."
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "hints": [
+      "Read paragraph 3 again slowly.",
+      "Check each choice against the words in the story."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Only choose things the story actually says.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Paragraph 3 says it had 'tiny ears' and was 'throwing dirt behind it with its strong front paws'.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Both choices match words in paragraph 3. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Lena whispered so she would not scare it; the story never says the wombat was noisy.",
+      "d": "Dad put down his toast — the wombat was not at breakfast.",
+      "e": "It came out from the bush, not the house."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  }
+]

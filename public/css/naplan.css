@@ -574,3 +574,57 @@ html[data-theme="dark"] .nap-hero { background: linear-gradient(135deg, #3a3116,
 html[data-theme="dark"] .nap-hero-t, html[data-theme="dark"] .nap-hero-left, html[data-theme="dark"] .nap-hero-f, html[data-theme="dark"] .nap-hero-num small { color: #ffe7a3; }
 html[data-theme="dark"] .nap-hero-t b { color: #7fe6cc; }
 html[data-theme="dark"] .nap-hero-num { text-shadow: 0 3px 0 #6b4510; }
+
+/* ---------- Phase 9: answer types (naplan-inputs.js) ---------- */
+.ni-how { margin: 2px 0 10px; font-size: .92rem; color: var(--muted, #5c6965); }
+.np-opt.ok.miss { border-style: dashed; background: var(--card-bg); }
+.np-opt.ok.miss > b { background: #dcf7e6; color: #0f7a3a; }
+/* drag = tap the cards into the numbered slots */
+.ni-order { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.ni-slot { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 12px; border-radius: 14px; background: #f1faf6; border: 2px dashed #c9efe2; font: inherit; font-size: 1.02rem; color: var(--text); text-align: left; width: 100%; }
+.ni-slot.full { border: 2px solid var(--accent-dark); background: #e3f7f0; cursor: pointer; box-shadow: 0 2px 0 #c9efe2; }
+.ni-slot.ok { border-color: #159647; background: #dcf7e6; }
+.ni-slot.bad { border-color: #d93434; background: #fde7e7; }
+.ni-n { flex: none; display: inline-flex; width: 28px; height: 28px; border-radius: 9px; align-items: center; justify-content: center; background: #fff; color: #0b6b57; font-family: var(--font-heading); }
+.ni-pool { display: flex; flex-direction: column; gap: 8px; }
+.ni-card { width: 100%; text-align: left; padding: 12px; min-height: 50px; border-radius: 14px; border: 2px solid #c9efe2; background: var(--card-bg); box-shadow: 0 2px 0 #c9efe2; font: inherit; font-size: 1.02rem; color: var(--text); cursor: pointer; }
+.ni-card:hover, .ni-slot.full:hover { border-color: var(--accent-dark); }
+.ni-reset { margin-top: 10px; background: none; border: 0; color: #0b7a62; font: inherit; font-weight: 700; cursor: pointer; padding: 6px 0; }
+.ni-right { margin: 0 0 4px; padding-left: 22px; line-height: 1.6; }
+/* hotspot = tap the word */
+.ni-hot { font-size: 1.15rem; line-height: 2.3; margin: 0 0 6px; }
+.ni-word { font: inherit; color: var(--text); background: none; border: 0; border-bottom: 2px dotted #9fd9c6; padding: 2px 3px; margin: 0 -1px; border-radius: 6px; cursor: pointer; }
+.ni-word:hover { background: #eefaf5; }
+.ni-word.pick { background: #cdf1e4; border-bottom-color: var(--accent-dark); }
+.ni-word.ok { background: #dcf7e6; border-bottom: 2px solid #159647; }
+.ni-word.bad { background: #fde7e7; border-bottom: 2px solid #d93434; text-decoration: line-through; }
+.ni-word:disabled { cursor: default; }
+/* Reading text: folding card on phones, side column from 900px */
+.ni-passage { background: #fffdf6; border-radius: 18px; box-shadow: 0 3px 0 #f1e6c4; margin-bottom: 14px; }
+.ni-passage > summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 16px; cursor: pointer; font-family: var(--font-heading); font-size: 1.05rem; list-style: none; }
+.ni-passage > summary::-webkit-details-marker { display: none; }
+.ni-passage > summary small { font-family: var(--font-body, inherit); font-size: .82rem; color: #8a6d1f; }
+.ni-passage > summary small::after { content: " ▾"; }
+.ni-passage[open] > summary small::after { content: " ▴"; }
+.ni-ptext { padding: 0 18px 16px; font-size: 1.04rem; line-height: 1.7; }
+.ni-ptext p { margin: 0 0 12px; }
+@media (min-width: 900px) {
+  .np:has(.ni-rd) { max-width: 980px; }
+  .ni-rd { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .ni-rd > .ni-passage { position: sticky; top: 12px; max-height: calc(100vh - 40px); overflow: auto; margin: 0; }
+  .ni-rd > .ni-passage > summary { pointer-events: none; }
+  .ni-rd > .ni-passage > summary small { display: none; }
+}
+/* calculator (Year 7/9 calculator part) */
+.nt-calcbtn { margin: 0 0 10px; background: #fff7e0; border: 0; border-radius: 12px; padding: 10px 14px; font: inherit; font-weight: 700; color: #7a5a00; box-shadow: 0 2px 0 #f1e0a8; cursor: pointer; }
+.ni-calc { position: fixed; right: 12px; bottom: 84px; z-index: 60; width: 248px; background: var(--card-bg); border-radius: 18px; padding: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+.ni-calc-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.ni-calc-d { display: block; text-align: right; font-size: 1.4rem; font-family: var(--font-heading); background: #f1faf6; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ni-calc-k { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ni-calc-k button { min-height: 44px; border: 0; border-radius: 10px; background: #eef6f3; font: inherit; font-size: 1.1rem; cursor: pointer; box-shadow: 0 2px 0 #d5e9e1; color: var(--text); }
+.ni-calc-k button.op { background: #e3f7f0; color: #0b6b57; }
+.ni-calc-k button.eq { background: var(--accent); color: var(--on-mint, #073d31); }
+html[data-theme="dark"] .ni-passage { background: #2a2717; box-shadow: none; }
+html[data-theme="dark"] .ni-slot { background: #1c2b26; border-color: #2e4a40; }
+html[data-theme="dark"] .ni-word:hover, html[data-theme="dark"] .ni-word.pick { background: #1f3d34; }
+@media (min-width: 768px) { .ni-calc { bottom: 24px; right: 24px; } }

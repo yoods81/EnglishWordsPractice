@@ -72,7 +72,9 @@
     });
     renderHomeHero();
     const d = $("nap-home-desc");
-    if (d) d.textContent = liveYears().includes(targetYear()) ? L(`Year ${targetYear()} · Numeracy & Conventions practice and full tests`, `${targetYear()}학년 · 수리력·언어 규칙 연습과 실전 시험`)
+    const doms = liveYears().includes(targetYear()) && meta && meta.liveDomains ? (meta.liveDomains[targetYear()] || []) : ["numeracy", "conventions"];
+    const names = doms.map((k) => L(DOMAIN_INFO[k].en.replace(" of Language", ""), DOMAIN_INFO[k].ko));
+    if (d) d.textContent = liveYears().includes(targetYear()) ? L(`Year ${targetYear()} · ${names.join(", ")} practice and full tests`, `${targetYear()}학년 · ${names.join("·")} 연습과 실전 시험`)
       : L(`Years 3 & 5 practice and full tests · Year ${targetYear()} coming soon`, `3·5학년 연습과 실전 시험 · ${targetYear()}학년은 준비 중`);
     // Someone who lost access (reload with the hub open, switch turned off) goes back home.
     if (!open && meta && typeof currentViewName === "function" && currentViewName() === "naplan") goToTab("landing");
@@ -109,7 +111,10 @@
   const DOMAIN_INFO = {
     numeracy: { ico: "123", en: "Numeracy", ko: "수리력", practice: ["Examples, hints & picture answers", "예시·힌트·그림 해설"] },
     conventions: { ico: "Aa", en: "Conventions of Language", ko: "언어 규칙", practice: ["Spelling, grammar & punctuation", "철자·문법·문장 부호"] },
+    reading: { ico: "📖", en: "Reading", ko: "읽기", practice: ["Read a text, answer questions", "글을 읽고 문제 풀기"] },
   };
+  // Phase 9: a domain shows its tiles once the year has it (meta.liveDomains); older servers: Reading not yet
+  const domainLive = (y, d) => (meta && meta.liveDomains ? (meta.liveDomains[y] || []).includes(d) : d !== "reading");
   function practiceCount(year, domain) {
     const c = meta && meta.counts && meta.counts[year + ":" + domain];
     return c ? Object.values(c).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
@@ -145,13 +150,12 @@
       const info = DOMAIN_INFO[d];
       const mins = meta && meta.minutes && meta.minutes[year + ":" + d];
       const ready = live && practiceCount(year, d) > 0;
-      const tiles = live
+      const tiles = live && (domainLive(year, d) || d !== "reading")
         ? tile({ ico: "✏️", title: L("Practice", "연습"), desc: ready ? L(...info.practice) : L("Questions coming soon", "문제 준비 중"), attrs: `data-nap-start="practice" data-domain="${d}"`, locked: !ready })
           + tile({ ico: "⏱️", title: L("Full Test", "실전 시험"), desc: !testReady(year, d) ? L("Test coming soon", "시험 준비 중") : mins ? L(`${mins} min · like the real test`, `${mins}분 · 실제 시험처럼`) : L("Like the real test", "실제 시험처럼"), attrs: `data-nap-start="test" data-domain="${d}"`, locked: !testReady(year, d) })
-        : tile({ ico: "🔒", title: L("Coming soon", "준비 중"), desc: L(`Year ${year} comes after Years 3 & 5`, `${year}학년은 3·5학년 다음에 나와요`), attrs: "data-nap-soon", locked: true });
+        : tile({ ico: "🔒", title: L("Coming soon", "준비 중"), desc: d === "reading" && live ? L("Reading texts are on the way", "읽기 지문을 준비하고 있어요") : L(`Year ${year} is on the way`, `${year}학년 문제를 준비하고 있어요`), attrs: "data-nap-soon", locked: true });
       return `<h3 class="nap-sec"><span class="nap-sec-ico" aria-hidden="true">${info.ico}</span>${esc(L(info.en, info.ko))}</h3><div class="nap-tiles">${tiles}</div>`;
     }).join("");
-    const reading = `<h3 class="nap-sec"><span class="nap-sec-ico" aria-hidden="true">📖</span>${esc(L("Reading", "읽기"))}</h3><div class="nap-tiles">${tile({ ico: "🔒", title: L("Coming soon", "준비 중"), desc: L("After the first release", "첫 출시 뒤에 나와요"), attrs: "data-nap-soon", locked: true })}</div>`;
     const when = fmtWindow(meta && meta.nextWindow);
     box.innerHTML = `
       <div class="nap-head"><h2 class="nap-title">📝 ${esc(L("NAPLAN Prep", "NAPLAN 준비"))}</h2><span class="nap-tag">${esc(L("NAPLAN-style practice", "NAPLAN 형식 연습"))}</span></div>
@@ -159,7 +163,7 @@
       <p class="nap-label" id="nap-year-label">${esc(L("Preparing for", "목표 학년"))}</p>
       <div class="nap-yearbar" role="radiogroup" aria-labelledby="nap-year-label">${bar}</div>
       <div id="nap-review" hidden></div>
-      ${meta ? sections + reading : `<p class="nap-empty">${esc(L("Loading…", "불러오는 중…"))}</p>`}
+      ${meta ? sections : `<p class="nap-empty">${esc(L("Loading…", "불러오는 중…"))}</p>`}
       <p class="nap-left" id="nap-left" hidden></p>
       <p class="nap-disc">${esc(currentLang === "ko" ? DISCLAIMER.ko : DISCLAIMER.en)}</p>`;
     // Phase 6: review card (Premium) + today's Practice allowance (guests / free) — naplan-records.js

@@ -16,7 +16,7 @@
     nearly: { n: 3, en: "Nearly there", ko: "거의 다 왔어요" },
     gotit: { n: 4, en: "Got it!", ko: "익혔어요" },
   };
-  const DOMAINS = ["numeracy", "conventions"];
+  const DOMAINS = ["numeracy", "conventions", "reading"];
   const domainName = (d) => (d === "numeracy" ? L("Numeracy", "수리력") : L("Conventions of Language", "언어 규칙"));
   const U = () => window.NaplanUI;
   const strandName = (k) => (U() ? U().strandName(k) : k);

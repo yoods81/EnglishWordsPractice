@@ -13,7 +13,7 @@
 //   GET /api/naplan/mistakes?slot=&year=&domain= -> { tier, total, items:[{ item, myAnswer, answer, explain, hints, mistake, source, at }] }
 //   GET/PUT /api/admin/naplan/settings       -> { settings, defaults, log }
 import TypingCore from "../public/js/typing-core.js";
-import { getBank, publicItem, explanation, mistakeFor, langOf } from "./naplan/bank.js";
+import { getBank, publicItem, explanation, mistakeFor, langOf, DOMAINS } from "./naplan/bank.js";
 import { guestId } from "./usage.js";
 
 export const NAP_DEFAULTS = { guestDaily: 10, freeDaily: 30, coinCorrect: 2, coinDailyCap: 40, testBonus: 30, testBonusMinPct: 80 };
@@ -317,7 +317,7 @@ export async function handleNaplanProgress(route, request, env, url, h, session,
     const tier = tierOf(session);
     const { who, setCookie } = await napWho(request, env, session);
     const out = { tier, domains: {} };
-    for (const d of ["numeracy", "conventions"]) out.domains[d] = await napLimit(env, who, tier, settings, d, now);
+    for (const d of DOMAINS) out.domains[d] = await napLimit(env, who, tier, settings, d, now);
     return h.json(out, 200, setCookie ? { "set-cookie": setCookie } : {});
   }
   if (route === "/naplan/progress") {

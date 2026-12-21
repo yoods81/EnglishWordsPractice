@@ -3,7 +3,7 @@
 // Pure functions: no Worker APIs, no network.
 
 export const STRANDS = {
-  numeracy: ["placevalue", "addition", "multiplication", "fractions", "money", "time", "measurement", "shape", "location", "data", "patterns"],
+  numeracy: ["placevalue", "addition", "multiplication", "fractions", "money", "time", "measurement", "shape", "location", "data", "patterns", "integers", "percentages", "algebra"],
   conventions: ["spelling", "punctuation", "grammar", "wordclass", "sentence"],
   reading: ["main-idea", "detail", "inference", "purpose", "vocab", "structure"],
 };
@@ -20,7 +20,7 @@ const US_RE = new RegExp("\\b(" + US_WORDS.join("|") + ")\\b", "i");
 const isStr = (v) => typeof v === "string" && v.trim().length > 0;
 
 function textOf(it) {
-  const parts = [it.stem, it.learningObjective, ...(it.hints || []), ...((it.explain && it.explain.steps) || []).map((s) => s.text), ...Object.values(it.distractorAnalysis || {})];
+  const parts = [it.stem, it.passage && it.passage.title, it.passage && it.passage.text, it.learningObjective, ...(it.hints || []), ...((it.explain && it.explain.steps) || []).map((s) => s.text), ...Object.values(it.distractorAnalysis || {})];
   if (Array.isArray(it.options)) parts.push(...it.options.map((o) => o.text));
   return parts.filter((x) => typeof x === "string").join("\n");
 }
@@ -70,7 +70,8 @@ export function itemProblems(it, opts = {}) {
 
   if (it.type === "mc" || it.type === "multi") {
     const opts2 = Array.isArray(it.options) ? it.options : [];
-    if (opts2.length < 2 || opts2.length > 5) p.push("options: 2 to 5 needed");
+    if (opts2.length < 2 || opts2.length > (it.type === "multi" ? 6 : 5)) p.push(it.type === "multi" ? "options: 2 to 6 needed" : "options: 2 to 5 needed");
+    if (it.type === "multi" && Array.isArray(it.answer) && (it.answer.length < 2 || it.answer.length >= opts2.length)) p.push("multi: choose at least 2 and not all");
     const ids = opts2.map((o) => o.id), txt = opts2.map((o) => { const t = String(o.text).trim(); return it.domain === "conventions" ? t : t.toLowerCase(); }); // capital letters matter in Conventions
     if (new Set(ids).size !== ids.length) p.push("duplicate option id");
     if (new Set(txt).size !== txt.length) p.push("duplicate option text");
@@ -81,11 +82,33 @@ export function itemProblems(it, opts = {}) {
       if (ans.includes(id) && da[id]) p.push("distractorAnalysis given for a correct option " + id);
       if (!ans.includes(id) && !isStr(da[id])) p.push("no distractorAnalysis for option " + id);
     }
+  } else if (it.type === "drag") {
+    // put every option in order: answer = all option ids in the right order; options shown in another order
+    const ids = (Array.isArray(it.options) ? it.options : []).map((o) => o.id);
+    if (ids.length < 3 || ids.length > 6) p.push("drag: 3 to 6 options needed");
+    if (!(Array.isArray(it.options) && it.options.every((o) => isStr(o.id) && isStr(o.text)))) p.push("option without id or text");
+    const ans = Array.isArray(it.answer) ? it.answer : [];
+    if (ans.length !== ids.length || new Set(ans).size !== ids.length || !ans.every((a) => ids.includes(a))) p.push("drag: answer must list every option once");
+    else if (ans.every((a, i) => a === ids[i])) p.push("drag: options are already in the right order");
+    if (da && !isStr(da["*"])) p.push('drag: distractorAnalysis needs a general "*" note');
+  } else if (it.type === "hotspot") {
+    // tap one part of a sentence: options are the parts in reading order
+    const opts2 = Array.isArray(it.options) ? it.options : [];
+    if (opts2.length < 3 || opts2.length > 40) p.push("hotspot: 3 to 40 parts needed");
+    if (!opts2.every((o) => isStr(o.id) && isStr(o.text))) p.push("option without id or text");
+    if (!opts2.some((o) => o.id === it.answer)) p.push("answer is not one of the options");
+    if (da) for (const k of Object.keys(da)) if (k !== "*" && !opts2.some((o) => o.id === k)) p.push("distractorAnalysis key is not a part: " + k);
+    if (da && da[it.answer]) p.push("distractorAnalysis given for the correct part");
   } else if (it.type === "short") {
     const acc = it.answer && Array.isArray(it.answer.accept) ? it.answer.accept : [];
     if (!acc.length || !acc.every(isStr)) p.push("answer.accept needs at least one answer");
     if (da) for (const k of Object.keys(da)) if (acc.some((a) => a.trim().toLowerCase() === k.trim().toLowerCase())) p.push(`common wrong answer "${k}" is also accepted`);
   }
+  // Reading: every question is about a text (shared by id with the other questions on it)
+  if (it.domain === "reading") {
+    const ps = it.passage;
+    if (!ps || !isStr(ps.id) || !/^[a-z0-9-]+$/.test(ps.id) || !isStr(ps.text) || ps.text.trim().split(/\s+/).length < 40) p.push("reading: passage {id, title, text (40+ words)} needed");
+  } else if (it.passage) p.push("passage is only for Reading");
   if (it.year >= 7 && it.domain === "numeracy" && typeof it.calculator !== "boolean") p.push("calculator must be true/false for Year 7/9 numeracy");
 
   if (opts.compute && it.check && it.check.compute) {
@@ -124,6 +147,13 @@ export function bankProblems(items, forms = [], rules = null, opts = {}) {
       else if (it.testEligibility !== "form:" + f.id) out.push({ id: f.id, problem: `item ${iid} is not marked testEligibility form:${f.id}` });
       else if (it.year !== f.year || it.domain !== f.domain) out.push({ id: f.id, problem: `item ${iid} is for another test` });
     }
+  }
+  // one Reading text, one wording: every item that names a passage id carries the same text
+  const texts = new Map();
+  for (const it of items) if (it.passage && it.passage.id) {
+    const t = texts.get(it.passage.id);
+    if (t === undefined) texts.set(it.passage.id, it.passage.text);
+    else if (t !== it.passage.text) out.push({ id: it.id, problem: "passage " + it.passage.id + " has a different text in another item" });
   }
   for (const it of items) {
     const m = /^form:(.+)$/.exec(String(it.testEligibility));

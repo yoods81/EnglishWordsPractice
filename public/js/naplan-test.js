@@ -129,7 +129,13 @@
     flush();
     renderQuestion();
   }
-  const answered = (id) => { const a = T.ans[id]; return !!a && a.answer != null && a.answer !== ""; };
+  const itemOf = (id) => { const x = T.flat.find((f) => f.it.id === id); return x ? x.it : null; };
+  // multi / drag / hotspot count as answered only when complete (that is also when they are saved)
+  const answered = (id) => {
+    const a = T.ans[id]; if (!a || a.answer == null || a.answer === "") return false;
+    const it = itemOf(id);
+    return it && window.NaplanInputs && NaplanInputs.isNew(it) ? NaplanInputs.ready(it, a.answer) : true;
+  };
   const flagged = (id) => !!(T.ans[id] && T.ans[id].flagged);
   const cur = () => T.flat[T.pos];
   const partItems = (pi) => T.flat.filter((x) => x.pi === pi);
@@ -189,7 +195,11 @@
   function save(id, withAnswer) {
     const a = T.ans[id] || {};
     const body = { attemptId: T.st.attemptId, itemId: id, flagged: !!a.flagged, clientTs: Date.now() };
-    if (withAnswer) body.answer = a.answer == null || a.answer === "" ? null : a.answer;
+    if (withAnswer) {
+      const it = itemOf(id);
+      const partial = it && window.NaplanInputs && NaplanInputs.isNew(it) && !NaplanInputs.ready(it, a.answer);
+      body.answer = a.answer == null || a.answer === "" || partial ? null : a.answer;
+    }
     const q = queue();
     // a flag-only change keeps an answer that is still waiting to go
     if (!withAnswer && q[id] && q[id].answer !== undefined) body.answer = q[id].answer;
@@ -252,6 +262,7 @@
   }
   function optionsHtml(it) {
     const a = T.ans[it.id] || {};
+    if (window.NaplanInputs && NaplanInputs.isNew(it)) return NaplanInputs.html(it, a.answer, null);
     if (it.type === "mc") {
       return `<div class="np-opts${U.optCls(it)}" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => `<button type="button" class="np-opt${a.answer === o.id ? " pick" : ""}" role="radio" aria-checked="${a.answer === o.id}" data-nt-opt="${esc(o.id)}"><b aria-hidden="true">${"ABCD"[k] || k + 1}</b><span>${md(o.text)}</span></button>`).join("")}</div>`;
     }
@@ -278,6 +289,8 @@
       <p class="nt-toast" id="nt-toast" role="status" hidden></p>
       <div class="nt-wrap">
         <div class="nt-main">
+          ${passageHtml(x)}
+          ${p.calculator ? `<button type="button" class="nt-calcbtn" data-nt-calc>🧮 ${esc(L("Calculator", "계산기"))}</button>` : ""}
           <div class="np-card">
             <div class="nt-qn"><span>${esc(L(`Question ${x.no}`, `${x.no}번 문제`))}</span><button type="button" class="nt-flag${fl ? " on" : ""}" data-nt-flag aria-pressed="${fl}">⚑ ${esc(fl ? L("Flagged", "깃발 꽂음") : L("Flag", "깃발"))}</button></div>
             <p class="np-stem">${md(it.stem)}</p>
@@ -291,13 +304,19 @@
         </div>
         <aside class="nt-side" aria-label="${esc(L("Questions", "문제 목록"))}"><p class="nt-side-h">${esc(L("Questions", "문제 목록"))}</p>${board(true)}</aside>
       </div>
-      ${T.sheet ? sheetHtml() : ""}${T.modal ? T.modal() : ""}
+      ${T.sheet ? sheetHtml() : ""}${T.modal ? T.modal() : ""}${T.calc && p.calculator && window.NaplanInputs ? NaplanInputs.calcHtml(T.calc) : ""}
     </div>`);
     setSaveState(T.saving || "saved");
     if (!T.sheet && !T.modal) {
       const inp = $("nt-ans"); if (inp && matchMedia("(pointer: fine)").matches) inp.focus({ preventScroll: true });
     }
     if (audio && !T.heard[it.id]) { T.heard[it.id] = true; playWord(it); }
+  }
+  // Reading (Phase 9): the text above the question; folded on phones when the previous question used the same text
+  function passageHtml(x) {
+    const it = x.it; if (!it.passage || !window.NaplanInputs) return "";
+    const prev = T.flat[T.pos - 1], wide = matchMedia("(min-width: 900px)").matches;
+    return NaplanInputs.passage(it, !wide && !!(prev && prev.it.passage && prev.it.passage.id === it.passage.id));
   }
   function sheetHtml() {
     return `<div class="nt-dim" data-nt-closesheet></div><div class="nt-sheet" role="dialog" aria-modal="true" aria-label="${esc(L("Questions", "문제 목록"))}">
@@ -482,7 +501,8 @@
     const x = T.res.items[k]; if (!x) return;
     setScreen("review");
     const it = x.item, given = x.myAnswer;
-    const opts = it.type === "mc"
+    const opts = window.NaplanInputs && NaplanInputs.isNew(it) ? NaplanInputs.html(it, given, { answer: x.answer, given })
+      : it.type === "mc"
       ? `<div class="np-opts${U.optCls(it)}">${it.options.map((o, j) => `<button type="button" class="np-opt${o.id === x.answer ? " ok" : o.id === given ? " bad" : ""}" disabled><b aria-hidden="true">${"ABCD"[j]}</b><span>${md(o.text)}</span></button>`).join("")}</div>`
       : `<div class="np-input"><input type="text" value="${esc(given || "")}" disabled aria-label="${esc(L("Your answer", "내 답"))}"></div>`;
     const a = Object.assign({ given, hintsUsed: 0 }, x);
@@ -490,6 +510,7 @@
       ? `<div class="np-res bad"><span class="np-res-ic" aria-hidden="true">–</span><div><h3>${esc(L("Not answered", "안 푼 문제"))}</h3><p>${esc(L("The answer is", "정답은"))} <b>${esc(U.answerText(it, x))}</b></p></div></div><div class="np-steps">${((x.explain && x.explain.steps) || []).map((s, j) => U.stepHtml(s, j)).join("")}</div>${U.tipHtml(x)}`
       : U.resultBlock(it, a);
     paint(`<div class="np nt"><button type="button" class="np-back" data-nt-results>← ${esc(L("Back to my results", "결과로 돌아가기"))}</button>
+      ${it.passage && window.NaplanInputs ? NaplanInputs.passage(it, false) : ""}
       <div class="np-card"><p class="np-meta">${esc(L(`Question ${k + 1}`, `${k + 1}번 문제`))} · ${esc(U.strandName(it.strand))}</p><p class="np-stem">${md(it.stem)}</p>${U.audioOf(it) ? `<button type="button" class="np-playword" data-nt-audioreview="${k}">🔊 ${esc(L("Hear the word", "단어 듣기"))}</button>` : ""}${U.fig(it.figure, "", U.altOf(it))}${opts}</div>
       <div class="np-card np-explain">${block}
         <div class="nt-revnav"><button type="button" class="np-btn ghost" data-nt-review="${k - 1}"${k === 0 ? " disabled" : ""}>← ${esc(L("Previous", "이전"))}</button><button type="button" class="np-btn ghost" data-nt-review="${k + 1}"${k >= T.res.items.length - 1 ? " disabled" : ""}>${esc(L("Next", "다음"))} →</button></div>
@@ -501,6 +522,24 @@
   box.addEventListener("click", (e) => {
     const t = e.target.closest("button, [data-nt-closesheet], [data-nt-closemodal]"); if (!t || t.disabled || !T) return;
     const d = t.dataset;
+    // calculator (Year 7/9 calculator part)
+    if (d.ntCalc !== undefined) { T.calc = T.calc || { expr: "", shown: "0" }; return renderQuestion(); }
+    if (d.niCalcclose !== undefined) { T.calc = null; return renderQuestion(); }
+    if (T.calc && window.NaplanInputs) { const c = NaplanInputs.calcKey(t, T.calc); if (c) { T.calc = c; const o = box.querySelector(".ni-calc-d"); if (o) o.textContent = c.shown; return; } }
+    // Phase 9 answer types: change the answer, save it when it is complete
+    if (T.screen === "question" && window.NaplanInputs && T.st) {
+      const it = cur().it;
+      if (NaplanInputs.isNew(it)) {
+        const a = T.ans[it.id] || {}, v = NaplanInputs.click(t, it, a.answer);
+        if (v !== undefined) {
+          const sel = d.niOpt ? `[data-ni-opt="${d.niOpt}"]` : d.niWord ? `[data-ni-word="${d.niWord}"]` : "[data-ni-put], [data-ni-take], [data-nt-next]";
+          T.ans[it.id] = { answer: v, flagged: !!a.flagged };
+          save(it.id, true); renderQuestion();
+          const f = box.querySelector(sel); if (f) f.focus({ preventScroll: true });
+          return;
+        }
+      }
+    }
     if (d.ntHub !== undefined) return T.screen === "question" ? leave() : toHub();
     if (d.ntClose !== undefined) return leave();
     if (d.ntLogin !== undefined) { try { openAuthOverlay("login", L("Log in to take a Full Test.", "실전 시험을 치려면 로그인해 주세요.")); } catch (err) { /* ignore */ } return; }

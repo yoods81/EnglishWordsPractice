@@ -15,12 +15,16 @@
   if (!play || !hub || !window.NaplanHub) return;
 
   const LEVELS = [["foundation", "Foundation", "기초"], ["yearlevel", "Year-level", "학년 수준"], ["advanced", "Advanced", "심화"]];
-  const DOMAIN = { numeracy: ["Numeracy", "수리력"], conventions: ["Conventions of Language", "언어 규칙"] };
+  const DOMAIN = { numeracy: ["Numeracy", "수리력"], conventions: ["Conventions of Language", "언어 규칙"], reading: ["Reading", "읽기"] };
   const STRAND = {
     placevalue: ["Place value", "자릿값"], addition: ["Addition & subtraction", "덧셈·뺄셈"], multiplication: ["Multiplication & division", "곱셈·나눗셈"],
     fractions: ["Fractions", "분수"], money: ["Money", "돈"], time: ["Time", "시간"], measurement: ["Measurement", "측정"],
     shape: ["Shape & area", "도형·넓이"], location: ["Location", "위치·이동"], data: ["Data & chance", "자료·가능성"], patterns: ["Patterns", "규칙·패턴"],
     spelling: ["Spelling", "철자"], punctuation: ["Punctuation", "문장 부호"], grammar: ["Grammar", "문법"], wordclass: ["Word classes", "품사"], sentence: ["Sentences", "문장 구조"],
+    // Phase 9: Year 7/9 Numeracy and Reading
+    integers: ["Integers & powers", "정수·거듭제곱"], percentages: ["Fractions, decimals & %", "분수·소수·백분율"], algebra: ["Algebra", "대수"],
+    "main-idea": ["Main idea", "중심 생각"], detail: ["Finding details", "세부 내용"], inference: ["Reading between the lines", "추론"],
+    purpose: ["Author's purpose", "글쓴이의 목적"], vocab: ["Words in context", "문맥 속 낱말"], structure: ["How the text works", "글의 짜임"],
   };
   const PHASE = { understand: ["Understand", "이해"], solve: ["Solve", "풀이"], check: ["Check", "확인"] };
   const strandName = (k) => (STRAND[k] ? L(STRAND[k][0], STRAND[k][1]) : k);
@@ -233,6 +237,7 @@
   // long choices -> one per row (see longOptions in app.js)
   function optCls(it) { return window.longOptions && window.longOptions((it.options || []).map((o) => o.text), 24) ? " one-col" : ""; }
   function optionsHtml(it, a) {
+    if (window.NaplanInputs && NaplanInputs.isNew(it)) return NaplanInputs.html(it, S.picked, a ? { answer: a.answer, given: a.given } : null);
     if (it.type === "mc") {
       return `<div class="np-opts${optCls(it)}" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => {
         let cls = "";
@@ -244,6 +249,14 @@
     const v = a ? a.given : (S.typed || "");
     return `<div class="np-input"><input id="np-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" value="${esc(v)}"${a ? " disabled" : ""} maxlength="40">${a ? "" : `<button type="button" class="np-btn" data-np-check>${esc(L("Check", "확인"))}</button>`}</div>`;
   }
+  // Reading (Phase 9): the text before the question; the next question on the same text starts with it folded on phones
+  function passageHtml(it, i) {
+    if (!it.passage || !window.NaplanInputs) return "";
+    const prev = S.items[i - 1], wide = matchMedia("(min-width: 900px)").matches;
+    return NaplanInputs.passage(it, !wide && !!(prev && prev.passage && prev.passage.id === it.passage.id));
+  }
+  const rdWrap = (it, inner, i) => (it.passage ? `<div class="ni-rd">${passageHtml(it, i)}<div class="ni-rd-q">${inner}</div></div>` : inner);
+  const canCheck = (it) => (it.type === "mc" ? !!S.picked : window.NaplanInputs && NaplanInputs.isNew(it) ? NaplanInputs.ready(it, S.picked) : true);
   function hintsHtml(it) {
     const shown = S.hints.map((h, k) => `<p><b>${esc(L("Hint", "힌트"))} ${k + 1}</b>${md(h)}</p>`).join("");
     return shown ? `<div class="np-hints" aria-live="polite">${shown}</div>` : "";
@@ -256,16 +269,16 @@
     const exLink = S.examples[it.strand] ? `<button type="button" class="np-exlink" data-np-exagain>📘 ${esc(L("See the example again", "예제 다시 보기"))}</button>` : "";
     paint(`<div class="np">${topBar()}
       <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(it.level))}</p>
-      <div class="np-card">
+      ${rdWrap(it, `<div class="np-card">
         <div class="np-stem-row"><p class="np-stem" id="np-stem">${md(it.stem)}</p>${sayBtn(it)}</div>
         ${audioOf(it) ? `<button type="button" class="np-playword" data-np-audio>🔊 ${esc(L("Hear the word", "단어 듣기"))}</button><p class="np-err" id="np-audio-err" role="alert" hidden></p>` : ""}
         ${fig(it.figure, "", altOf(it))}
         ${optionsHtml(it, null)}
-        <div class="np-hintbar">${hintBtn}${it.type === "mc" ? `<button type="button" class="np-btn" data-np-check${S.picked ? "" : " disabled"}>${esc(L("Check", "확인"))}</button>` : ""}</div>
+        <div class="np-hintbar">${hintBtn}${it.type !== "short" ? `<button type="button" class="np-btn" data-np-check${canCheck(it) ? "" : " disabled"}>${esc(L("Check", "확인"))}</button>` : ""}</div>
         ${hintsHtml(it)}
         <p class="np-err" id="np-err" role="alert" hidden></p>
         ${exLink}
-      </div></div>`);
+      </div>`, S.i)}</div>`);
     if (focusInput !== false) { const inp = $("np-ans"); if (inp && matchMedia("(pointer: fine)").matches) inp.focus(); }
     // listen-and-write: play the word once when the question first appears
     if (audioOf(it) && !S.heard[it.id]) { S.heard[it.id] = true; playWord(it); }
@@ -305,6 +318,7 @@
     if (S.busy || S.answered) return;
     let given;
     if (it.type === "mc") { if (!S.picked) return; given = S.picked; }
+    else if (window.NaplanInputs && NaplanInputs.isNew(it)) { if (!NaplanInputs.ready(it, S.picked)) return; given = S.picked; }
     else { const inp = $("np-ans"); given = inp ? inp.value.trim() : ""; S.typed = given; if (!given) { if (inp) inp.focus(); return; } }
     S.busy = true;
     const btn = play.querySelector("[data-np-check]"); if (btn) btn.disabled = true;
@@ -332,12 +346,14 @@
     }
   }
   function answerText(it, a) {
+    if (window.NaplanInputs && NaplanInputs.isNew(it)) return NaplanInputs.text(it, a.answer);
     if (it.type === "mc") { const k = it.options.findIndex((o) => o.id === a.answer); return k >= 0 ? `${"ABCD"[k]}: ${it.options[k].text}` : String(a.answer); }
     if (a.answer && Array.isArray(a.answer.accept)) return a.answer.accept[0];
     return String(a.answer);
   }
   function givenText(it, given) {
     if (it.type === "mc") { const k = it.options.findIndex((o) => o.id === given); return k >= 0 ? `${"ABCD"[k]}: ${it.options[k].text}` : given; }
+    if (window.NaplanInputs && NaplanInputs.isNew(it)) return NaplanInputs.text(it, given);
     return given;
   }
   function stepHtml(st, k) {
@@ -350,6 +366,8 @@
     const hinted = a.correct && (a.hintsUsed || 0) > 0;
     const head = a.correct
       ? `<div class="np-res ${hinted ? "np-res-hint" : "ok"}"><span class="np-res-ic" aria-hidden="true">${hinted ? "💡" : "✓"}</span><div><h3>${esc(hinted ? L("Correct — with a hint", "정답 — 힌트를 썼어요") : L("Correct!", "정답이에요!"))}</h3><p>${esc(hinted ? L("Next time, try it without the hint.", "다음엔 힌트 없이 해 봐요.") : L("Great thinking.", "잘 생각했어요."))}</p></div></div>`
+      : window.NaplanInputs && NaplanInputs.isNew(it)
+        ? `<div class="np-res bad"><span class="np-res-ic" aria-hidden="true">!</span><div><h3>${esc(L("Not quite", "아쉬워요"))}</h3><p>${esc(it.type === "drag" ? L("Green cards are in the right place. The right order is shown above.", "초록 카드는 맞는 자리예요. 알맞은 순서는 위에 있어요.") : L("The right answer is marked in green above.", "정답은 위에 초록색으로 표시했어요."))}</p></div></div>`
       : `<div class="np-res bad"><span class="np-res-ic" aria-hidden="true">!</span><div><h3>${esc(L("Not quite", "아쉬워요"))}</h3><p>${esc(L("The answer is", "정답은"))} <b>${esc(answerText(it, a))}</b>${esc(L(endStop(answerText(it, a)) + (it.type === "mc" ? " You chose " : " You wrote "), ". 내 답: "))}${esc(givenText(it, a.given))}${esc(L(endStop(givenText(it, a.given)), ""))}</p></div></div>`;
     const mistake = !a.correct && a.mistake ? `<p class="np-mistake"><b>${esc(L("What happened:", "왜 틀렸을까:"))}</b> ${md(a.mistake)}</p>` : "";
     const steps = ((a.explain && a.explain.steps) || []).map((st, k) => stepHtml(st, k)).join("");
@@ -364,11 +382,11 @@
     const it = S.items[S.i], a = S.answered, last = S.i >= S.items.length - 1;
     paint(`<div class="np">${topBar()}
       <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(it.level))}</p>
-      <div class="np-card">
+      ${rdWrap(it, `<div class="np-card">
         <p class="np-stem">${md(it.stem)}</p>${fig(it.figure, "", altOf(it))}
         ${optionsHtml(it, a)}
         ${hintsHtml(it)}
-      </div>
+      </div>`, S.i)}
       <div class="np-card np-explain" aria-live="polite">${resultBlock(it, a)}${coinLine(a)}
         <button type="button" class="np-btn wide" data-np-next>${esc(last ? L("See my results", "결과 보기") : L("Next question →", "다음 문제 →"))}</button>
       </div></div>`);
@@ -424,6 +442,7 @@
     const a = Object.assign({ given: r.given }, r.exp);
     paint(`<div class="np">
       <button type="button" class="np-back" data-np-results>← ${esc(L("Back to my results", "결과로 돌아가기"))}</button>
+      ${r.item.passage && window.NaplanInputs ? NaplanInputs.passage(r.item, false) : ""}
       <div class="np-card"><p class="np-meta">${esc(strandName(r.item.strand))} · ${esc(levelName(r.item.level))}</p><p class="np-stem">${md(r.item.stem)}</p>${fig(r.item.figure, "", altOf(r.item))}${optionsHtml(r.item, a)}</div>
       <div class="np-card np-explain">${resultBlock(r.item, a)}<button type="button" class="np-btn wide ghost" data-np-results>${esc(L("Back to my results", "결과로 돌아가기"))}</button></div></div>`);
     focusFirst("[data-np-results]");
@@ -449,6 +468,19 @@
   /* ---------- events ---------- */
   play.addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t || t.disabled || !S) return;
+    // Phase 9 answer types (multi / drag / hotspot)
+    if (S.screen === "question" && !S.answered && window.NaplanInputs) {
+      const it = S.items[S.i];
+      if (it && NaplanInputs.isNew(it)) {
+        const v = NaplanInputs.click(t, it, S.picked);
+        if (v !== undefined) {
+          const sel = t.dataset.niOpt ? `[data-ni-opt="${t.dataset.niOpt}"]` : t.dataset.niWord ? `[data-ni-word="${t.dataset.niWord}"]` : "[data-ni-put], [data-ni-take], [data-np-check]";
+          S.picked = v; renderQuestion(false);
+          const f = play.querySelector(sel); if (f) f.focus({ preventScroll: true });
+          return;
+        }
+      }
+    }
     if (t.hasAttribute("data-np-hub")) return toHub();
     if (t.hasAttribute("data-np-close")) return closeRound();
     if (t.dataset.npLevel) { S.level = t.dataset.npLevel; return renderStart(); }
@@ -480,6 +512,7 @@
     if (e.key === "Enter") {
       // a focused option: Enter checks (Space still picks); any other focused button handles Enter itself
       const onOpt = e.target && e.target.matches && e.target.matches("[data-np-opt]");
+      if (e.target && e.target.matches && e.target.matches("[data-ni-opt], [data-ni-word], [data-ni-put], [data-ni-take], [data-ni-reset]")) return; // the button itself handles Enter
       if (onOpt && S.screen === "question" && S.picked != null) { e.preventDefault(); check(); return; }
       if (e.target && e.target.tagName === "BUTTON" && !inInput && !onOpt) return;
       if (S.screen === "question") { e.preventDefault(); check(); }

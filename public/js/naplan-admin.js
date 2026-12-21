@@ -30,7 +30,7 @@
         <div class="nap-adm-tools">
           <input type="search" id="nap-adm-q" class="wordlist-search" autocomplete="off" />
           <select id="nap-adm-year" class="nap-adm-select"><option value="">Year 3·5</option><option value="3">Year 3</option><option value="5">Year 5</option></select>
-          <select id="nap-adm-domain" class="nap-adm-select"><option value=""></option><option value="numeracy">Numeracy</option><option value="conventions">Conventions</option></select>
+          <select id="nap-adm-domain" class="nap-adm-select"><option value=""></option><option value="numeracy">Numeracy</option><option value="conventions">Conventions</option><option value="reading">Reading</option></select>
           <select id="nap-adm-status" class="nap-adm-select"></select>
           <select id="nap-adm-use" class="nap-adm-select"></select>
         </div>

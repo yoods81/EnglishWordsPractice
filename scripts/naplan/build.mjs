@@ -91,7 +91,32 @@ function expand(domain, year, strand, x, plan) {
     for (const [k, v] of Object.entries(x.why)) why[from(L.indexOf(k))] = v;
     x = { ...x, mc: order.map((k) => x.mc[k]), ans: from(L.indexOf(x.ans)), why };
   }
-  const type = x.mc ? "mc" : "short";
+  // Phase 9 types. multi: { multi: [texts], ans: ["a", "c"] } (letters in written order, order kept).
+  // order: { order: [texts in the right order] } -> drag, shown in a fixed shuffled order, why needs "*".
+  // hot: { hot: "The dog runned home.", ans: "runned" | ansAt: 3 } -> hotspot, one part per word; why keys = words or "*".
+  let dragOpts = null, dragAns = null, hotOpts = null, hotAns = null, hotWhy = null;
+  if (x.order) {
+    const n = x.order.length, rnd = seeded(id + "#order");
+    let perm;
+    do { perm = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; } } while (perm.every((k, i) => k === i));
+    dragOpts = perm.map((k, pos) => ({ id: "abcdef"[pos], text: String(x.order[k]) }));
+    dragAns = [...Array(n).keys()].map((k) => "abcdef"[perm.indexOf(k)]);
+  }
+  if (x.hot) {
+    const words = x.hot.trim().split(/\s+/), bare = (w) => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
+    hotOpts = words.map((w, i) => ({ id: "w" + (i + 1), text: w }));
+    const at = x.ansAt ? x.ansAt - 1 : words.findIndex((w) => bare(w) === x.ans);
+    if (at < 0 || (!x.ansAt && words.filter((w) => bare(w) === x.ans).length > 1)) throw new Error(`${id}: hot answer "${x.ans}" not found once — use ansAt`);
+    hotAns = "w" + (at + 1);
+    hotWhy = {};
+    for (const [k, v] of Object.entries(x.why || {})) {
+      if (k === "*") { hotWhy["*"] = v; continue; }
+      const j = words.findIndex((w) => bare(w) === k);
+      if (j < 0) throw new Error(`${id}: why word "${k}" not in the sentence`);
+      hotWhy["w" + (j + 1)] = v;
+    }
+  }
+  const type = x.mc ? "mc" : x.multi ? "multi" : x.order ? "drag" : x.hot ? "hotspot" : "short";
   const steps = [["understand", x.u, x.uf], ["solve", x.s, x.sf], ["check", x.c, x.cf]]
     .concat(x.more || [])
     .filter((s) => s[1])
@@ -99,9 +124,10 @@ function expand(domain, year, strand, x, plan) {
   const it = {
     id, version: 1, status: "draft", year, domain, strand,
     learningObjective: x.obj, level: LV[x.lv], type, stem: x.stem, figure: x.fig || null,
-    options: x.mc ? x.mc.map((t, i) => ({ id: "abcde"[i], text: String(t) })) : null,
-    answer: x.mc ? x.ans : { accept: x.short.map(String), caseSensitive: !!x.cs },
-    hints: x.hints, explain: { steps }, distractorAnalysis: x.why,
+    ...(x.passage ? { passage: { id: x.passage.id, title: x.passage.title || "", text: x.passage.text, kind: x.passage.kind || null } } : {}),
+    options: x.mc ? x.mc.map((t, i) => ({ id: "abcde"[i], text: String(t) })) : x.multi ? x.multi.map((t, i) => ({ id: "abcdef"[i], text: String(t) })) : dragOpts || hotOpts || null,
+    answer: x.mc ? x.ans : x.multi ? [...x.ans].sort() : dragAns ? dragAns : hotAns ? hotAns : { accept: x.short.map(String), caseSensitive: !!x.cs },
+    hints: x.hints, explain: { steps }, distractorAnalysis: hotWhy || x.why,
     accessibility: { figureAlt: x.alt || null, audio: !!x.audio, ...(x.audio ? { audioText: x.audio, audioFile: audioFile(x.audio) } : {}) },
     testEligibility: x.form ? `form:y${year}-${domain}-${x.form}` : "practice",
     calculator: year >= 7 && domain === "numeracy" ? !!x.calc : null,
@@ -124,7 +150,7 @@ async function buildBank(name) {
     const mod = await import(path.join(dir, f) + "?t=" + Date.now());
     for (const x of mod.default || []) raw.push({ strand: x.strand || strand, x, id: makeId(domain, year, x.strand || strand, x) });
     for (const e of mod.examples || []) examples.push({
-      id: `ex-${CODE[domain]}-y${year}-${strand}-${LV[e.lv]}`, version: 1, status: "draft", year, domain, strand, level: LV[e.lv],
+      id: `ex-${CODE[domain]}-y${year}-${e.strand || strand}-${LV[e.lv]}`, version: 1, status: "draft", year, domain, strand: e.strand || strand, level: LV[e.lv],
       title: e.title, stem: e.stem, figure: e.fig || null, answerText: e.answer,
       steps: e.steps.map(([phase, text, figure]) => ({ phase: PH[phase] || phase, text, figure: figure || null })),
     });
@@ -164,12 +190,16 @@ async function buildBank(name) {
     const file = path.join(ROOT, `worker/naplan/forms/${fid}.json`), old = readJson(file, null);
     const rank = { foundation: 0, yearlevel: 1, advanced: 2 };
     const order = (formOrder[fid] || []);
+    // Reading keeps the written order (questions stay with their text); others go easy -> hard
     const sorted = order.length ? order.map((short) => list.find((it) => it.id.endsWith(short)) || (() => { throw new Error(`${fid}: no item ${short}`); })())
-      : [...list].sort((a, b) => rank[a.level] - rank[b.level]);
+      : domain === "reading" ? list : [...list].sort((a, b) => rank[a.level] - rank[b.level]);
     if (sorted.length !== list.length) throw new Error(`${fid}: formOrder lists ${sorted.length} of ${list.length} items`);
     const parts = domain === "conventions" ? [
       { id: "spelling", items: sorted.filter((it) => it.strand === "spelling").map((it) => it.id) },
       { id: "grammar-punctuation", items: sorted.filter((it) => it.strand !== "spelling").map((it) => it.id) },
+    ] : domain === "numeracy" && year >= 7 ? [
+      { id: "nocalc", items: sorted.filter((it) => !it.calculator).map((it) => it.id) },
+      { id: "calc", items: sorted.filter((it) => it.calculator).map((it) => it.id) },
     ] : [{ id: "main", items: sorted.map((it) => it.id) }];
     const form = { id: fid, title: `Test ${fid.split("-").pop()}`, year, domain, version: 1, rulesVersion: "2026-1", parts };
     if (old) { const same = JSON.stringify(old.parts) === JSON.stringify(parts) && old.title === form.title; form.version = same ? old.version : old.version + 1; }
@@ -182,4 +212,14 @@ async function buildBank(name) {
 const arg = process.argv.slice(2).find((a) => !a.startsWith("--"));
 const want = arg ? [arg] : fs.readdirSync(SRC).filter((d) => fs.statSync(path.join(SRC, d)).isDirectory());
 for (const n of want) await buildBank(n);
+// worker/naplan/files.js: every items/forms/examples JSON, imported statically (Workers bundle them)
+{
+  const dir = (d) => fs.readdirSync(path.join(ROOT, "worker/naplan", d)).filter((f) => f.endsWith(".json")).sort();
+  const v = (d, f) => d[0] + "_" + f.replace(/\.json$/, "").replace(/[^A-Za-z0-9]/g, "_");
+  const lines = ["// Generated by scripts/naplan/build.mjs — do not edit by hand."];
+  const lists = {};
+  for (const d of ["items", "forms", "examples"]) { lists[d] = []; for (const f of dir(d)) { lines.push(`import ${v(d, f)} from "./${d}/${f}" with { type: "json" };`); lists[d].push(v(d, f)); } }
+  lines.push(`export const ITEM_FILES = [${lists.items.join(", ")}];`, `export const FORM_FILES = [${lists.forms.join(", ")}];`, `export const EXAMPLE_FILES = [${lists.examples.join(", ")}];`, "");
+  write(path.join(ROOT, "worker/naplan/files.js"), lines.join("\n"));
+}
 if (CHECK) { if (stale.length) { console.log("out of date (run node scripts/naplan/build.mjs): " + stale.join(", ")); process.exit(1); } else console.log("up to date"); }

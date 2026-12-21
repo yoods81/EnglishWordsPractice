@@ -118,7 +118,7 @@ async function practiceStart(env, h, session, body, now, request) {
   }
   const fresh = pool.filter((it) => !seen.has(it.id));
   if (!fresh.length) return json({ attemptId: null, items: [], reason: pool.length ? "done_today" : "none", limit });
-  const pick = shuffle(fresh.slice()).slice(0, n);
+  const pick = domain === "reading" ? pickByPassage(fresh, n) : shuffle(fresh.slice()).slice(0, n);
   let attemptId = null;
   if (session) {
     attemptId = crypto.randomUUID();
@@ -127,6 +127,19 @@ async function practiceStart(env, h, session, body, now, request) {
     ).bind(attemptId, session.id, slot, year, domain, level, strand, JSON.stringify(pick.map((i) => i.id)), now, pick.length, now).run();
   }
   return json({ attemptId, items: pick.map(publicItem), limit });
+}
+
+// Reading (Phase 9): a round is whole texts — random texts, each with its questions in the order they were written,
+// until the round is full (the last text may be cut short so the daily allowance is never passed).
+function pickByPassage(fresh, n) {
+  const groups = new Map();
+  for (const it of fresh) { const k = (it.passage && it.passage.id) || it.id; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); }
+  const out = [];
+  for (const g of shuffle([...groups.values()])) {
+    if (out.length >= n) break;
+    out.push(...g.slice(0, n - out.length));
+  }
+  return out;
 }
 
 // The item a Practice call is about: must be a visible Practice item, and part of the attempt when there is one.
@@ -521,7 +534,11 @@ export async function handleNaplan(route, request, env, url, h) {
     const rules = getBank().rules || {};
     // Entrances (home card, menu, Study link) stay admin-only until launch (Phase 7): set the NAPLAN_PUBLIC var to "on" to open them for everyone.
     const open = env.NAPLAN_PUBLIC === "on" || !!(session && session.role === "admin");
-    return h.json({ open, years: YEARS, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, tests, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
+    // Phase 9: a year / domain shows on the hub once it has live practice items or an open test (3 and 5 always)
+    const liveYears = YEARS.filter((y) => y <= 5 || Object.keys(counts).some((k) => k.startsWith(y + ":")) || Object.keys(tests).some((k) => k.startsWith(y + ":")));
+    const liveDomains = {};
+    for (const y of YEARS) liveDomains[y] = DOMAINS.filter((d) => counts[y + ":" + d] || tests[y + ":" + d]);
+    return h.json({ open, years: liveYears, liveDomains, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, tests, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
   }
 
   // Worked example for a strand (shown before its first question): same level if there is one, else the nearest.
