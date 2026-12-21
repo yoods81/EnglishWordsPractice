@@ -28,7 +28,7 @@ export default [
       d: "Pale roads are mentioned, but paragraph 6 points out they can create glare and are not perfect on their own." },
     hints: ["A main idea must cover the whole text, not one paragraph.", "Look at what the text explains (causes) and what it suggests (solutions)."],
     u: "The main idea is the point the whole text is built around. Each paragraph should fit inside it.",
-    s: "Paragraphs 2–3 explain the causes (dark surfaces, lost trees, the shape of cities). Paragraph 4 explains why it matters. Paragraphs 5–7 give solutions, say that several should be combined, and stress planning. Only option A covers causes and solutions.",
+    s: "Paragraphs 2–3 explain the causes (dark surfaces, lost trees, the shape of cities). Paragraph 4 explains why it matters. Paragraphs 5–7 give solutions, say that several should be combined, and stress planning. Only the right option covers both causes and solutions.",
     c: "The other options each match only one paragraph — or, in the case of 'the only way' and 'the best way', go against paragraph 6. ✓" },
   { n: 12, strand: "detail", lv: "f", passage: P1, obj: "Locate a directly stated detail in an expository text.",
     stem: "According to paragraph 2, how does a large tree help to cool the air?",

@@ -54,6 +54,6 @@ export default [
     why: { b: "This is true, but it is only one detail from one section.", c: "This is in the last sentence, but it is only part of the text.", d: "This is a detail from the first paragraph, not the whole text." },
     hints: ["A summary must cover every section, not just one.", "Think about what all three headings are about."],
     u: "A good summary covers the big idea of the whole text, not one fact.",
-    s: "The text has three sections: digging and protection, eating, and laying eggs. Only the first choice mentions all three, plus the idea that echidnas are unusual.",
+    s: "The text has three sections: digging and protection, eating, and laying eggs. Only the right choice mentions all three, plus the idea that echidnas are unusual.",
     c: "Each of the other choices fits only one paragraph. ✓" },
 ];

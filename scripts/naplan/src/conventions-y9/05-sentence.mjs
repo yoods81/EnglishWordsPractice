@@ -19,7 +19,7 @@ export default [
     why: { b: "This is only a subordinate clause. It leaves us waiting: although the bus arrived late … what?", c: "This is only a subordinate clause giving a reason. It needs a main clause.", d: "This is a noun phrase with a relative clause. There is no main verb for 'The bus'." },
     hints: ["A complete sentence needs a main clause that makes sense on its own.", "Words like 'Although' and 'Because' start clauses that cannot stand alone."],
     u: "A subordinate clause cannot stand alone. It must be joined to a main clause.",
-    s: "'nobody missed the start' is a main clause, so the first option is complete.", sf: clue("Although the bus arrived late, nobody missed the start.", "nobody", "missed"),
+    s: "'nobody missed the start' is a main clause, so 'Although the bus arrived late, nobody missed the start.' is complete.", sf: clue("Although the bus arrived late, nobody missed the start.", "nobody", "missed"),
     c: "It makes sense on its own. ✓" },
   { n: 3, lv: "f", obj: "Use parallel structure in a list of actions.",
     stem: "Which sentence has the most **balanced** (parallel) structure?",

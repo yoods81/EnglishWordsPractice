@@ -25,7 +25,7 @@ export default [
     why: { b: "The text says fire is often 'a signal' for growth, so 'always destroy' is the opposite of its message.", c: "Smoke water is one detail in paragraph 5, not the idea of the whole text.", d: "Eucalypts are one example of resprouters; the text never ranks them above other plants." },
     hints: ["A main idea covers the whole text, not just one paragraph.", "Read the first and last paragraphs together."],
     u: "The main idea should fit every part of the text: the plants that use fire and the warning about timing.",
-    s: "Paragraphs 1–5 show how plants use fire. Paragraphs 6–7 explain that the timing and heat of fires matter. Only the first option covers both parts.",
+    s: "Paragraphs 1–5 show how plants use fire. Paragraphs 6–7 explain that the timing and heat of fires matter. Only the right option covers both parts.",
     c: "The last paragraph calls the relationship 'complicated' — helpful, but only when managed well. ✓" },
   { n: 222, strand: "detail", lv: "f", passage: P, form: "A", obj: "Locate a specific process described in the text.",
     stem: "According to the text, what makes the woody capsules of some banksias open?",

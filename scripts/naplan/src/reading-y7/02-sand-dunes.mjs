@@ -24,7 +24,7 @@ export default [
     hints: ["Read the last sentence of the first paragraph.", "Which choice covers how dunes form, what holds them together, why they matter and why they are fragile?"],
     u: "The main idea is what the whole text is about. The headings show the parts it must cover.",
     s: "The introduction ends: 'they exist only because wind, sand and plants work together.' The sections then explain how dunes begin (wind and sand), how plants hold them, and how they protect the coast.",
-    c: "Each heading fits under the first choice; each other choice fits under only one heading. ✓" },
+    c: "Each heading fits under the right choice; each other choice fits under only one heading. ✓" },
   { n: 22, strand: "vocab", lv: "f", passage: P2, obj: "Interpret figurative language in an information text.",
     stem: "The grasses send runners into the sand, '**knitting the grains together like a net**'. What does this mean?",
     mc: ["The roots hold the loose grains of sand firmly in place.", "The grass makes the sand feel soft and woolly.", "The grass catches small sea creatures in its runners.", "The roots pull the sand down towards the sea."], ans: "a",

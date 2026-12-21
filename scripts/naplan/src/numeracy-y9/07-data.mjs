@@ -113,7 +113,7 @@ export default [
     hints: ["The median is the line in the box. IQR = Q3 − Q1 (the width of the box). Range = maximum − minimum.", "Read the five numbers for each team, then compare."],
     u: "Compare the centre (median) and the spread (IQR and range).",
     s: "Medians: Emus 3.0, Wombats 3.2 → Wombats higher. IQR: Emus 0.8, Wombats 0.6 → Wombats smaller. Range: Emus 2.0, Wombats 1.6.",
-    c: "Only the first statement matches the numbers. ✓", compute: ["Math.round((3.4 - 2.8) * 10) / 10", "0.6"] },
+    c: "Only 'The Wombats have the higher median and the smaller IQR' matches the numbers. ✓", compute: ["Math.round((3.4 - 2.8) * 10) / 10", "0.6"] },
   { n: 104, lv: "a", form: "A", calc: true, obj: "Use probability to find an expected frequency.",
     stem: "The probability that a spinner lands on red is **0.35**. The spinner is spun **240 times**. About how many times would you **expect** it to land on red?",
     short: ["84"],

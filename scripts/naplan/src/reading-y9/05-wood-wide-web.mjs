@@ -26,7 +26,7 @@ export default [
     hints: ["Find the sentence in paragraph 1 that begins 'But …'.", "What does the writer accept, and what does the writer doubt?"],
     u: "The main point covers the whole text: what the writer accepts and what the writer questions.",
     s: "Paragraphs 2–3 accept the basic partnership ('well established', 'uncontroversial'). Paragraphs 4–6 question the bigger story, which is 'running ahead of the evidence'. The last sentence warns against letting 'a good story take the place of good evidence'.",
-    c: "Option A includes both halves — the accepted science and the doubtful claims. ✓" },
+    c: "The right option includes both halves — the accepted science and the doubtful claims. ✓" },
   { n: 52, strand: "detail", lv: "f", passage: P5, obj: "Locate a detail about a process in an expository text.",
     stem: "In the partnership, what does the **plant** give to the fungus?",
     mc: ["sugars made through photosynthesis", "water gathered from the soil", "minerals such as phosphorus", "warnings about insect attacks"], ans: "a",

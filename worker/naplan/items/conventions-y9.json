@@ -10808,7 +10808,7 @@
   },
   {
     "id": "col-y9-sentence-002",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "conventions",
@@ -10850,7 +10850,7 @@
         },
         {
           "phase": "solve",
-          "text": "'nobody missed the start' is a main clause, so the first option is complete.",
+          "text": "'nobody missed the start' is a main clause, so 'Although the bus arrived late, nobody missed the start.' is complete.",
           "figure": {
             "kind": "sentence",
             "props": {
@@ -10891,7 +10891,7 @@
     "estimatedTime": null,
     "review": {
       "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+      "reviewer": "2026-12-21 · review agent · option-letter wording fix"
     }
   },
   {

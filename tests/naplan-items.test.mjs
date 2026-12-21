@@ -173,3 +173,13 @@ test("N12 a unit word after the number is fine only when it is the unit the ques
   assert.equal(publicItem(items.find((i) => i.id === "num-y3-location-007")).numeric, false, "E2 needs letters");
   assert.equal(publicItem(items.find((i) => i.id === "num-y3-time-003")).numeric, true);
 });
+
+test("N11 explanations never name an answer by its letter or place (the builder reorders choices)", () => {
+  const re = /\b(option|choice|statement)\s+[A-E]\b|\b(first|second|third|fourth|fifth|last)\s+(option|choice|statement)\b/i;
+  const bad = [];
+  for (const it of getBank().items) {
+    if (!it.options) continue;
+    for (const t of [...it.explain.steps.map((s) => s.text), ...it.hints, ...Object.values(it.distractorAnalysis || {})]) if (re.test(t)) bad.push(it.id + ": " + t.slice(0, 60));
+  }
+  assert.deepEqual(bad, []);
+});
