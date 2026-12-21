@@ -14551,7 +14551,7 @@
   {
     "id": "col-y5-spelling-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -14636,12 +14636,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -14725,12 +14729,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -14827,12 +14835,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -14919,12 +14931,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-205",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15009,12 +15025,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-206",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15089,12 +15109,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-207",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15179,12 +15203,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-208",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15268,12 +15296,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-209",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15347,7 +15379,7 @@
     },
     "distractorAnalysis": {
       "argueing": "Kept the e. Drop the e from 'argue' before adding -ing.",
-      "arguring": "Added an r that is not in 'argue'."
+      "arging": "Dropped the u as well as the e. Only the e is dropped: argu + ing."
     },
     "accessibility": {
       "figureAlt": null,
@@ -15357,12 +15389,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-210",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15460,12 +15496,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-211",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15553,12 +15593,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-212",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15684,12 +15728,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-213",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15773,12 +15821,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-214",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15862,12 +15914,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-215",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -15879,7 +15935,7 @@
     "options": [
       {
         "id": "a",
-        "text": "wether"
+        "text": "wheter"
       },
       {
         "id": "b",
@@ -15931,8 +15987,8 @@
     },
     "distractorAnalysis": {
       "d": "'weather' is about rain, sun and wind. Here we need a word that means 'if'.",
-      "a": "'wether' is a different word (a male sheep).",
-      "b": "This is not a word."
+      "a": "This is not a word. 'whether' has an h after the t as well: wh-e-th-er.",
+      "b": "This is not a word. It mixes 'whether' and 'weather'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -15942,19 +15998,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-216",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
     "learningObjective": "Spell a word with one c and a double s.",
     "level": "advanced",
     "type": "short",
-    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nIs it __neccessary__ to bring a hat to the carnival?",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nIs it __neccessary__ to bring a hat on the excursion?",
     "figure": null,
     "options": null,
     "answer": {
@@ -15975,7 +16035,7 @@
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "Is it neccessary to bring a hat to the carnival?",
+              "text": "Is it neccessary to bring a hat on the excursion?",
               "marks": [
                 {
                   "word": "neccessary",
@@ -16005,11 +16065,11 @@
         },
         {
           "phase": "check",
-          "text": "Is it necessary to bring a hat to the carnival? ✓",
+          "text": "Is it necessary to bring a hat on the excursion? ✓",
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "Is it necessary to bring a hat to the carnival?",
+              "text": "Is it necessary to bring a hat on the excursion?",
               "marks": [
                 {
                   "word": "necessary",
@@ -16033,12 +16093,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-217",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -16124,12 +16188,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-218",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -16227,12 +16295,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-219",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -16320,12 +16392,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-220",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -16410,12 +16486,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-221",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
@@ -16502,43 +16582,47 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-spelling-222",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "spelling",
-    "learningObjective": "Tell apart two words that sound alike: lightning and lightening.",
+    "learningObjective": "Add -ly to an adjective ending in -al.",
     "level": "advanced",
     "type": "short",
-    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nWe saw a flash of __lightening__ during the storm.",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nI __accidently__ knocked the jug of water off the table.",
     "figure": null,
     "options": null,
     "answer": {
       "accept": [
-        "lightning"
+        "accidentally"
       ],
       "caseSensitive": false
     },
     "hints": [
-      "The base word is 'light'.",
-      "The flash in a storm has no e after the t."
+      "Something that happens by accident is accidental.",
+      "accidental + ly. Keep the whole word, then add -ly."
     ],
     "explain": {
       "steps": [
         {
           "phase": "understand",
-          "text": "'lightening' is a real word, but it means making something lighter or brighter.",
+          "text": "Many people say 'accidently', but the word is built from accidental + ly.",
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "We saw a flash of lightening during the storm.",
+              "text": "I accidently knocked the jug of water off the table.",
               "marks": [
                 {
-                  "word": "lightening",
+                  "word": "accidently",
                   "type": "wrong"
                 }
               ]
@@ -16547,30 +16631,31 @@
         },
         {
           "phase": "solve",
-          "text": "The flash in a storm is light + ning = lightning.",
+          "text": "accidental + ly = accidentally, with al and a double l.",
           "figure": {
             "kind": "syllables",
             "props": {
-              "word": "lightning",
+              "word": "accidentally",
               "parts": [
-                "light",
-                "ning"
+                "accident",
+                "al",
+                "ly"
               ],
               "focus": 1,
-              "rule": "no e: light + ning"
+              "rule": "accidental + ly"
             }
           }
         },
         {
           "phase": "check",
-          "text": "We saw a flash of lightning during the storm. ✓",
+          "text": "I accidentally knocked the jug of water off the table. ✓",
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "We saw a flash of lightning during the storm.",
+              "text": "I accidentally knocked the jug of water off the table.",
               "marks": [
                 {
-                  "word": "lightning",
+                  "word": "accidentally",
                   "type": "fix"
                 }
               ]
@@ -16580,8 +16665,8 @@
       ]
     },
     "distractorAnalysis": {
-      "lightening": "'lightening' means making something lighter. The flash in a storm is spelt without an e: lightning.",
-      "litening": "Left out the gh and added an e."
+      "accidently": "Left out the al. The word is built from 'accidental' + ly.",
+      "accidentaly": "Used one l. 'accidental' ends in l, and -ly adds another."
     },
     "accessibility": {
       "figureAlt": null,
@@ -16591,12 +16676,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-punctuation-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "punctuation",
@@ -16683,12 +16772,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-punctuation-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "punctuation",
@@ -16758,12 +16851,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-punctuation-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "punctuation",
@@ -16834,12 +16931,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-punctuation-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "punctuation",
@@ -16909,12 +17010,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-punctuation-205",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "punctuation",
@@ -16990,12 +17095,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-punctuation-206",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "punctuation",
@@ -17065,12 +17174,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-punctuation-207",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "punctuation",
@@ -17149,12 +17262,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-grammar-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "grammar",
@@ -17244,12 +17361,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-grammar-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "grammar",
@@ -17261,7 +17382,7 @@
     "options": [
       {
         "id": "a",
-        "text": "is live"
+        "text": "is living"
       },
       {
         "id": "b",
@@ -17325,7 +17446,7 @@
     "distractorAnalysis": {
       "d": "'lives' goes with one person (she lives). Grandparents are more than one.",
       "b": "'living' needs a helping verb (are living).",
-      "a": "'is' does not go with 'live' here, and 'is' is for one."
+      "a": "'is' goes with one person. For more than one, it would be 'are living'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -17335,12 +17456,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-grammar-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "grammar",
@@ -17438,12 +17563,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-grammar-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "grammar",
@@ -17533,12 +17662,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-grammar-205",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "grammar",
@@ -17568,7 +17701,7 @@
     "answer": "c",
     "hints": [
       "The word tells how the baby slept.",
-      "Words that tell how often end in -ly."
+      "Many words that tell how something is done end in -ly."
     ],
     "explain": {
       "steps": [
@@ -17624,12 +17757,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-grammar-206",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "grammar",
@@ -17665,7 +17802,7 @@
       "steps": [
         {
           "phase": "understand",
-          "text": "The missing word joins extra information to 'The book', which is a thing.",
+          "text": "The missing word starts a part that tells us which book. A book is a thing.",
           "figure": {
             "kind": "sentence",
             "props": {
@@ -17715,12 +17852,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-grammar-207",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "grammar",
@@ -17818,12 +17959,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-wordclass-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -17921,12 +18066,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-wordclass-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -18095,12 +18244,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-wordclass-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -18202,12 +18355,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-wordclass-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -18305,12 +18462,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-wordclass-205",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "wordclass",
@@ -18404,12 +18565,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-sentence-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "sentence",
@@ -18473,12 +18638,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-sentence-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "sentence",
@@ -18545,12 +18714,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-sentence-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "sentence",
@@ -18640,12 +18813,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-sentence-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "sentence",
@@ -18720,12 +18897,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   },
   {
     "id": "col-y5-sentence-205",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "conventions",
     "strand": "sentence",
@@ -18804,6 +18985,10 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+    }
   }
 ]

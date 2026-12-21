@@ -86,7 +86,7 @@ export default [
     s: "real + ly = really. One l from 'real' and one from '-ly'.", sf: syl("really", ["real", "ly"], 1, "real + ly") }),
   P(209, "y", "argueing", "arguing", "The twins were @ about whose turn it was.", {
     obj: "Drop the final e before adding -ing.",
-    why: { argueing: "Kept the e. Drop the e from 'argue' before adding -ing.", arguring: "Added an r that is not in 'argue'." },
+    why: { argueing: "Kept the e. Drop the e from 'argue' before adding -ing.", arging: "Dropped the u as well as the e. Only the e is dropped: argu + ing." },
     hints: ["The base word is 'argue'.", "When a word ends in e, drop the e before adding -ing."],
     u: "The base word argue ends in e.",
     s: "argue − e + ing = arguing.", sf: syl("arguing", ["argu", "ing"], 0, "argue − e + ing") }),
@@ -123,14 +123,14 @@ export default [
     s: "heavy → heavi + est = heaviest.", sf: syl("heaviest", ["heavi", "est"], 0, "heavy → heavi + est") }),
   { n: 215, lv: "y", strand: "spelling", ...FORM, obj: "Choose the correct homophone: whether or weather.",
     stem: FILL(`We will play the game ${GAP} it rains or not.`),
-    mc: ["whether", "weather", "wether", "wheather"], ans: "a",
-    why: { b: "'weather' is about rain, sun and wind. Here we need a word that means 'if'.", c: "'wether' is a different word (a male sheep).", d: "This is not a word." },
+    mc: ["whether", "weather", "wheter", "wheather"], ans: "a",
+    why: { b: "'weather' is about rain, sun and wind. Here we need a word that means 'if'.", c: "This is not a word. 'whether' has an h after the t as well: wh-e-th-er.", d: "This is not a word. It mixes 'whether' and 'weather'." },
     hints: ["One of these words means 'if'.", "The word that means 'if' starts with wh, like 'which'."],
     u: "The gap needs a word that means 'if', not a word about rain and sun.",
     s: "'whether' means 'if': whether it rains or not.", ...done(`We will play the game ${GAP} it rains or not.`, "whether") },
 
   // ---------- advanced ----------
-  P(216, "a", "neccessary", "necessary", "Is it @ to bring a hat to the carnival?", {
+  P(216, "a", "neccessary", "necessary", "Is it @ to bring a hat on the excursion?", {
     obj: "Spell a word with one c and a double s.",
     why: { neccessary: "Doubled the c. There is one c and a double s.", necesary: "Used one s. This word has a double s." },
     hints: ["Clap it: ne – ces – sar – y.", "Think of a shirt: one collar (one c), two sleeves (two s's)."],
@@ -169,12 +169,12 @@ export default [
     u: "Check each word part by part.", uf: syl("government", ["gov", "ern", "ment"], 1, "govern + ment"),
     s: "'government' = govern + ment. The n is hard to hear, but it is there.",
     c: "The government builds roads and schools. ✓", cf: fix("The government builds roads and schools.", "government") },
-  P(222, "a", "lightening", "lightning", "We saw a flash of @ during the storm.", {
-    obj: "Tell apart two words that sound alike: lightning and lightening.",
-    why: { lightening: "'lightening' means making something lighter. The flash in a storm is spelt without an e: lightning.", litening: "Left out the gh and added an e." },
-    hints: ["The base word is 'light'.", "The flash in a storm has no e after the t."],
-    u: "'lightening' is a real word, but it means making something lighter or brighter.",
-    s: "The flash in a storm is light + ning = lightning.", sf: syl("lightning", ["light", "ning"], 1, "no e: light + ning") }),
+  P(222, "a", "accidently", "accidentally", "I @ knocked the jug of water off the table.", {
+    obj: "Add -ly to an adjective ending in -al.",
+    why: { accidently: "Left out the al. The word is built from 'accidental' + ly.", accidentaly: "Used one l. 'accidental' ends in l, and -ly adds another." },
+    hints: ["Something that happens by accident is accidental.", "accidental + ly. Keep the whole word, then add -ly."],
+    u: "Many people say 'accidently', but the word is built from accidental + ly.",
+    s: "accidental + ly = accidentally, with al and a double l.", sf: syl("accidentally", ["accident", "al", "ly"], 1, "accidental + ly") }),
 
   // ================= Part 2: grammar & punctuation (24) =================
   // ---------- punctuation (7) ----------
@@ -245,8 +245,8 @@ export default [
     s: "The past tense of fly is flew.", ...done(`Last summer, my family ${GAP} to Tasmania.`, "flew") },
   { n: 202, lv: "f", strand: "grammar", ...FORM, obj: "Match the verb to a plural subject in the present tense.",
     stem: FILL(`My grandparents ${GAP} in a house near the beach.`),
-    mc: ["live", "lives", "living", "is live"], ans: "a",
-    why: { b: "'lives' goes with one person (she lives). Grandparents are more than one.", c: "'living' needs a helping verb (are living).", d: "'is' does not go with 'live' here, and 'is' is for one." },
+    mc: ["live", "lives", "living", "is living"], ans: "a",
+    why: { b: "'lives' goes with one person (she lives). Grandparents are more than one.", c: "'living' needs a helping verb (are living).", d: "'is' goes with one person. For more than one, it would be 'are living'." },
     hints: ["Is the subject one person or more than one?", "My grandparents = they. They ___ near the beach."],
     u: "'My grandparents' means more than one person: they.", uf: clue(`My grandparents ${GAP} in a house near the beach.`, "grandparents"),
     s: "They live → My grandparents live.", ...done(`My grandparents ${GAP} in a house near the beach.`, "live") },
@@ -269,7 +269,7 @@ export default [
     stem: FILL(`The baby slept ${GAP} after his bath.`),
     mc: ["peacefully", "peaceful", "peace", "more peaceful"], ans: "a",
     why: { b: "'peaceful' is an adjective. It describes a noun (a peaceful baby), not how someone slept.", c: "'peace' is a noun.", d: "'more peaceful' compares, and it is still an adjective." },
-    hints: ["The word tells how the baby slept.", "Words that tell how often end in -ly."],
+    hints: ["The word tells how the baby slept.", "Many words that tell how something is done end in -ly."],
     u: "The missing word describes the verb 'slept'. It tells how.", uf: clue(`The baby slept ${GAP} after his bath.`, "slept"),
     s: "To describe a verb, use an adverb: peaceful + ly = peacefully.", ...done(`The baby slept ${GAP} after his bath.`, "peacefully") },
   { n: 206, lv: "a", strand: "grammar", ...FORM, obj: "Choose a relative pronoun for a thing.",
@@ -277,7 +277,7 @@ export default [
     mc: ["that", "who", "whose", "where"], ans: "a",
     why: { b: "'who' is for people, not things.", c: "'whose' shows belonging (the girl whose bag…).", d: "'where' is for places." },
     hints: ["The missing word links back to 'The book'.", "Is a book a person, a place or a thing?"],
-    u: "The missing word joins extra information to 'The book', which is a thing.", uf: clue(`The book ${GAP} I borrowed from the library was about sharks.`, "book"),
+    u: "The missing word starts a part that tells us which book. A book is a thing.", uf: clue(`The book ${GAP} I borrowed from the library was about sharks.`, "book"),
     s: "For things, use 'that' (or 'which').", ...done(`The book ${GAP} I borrowed from the library was about sharks.`, "that") },
   { n: 207, lv: "a", strand: "grammar", ...FORM, obj: "Use the past perfect after if with would have.",
     stem: FILL(`I would have helped you if you ${GAP} me.`),
