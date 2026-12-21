@@ -2,7 +2,7 @@
   {
     "id": "ex-col-y7-spelling-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -39,12 +39,16 @@
         "text": "Check with a word you know: depend → dependable. Whole word + -able. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "ex-col-y7-punctuation-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -75,12 +79,16 @@
         "text": "The colon means 'here it is': the rule is that everyone helps pack up. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "ex-col-y7-grammar-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -120,12 +128,16 @@
         "text": "Cover the 'of' phrase: 'The list is on the noticeboard.' ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "ex-col-y7-wordclass-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -184,12 +196,16 @@
         "text": "Use 'slow' for a noun (a slow koala) and 'slowly' for a verb (climbed slowly). ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "ex-col-y7-sentence-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -229,6 +245,10 @@
         "text": "'We played inside' makes sense by itself, so it is the main clause. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   }
 ]

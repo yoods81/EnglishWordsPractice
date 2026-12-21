@@ -152,7 +152,7 @@ export default [
     stem: "The table shows four tubs of the same yoghurt. Which tub is the **best buy**?",
     fig: table(["Tub", "Price"], YOG), alt: "A table of yoghurt tubs: 150 g for $1.05, 500 g for $3.20, 1 kg for $5.90 and 2 kg for $12.40.",
     mc: ["1 kg tub", "150 g tub", "500 g tub", "2 kg tub"], ans: "a",
-    why: { b: "Chose the lowest price. A small tub costs less but gives much less yoghurt.", c: "Chose a middle tub without working out the price per 100 g. It costs 64c per 100 g.", d: "Thought the biggest tub is always the cheapest. It costs 62c per 100 g, more than the 1 kg tub." },
+    why: { b: "Chose the lowest price. A small tub costs less but gives much less yoghurt.", c: "Divided each price by the number on the tub without changing kilograms to grams (5.90 ÷ 1 and 12.40 ÷ 2 look dear). 1 kg = 1000 g, so the 500 g tub is really 64c per 100 g.", d: "Thought the biggest tub is always the cheapest. It costs 62c per 100 g, more than the 1 kg tub." },
     hints: ["Work out the price of 100 g for each tub.", "1 kg = 1000 g = 10 lots of 100 g."],
     u: "Compare the same amount: the price per 100 g.",
     s: "150 g: 1.05 ÷ 1.5 = 70c. 500 g: 3.20 ÷ 5 = 64c. 1 kg: 5.90 ÷ 10 = 59c. 2 kg: 12.40 ÷ 20 = 62c. The 1 kg tub is cheapest per 100 g.", sf: table(["Tub", "Price", "Per 100 g"], [["150 g", "$1.05", "70c"], ["500 g", "$3.20", "64c"], ["1 kg", "$5.90", "59c"], ["2 kg", "$12.40", "62c"]], { hl: { row: 2 } }),

@@ -1,17 +1,17 @@
-import { grid, shapes, table } from "../_f.mjs";
+import { grid, shapes, sides, table } from "../_f.mjs";
 // L-shaped garden: a 10 × 8 rectangle with a 4 × 3 corner (top right) cut out; each square = 1 m
 const L_CELLS = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 10; c++) if (!(c >= 6 && r < 3)) L_CELLS.push([c, r]);
 const lGarden = (o = {}) => grid({ cols: 10, rows: 8, shaded: L_CELLS, ...o });
 const L_ALT = "A grid of 1 m squares, 10 squares wide and 8 squares tall. The shaded garden fills the whole grid except a corner at the top right that is 4 squares wide and 3 squares tall.";
-const tri = (label) => shapes([{ kind: "right-triangle", label }]);
 
 export default [
   { n: 1, lv: "f", obj: "Use Pythagoras' theorem to find the hypotenuse.",
     stem: "A right-angled triangle has shorter sides of **6 cm** and **8 cm**. How long is the **hypotenuse**?",
+    fig: sides("right-triangle", ["6 cm", "?", "8 cm"]), alt: "A right-angled triangle. The two sides next to the right angle are 6 cm and 8 cm. The longest side is marked with a question mark.",
     mc: ["10 cm", "14 cm", "48 cm", "100 cm"], ans: "a",
     why: { b: "Added the two sides. Square them, add, then take the square root.", c: "Multiplied the two sides.", d: "Forgot to take the square root at the end. 100 is c²." },
     hints: ["Pythagoras: c² = a² + b².", "6² + 8² = 36 + 64."],
-    u: "The hypotenuse is the longest side, opposite the right angle. c² = a² + b².", uf: tri("sides 6 cm and 8 cm"),
+    u: "The hypotenuse is the longest side, opposite the right angle. c² = a² + b².", uf: sides("right-triangle", ["a = 6 cm", "c", "b = 8 cm"]),
     s: "c² = 6² + 8² = 36 + 64 = 100, so c = √100 = 10 cm.",
     c: "10 is longer than 8 (the hypotenuse is the longest side) but less than 6 + 8. ✓", compute: ["(6 * 6 + 8 * 8) ** 0.5", "10"] },
   { n: 2, lv: "f", obj: "Convert cubic centimetres to litres.",
@@ -48,10 +48,11 @@ export default [
     c: "The circumference is a bit more than 3 diameters: 3 × 14 = 42. ✓", compute: ["Math.round(3.14 * 14 * 100) / 100", "43.96"] },
   { n: 6, lv: "y", obj: "Use Pythagoras' theorem to find a shorter side.",
     stem: "A **13 m** ladder leans against a wall. Its foot is **5 m** from the wall. How many **metres** up the wall does the ladder reach?",
+    fig: sides("right-triangle", ["wall ?", "ladder 13 m", "5 m"]), alt: "A right-angled triangle made by the wall, the ground and the ladder. The ladder is the longest side, 13 m. The ground side is 5 m. The wall side is marked with a question mark.",
     short: ["12", "12 m", "12 metres"],
     why: { "8": "Subtracted the lengths. Subtract the squares, then take the square root.", "13.9": "Added the squares. The ladder is the hypotenuse, so subtract: 13² − 5².", "144": "Forgot to take the square root." },
     hints: ["The ladder is the hypotenuse.", "h² = 13² − 5²."],
-    u: "The ladder, wall and ground form a right-angled triangle. The ladder is the hypotenuse.", uf: tri("ladder 13 m, ground 5 m"),
+    u: "The ladder, wall and ground form a right-angled triangle. The ladder is the hypotenuse.", 
     s: "h² = 13² − 5² = 169 − 25 = 144, so h = √144 = 12 m.",
     c: "5² + 12² = 25 + 144 = 169 = 13². ✓", compute: ["(13 * 13 - 5 * 5) ** 0.5", "12"] },
   { n: 7, lv: "y", obj: "Find the area of a composite shape.",
@@ -83,8 +84,8 @@ export default [
     c: "40 + 30 + 24 = 94. ✓", compute: ["2 * (5 * 4 + 5 * 3 + 4 * 3)", "94"] },
   { n: 10, lv: "y", obj: "Convert square metres to square centimetres.",
     stem: "How many **square centimetres** are in **3 m²**?",
-    mc: ["30 000 cm²", "300 cm²", "3000 cm²", "300 000 cm²"], ans: "a",
-    why: { b: "Multiplied by 100 only once. 1 m² is 100 cm × 100 cm.", c: "Multiplied by 1000.", d: "Multiplied by 100 000." },
+    mc: ["30 000 cm²", "300 cm²", "3000 cm²", "3 000 000 cm²"], ans: "a",
+    why: { b: "Multiplied by 100 only once. 1 m² is 100 cm × 100 cm.", c: "Multiplied by 1000, as if changing metres to millimetres. 1 m² = 100 cm × 100 cm = 10 000 cm².", d: "Multiplied by 100 three times. That changes m³ to cm³. For square units, multiply by 100 twice." },
     hints: ["1 m = 100 cm.", "1 m² = 100 cm × 100 cm = 10 000 cm²."],
     u: "A square metre is a square 100 cm by 100 cm.",
     s: "1 m² = 10 000 cm², so 3 m² = 30 000 cm².",
@@ -102,7 +103,7 @@ export default [
     short: ["2.6", "2.6 m", "2.6 metres"],
     why: { "3.4": "Added the width and the height.", "1.4": "Subtracted the height from the width.", "6.76": "Forgot to take the square root. 6.76 is the brace length squared." },
     hints: ["The brace is the hypotenuse of a right-angled triangle.", "2.4² + 1.0² = 5.76 + 1."],
-    u: "The width, height and brace make a right-angled triangle.",
+    u: "The width, height and brace make a right-angled triangle.", uf: sides("right-triangle", ["1.0 m", "brace", "2.4 m"]),
     s: "Brace² = 2.4² + 1.0² = 5.76 + 1 = 6.76. Brace = √6.76 = 2.6 m.",
     c: "2.6 × 2.6 = 6.76. ✓", compute: ["Math.round((2.4 * 2.4 + 1 * 1) ** 0.5 * 10) / 10", "2.6"] },
   { n: 13, lv: "a", obj: "Find the area of a composite shape with semicircles.",
@@ -123,11 +124,11 @@ export default [
     c: "A 10 cm cube is 1 L. The tank is 6 × 3 × 4 = 72 of those cubes. ✓", compute: ["60 * 30 * 40 / 1000", "72"] },
   { n: 15, lv: "a", obj: "Compare volumes of different solids.",
     stem: "Which **two** solids have a volume of exactly **120 cm³**?",
-    multi: ["Rectangular prism 6 cm × 5 cm × 4 cm", "Cube with edges of 5 cm", "Triangular prism: triangle area 12 cm², length 10 cm", "Cylinder: radius 2 cm, height 10 cm", "Rectangular prism 10 cm × 6 cm × 4 cm"], ans: ["a", "c"],
-    why: { b: "5 × 5 × 5 = 125 cm³, not 120 cm³.", d: "π × 2² × 10 = 40π ≈ 125.7 cm³. Using π ≈ 3 would give 120, but that is not exact.", e: "10 × 6 × 4 = 240 cm³." },
-    hints: ["Prism: area of cross-section × length.", "Cylinder: πr²h."],
+    multi: ["Rectangular prism 6 cm × 5 cm × 4 cm", "Cube with edges of 5 cm", "Triangular prism: triangle area 12 cm², length 10 cm", "Triangular prism: triangle with base 4 cm and height 3 cm, length 10 cm", "Rectangular prism 10 cm × 6 cm × 4 cm"], ans: ["a", "c"],
+    why: { b: "5 × 5 × 5 = 125 cm³, not 120 cm³.", d: "Forgot the ½ in the triangle's area. ½ × 4 × 3 = 6 cm², so the volume is 6 × 10 = 60 cm³.", e: "10 × 6 × 4 = 240 cm³." },
+    hints: ["Prism: area of cross-section × length.", "Area of a triangle = ½ × base × height."],
     u: "Work out each volume.",
-    s: "6 × 5 × 4 = 120 ✓. 5³ = 125. 12 × 10 = 120 ✓. 40π ≈ 125.7. 10 × 6 × 4 = 240.",
+    s: "6 × 5 × 4 = 120 ✓. 5³ = 125. 12 × 10 = 120 ✓. ½ × 4 × 3 × 10 = 60. 10 × 6 × 4 = 240.",
     c: "Exactly two are 120 cm³. ✓", compute: ["6 * 5 * 4", "120"] },
 
   // Test A
@@ -152,7 +153,7 @@ export default [
     short: ["91.8", "91.8 cm"],
     why: { "125": "Added the width and height.", "66.1": "Subtracted the squares. The diagonal is the hypotenuse, so add them.", "8425": "Forgot to take the square root." },
     hints: ["The diagonal is the hypotenuse.", "d² = 80² + 45²."],
-    u: "The width, height and diagonal make a right-angled triangle.",
+    u: "The width, height and diagonal make a right-angled triangle.", uf: sides("right-triangle", ["45 cm", "d", "80 cm"]),
     s: "d² = 6400 + 2025 = 8425. d = √8425 = 91.78… ≈ 91.8 cm.",
     c: "91.8 is longer than 80 but less than 80 + 45. ✓", compute: ["Math.round((80 * 80 + 45 * 45) ** 0.5 * 10) / 10", "91.8"] },
   { n: 104, lv: "y", form: "A", calc: true, obj: "Find the capacity of a cylindrical tank.",
@@ -170,13 +171,13 @@ export default [
     short: ["132", "132 cm²", "132 cm2"],
     why: { "60": "Found the volume (6 × 10), not the surface area.", "126": "Counted only one triangle. There is one at each end.", "120": "Counted only the three rectangles and forgot the two triangles." },
     hints: ["The prism has 2 triangles and 3 rectangles.", "Each rectangle is 10 cm long: widths 3, 4 and 5 cm."],
-    u: "Surface area = 2 triangles + 3 rectangles.",
+    u: "Surface area = 2 triangles + 3 rectangles. The triangle's right angle is between the 3 cm and 4 cm sides.", uf: sides("right-triangle", ["3 cm", "5 cm", "4 cm"]),
     s: "Triangles: 2 × (½ × 3 × 4) = 12. Rectangles: (3 + 4 + 5) × 10 = 120. Total = 132 cm².",
     c: "12 + 30 + 40 + 50 = 132. ✓", compute: ["2 * (3 * 4 / 2) + (3 + 4 + 5) * 10", "132"] },
   { n: 106, lv: "a", form: "A", calc: true, obj: "Use volume to find a water depth after pouring.",
     stem: "A cylinder with a **radius of 5 cm** is filled with water to a height of **12 cm**. All the water is poured into an empty rectangular container with a base **20 cm by 15 cm**. How deep is the water now, to one decimal place, in centimetres?",
-    short: ["3.1", "3.1 cm", "3.14", "3.14 cm"],
-    why: { "12.6": "Used the diameter (10 cm) in place of the radius.", "0.6": "Used π × r × h (π × 5 × 12) instead of π × r² × h." },
+    short: ["3.1", "3.1 cm"],
+    why: { "3.14": "Gave two decimal places. The question asks for one decimal place: 3.1.", "12.6": "Used the diameter (10 cm) in place of the radius.", "0.6": "Used π × r × h (π × 5 × 12) instead of π × r² × h." },
     hints: ["The volume of water stays the same.", "Find πr²h, then divide by the base area 20 × 15."],
     u: "Volume in the cylinder = volume in the container.",
     s: "Water = π × 5² × 12 = 300π ≈ 942.5 cm³. Base = 20 × 15 = 300 cm². Depth = 942.5 ÷ 300 ≈ 3.1 cm.",
@@ -186,7 +187,7 @@ export default [
 export const examples = [
   { lv: "y", title: "Pythagoras' theorem",
     stem: "A right-angled triangle has shorter sides of 9 cm and 12 cm. Find the hypotenuse.", answer: "15 cm",
-    steps: [["u", "The hypotenuse c is opposite the right angle. c² = a² + b².", tri("sides 9 cm and 12 cm")],
+    steps: [["u", "The hypotenuse c is opposite the right angle. c² = a² + b².", sides("right-triangle", ["9 cm", "c", "12 cm"])],
       ["s", "c² = 9² + 12² = 81 + 144 = 225. c = √225 = 15 cm."],
       ["c", "15 is the longest side, and 9 + 12 = 21 is longer than 15, as it must be. ✓"]] },
 ];

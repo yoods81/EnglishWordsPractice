@@ -1,4 +1,4 @@
-import { shapes, table } from "../_f.mjs";
+import { shapes, sides, table } from "../_f.mjs";
 
 export default [
   { n: 1, lv: "f", obj: "Use corresponding angles on parallel lines.",
@@ -19,6 +19,7 @@ export default [
     c: "1 cm = 0.5 km, so 4 cm = 2 km. ✓", compute: ["4 * 50000 / 100000", "2"] },
   { n: 3, lv: "f", obj: "Use the angle sum of a triangle.",
     stem: "Two angles of a triangle are **48°** and **67°**. What is the third angle in degrees?",
+    fig: sides("triangle", [], ["48°", "?", "67°"]), alt: "A triangle with two angles marked 48° and 67°. The third angle is marked with a question mark.",
     short: ["65", "65°"],
     why: { "115": "Added the two angles but did not take the total from 180°.", "245": "Subtracted from 360°. The angles in a triangle add to 180°." },
     hints: ["The angles in a triangle add to 180°.", "180 − 48 − 67 = ?"],

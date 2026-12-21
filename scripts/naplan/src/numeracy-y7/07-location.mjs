@@ -1,30 +1,25 @@
-import { grid, table } from "../_f.mjs";
-// Cartesian plane from −4 to 4 on both axes. Each square is one point (x, y): column = x, row = y.
-// The squares on the axes (x = 0 or y = 0) are shaded so the axes stand out.
-const XS = ["−4", "−3", "−2", "−1", "0", "1", "2", "3", "4"];
-const YS = ["4", "3", "2", "1", "0", "−1", "−2", "−3", "−4"];
-const AXES = [...Array(9).keys()].flatMap((k) => (k === 4 ? [] : [[4, k], [k, 4]])).concat([[4, 4]]);
-const pt = (x, y, text, hl) => ({ c: x + 4, r: 4 - y, text, ...(hl ? { hl: true } : {}) });
-const plane = (cells, o = {}) => grid({ cols: 9, rows: 9, colLabels: XS, rowLabels: YS, shaded: AXES, cells, ...o });
-const PLANE_ALT = "A coordinate grid. The x-axis runs across from −4 to 4 and the y-axis runs up from −4 to 4. The squares on the two axes are shaded.";
+import { plane, table } from "../_f.mjs";
+// Cartesian plane from −4 to 4 on both axes (the Phase 9 plane figure).
+const P = (points, o = {}) => plane({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, points: points.map(([x, y, label]) => ({ x, y, ...(label ? { label } : {}) })), ...o });
+const PLANE_ALT = "A coordinate plane. The x-axis runs across from −4 to 4 and the y-axis runs up from −4 to 4.";
 
 export default [
   { n: 1, lv: "f", obj: "Name the quadrant of a point with positive coordinates.",
     stem: "In which **quadrant** is the point **(3, 2)**?",
     mc: ["the first quadrant", "the second quadrant", "the third quadrant", "the fourth quadrant"], ans: "a",
     why: { b: "The second quadrant has negative x values (left of the y-axis).", c: "The third quadrant has both x and y negative.", d: "The fourth quadrant has negative y values (below the x-axis)." },
-    hints: ["Both numbers are positive.", "Right of the y-axis and above the x-axis is the first quadrant."],
+    hints: ["Is each number positive or negative? Which way does that move you from the origin?", "Quadrants are numbered anticlockwise, starting at the top right."],
     u: "Quadrants are numbered anticlockwise, starting top right: first (+, +), second (−, +), third (−, −), fourth (+, −).",
-    s: "x = 3 is positive (right) and y = 2 is positive (up). So the point is in the first quadrant.", sf: plane([pt(3, 2, "●", true)], { alt: "Point (3, 2) top right." }),
+    s: "x = 3 is positive (right) and y = 2 is positive (up). So the point is in the first quadrant.", sf: P([[3, 2, "(3, 2)"]]),
     c: "Top right is the first quadrant. ✓" },
   { n: 2, lv: "f", obj: "Read the coordinates of a point in the second quadrant.",
     stem: "What are the coordinates of point **P**?",
-    fig: plane([pt(-2, 3, "P")]), alt: PLANE_ALT + " Point P is marked in the top-left part of the grid.",
+    fig: P([[-2, 3, "P"]]), alt: PLANE_ALT + " Point P is marked in the top-left part of the plane.",
     mc: ["(−2, 3)", "(3, −2)", "(2, 3)", "(−2, −3)"], ans: "a",
     why: { b: "Swapped the order. The x-coordinate (across) comes first.", c: "Missed the negative sign. P is to the left of the y-axis, so x is negative.", d: "P is above the x-axis, so y is positive." },
     hints: ["Go across first: how far left or right of 0 is P?", "Then go up or down: how far above or below 0?"],
     u: "Coordinates are written (x, y): across first, then up or down.",
-    s: "P is 2 to the left (x = −2) and 3 up (y = 3). So P = (−2, 3).", sf: plane([pt(-2, 3, "P", true)], { path: [[4, 4], [2, 4], [2, 1]] }),
+    s: "P is 2 to the left (x = −2) and 3 up (y = 3). So P = (−2, 3).", sf: P([[-2, 3, "P"]], { lines: [[0, 0, -2, 0], [-2, 0, -2, 3]] }),
     c: "Left is negative x; up is positive y. ✓" },
   { n: 3, lv: "f", obj: "Recognise a point on the x-axis.",
     stem: "Which point lies **on the x-axis**?",
@@ -40,7 +35,7 @@ export default [
     why: { b: "This is a reflection in the y-axis. Reflecting in the x-axis changes the sign of y.", c: "Changed both signs. That is a half turn about the origin, not a reflection in the x-axis.", d: "Swapped the coordinates instead of reflecting." },
     hints: ["The x-axis is the mirror line.", "The point moves from below the axis to the same distance above it."],
     u: "Reflecting in the x-axis keeps x the same and changes the sign of y.",
-    s: "(4, −1) is 1 below the x-axis. Its image is 1 above: (4, 1).", sf: plane([pt(4, -1, "●"), pt(4, 1, "○", true)]),
+    s: "(4, −1) is 1 below the x-axis. Its image is 1 above: (4, 1).", sf: P([[4, -1, "start"], [4, 1, "image"]], { lines: [[4, -1, 4, 1]] }),
     c: "Both points are the same distance from the x-axis. ✓" },
   { n: 5, lv: "y", obj: "Translate a point on the Cartesian plane.",
     stem: "The point **(−3, 2)** moves **5 units right** and **4 units down**. Where is it now?",
@@ -48,7 +43,7 @@ export default [
     why: { b: "Moved left and up instead of right and down.", c: "Moved up 4 instead of down 4.", d: "Used the moves the wrong way round: 4 left and 5 up." },
     hints: ["Right adds to x. Down takes away from y.", "−3 + 5 = ? and 2 − 4 = ?"],
     u: "A translation adds to or subtracts from each coordinate.",
-    s: "x: −3 + 5 = 2. y: 2 − 4 = −2. New point (2, −2).", sf: plane([pt(-3, 2, "●"), pt(2, -2, "○", true)], { path: [[1, 2], [6, 2], [6, 6]] }),
+    s: "x: −3 + 5 = 2. y: 2 − 4 = −2. New point (2, −2).", sf: P([[-3, 2, "start"], [2, -2, "end"]], { lines: [[-3, 2, 2, 2], [2, 2, 2, -2]] }),
     c: "From (2, −2), going 5 left and 4 up returns to (−3, 2). ✓" },
   { n: 6, lv: "y", obj: "Identify a point in the third quadrant.",
     stem: "Which point is in the **third quadrant**?",
@@ -72,7 +67,7 @@ export default [
     why: { b: "Swapped the coordinates of the right answer.", c: "Dropped the negative sign on the x-coordinate.", d: "Used x = −4. The left side of the rectangle is at x = −3." },
     hints: ["The fourth corner is below (−3, 2).", "It is level with (4, −1)."],
     u: "A rectangle's sides are horizontal and vertical here, so corners share x or y values.",
-    s: "The left side has x = −3 and the bottom side has y = −1. Fourth corner: (−3, −1).", sf: plane([pt(-3, 2, "A"), pt(4, 2, "B"), pt(4, -1, "C"), pt(-3, -1, "D", true)], { path: [[1, 2], [8, 2], [8, 5], [1, 5], [1, 2]] }),
+    s: "The left side has x = −3 and the bottom side has y = −1. Fourth corner: (−3, −1).", sf: P([[-3, 2, "A"], [4, 2, "B"], [4, -1, "C"], [-3, -1, "D"]], { polygon: [[-3, 2], [4, 2], [4, -1], [-3, -1]] }),
     c: "(−3, −1) is straight below (−3, 2) and level with (4, −1). ✓" },
   { n: 9, lv: "a", obj: "Find a perimeter using coordinates.",
     stem: "A rectangle has corners at **(−3, 2)**, **(4, 2)**, **(4, −1)** and **(−3, −1)**. What is its perimeter in units?",
@@ -81,25 +76,25 @@ export default [
     hints: ["Width: from x = −3 to x = 4.", "Height: from y = −1 to y = 2."],
     u: "Find the side lengths from the coordinates, then add all four sides.",
     s: "Width = 4 − (−3) = 7. Height = 2 − (−1) = 3. Perimeter = 7 + 3 + 7 + 3 = 20 units.", sf: table(["side", "length"], [["width", "4 − (−3) = 7"], ["height", "2 − (−1) = 3"], ["perimeter", "2 × (7 + 3) = 20"]], { hl: { row: 2 } }),
-    c: "Count squares on the grid: 7 across and 3 down. ✓", compute: ["2 * (4 - (-3) + 2 - (-1))", "20"] },
+    c: "Check: 7 + 3 = 10 is half the way round, and 2 × 10 = 20. ✓", compute: ["2 * (4 - (-3) + 2 - (-1))", "20"] },
   { n: 10, lv: "a", obj: "Order points by their y-coordinates.",
     stem: "Put these points in order from **lowest** to **highest** on the Cartesian plane.",
     order: ["(2, −4)", "(−1, −3)", "(3, 0)", "(−4, 1)", "(0, 2)"],
     why: { "*": "Height depends only on the y-coordinate (the second number). Order the y values: −4, −3, 0, 1, 2." },
     hints: ["Lowest or highest depends on the second number.", "Order the y-coordinates from smallest to largest."],
     u: "The y-coordinate tells how far up or down a point is.",
-    s: "y values: −4, −3, 0, 1, 2. So (2, −4), (−1, −3), (3, 0), (−4, 1), (0, 2).", sf: plane([pt(2, -4, "1"), pt(-1, -3, "2"), pt(3, 0, "3"), pt(-4, 1, "4"), pt(0, 2, "5")]),
+    s: "y values: −4, −3, 0, 1, 2. So (2, −4), (−1, −3), (3, 0), (−4, 1), (0, 2).", sf: P([[2, -4, "1st"], [-1, -3, "2nd"], [3, 0, "3rd"], [-4, 1, "4th"], [0, 2, "5th"]]),
     c: "The x values do not matter for height. ✓" },
 
   // Test A
   { n: 101, lv: "f", form: "A", obj: "Read the coordinates of a point in the fourth quadrant.",
     stem: "What are the coordinates of point **Q**?",
-    fig: plane([pt(2, -3, "Q")]), alt: PLANE_ALT + " Point Q is marked in the bottom-right part of the grid.",
+    fig: P([[2, -3, "Q"]]), alt: PLANE_ALT + " Point Q is marked in the bottom-right part of the plane.",
     mc: ["(2, −3)", "(−3, 2)", "(−2, 3)", "(2, 3)"], ans: "a",
     why: { b: "Swapped the order. Write the x-coordinate (across) first.", c: "Changed both signs. Q is right of the y-axis and below the x-axis.", d: "Missed the negative sign. Q is below the x-axis, so y is negative." },
     hints: ["Across first: is Q left or right of 0?", "Then up or down: is Q above or below 0?"],
     u: "Write (x, y): across, then up or down.",
-    s: "Q is 2 right (x = 2) and 3 down (y = −3). Q = (2, −3).", sf: plane([pt(2, -3, "Q", true)], { path: [[4, 4], [6, 4], [6, 7]] }),
+    s: "Q is 2 right (x = 2) and 3 down (y = −3). Q = (2, −3).", sf: P([[2, -3, "Q"]], { lines: [[0, 0, 2, 0], [2, 0, 2, -3]] }),
     c: "Right is positive, down is negative. ✓" },
   { n: 102, lv: "y", form: "A", obj: "Reflect a point in the y-axis.",
     stem: "The point **(−5, 2)** is reflected in the **y-axis**. What are the coordinates of its image?",
@@ -123,6 +118,6 @@ export const examples = [
   { lv: "y", title: "Plotting a point in any quadrant",
     stem: "Describe how to plot the point (−3, −2).", answer: "3 left, then 2 down",
     steps: [["u", "Start at the origin (0, 0). The first number moves across, the second moves up or down. Negative means left or down."],
-      ["s", "Go 3 units left (x = −3), then 2 units down (y = −2). The point is in the third quadrant.", plane([pt(-3, -2, "●", true)], { path: [[4, 4], [1, 4], [1, 6]], alt: "A path from the origin 3 left then 2 down." })],
+      ["s", "Go 3 units left (x = −3), then 2 units down (y = −2). The point is in the third quadrant.", P([[-3, -2, "(−3, −2)"]], { lines: [[0, 0, -3, 0], [-3, 0, -3, -2]] })],
       ["c", "Both coordinates are negative, so the point is bottom left. ✓"]] },
 ];

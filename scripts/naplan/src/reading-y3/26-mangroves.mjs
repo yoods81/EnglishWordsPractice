@@ -27,7 +27,7 @@ export default [
     why: { b: "This is one small fact from paragraph 3, not the main idea.", c: "This is a detail from paragraph 4.", d: "This is a detail from paragraph 1 that explains where mangroves grow." },
     hints: ["The main idea should fit every paragraph, not just one.", "Paragraphs 1–3 are about how mangroves survive. Paragraphs 4–5 are about how they help."],
     u: "A main idea covers the whole text. Details only cover one part.",
-    s: "Paragraph 1 says mangroves are tough. Paragraphs 2 and 3 show how they live in mud and salt. Paragraphs 4 and 5 show how they help sea creatures and protect the land. Only the first choice covers all of this.",
+    s: "Paragraph 1 says mangroves are tough. Paragraphs 2 and 3 show how they live in mud and salt. Paragraphs 4 and 5 show how they help sea creatures and protect the land. Only the right choice covers all of this.",
     c: "The other three choices are each true but come from just one paragraph. ✓" },
   { n: 263, strand: "purpose", lv: "a", passage: P, form: "A", obj: "Identify why a writer included the final paragraph.",
     stem: "Why did the writer **most likely** include the last paragraph?",

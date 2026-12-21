@@ -90,7 +90,7 @@ export default [
   // ---------- practice: advanced ----------
   { n: 11, lv: "a", obj: "Order sentences into a cohesive paragraph.",
     stem: "Put these sentences in order to make a clear paragraph.",
-    order: ["Cane toads were brought to Queensland in 1935 to eat beetles in sugar cane crops.", "Unfortunately, the toads did not control the beetles.", "Instead, they spread quickly across northern Australia.", "Today, scientists are still looking for ways to stop them."],
+    order: ["Cane toads were brought to Queensland in 1935 to control beetles that damaged sugar cane crops.", "Unfortunately, the toads did not control the beetles.", "Instead, they spread quickly across northern Australia.", "Today, scientists are still looking for ways to stop them."],
     why: { "*": "Start with the sentence that introduces the topic. Then follow the connectives: 'Unfortunately' reacts to the plan, 'Instead' follows a failure, and 'Today' brings the story up to the present." },
     hints: ["Which sentence introduces the cane toads and needs nothing before it?", "Look at the connectives: Unfortunately, Instead, Today."],
     u: "A paragraph begins with a topic sentence. Connectives show how the other sentences link.",

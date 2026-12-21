@@ -131,7 +131,7 @@ export default [
     u: "On a number line, values increase from left to right.",
     s: "Furthest left is −9, then −4, then 0, then 3.", sf: nl(-10, 5, 5, [[-9, -4, ""], [-4, 0, ""], [0, 3, ""]], 1),
     c: "−9 < −4 < 0 < 3. ✓" },
-  { n: 102, lv: "y", form: "A", obj: "Evaluate a negative number cubed.",
+  { n: 102, lv: "a", form: "A", obj: "Evaluate a negative number cubed.",
     stem: "What is the value of **(−2)³**?",
     mc: ["−8", "8", "−6", "6"], ans: "a",
     why: { b: "Three negatives multiplied give a negative: (−2) × (−2) = 4, then 4 × (−2) = −8.", c: "Worked out −2 × 3 instead of (−2) × (−2) × (−2).", d: "Worked out 2 × 3 and dropped the sign." },

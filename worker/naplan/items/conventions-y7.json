@@ -2,7 +2,7 @@
   {
     "id": "col-y7-spelling-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -87,12 +87,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -190,12 +194,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -279,12 +287,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -404,12 +416,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -494,12 +510,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -597,12 +617,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -687,12 +711,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -776,12 +804,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -799,7 +831,7 @@
     },
     "hints": [
       "The word is ir + resist + ible.",
-      "Most words that take -ible are not like 'comfort + able'. This one takes -ible."
+      "Think of 'irreversible': ir + resist + the same ending."
     ],
     "explain": {
       "steps": [
@@ -867,12 +899,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -971,12 +1007,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1061,12 +1101,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1188,12 +1232,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1278,19 +1326,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
     "learningObjective": "Choose the correct homophone in context.",
     "level": "yearlevel",
     "type": "mc",
-    "stem": "Which word in this sentence is spelt **incorrectly**?\n\nThe new principle welcomed the families to the open night.",
+    "stem": "Which word in this sentence is the **wrong word** for its meaning? (It sounds like the right word.)\n\nThe new principle welcomed the families to the open night.",
     "figure": null,
     "options": [
       {
@@ -1381,19 +1433,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-015",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
     "learningObjective": "Use practice (noun) and practise (verb) correctly in Australian English.",
     "level": "yearlevel",
     "type": "short",
-    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nWe have netball __practise__ after school on Thursday.",
+    "stem": "The underlined word is the **wrong word** for its meaning in this sentence. Write the correct word.\n\nWe have netball __practise__ after school on Thursday.",
     "figure": null,
     "options": null,
     "answer": {
@@ -1459,8 +1515,8 @@
       ]
     },
     "distractorAnalysis": {
-      "practise": "Used the verb spelling. Here the word is a noun (a netball practice), so it ends in -ice.",
-      "practis": "Left out the ending."
+      "practise": "'practise' is the verb. Here the word is a noun (a netball practice), so it ends in -ice.",
+      "practis": "This is not a word. The noun is spelt -ice."
     },
     "accessibility": {
       "figureAlt": null,
@@ -1470,12 +1526,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-016",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1560,12 +1620,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-017",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1664,12 +1728,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-018",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1753,12 +1821,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-019",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1890,12 +1962,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-020",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -1980,12 +2056,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-021",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2084,12 +2164,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-022",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2174,12 +2258,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-023",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2264,12 +2352,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-024",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2354,12 +2446,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-025",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2458,12 +2554,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2547,12 +2647,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2649,12 +2753,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2740,12 +2848,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2861,12 +2973,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -2951,19 +3067,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
     "learningObjective": "Choose the correct homophone in context.",
     "level": "foundation",
     "type": "mc",
-    "stem": "Which word in this sentence is spelt **incorrectly**?\n\nThe storm had a big affect on the wheat crops.",
+    "stem": "Which word in this sentence is the **wrong word** for its meaning? (It sounds like the right word.)\n\nThe storm had a big affect on the wheat crops.",
     "figure": null,
     "options": [
       {
@@ -2985,7 +3105,7 @@
     ],
     "answer": "c",
     "hints": [
-      "The gap needs a noun: 'a big ______'.",
+      "After 'a big' the sentence needs a noun.",
       "affect = verb (to change). effect = noun (the result)."
     ],
     "explain": {
@@ -3053,12 +3173,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-107",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3143,12 +3267,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-108",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3233,12 +3361,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-109",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3323,12 +3455,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-110",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3426,12 +3562,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-111",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3548,12 +3688,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-112",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3638,12 +3782,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-113",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3728,12 +3876,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-114",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3830,12 +3982,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-115",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -3920,12 +4076,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-116",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4009,12 +4169,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-117",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4082,7 +4246,7 @@
       "steps": [
         {
           "phase": "understand",
-          "text": "respond → response, like defend → defensive.",
+          "text": "respond → response, like expend → expense.",
           "figure": {
             "kind": "sentence",
             "props": {
@@ -4142,12 +4306,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-118",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4233,12 +4401,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-119",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4337,12 +4509,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-120",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4426,12 +4602,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-121",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4516,12 +4696,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-122",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4619,12 +4803,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-123",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4709,12 +4897,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-124",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4799,12 +4991,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-spelling-125",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "spelling",
@@ -4902,12 +5098,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -4983,12 +5183,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5067,12 +5271,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5157,12 +5365,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5265,12 +5477,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5334,12 +5550,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5420,12 +5640,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5495,16 +5719,20 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
-    "learningObjective": "Use single quotation marks for a quote inside direct speech.",
+    "learningObjective": "Use the other kind of quotation mark for a quote inside direct speech.",
     "level": "yearlevel",
     "type": "mc",
     "stem": "Which sentence is punctuated correctly?",
@@ -5530,7 +5758,7 @@
     "answer": "b",
     "hints": [
       "There are two layers: what Mia says, and the words on the sign.",
-      "Use double marks for Mia's speech and single marks for the sign's words inside it."
+      "A quote inside speech uses the other kind of quotation mark. Here Mia's speech has double marks, so the sign's words take single marks."
     ],
     "explain": {
       "steps": [
@@ -5561,7 +5789,7 @@
         },
         {
           "phase": "check",
-          "text": "Every opening mark has a matching closing mark. ✓",
+          "text": "Every opening mark has a matching closing mark. (Many Australian writers do it the other way round: single marks outside, double inside. Both are fine if the two layers use different marks.) ✓",
           "figure": null
         }
       ]
@@ -5579,12 +5807,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5654,12 +5886,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5730,12 +5966,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5805,12 +6045,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5880,12 +6124,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -5961,12 +6209,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6030,12 +6282,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6111,12 +6367,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6192,12 +6452,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6267,12 +6531,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6379,12 +6647,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6454,12 +6726,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6538,12 +6814,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-punctuation-107",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "punctuation",
@@ -6573,7 +6853,7 @@
     "answer": "d",
     "hints": [
       "Who asks the question: the coach or Ravi?",
-      "Double marks for Ravi's speech, single marks for the coach's words inside it."
+      "The coach's words inside Ravi's speech need the other kind of quotation mark, and the question mark belongs to whoever is asking."
     ],
     "explain": {
       "steps": [
@@ -6604,7 +6884,7 @@
         },
         {
           "phase": "check",
-          "text": "Every opening mark has a matching closing mark, and the question mark belongs to Ravi's question. ✓",
+          "text": "Every opening mark has a matching closing mark, and the question mark belongs to Ravi's question. (Single marks outside and double inside is also correct, as long as the two layers are different.) ✓",
           "figure": null
         }
       ]
@@ -6622,12 +6902,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -6713,12 +6997,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -6808,12 +7096,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -6888,12 +7180,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -6999,12 +7295,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7094,19 +7394,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
-    "learningObjective": "Make the verb agree with 'neither of'.",
+    "learningObjective": "Make the verb agree with 'neither' + a singular noun.",
     "level": "yearlevel",
     "type": "mc",
-    "stem": "Which word correctly completes the sentence?\n\nNeither of the answers ______ correct.",
+    "stem": "Which word correctly completes the sentence?\n\nNeither answer ______ correct.",
     "figure": null,
     "options": [
       {
@@ -7128,21 +7432,25 @@
     ],
     "answer": "c",
     "hints": [
-      "What is the subject: 'Neither' or 'answers'?",
-      "'Neither' means 'not one and not the other'. Treat it as one."
+      "Is 'answer' singular or plural?",
+      "'Neither answer' means 'not one and not the other'. Treat it as one."
     ],
     "explain": {
       "steps": [
         {
           "phase": "understand",
-          "text": "The subject is 'Neither'. The words 'of the answers' just tell us which ones.",
+          "text": "The subject is 'Neither answer', with the singular noun 'answer'.",
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "Neither of the answers ______ correct.",
+              "text": "Neither answer ______ correct.",
               "marks": [
                 {
                   "word": "Neither",
+                  "type": "clue"
+                },
+                {
+                  "word": "answer",
                   "type": "clue"
                 }
               ]
@@ -7151,16 +7459,16 @@
         },
         {
           "phase": "solve",
-          "text": "'Neither' is singular → is.",
+          "text": "Singular subject → is.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "Neither of the answers is correct. ✓",
+          "text": "Neither answer is correct. ✓",
           "figure": {
             "kind": "sentence",
             "props": {
-              "text": "Neither of the answers is correct.",
+              "text": "Neither answer is correct.",
               "marks": [
                 {
                   "word": "is",
@@ -7173,9 +7481,9 @@
       ]
     },
     "distractorAnalysis": {
-      "d": "The subject is 'Neither' (not one), which is singular.",
+      "d": "'Neither answer' means not this answer and not that one, taken one at a time. 'answer' is singular, so the verb is 'is'.",
       "b": "'were' is plural and past.",
-      "a": "'have' goes with plural subjects. 'Neither' takes 'has'."
+      "a": "'have' goes with plural subjects. A singular subject takes 'has'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -7185,12 +7493,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7269,12 +7581,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7353,12 +7669,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7476,12 +7796,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7571,12 +7895,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7612,7 +7940,7 @@
       "steps": [
         {
           "phase": "understand",
-          "text": "'its' tells us the committee acts as one group.",
+          "text": "A collective noun like 'committee' can be treated as one group (singular) or as its members (plural). The sentence must be consistent, and 'its' tells us it is one group.",
           "figure": {
             "kind": "sentence",
             "props": {
@@ -7654,7 +7982,7 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "'its' shows the committee is treated as one group, so the verb is singular too.",
+      "c": "A collective noun can take a plural verb in Australian English, but then the sentence would say 'their'. 'its' shows the committee is treated as one group, so the verb must be singular too.",
       "a": "'are made its decision' is not correct, and 'are' is plural.",
       "b": "'were made' would make the sentence passive and plural."
     },
@@ -7666,12 +7994,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7742,12 +8074,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7771,7 +8107,7 @@
       },
       {
         "id": "d",
-        "text": "was already"
+        "text": "will have already"
       }
     ],
     "answer": "c",
@@ -7811,7 +8147,7 @@
               "text": "By the time we arrived at the cinema, the movie had already started.",
               "marks": [
                 {
-                  "word": "already",
+                  "word": "had",
                   "type": "fix"
                 }
               ]
@@ -7823,7 +8159,7 @@
     "distractorAnalysis": {
       "b": "'has started' is present perfect. It does not fit with 'arrived' in the past.",
       "a": "'have' does not agree with 'the movie', and it is not past.",
-      "d": "'was already started' sounds like the movie was being started, not that it had begun."
+      "d": "'will have' is the future perfect, but we arrived in the past."
     },
     "accessibility": {
       "figureAlt": null,
@@ -7833,12 +8169,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -7924,12 +8264,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -8015,12 +8359,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -8110,12 +8458,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -8217,12 +8569,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -8308,12 +8664,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -8392,12 +8752,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-grammar-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "grammar",
@@ -8487,12 +8851,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -8578,12 +8946,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -8681,12 +9053,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -8792,12 +9168,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -8900,12 +9280,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -8991,12 +9375,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9086,12 +9474,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9193,12 +9585,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9300,12 +9696,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9380,12 +9780,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9511,12 +9915,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9618,12 +10026,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9721,12 +10133,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9824,12 +10240,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -9919,7 +10339,7 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "'Her' is a determiner (it shows whose).",
+      "a": "'Her' shows whose honesty it is. It is not a noun.",
       "c": "'impressed' is a verb.",
       "d": "'judges' is a concrete noun. You can see judges."
     },
@@ -9931,12 +10351,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10022,12 +10446,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10125,12 +10553,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10232,12 +10664,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10335,12 +10771,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10467,12 +10907,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-wordclass-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "wordclass",
@@ -10574,12 +11018,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -10658,12 +11106,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -10738,12 +11190,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -10818,12 +11274,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -10898,12 +11358,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -10970,12 +11434,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11054,12 +11522,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11138,12 +11610,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11218,12 +11694,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11294,12 +11774,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11374,12 +11858,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11399,7 +11887,7 @@
       },
       {
         "id": "c",
-        "text": "Cane toads were brought to Queensland in 1935 to eat beetles in sugar cane crops."
+        "text": "Cane toads were brought to Queensland in 1935 to control beetles that damaged sugar cane crops."
       },
       {
         "id": "d",
@@ -11446,12 +11934,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11530,12 +12022,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11610,12 +12106,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11698,12 +12198,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11782,12 +12286,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11862,12 +12370,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -11942,12 +12454,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -12014,12 +12530,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -12094,12 +12614,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   },
   {
     "id": "col-y7-sentence-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "conventions",
     "strand": "sentence",
@@ -12174,6 +12698,10 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    }
   }
 ]

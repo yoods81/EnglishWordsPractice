@@ -1,8 +1,7 @@
-import { graph, table } from "../_f.mjs";
-const FIVE = (min, q1, med, q3, max) => [["Minimum", min], ["Lower quartile (Q1)", q1], ["Median", med], ["Upper quartile (Q3)", q3], ["Maximum", max]];
+import { boxplot, graph, table } from "../_f.mjs";
 const hw = (hl) => graph("column", ["0–9", "10–19", "20–29", "30–39"], [3, 7, 6, 4], { title: "Minutes on homework", step: 1, max: 8, yLabel: "Students", ...(hl != null ? { hl } : {}) });
 const HW_ALT = "A histogram called Minutes on homework. 0 to 9 minutes: 3 students. 10 to 19 minutes: 7 students. 20 to 29 minutes: 6 students. 30 to 39 minutes: 4 students.";
-const JUMPS = [["Minimum", "2.1 m", "2.2 m"], ["Q1", "2.6 m", "2.8 m"], ["Median", "3.0 m", "3.2 m"], ["Q3", "3.4 m", "3.5 m"], ["Maximum", "4.0 m", "3.9 m"]];
+const JUMPS = boxplot(2, 4, 0.2, [{ label: "Emus", min: 2.0, q1: 2.6, med: 3.0, q3: 3.4, max: 4.0 }, { label: "Wombats", min: 2.2, q1: 2.8, med: 3.2, q3: 3.4, max: 3.8 }]);
 
 export default [
   { n: 1, lv: "f", obj: "Calculate the mean of a data set.",
@@ -22,21 +21,21 @@ export default [
     s: "Total = 3 + 5 + 2 = 10. P(blue) = 5/10 = 1/2.",
     c: "Half of the marbles are blue. ✓", compute: ["5 / (3 + 5 + 2)", "0.5"] },
   { n: 3, lv: "f", obj: "Read the median from a five-number summary.",
-    stem: "The table summarises the heights (in cm) of plants in a school garden. What is the **median** height?",
-    fig: table(["Statistic", "Height (cm)"], FIVE("12", "18", "25", "31", "40")), alt: "A table: minimum 12, lower quartile 18, median 25, upper quartile 31, maximum 40.",
-    mc: ["25 cm", "13 cm", "26 cm", "28 cm"], ans: "a",
-    why: { b: "13 is the interquartile range (31 − 18).", c: "Found halfway between the minimum and maximum. The median is its own value in the summary.", d: "28 is the range (40 − 12)." },
-    hints: ["A box plot shows five numbers: minimum, Q1, median, Q3, maximum.", "Find the median row."],
-    u: "The median is the middle value, the line inside the box of a box plot.",
-    s: "The table gives the median as 25 cm.",
-    c: "25 is between Q1 (18) and Q3 (31), as a median must be. ✓" },
+    stem: "The box plot shows the heights (in cm) of plants in a school garden. What is the **median** height?",
+    fig: boxplot(10, 40, 2, [{ label: "Plants", min: 12, q1: 18, med: 24, q3: 32, max: 40 }]), alt: "A box plot of plant heights on a scale from 10 to 40 cm. The whiskers reach from 12 cm to 40 cm. The box goes from 18 cm to 32 cm, with a line inside the box at 24 cm.",
+    mc: ["24 cm", "14 cm", "26 cm", "28 cm"], ans: "a",
+    why: { b: "14 is the interquartile range (32 − 18), the width of the box.", c: "Found halfway between the minimum and maximum (12 and 40). The median is the line inside the box, which does not have to be in the middle.", d: "28 is the range (40 − 12)." },
+    hints: ["A box plot shows five numbers: minimum, Q1, median, Q3, maximum.", "Which of the five numbers is shown by the line inside the box?"],
+    u: "The median is the middle value. On a box plot it is the line inside the box.",
+    s: "The line inside the box is at 24 cm, so the median height is 24 cm.",
+    c: "24 is between Q1 (18) and Q3 (32), as a median must be. ✓" },
   { n: 4, lv: "y", obj: "Calculate the interquartile range.",
     stem: "A box plot of daily rainfall (mm) has: **minimum 4**, **Q1 10**, **median 15**, **Q3 22**, **maximum 30**. What is the **interquartile range** in mm?",
     short: ["12", "12 mm"],
     why: { "26": "26 is the range (30 − 4).", "15": "15 is the median.", "7": "Took the median from Q3 (22 − 15). The IQR is Q3 − Q1." },
     hints: ["IQR = upper quartile − lower quartile.", "22 − 10 = ?"],
     u: "The IQR is the spread of the middle half of the data: the width of the box.",
-    s: "IQR = Q3 − Q1 = 22 − 10 = 12 mm.",
+    s: "IQR = Q3 − Q1 = 22 − 10 = 12 mm.", sf: boxplot(0, 30, 5, [{ label: "Rain", min: 4, q1: 10, med: 15, q3: 22, max: 30 }]),
     c: "The box goes from 10 to 22, which is 12 long. ✓", compute: ["22 - 10", "12"] },
   { n: 5, lv: "y", obj: "Find the probability of two independent events.",
     stem: "A coin is tossed and a six-sided die is rolled. What is the probability of getting a **head and a 6**?",
@@ -107,14 +106,14 @@ export default [
     s: "Total = 0 + 6 + 14 + 9 = 29 goals. 29 ÷ 20 = 1.45.", sf: table(["Goals", "Games", "Goals × games"], [["0", "4", "0"], ["1", "6", "6"], ["2", "7", "14"], ["3", "3", "9"], ["Total", "20", "29"]], { hl: { row: 4 } }),
     c: "1.45 is between 1 and 2, where most games are. ✓", compute: ["(0 * 4 + 1 * 6 + 2 * 7 + 3 * 3) / 20", "1.45"] },
   { n: 103, lv: "y", form: "A", calc: true, obj: "Compare two box plots using median and IQR.",
-    stem: "The table gives the five-number summaries for the long-jump distances of two sports teams. Which statement is true?",
-    fig: table(["", "Kookaburras", "Wombats"], JUMPS), alt: "A table. Kookaburras: minimum 2.1 m, Q1 2.6 m, median 3.0 m, Q3 3.4 m, maximum 4.0 m. Wombats: minimum 2.2 m, Q1 2.8 m, median 3.2 m, Q3 3.5 m, maximum 3.9 m.",
-    mc: ["The Wombats have the higher median and the smaller IQR.", "The Kookaburras have the higher median.", "The Wombats have the larger range.", "The Kookaburras have the smaller IQR."], ans: "a",
-    why: { b: "The Kookaburras' median is 3.0 m, which is less than the Wombats' 3.2 m.", c: "Wombats' range is 3.9 − 2.2 = 1.7 m. Kookaburras' range is 4.0 − 2.1 = 1.9 m, which is larger.", d: "Kookaburras' IQR is 3.4 − 2.6 = 0.8 m. Wombats' is 3.5 − 2.8 = 0.7 m, which is smaller." },
-    hints: ["IQR = Q3 − Q1. Range = maximum − minimum.", "Work out both for each team."],
+    stem: "The box plots show the long-jump distances (in metres) of two sports teams, the Emus and the Wombats. Which statement is true?",
+    fig: JUMPS, alt: "Two box plots on a scale from 2.0 m to 4.0 m. Emus: whiskers from 2.0 m to 4.0 m, box from 2.6 m to 3.4 m, line inside the box at 3.0 m. Wombats: whiskers from 2.2 m to 3.8 m, box from 2.8 m to 3.4 m, line inside the box at 3.2 m.",
+    mc: ["The Wombats have the higher median and the smaller IQR.", "The Emus have the higher median.", "The Wombats have the larger range.", "The Emus have the smaller IQR."], ans: "a",
+    why: { b: "The Emus' median is 3.0 m, which is less than the Wombats' 3.2 m.", c: "The Wombats' range is 3.8 − 2.2 = 1.6 m. The Emus' range is 4.0 − 2.0 = 2.0 m, which is larger.", d: "The Emus' IQR is 3.4 − 2.6 = 0.8 m (a wider box). The Wombats' is 3.4 − 2.8 = 0.6 m, which is smaller." },
+    hints: ["The median is the line in the box. IQR = Q3 − Q1 (the width of the box). Range = maximum − minimum.", "Read the five numbers for each team, then compare."],
     u: "Compare the centre (median) and the spread (IQR and range).",
-    s: "Medians: 3.0 and 3.2 → Wombats higher. IQR: 0.8 and 0.7 → Wombats smaller. Range: 1.9 and 1.7.",
-    c: "Only the first statement matches the numbers. ✓", compute: ["Math.round((3.5 - 2.8) * 10) / 10", "0.7"] },
+    s: "Medians: Emus 3.0, Wombats 3.2 → Wombats higher. IQR: Emus 0.8, Wombats 0.6 → Wombats smaller. Range: Emus 2.0, Wombats 1.6.",
+    c: "Only the first statement matches the numbers. ✓", compute: ["Math.round((3.4 - 2.8) * 10) / 10", "0.6"] },
   { n: 104, lv: "a", form: "A", calc: true, obj: "Use probability to find an expected frequency.",
     stem: "The probability that a spinner lands on red is **0.35**. The spinner is spun **240 times**. About how many times would you **expect** it to land on red?",
     short: ["84"],

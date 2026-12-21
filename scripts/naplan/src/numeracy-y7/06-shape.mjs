@@ -1,4 +1,4 @@
-import { shapes, table } from "../_f.mjs";
+import { shapes, table, sides } from "../_f.mjs";
 
 export default [
   { n: 1, lv: "f", obj: "Find an unknown angle on a straight line.",
@@ -20,6 +20,7 @@ export default [
     c: "150 + 90 + 120 = 360. ✓", compute: ["360 - 150 - 90", "120"] },
   { n: 3, lv: "f", obj: "Find the third angle of a triangle.",
     stem: "A triangle has angles of **65°** and **40°**. What is the third angle in degrees?",
+    fig: sides("triangle", [], ["65°", "40°", "?"]), alt: "A triangle. The bottom-left angle is labelled 65 degrees, the top angle 40 degrees and the bottom-right angle has a question mark.",
     short: ["75", "75°", "75 degrees"],
     why: { "255": "Took the sum away from 360. Angles in a triangle add to 180°.", "105": "Added the two angles but did not take the sum away from 180." },
     hints: ["The angles in a triangle add to 180°.", "65 + 40 = 105."],
@@ -27,9 +28,9 @@ export default [
     s: "65 + 40 = 105. 180 − 105 = 75°.",
     c: "65 + 40 + 75 = 180. ✓", compute: ["180 - 65 - 40", "75"] },
   { n: 4, lv: "f", obj: "Identify a quadrilateral from its properties.",
-    stem: "I am a quadrilateral. All my sides are **equal**, but I have **no right angles**. What am I?",
+    stem: "I am a quadrilateral. All my sides are **equal**, but I have **no right angles**. What is the **best** name for me?",
     mc: ["a rhombus", "a square", "a rectangle", "a trapezium"], ans: "a",
-    why: { b: "A square has equal sides but also four right angles.", c: "A rectangle has four right angles, and its sides are not all equal.", d: "A trapezium has only one pair of parallel sides, and its sides are not all equal." },
+    why: { b: "A square has equal sides but also four right angles.", c: "A rectangle has four right angles, and its sides are not all equal.", d: "A trapezium is named for having a pair of parallel sides. Its sides do not have to be equal, so it is not the best name." },
     hints: ["Which quadrilaterals have four equal sides?", "Which of those has no right angles?"],
     u: "A square and a rhombus both have four equal sides.",
     s: "A square has right angles. A rhombus does not. So the shape is a rhombus.", sf: shapes([{ kind: "square", label: "square" }, { kind: "rhombus", label: "rhombus", hl: true }]),
@@ -61,7 +62,7 @@ export default [
   { n: 8, lv: "y", obj: "Classify quadrilaterals by parallel sides.",
     stem: "Which **two** shapes **always** have **two pairs** of parallel sides?",
     multi: ["rhombus", "rectangle", "trapezium", "kite", "isosceles triangle"], ans: ["a", "b"],
-    why: { c: "A trapezium has only one pair of parallel sides.", d: "A kite has no parallel sides.", e: "A triangle has only three sides, so it cannot have two pairs of parallel sides." },
+    why: { c: "A trapezium only needs one pair of parallel sides, so it does not always have two.", d: "A kite does not have parallel sides (unless it is also a rhombus), so it does not always have two pairs.", e: "A triangle has only three sides, so it cannot have two pairs of parallel sides." },
     hints: ["Parallel sides never meet.", "Which shapes are kinds of parallelogram?"],
     u: "Parallelograms have two pairs of parallel sides. Rhombuses, rectangles and squares are all parallelograms.",
     s: "A rhombus and a rectangle each have two pairs of parallel sides.", sf: shapes([{ kind: "rhombus", label: "rhombus", hl: true }, { kind: "rectangle", label: "rectangle", hl: true }, { kind: "trapezium", label: "trapezium" }, { kind: "kite", label: "kite" }]),

@@ -116,7 +116,7 @@ export default [
   { n: 14, lv: "a", obj: "Identify an abstract noun.",
     stem: Q("abstract noun", "Her honesty impressed the judges at the show."),
     mc: ["Her", "honesty", "impressed", "judges"], ans: "b", fixed: true,
-    why: { a: "'Her' is a determiner (it shows whose).", c: "'impressed' is a verb.", d: "'judges' is a concrete noun. You can see judges." },
+    why: { a: "'Her' shows whose honesty it is. It is not a noun.", c: "'impressed' is a verb.", d: "'judges' is a concrete noun. You can see judges." },
     hints: ["An abstract noun names an idea or quality you cannot see or touch.", "Which noun names a quality?"],
     u: "Concrete nouns name things we can see or touch. Abstract nouns name ideas, feelings or qualities.",
     s: "'honesty' is a quality, so it is an abstract noun.", sf: pos("Her/determiner honesty/noun impressed/verb the judges/noun at the show./noun"),

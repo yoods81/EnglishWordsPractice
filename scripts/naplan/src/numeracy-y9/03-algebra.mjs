@@ -1,4 +1,4 @@
-import { table } from "../_f.mjs";
+import { plane, table } from "../_f.mjs";
 const RULE = [["1", "5"], ["2", "8"], ["3", "11"], ["4", "14"]];
 const BATT = [["0", "100"], ["2", "82"], ["4", "64"], ["6", "46"]];
 
@@ -66,8 +66,8 @@ export default [
     why: { b: "Divided run by rise. Gradient = rise ÷ run.", c: "8 is the rise only.", d: "4 is the run only." },
     hints: ["Rise = change in y. Run = change in x.", "Rise = 10 − 2. Run = 5 − 1."],
     u: "Gradient = rise ÷ run = (change in y) ÷ (change in x).",
-    s: "Rise = 10 − 2 = 8. Run = 5 − 1 = 4. Gradient = 8 ÷ 4 = 2.", sf: table(["", "x", "y"], [["Point 1", "1", "2"], ["Point 2", "5", "10"], ["Change", "4", "8"]], { hl: { row: 2 } }),
-    c: "From (1, 2), go 4 right and up 2 × 4 = 8: (5, 10). ✓", compute: ["(10 - 2) / (5 - 1)", "2"] },
+    s: "Rise = 10 − 2 = 8. Run = 5 − 1 = 4. Gradient = 8 ÷ 4 = 2.", sf: plane({ xmin: 0, xmax: 8, ymin: 0, ymax: 11, points: [{ x: 1, y: 2, label: "(1, 2)" }, { x: 5, y: 10, label: "(5, 10)" }], lines: [[1, 2, 5, 10], [1, 2, 5, 2], [5, 2, 5, 10]] }),
+    c: "From (1, 2), go 4 right (run) and 8 up (rise) to reach (5, 10). 8 ÷ 4 = 2. ✓", compute: ["(10 - 2) / (5 - 1)", "2"] },
   { n: 9, lv: "y", obj: "Substitute into a formula.",
     stem: "The formula **v = u + at** gives the speed of a cyclist. Find **v** when **u = 5**, **a = 3** and **t = 4**.",
     short: ["17"],
@@ -111,7 +111,7 @@ export default [
   { n: 14, lv: "a", obj: "Test whether points lie on a line.",
     stem: "Which **two** points lie on the line **y = 3x − 2**?",
     multi: ["(0, −2)", "(2, 4)", "(1, 3)", "(−1, −1)", "(3, 9)"], ans: ["a", "b"],
-    why: { c: "Used y = 3x and forgot the − 2. When x = 1, y = 1.", d: "When x = −1, y = −3 − 2 = −5, not −1.", e: "Used y = 3x and forgot the − 2. When x = 3, y = 7." },
+    why: { c: "Used y = 3x and forgot the − 2. When x = 1, y = 1.", d: "Used y = 3x + 2. With − 2, when x = −1, y = −3 − 2 = −5, not −1.", e: "Used y = 3x and forgot the − 2. When x = 3, y = 7." },
     hints: ["Put each x value into 3x − 2.", "Does the answer match the y value?"],
     u: "A point is on the line if its coordinates make the equation true.",
     s: "x = 0: −2 ✓. x = 2: 6 − 2 = 4 ✓. x = 1: 1, not 3. x = −1: −5, not −1. x = 3: 7, not 9.", sf: table(["x", "3x − 2", "y in point"], [["0", "−2", "−2 ✓"], ["2", "4", "4 ✓"], ["1", "1", "3"], ["−1", "−5", "−1"], ["3", "7", "9"]]),

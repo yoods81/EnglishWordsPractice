@@ -1,8 +1,5 @@
-import { grid, table } from "../_f.mjs";
-// a small coordinate grid: columns x = −3 … 3, rows y = 3 … −3 (each square stands for one point)
-const XS = ["−3", "−2", "−1", "0", "1", "2", "3"], YS = ["3", "2", "1", "0", "−1", "−2", "−3"];
-const plane = (cells) => grid({ cols: 7, rows: 7, colLabels: XS, rowLabels: YS, cells, size: 40 });
-const at = (x, y, text, hl) => ({ c: x + 3, r: 3 - y, text, ...(hl ? { hl: true } : {}) });
+import { plane, table } from "../_f.mjs";
+const small = (points, lines) => plane({ xmin: -3, xmax: 3, ymin: -3, ymax: 3, points, ...(lines ? { lines } : {}) });
 
 export default [
   { n: 1, lv: "f", obj: "Find the midpoint of a line segment.",
@@ -23,12 +20,12 @@ export default [
     c: "(−, +) is the second quadrant. ✓" },
   { n: 3, lv: "f", obj: "Move a point on the Cartesian plane.",
     stem: "Point P is at **(−1, 2)**. Which point is **4 units to the right** of P?",
-    fig: plane([at(-1, 2, "P")]), alt: "A coordinate grid with x from −3 to 3 and y from −3 to 3. Point P is marked at (−1, 2).",
+    fig: small([{ x: -1, y: 2, label: "P" }]), alt: "A Cartesian plane with x and y from −3 to 3. Point P is plotted at (−1, 2).",
     mc: ["(3, 2)", "(−5, 2)", "(−1, 6)", "(3, 6)"], ans: "a",
     why: { b: "Moved left instead of right.", c: "Moved up instead of right. Moving right changes the x-coordinate.", d: "Added 4 to both coordinates." },
     hints: ["Moving right changes only the x-coordinate.", "−1 + 4 = ?"],
     u: "Right means add to x. The y-coordinate stays the same.",
-    s: "x: −1 + 4 = 3. y stays 2. The point is (3, 2).", sf: plane([at(-1, 2, "P"), at(3, 2, "✔", true)]),
+    s: "x: −1 + 4 = 3. y stays 2. The point is (3, 2).", sf: small([{ x: -1, y: 2, label: "P" }, { x: 3, y: 2, label: "Q" }], [[-1, 2, 3, 2]]),
     c: "From −1 count right: 0, 1, 2, 3 (4 steps). ✓", compute: ["-1 + 4", "3"] },
   { n: 4, lv: "y", obj: "Find the distance between two points using Pythagoras' theorem.",
     stem: "What is the distance between **(1, 2)** and **(7, 10)**?",
@@ -36,7 +33,7 @@ export default [
     why: { "14": "Added the horizontal and vertical distances. Use Pythagoras: square, add, then square root.", "100": "Forgot to take the square root." },
     hints: ["Horizontal distance = 7 − 1. Vertical distance = 10 − 2.", "d² = 6² + 8²."],
     u: "The two points are the ends of the hypotenuse of a right-angled triangle.",
-    s: "Across: 7 − 1 = 6. Up: 10 − 2 = 8. d² = 36 + 64 = 100, so d = 10.", sf: table(["", "x", "y"], [["Point 1", "1", "2"], ["Point 2", "7", "10"], ["Difference", "6", "8"]], { hl: { row: 2 } }),
+    s: "Across: 7 − 1 = 6. Up: 10 − 2 = 8. d² = 36 + 64 = 100, so d = 10.", sf: plane({ xmin: 0, xmax: 10, ymin: 0, ymax: 11, points: [{ x: 1, y: 2, label: "(1, 2)" }, { x: 7, y: 10, label: "(7, 10)" }], lines: [[1, 2, 7, 10], [1, 2, 7, 2], [7, 2, 7, 10]] }),
     c: "6, 8, 10 is double the 3, 4, 5 triangle. ✓", compute: ["((7 - 1) ** 2 + (10 - 2) ** 2) ** 0.5", "10"] },
   { n: 5, lv: "y", obj: "Find where a line crosses the y-axis.",
     stem: "Where does the line **y = 2x − 1** cross the **y-axis**?",
@@ -68,7 +65,7 @@ export default [
     why: { b: "Found the midpoint of A and M. M is the middle of AB, so B is as far past M as A is before it.", c: "Found the step from A to M (4 right, 3 down) but gave the step as the answer.", d: "Added only 2 to the x-coordinate of M. The step from A to M is 4 across." },
     hints: ["How do you get from A to M?", "A to M: 4 right, 3 down. Do the same again from M."],
     u: "B is the same step from M as M is from A.",
-    s: "A to M: x goes −1 → 3 (+4), y goes 4 → 1 (−3). From M: x 3 + 4 = 7, y 1 − 3 = −2. B = (7, −2).",
+    s: "A to M: x goes −1 → 3 (+4), y goes 4 → 1 (−3). From M: x 3 + 4 = 7, y 1 − 3 = −2. B = (7, −2).", sf: plane({ xmin: -2, xmax: 8, ymin: -3, ymax: 5, points: [{ x: -1, y: 4, label: "A" }, { x: 3, y: 1, label: "M" }, { x: 7, y: -2, label: "B" }], lines: [[-1, 4, 7, -2]] }),
     c: "Midpoint of (−1, 4) and (7, −2): ((−1 + 7) ÷ 2, (4 − 2) ÷ 2) = (3, 1). ✓", compute: ["(-1 + 7) / 2", "3"] },
   { n: 9, lv: "a", obj: "Find a distance between points with negative coordinates.",
     stem: "What is the distance between **(−3, 2)** and **(2, −10)**?",
@@ -76,7 +73,7 @@ export default [
     why: { "17": "Added the horizontal and vertical distances.", "8.1": "Ignored the negative signs. The horizontal distance is 2 − (−3) = 5, not 1.", "169": "Forgot to take the square root." },
     hints: ["Horizontal: 2 − (−3) = 5. Vertical: −10 − 2 = −12, a distance of 12.", "d² = 5² + 12²."],
     u: "Find the change in x and the change in y, then use Pythagoras.",
-    s: "Across: 5. Down: 12. d² = 25 + 144 = 169, so d = 13.",
+    s: "Across: 5. Down: 12. d² = 25 + 144 = 169, so d = 13.", sf: plane({ xmin: -4, xmax: 5, ymin: -10, ymax: 3, points: [{ x: -3, y: 2, label: "(−3, 2)" }, { x: 2, y: -10, label: "(2, −10)" }], lines: [[-3, 2, 2, -10], [-3, 2, 2, 2], [2, 2, 2, -10]] }),
     c: "5, 12, 13 is a Pythagorean triad. ✓", compute: ["((2 - (-3)) ** 2 + (-10 - 2) ** 2) ** 0.5", "13"] },
   { n: 10, lv: "a", obj: "Compare distances from the origin.",
     stem: "Put these points in order from **nearest to the origin** to **furthest from the origin**.",

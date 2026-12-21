@@ -6,14 +6,14 @@ import { syl, fix, wrong } from "../_f.mjs";
 // H = tap the word that is spelt incorrectly (hot)
 const P = (n, lv, bad, word, sent, o) => {
   const shown = sent.replace("@", `__${bad}__`), full = sent.replace("@", word);
-  return { n, lv, ...o, stem: `The underlined word is spelt incorrectly. Write the correct spelling.\n\n${shown}`, short: [word],
+  return { n, lv, ...o, stem: `${o.ask || "The underlined word is spelt incorrectly. Write the correct spelling."}\n\n${shown}`, short: [word],
     uf: o.uf || wrong(sent.replace("@", bad), bad), c: o.c || `${full} ✓`, cf: o.cf || fix(full, word) };
 };
 const ok = (w) => `'${w}' is spelt correctly.`;
 const W = (n, lv, sent, bad, good, words, o) => {
   const full = sent.replace(bad, good), why = {};
   words.forEach((w, i) => { if (w !== bad) why["abcd"[i]] = ok(w); });
-  return { n, lv, ...o, stem: `Which word in this sentence is spelt **incorrectly**?\n\n${sent}`, mc: words, ans: "abcd"[words.indexOf(bad)], fixed: true,
+  return { n, lv, ...o, stem: `${o.ask || "Which word in this sentence is spelt **incorrectly**?"}\n\n${sent}`, mc: words, ans: "abcd"[words.indexOf(bad)], fixed: true,
     why: { ...why, ...(o.why || {}) }, uf: o.uf || wrong(sent, bad), c: o.c || `${full} ✓`, cf: o.cf || fix(full, good) };
 };
 const H = (n, lv, sent, bad, good, o) => {
@@ -75,7 +75,7 @@ export default [
   P(9, "y", "irresistable", "irresistible", "The smell of fresh bread was @.", {
     obj: "Choose between the suffixes -able and -ible.",
     why: { irresistable: "Used -able. 'resist' takes -ible (resistible, irresistible).", iresistible: "Left out one r. The prefix ir- is added to 'resistible'." },
-    hints: ["The word is ir + resist + ible.", "Most words that take -ible are not like 'comfort + able'. This one takes -ible."],
+    hints: ["The word is ir + resist + ible.", "Think of 'irreversible': ir + resist + the same ending."],
     u: "irresistible = ir (not) + resist + ible. The prefix ir- goes before r, so you get a double r.",
     s: "ir + resist + ible = irresistible.", sf: syl("irresistible", ["ir", "re", "sist", "ible"], 3, "-ible") }),
   W(10, "y", "My older sister wants to be more independant next year.", "independant", "independent", ["My", "older", "sister", "independant"], {
@@ -102,13 +102,15 @@ export default [
     u: "appearance = appear + ance.",
     s: "Keep 'appear' (double p) and add -ance: appearance.", sf: syl("appearance", ["ap", "pear", "ance"], 2, "appear + ance") }),
   W(14, "y", "The new principle welcomed the families to the open night.", "principle", "principal", ["new", "principle", "welcomed", "families"], {
+    ask: "Which word in this sentence is the **wrong word** for its meaning? (It sounds like the right word.)",
     obj: "Choose the correct homophone in context.",
     hints: ["Two words sound exactly like 'principle'.", "Which one means the head of a school?"],
     u: "principle = a rule or belief. principal = the head of a school (or 'main').",
     s: "The head of the school is the 'principal'. Remember: the principal is your pal.", sf: syl("principal", ["prin", "ci", "pal"], 2, "the principal is your pal") }),
   P(15, "y", "practise", "practice", "We have netball @ after school on Thursday.", {
+    ask: "The underlined word is the **wrong word** for its meaning in this sentence. Write the correct word.",
     obj: "Use practice (noun) and practise (verb) correctly in Australian English.",
-    why: { practise: "Used the verb spelling. Here the word is a noun (a netball practice), so it ends in -ice.", practis: "Left out the ending." },
+    why: { practise: "'practise' is the verb. Here the word is a noun (a netball practice), so it ends in -ice.", practis: "This is not a word. The noun is spelt -ice." },
     hints: ["Is the word a thing (noun) or an action (verb) here?", "In Australian English: practice = noun, practise = verb. Think of advice (noun) and advise (verb)."],
     u: "'netball ______' names a thing, so the word is a noun.",
     s: "The noun is spelt with c: practice. (The verb is 'practise': We practise every week.)", sf: syl("practice", ["prac", "tice"], 1, "noun: -ice") }),
@@ -203,8 +205,9 @@ export default [
     u: "'height' uses the same letters as 'eight' after the h.",
     s: "h + eight = height.", sf: syl("height", ["h", "eigh", "t"], 1, "h + eight") }),
   W(106, "f", "The storm had a big affect on the wheat crops.", "affect", "effect", ["storm", "big", "affect", "crops"], { form: "A",
+    ask: "Which word in this sentence is the **wrong word** for its meaning? (It sounds like the right word.)",
     obj: "Choose the correct homophone in context.",
-    hints: ["The gap needs a noun: 'a big ______'.", "affect = verb (to change). effect = noun (the result)."],
+    hints: ["After 'a big' the sentence needs a noun.", "affect = verb (to change). effect = noun (the result)."],
     u: "After 'a big' we need a noun.",
     s: "The noun is 'effect': the storm had a big effect.", sf: syl("effect", ["ef", "fect"], 0, "noun: effect") }),
   P(107, "f", "calender", "calendar", "Write the excursion date on the @.", { form: "A",
@@ -269,7 +272,7 @@ export default [
     obj: "Find a misspelt noun from a verb ending in -nd.",
     why: { "*": "Check each word carefully.", brigade: ok("brigade") },
     hints: ["The noun comes from 'respond'.", "Like 'expense' from 'expend', it ends in -nse."],
-    u: "respond → response, like defend → defensive.",
+    u: "respond → response, like expend → expense.",
     s: "r-e-s-p-o-n-s-e: response.", sf: syl("response", ["re", "sponse"], 1, "-nse") }),
   P(118, "a", "millenium", "millennium", "The old fig tree has stood for almost a @.", { form: "A",
     obj: "Spell a word with the Latin roots mille (thousand) and annus (year).",

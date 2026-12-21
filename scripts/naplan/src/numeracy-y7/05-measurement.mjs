@@ -1,4 +1,4 @@
-import { shapes, table, bars, part } from "../_f.mjs";
+import { shapes, table, bars, part, sides } from "../_f.mjs";
 
 export default [
   { n: 1, lv: "f", obj: "Calculate the area of a triangle from its base and height.",
@@ -42,7 +42,8 @@ export default [
     s: "2 L = 2000 mL and 0.4 L = 400 mL. Total 2400 mL.",
     c: "2400 ÷ 1000 = 2.4. ✓", compute: ["24 * 100", "2400"] },
   { n: 6, lv: "y", obj: "Calculate the area of a triangle with a decimal answer.",
-    stem: "A triangle has a base of **7 cm** and a perpendicular height of **5 cm**. What is its area in square centimetres?",
+    stem: "A right-angled triangle has a base of **7 cm** and a perpendicular height of **5 cm**. What is its area in square centimetres?",
+    fig: sides("right-triangle", ["5 cm", "", "7 cm"]), alt: "A right-angled triangle. The upright side is labelled 5 cm and the bottom side is labelled 7 cm.",
     short: ["17.5", "17.5 cm²", "17.5 cm2"],
     why: { "35": "Forgot to halve. A triangle is half of the rectangle.", "12": "Added the base and height.", "6": "Halved the sum 7 + 5 instead of the product." },
     hints: ["½ × base × height.", "7 × 5 = 35. What is half of 35?"],
@@ -58,6 +59,7 @@ export default [
     s: "12 × 10 = 120 cm³.",
     c: "Think of 10 slices, each 1 cm thick with volume 12 cm³: 10 × 12 = 120. ✓", compute: ["12 * 10", "120"] },
   { n: 8, lv: "a", obj: "Find the area of a composite shape by subtraction.",
+    fig: sides("rectangle", ["12 m", "6 m"]), alt: "A rectangle. The top side is labelled 12 m and the right side is labelled 6 m.",
     stem: "A garden bed is a rectangle **12 m** by **6 m**. A triangle with base **4 m** and perpendicular height **3 m** is cut from one corner for a path. What area is left?",
     mc: ["66 m²", "60 m²", "72 m²", "78 m²"], ans: "a",
     why: { b: "Took away 12 m², the triangle without halving.", c: "72 m² is the whole rectangle. The triangle was not taken away.", d: "Added the triangle instead of taking it away." },
@@ -75,11 +77,11 @@ export default [
     c: "72 L would fill 72 one-litre bottles, a sensible amount for a fish tank. ✓", compute: ["60 * 30 * 40 / 1000", "72"] },
   { n: 10, lv: "a", obj: "Identify rectangular prisms with a given volume.",
     stem: "Which **two** rectangular prisms have a volume of **48 cm³**?",
-    multi: ["2 cm × 4 cm × 6 cm", "3 cm × 4 cm × 4 cm", "4 cm × 4 cm × 4 cm", "10 cm × 2 cm × 4 cm", "6 cm × 6 cm × 2 cm"], ans: ["a", "b"],
-    why: { c: "4 × 4 × 4 = 64 cm³. Check all three edges multiplied together.", d: "10 × 2 × 4 = 80 cm³. Adding the edges (16) or multiplying only two of them can hide this.", e: "6 × 6 × 2 = 72 cm³." },
+    multi: ["2 cm × 4 cm × 6 cm", "3 cm × 4 cm × 4 cm", "4 cm × 4 cm × 4 cm", "16 cm × 16 cm × 16 cm", "6 cm × 6 cm × 2 cm"], ans: ["a", "b"],
+    why: { c: "4 × 4 × 4 = 64 cm³. Check all three edges multiplied together.", d: "Added the edges: 16 + 16 + 16 = 48. Volume multiplies them: 16 × 16 × 16 = 4096 cm³.", e: "6 × 6 × 2 = 72 cm³. Perhaps you worked out 6 × 2 × 4 = 48 by mistake." },
     hints: ["Volume = length × width × height.", "Work out each one and look for 48."],
     u: "Multiply all three edges for each prism.",
-    s: "2 × 4 × 6 = 48 ✓. 3 × 4 × 4 = 48 ✓. 4 × 4 × 4 = 64. 10 × 2 × 4 = 80. 6 × 6 × 2 = 72.", sf: table(["prism", "volume"], [["2 × 4 × 6", "48 cm³"], ["3 × 4 × 4", "48 cm³"], ["4 × 4 × 4", "64 cm³"], ["10 × 2 × 4", "80 cm³"], ["6 × 6 × 2", "72 cm³"]]),
+    s: "2 × 4 × 6 = 48 ✓. 3 × 4 × 4 = 48 ✓. 4 × 4 × 4 = 64. 16 × 16 × 16 = 4096. 6 × 6 × 2 = 72.", sf: table(["prism", "volume"], [["2 × 4 × 6", "48 cm³"], ["3 × 4 × 4", "48 cm³"], ["4 × 4 × 4", "64 cm³"], ["16 × 16 × 16", "4096 cm³"], ["6 × 6 × 2", "72 cm³"]]),
     c: "Two prisms give 48 cm³. ✓", compute: ["3 * 4 * 4", "48"] },
 
   // Test A
@@ -92,7 +94,8 @@ export default [
     s: "4.2 × 10 = 42 mm.",
     c: "42 ÷ 10 = 4.2. ✓", compute: ["4.2 * 10", "42"] },
   { n: 102, lv: "y", form: "A", calc: true, obj: "Calculate the area of a triangle with decimal measurements.",
-    stem: "A triangular sail has a base of **13.6 m** and a perpendicular height of **8.5 m**. What is its area in square metres?",
+    stem: "A triangular sail has a right angle at the bottom of the mast. Its base is **13.6 m** and its perpendicular height is **8.5 m**. What is its area in square metres?",
+    fig: sides("right-triangle", ["8.5 m", "", "13.6 m"]), alt: "A right-angled triangle shaped like a sail. The upright side is labelled 8.5 m and the bottom side is labelled 13.6 m.",
     short: ["57.8", "57.8 m²", "57.8 m2"],
     why: { "115.6": "Forgot to halve. A triangle is half of the rectangle.", "22.1": "Added the base and height.", "11.05": "Halved the sum 13.6 + 8.5 instead of the product." },
     hints: ["½ × base × height.", "13.6 × 8.5 ÷ 2."],

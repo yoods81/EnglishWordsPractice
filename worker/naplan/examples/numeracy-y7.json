@@ -2,7 +2,7 @@
   {
     "id": "ex-num-y7-placevalue-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -42,12 +42,16 @@
         "text": "8.2639 is 0.0039 from 8.26 but 0.0061 from 8.27, so 8.26 is nearer. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y7-integers-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "integers",
@@ -92,12 +96,16 @@
         "text": "Check: 5 + (−7) = −2. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y7-percentages-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "percentages",
@@ -141,12 +149,16 @@
         "text": "You pay 75% of $80: 0.75 × 80 = 60. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y7-algebra-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "algebra",
@@ -194,12 +206,16 @@
         "text": "3 × 5 − 4 = 11. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y7-measurement-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "measurement",
@@ -234,12 +250,16 @@
         "text": "Another order: 5 × 4 × 8 = 20 × 8 = 160. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y7-shape-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "shape",
@@ -275,12 +295,16 @@
         "text": "50 + 65 + 65 = 180. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y7-location-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "location",
@@ -299,125 +323,33 @@
         "phase": "solve",
         "text": "Go 3 units left (x = −3), then 2 units down (y = −2). The point is in the third quadrant.",
         "figure": {
-          "kind": "grid",
+          "kind": "plane",
           "props": {
-            "cols": 9,
-            "rows": 9,
-            "colLabels": [
-              "−4",
-              "−3",
-              "−2",
-              "−1",
-              "0",
-              "1",
-              "2",
-              "3",
-              "4"
+            "xmin": -4,
+            "xmax": 4,
+            "ymin": -4,
+            "ymax": 4,
+            "points": [
+              {
+                "x": -3,
+                "y": -2,
+                "label": "(−3, −2)"
+              }
             ],
-            "rowLabels": [
-              "4",
-              "3",
-              "2",
-              "1",
-              "0",
-              "−1",
-              "−2",
-              "−3",
-              "−4"
-            ],
-            "shaded": [
+            "lines": [
               [
-                4,
+                0,
+                0,
+                -3,
                 0
               ],
               [
+                -3,
                 0,
-                4
-              ],
-              [
-                4,
-                1
-              ],
-              [
-                1,
-                4
-              ],
-              [
-                4,
-                2
-              ],
-              [
-                2,
-                4
-              ],
-              [
-                4,
-                3
-              ],
-              [
-                3,
-                4
-              ],
-              [
-                4,
-                5
-              ],
-              [
-                5,
-                4
-              ],
-              [
-                4,
-                6
-              ],
-              [
-                6,
-                4
-              ],
-              [
-                4,
-                7
-              ],
-              [
-                7,
-                4
-              ],
-              [
-                4,
-                8
-              ],
-              [
-                8,
-                4
-              ],
-              [
-                4,
-                4
+                -3,
+                -2
               ]
-            ],
-            "cells": [
-              {
-                "c": 1,
-                "r": 6,
-                "text": "●",
-                "hl": true
-              }
-            ],
-            "path": [
-              [
-                4,
-                4
-              ],
-              [
-                1,
-                4
-              ],
-              [
-                1,
-                6
-              ]
-            ],
-            "alt": "A path from the origin 3 left then 2 down."
+            ]
           }
         }
       },
@@ -426,12 +358,16 @@
         "text": "Both coordinates are negative, so the point is bottom left. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y7-data-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 7,
     "domain": "numeracy",
     "strand": "data",
@@ -482,6 +418,10 @@
         "text": "Both are 6 because the values are spread evenly around 6. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    }
   }
 ]

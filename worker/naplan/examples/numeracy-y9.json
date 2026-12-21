@@ -2,7 +2,7 @@
   {
     "id": "ex-num-y9-integers-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -27,12 +27,16 @@
         "text": "Count the 5s: 3 + 4 = 7 on top, 2 cancel, 5 are left. 5⁵ = 3125. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y9-percentages-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -57,12 +61,16 @@
         "text": "10% of 640 = 64 and 2.5% = 16, so 12.5% = 80. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y9-algebra-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -87,12 +95,16 @@
         "text": "Left: 4 × (6 + 2) = 32. Right: 2 × 6 + 20 = 32. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y9-measurement-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -106,13 +118,13 @@
         "phase": "understand",
         "text": "The hypotenuse c is opposite the right angle. c² = a² + b².",
         "figure": {
-          "kind": "shape",
+          "kind": "sides",
           "props": {
-            "items": [
-              {
-                "kind": "right-triangle",
-                "label": "sides 9 cm and 12 cm"
-              }
+            "shape": "right-triangle",
+            "sides": [
+              "9 cm",
+              "c",
+              "12 cm"
             ]
           }
         }
@@ -127,12 +139,16 @@
         "text": "15 is the longest side, and 9 + 12 = 21 is longer than 15, as it must be. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y9-shape-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -157,12 +173,16 @@
         "text": "Both photos are 1.5 times as tall as they are wide: 10 × 1.5 = 15 and 24 × 1.5 = 36. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y9-location-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -187,12 +207,16 @@
         "text": "From A to the midpoint is 3 across and 4 up, a distance of 5 — half of 10. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y9-data-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -258,12 +282,16 @@
         "text": "The grid has 16 equally likely outcomes and only one is red-red. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "ex-num-y9-placevalue-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -288,6 +316,10 @@
         "text": "0.039 has two significant figures (3 and 9), and 0.03862 is closer to 0.039 than to 0.038. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   }
 ]

@@ -97,7 +97,7 @@ export default [
     hints: ["Expand the brackets first: 3 × 2y and 3 × (−1).", "Then collect the y terms."],
     u: "Expand, then collect like terms.",
     s: "3(2y − 1) = 6y − 3. 6y − 3 − 2y = 4y − 3.",
-    c: "If y = 2: 3 × 3 − 4 = 5 and 4 × 2 − 3 = 5. ✓", compute: ["3 * (2 * 2 - 1) - 2 * 2", "5"] },
+    c: "If y = 2: 3 × 3 − 4 = 5 and 4 × 2 − 3 = 5. ✓", compute: ["3 * (2 * 7 - 1) - 2 * 7", "25"] }, // = 4 × 7 − 3: the answer 4y − 3 matches at y = 7
   { n: 13, lv: "a", obj: "Find a linear rule from a table of values.",
     stem: "Which rule matches the table?",
     fig: PAT(), alt: "A table. When x is 1, y is 5. When x is 2, y is 8. When x is 3, y is 11. When x is 4, y is 14.",
@@ -106,7 +106,7 @@ export default [
     hints: ["How much does y go up when x goes up by 1?", "Compare y with 3x."],
     u: "y goes up by 3 each time, so the rule has 3x.",
     s: "3x gives 3, 6, 9, 12. y is always 2 more, so y = 3x + 2.", sf: table(["x", "1", "2", "3", "4"], [["3x", "3", "6", "9", "12"], ["y", "5", "8", "11", "14"]], { hl: { row: 1 } }),
-    c: "x = 4: 3 × 4 + 2 = 14. ✓", compute: ["3 * 4 + 2", "14"] },
+    c: "x = 4: 3 × 4 + 2 = 14. ✓", compute: ["(3 * 1 + 2) + (3 * 2 + 2) + (3 * 3 + 2) + (3 * 4 + 2)", "38"] }, // 5 + 8 + 11 + 14: y = 3x + 2 fits every column
   { n: 14, lv: "a", obj: "Order the steps in solving an equation with brackets.",
     stem: "Put the steps for solving **3(x − 2) = 18** in the right order.",
     order: ["3(x − 2) = 18", "3x − 6 = 18", "3x = 24", "x = 8"],

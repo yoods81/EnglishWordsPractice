@@ -2,7 +2,7 @@
   {
     "id": "ex-col-y9-spelling-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "conventions",
     "strand": "spelling",
@@ -38,12 +38,16 @@
         "text": "'proceed' is one of the three -ceed words, so it is spelt p-r-o-c-e-e-d. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    }
   },
   {
     "id": "ex-col-y9-punctuation-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "conventions",
     "strand": "punctuation",
@@ -74,12 +78,16 @@
         "text": "Now it is clear there are three people, not six. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    }
   },
   {
     "id": "ex-col-y9-grammar-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "conventions",
     "strand": "grammar",
@@ -119,12 +127,16 @@
         "text": "Swap the order: 'Neither the coach nor the players were late.' Now the nearer subject is plural, so the verb changes too. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    }
   },
   {
     "id": "ex-col-y9-wordclass-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "conventions",
     "strand": "wordclass",
@@ -187,12 +199,16 @@
         "text": "The meaning is the same, but the sentence sounds more formal. Watch for endings like -tion, -ment and -ness. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    }
   },
   {
     "id": "ex-col-y9-sentence-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "conventions",
     "strand": "sentence",
@@ -232,6 +248,10 @@
         "text": "Another fix: 'As I was walking to school, the rain started to fall.' Now the walker is named in the opening clause. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    }
   }
 ]

@@ -73,7 +73,7 @@ export default [
     s: "decide → decision. You can say 'the decision'.", c: "The decision was made. ✓",
     cf: fix("The decision was made.", "decision") },
   { n: 9, lv: "y", obj: "Use 'whom' as the object of a preposition in formal writing.",
-    stem: FILL(`To ${GAP} should I address the letter?`),
+    stem: `In formal writing, which word correctly completes the sentence?\n\nTo ${GAP} should I address the letter?`,
     mc: ["whom", "who", "whose", "which"], ans: "a",
     why: { b: "'who' is the subject form. After the preposition 'To', formal English uses 'whom'.", c: "'whose' shows ownership. Nothing is owned here.", d: "'which' is used for things. A letter is addressed to a person." },
     hints: ["The gap comes right after 'To', a preposition.", "Would you answer 'to he' or 'to him'? 'him' matches 'whom'."],

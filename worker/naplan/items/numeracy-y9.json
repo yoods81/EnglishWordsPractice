@@ -2,7 +2,7 @@
   {
     "id": "num-y9-integers-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -90,12 +90,16 @@
     "check": {
       "compute": "-7 + 12",
       "equals": "5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -163,12 +167,16 @@
     "check": {
       "compute": "(-4) * (-6)",
       "equals": "24"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -223,12 +231,16 @@
     "check": {
       "compute": "81 ** 0.5",
       "equals": "9"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -316,12 +328,16 @@
     "check": {
       "compute": "2 ** 5",
       "equals": "32"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -423,12 +439,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-integers-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -496,12 +516,16 @@
     "check": {
       "compute": "3 ** 4 * 3 ** 2",
       "equals": "729"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -565,12 +589,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-integers-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -638,12 +666,16 @@
     "check": {
       "compute": "Math.round(4.5 * 10 ** 7)",
       "equals": "45000000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -711,12 +743,16 @@
     "check": {
       "compute": "(-36) / 4 + (-2) * 3",
       "equals": "-15"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -804,12 +840,16 @@
     "check": {
       "compute": "-5 + 11 - 8",
       "equals": "-2"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -898,12 +938,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-integers-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -971,12 +1015,16 @@
     "check": {
       "compute": "Math.round(3.6 * 10 ** -4 * 100000) / 100000",
       "equals": "0.00036"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1051,12 +1099,16 @@
     "check": {
       "compute": "4 ** 3",
       "equals": "64"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1124,12 +1176,16 @@
     "check": {
       "compute": "3 * 10 ** 4 * 5 * 10 ** 3",
       "equals": "150000000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-015",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1257,12 +1313,16 @@
     "check": {
       "compute": "(-2) ** 4",
       "equals": "16"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1345,12 +1405,16 @@
     "check": {
       "compute": "-3 - 5",
       "equals": "-8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1405,12 +1469,16 @@
     "check": {
       "compute": "4 ** 3",
       "equals": "64"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1478,12 +1546,16 @@
     "check": {
       "compute": "2 ** 8 / 2 ** 3",
       "equals": "32"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1551,12 +1623,16 @@
     "check": {
       "compute": "Math.round(1.496 * 10 ** 8)",
       "equals": "149600000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1624,12 +1700,16 @@
     "check": {
       "compute": "3 * 10 ** 5 * 2 ** 6",
       "equals": "19200000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-integers-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "integers",
@@ -1687,12 +1767,16 @@
     "check": {
       "compute": "4 * 1225 ** 0.5",
       "equals": "140"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -1760,12 +1844,16 @@
     "check": {
       "compute": "80 * 15 / 100",
       "equals": "12"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -1833,12 +1921,16 @@
     "check": {
       "compute": "3 / 8 * 100",
       "equals": "37.5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -1906,12 +1998,16 @@
     "check": {
       "compute": "18 / 6",
       "equals": "3"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -1968,12 +2064,16 @@
     "check": {
       "compute": "240 / 3",
       "equals": "80"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2030,12 +2130,16 @@
     "check": {
       "compute": "60 * 0.75",
       "equals": "45"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2103,12 +2207,16 @@
     "check": {
       "compute": "(50 - 40) / 40 * 100",
       "equals": "25"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2195,12 +2303,16 @@
     "check": {
       "compute": "2000 * 0.04 * 3",
       "equals": "240"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2292,12 +2404,16 @@
     "check": {
       "compute": "Math.round((5.40 / 2 - 12.50 / 5) * 100)",
       "equals": "20"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2409,12 +2525,16 @@
     "check": {
       "compute": "350 / 7 * 2",
       "equals": "100"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2489,12 +2609,16 @@
     "check": {
       "compute": "3 / 5",
       "equals": "0.6"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2570,12 +2694,16 @@
     "check": {
       "compute": "96 / 0.8",
       "equals": "120"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2668,12 +2796,16 @@
     "check": {
       "compute": "Math.round(100 * 1.1 * 0.9)",
       "equals": "99"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2731,12 +2863,16 @@
     "check": {
       "compute": "72 * 1000 / 3600",
       "equals": "20"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2804,12 +2940,16 @@
     "check": {
       "compute": "36 / 9 * 5 + 4",
       "equals": "24"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-015",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2902,12 +3042,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-percentages-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -2975,12 +3119,16 @@
     "check": {
       "compute": "60 * 0.3",
       "equals": "18"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -3048,12 +3196,16 @@
     "check": {
       "compute": "Math.round(86 * 1.1 * 100) / 100",
       "equals": "94.6"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -3110,12 +3262,16 @@
     "check": {
       "compute": "(32000 - 24000) / 32000 * 100",
       "equals": "25"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -3228,7 +3384,7 @@
     },
     "distractorAnalysis": {
       "b": "Chose the lowest price. A small tub costs less but gives much less yoghurt.",
-      "d": "Chose a middle tub without working out the price per 100 g. It costs 64c per 100 g.",
+      "d": "Divided each price by the number on the tub without changing kilograms to grams (5.90 ÷ 1 and 12.40 ÷ 2 look dear). 1 kg = 1000 g, so the 500 g tub is really 64c per 100 g.",
       "c": "Thought the biggest tub is always the cheapest. It costs 62c per 100 g, more than the 1 kg tub."
     },
     "accessibility": {
@@ -3243,12 +3399,16 @@
     "check": {
       "compute": "Math.round(5.90 / 10 * 100)",
       "equals": "59"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -3316,12 +3476,16 @@
     "check": {
       "compute": "900 / (5000 * 4) * 100",
       "equals": "4.5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-percentages-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "percentages",
@@ -3378,12 +3542,16 @@
     "check": {
       "compute": "4200 / (1500 / 150) / 60",
       "equals": "7"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3451,12 +3619,16 @@
     "check": {
       "compute": "2 * 4 + (-3)",
       "equals": "5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3536,12 +3708,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-algebra-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3598,12 +3774,16 @@
     "check": {
       "compute": "(21 + 7) / 4",
       "equals": "7"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3667,12 +3847,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-algebra-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3797,12 +3981,16 @@
     "check": {
       "compute": "3 * 4 + 2",
       "equals": "14"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3866,12 +4054,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-algebra-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3928,12 +4120,16 @@
     "check": {
       "compute": "18 / 3 + 2",
       "equals": "8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -3976,39 +4172,50 @@
           "phase": "solve",
           "text": "Rise = 10 − 2 = 8. Run = 5 − 1 = 4. Gradient = 8 ÷ 4 = 2.",
           "figure": {
-            "kind": "table",
+            "kind": "plane",
             "props": {
-              "head": [
-                "",
-                "x",
-                "y"
+              "xmin": 0,
+              "xmax": 8,
+              "ymin": 0,
+              "ymax": 11,
+              "points": [
+                {
+                  "x": 1,
+                  "y": 2,
+                  "label": "(1, 2)"
+                },
+                {
+                  "x": 5,
+                  "y": 10,
+                  "label": "(5, 10)"
+                }
               ],
-              "rows": [
+              "lines": [
                 [
-                  "Point 1",
-                  "1",
-                  "2"
+                  1,
+                  2,
+                  5,
+                  10
                 ],
                 [
-                  "Point 2",
-                  "5",
-                  "10"
+                  1,
+                  2,
+                  5,
+                  2
                 ],
                 [
-                  "Change",
-                  "4",
-                  "8"
+                  5,
+                  2,
+                  5,
+                  10
                 ]
-              ],
-              "hl": {
-                "row": 2
-              }
+              ]
             }
           }
         },
         {
           "phase": "check",
-          "text": "From (1, 2), go 4 right and up 2 × 4 = 8: (5, 10). ✓",
+          "text": "From (1, 2), go 4 right (run) and 8 up (rise) to reach (5, 10). 8 ÷ 4 = 2. ✓",
           "figure": null
         }
       ]
@@ -4030,12 +4237,16 @@
     "check": {
       "compute": "(10 - 2) / (5 - 1)",
       "equals": "2"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4090,12 +4301,16 @@
     "check": {
       "compute": "5 + 3 * 4",
       "equals": "17"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4163,12 +4378,16 @@
     "check": {
       "compute": "2 * (1 + 3) + 4 * (1 - 1)",
       "equals": "8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4236,12 +4455,16 @@
     "check": {
       "compute": "2.20 * 10 + 4.50",
       "equals": "26.5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4298,12 +4521,16 @@
     "check": {
       "compute": "(18 - 3) / (5 - 2)",
       "equals": "5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4392,12 +4619,16 @@
     "check": {
       "compute": "(1 + 3) * (1 + 4)",
       "equals": "20"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4493,7 +4724,7 @@
     },
     "distractorAnalysis": {
       "c": "Used y = 3x and forgot the − 2. When x = 1, y = 1.",
-      "d": "When x = −1, y = −3 − 2 = −5, not −1.",
+      "d": "Used y = 3x + 2. With − 2, when x = −1, y = −3 − 2 = −5, not −1.",
       "e": "Used y = 3x and forgot the − 2. When x = 3, y = 7."
     },
     "accessibility": {
@@ -4508,12 +4739,16 @@
     "check": {
       "compute": "3 * 2 - 2",
       "equals": "4"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-015",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4584,12 +4819,16 @@
     "check": {
       "compute": "2 * (14 + 5) - (3 * 14 - 4)",
       "equals": "0"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4657,12 +4896,16 @@
     "check": {
       "compute": "4 * 2 * 3 * 2",
       "equals": "48"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4719,12 +4962,16 @@
     "check": {
       "compute": "(10 - 4) * 3",
       "equals": "18"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4788,12 +5035,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-algebra-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4848,12 +5099,16 @@
     "check": {
       "compute": "Math.round((1.8 * 23.5 + 32) * 10) / 10",
       "equals": "74.3"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -4938,12 +5193,16 @@
     "check": {
       "compute": "60 / (20 - 12.5)",
       "equals": "8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-algebra-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "algebra",
@@ -5027,12 +5286,16 @@
     "check": {
       "compute": "(100 - 10) / 9",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5040,7 +5303,17 @@
     "level": "foundation",
     "type": "mc",
     "stem": "A right-angled triangle has shorter sides of **6 cm** and **8 cm**. How long is the **hypotenuse**?",
-    "figure": null,
+    "figure": {
+      "kind": "sides",
+      "props": {
+        "shape": "right-triangle",
+        "sides": [
+          "6 cm",
+          "?",
+          "8 cm"
+        ]
+      }
+    },
     "options": [
       {
         "id": "a",
@@ -5070,13 +5343,13 @@
           "phase": "understand",
           "text": "The hypotenuse is the longest side, opposite the right angle. c² = a² + b².",
           "figure": {
-            "kind": "shape",
+            "kind": "sides",
             "props": {
-              "items": [
-                {
-                  "kind": "right-triangle",
-                  "label": "sides 6 cm and 8 cm"
-                }
+              "shape": "right-triangle",
+              "sides": [
+                "a = 6 cm",
+                "c",
+                "b = 8 cm"
               ]
             }
           }
@@ -5099,7 +5372,7 @@
       "d": "Forgot to take the square root at the end. 100 is c²."
     },
     "accessibility": {
-      "figureAlt": null,
+      "figureAlt": "A right-angled triangle. The two sides next to the right angle are 6 cm and 8 cm. The longest side is marked with a question mark.",
       "audio": false
     },
     "testEligibility": "practice",
@@ -5110,12 +5383,16 @@
     "check": {
       "compute": "(6 * 6 + 8 * 8) ** 0.5",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5171,12 +5448,16 @@
     "check": {
       "compute": "4500 / 1000",
       "equals": "4.5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5244,12 +5525,16 @@
     "check": {
       "compute": "Math.round(3.14159265 * 5 * 5 * 10) / 10",
       "equals": "78.5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5307,12 +5592,16 @@
     "check": {
       "compute": "18 * 10",
       "equals": "180"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5380,12 +5669,16 @@
     "check": {
       "compute": "Math.round(3.14 * 14 * 100) / 100",
       "equals": "43.96"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5393,7 +5686,17 @@
     "level": "yearlevel",
     "type": "short",
     "stem": "A **13 m** ladder leans against a wall. Its foot is **5 m** from the wall. How many **metres** up the wall does the ladder reach?",
-    "figure": null,
+    "figure": {
+      "kind": "sides",
+      "props": {
+        "shape": "right-triangle",
+        "sides": [
+          "wall ?",
+          "ladder 13 m",
+          "5 m"
+        ]
+      }
+    },
     "options": null,
     "answer": {
       "accept": [
@@ -5412,17 +5715,7 @@
         {
           "phase": "understand",
           "text": "The ladder, wall and ground form a right-angled triangle. The ladder is the hypotenuse.",
-          "figure": {
-            "kind": "shape",
-            "props": {
-              "items": [
-                {
-                  "kind": "right-triangle",
-                  "label": "ladder 13 m, ground 5 m"
-                }
-              ]
-            }
-          }
+          "figure": null
         },
         {
           "phase": "solve",
@@ -5442,7 +5735,7 @@
       "13.9": "Added the squares. The ladder is the hypotenuse, so subtract: 13² − 5²."
     },
     "accessibility": {
-      "figureAlt": null,
+      "figureAlt": "A right-angled triangle made by the wall, the ground and the ladder. The ladder is the longest side, 13 m. The ground side is 5 m. The wall side is marked with a question mark.",
       "audio": false
     },
     "testEligibility": "practice",
@@ -5453,12 +5746,16 @@
     "check": {
       "compute": "(13 * 13 - 5 * 5) ** 0.5",
       "equals": "12"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5796,12 +6093,16 @@
     "check": {
       "compute": "10 * 8 - 4 * 3",
       "equals": "68"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5878,12 +6179,16 @@
     "check": {
       "compute": "Math.round(3.14159265 * 9 * 10 * 10) / 10",
       "equals": "282.7"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -5994,12 +6299,16 @@
     "check": {
       "compute": "2 * (5 * 4 + 5 * 3 + 4 * 3)",
       "equals": "94"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6023,7 +6332,7 @@
       },
       {
         "id": "d",
-        "text": "300 000 cm²"
+        "text": "3 000 000 cm²"
       }
     ],
     "answer": "c",
@@ -6052,8 +6361,8 @@
     },
     "distractorAnalysis": {
       "a": "Multiplied by 100 only once. 1 m² is 100 cm × 100 cm.",
-      "b": "Multiplied by 1000.",
-      "d": "Multiplied by 100 000."
+      "b": "Multiplied by 1000, as if changing metres to millimetres. 1 m² = 100 cm × 100 cm = 10 000 cm².",
+      "d": "Multiplied by 100 three times. That changes m³ to cm³. For square units, multiply by 100 twice."
     },
     "accessibility": {
       "figureAlt": null,
@@ -6067,12 +6376,16 @@
     "check": {
       "compute": "3 * 100 * 100",
       "equals": "30000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6130,12 +6443,16 @@
     "check": {
       "compute": "Math.round(3.14159265 * (2 * 16 + 2 * 4 * 10) * 10) / 10",
       "equals": "351.9"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6162,7 +6479,17 @@
         {
           "phase": "understand",
           "text": "The width, height and brace make a right-angled triangle.",
-          "figure": null
+          "figure": {
+            "kind": "sides",
+            "props": {
+              "shape": "right-triangle",
+              "sides": [
+                "1.0 m",
+                "brace",
+                "2.4 m"
+              ]
+            }
+          }
         },
         {
           "phase": "solve",
@@ -6193,12 +6520,16 @@
     "check": {
       "compute": "Math.round((2.4 * 2.4 + 1 * 1) ** 0.5 * 10) / 10",
       "equals": "2.6"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6266,12 +6597,16 @@
     "check": {
       "compute": "Math.round((100 * 60 + 3.14159265 * 30 * 30) * 10) / 10",
       "equals": "8827.4"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6327,12 +6662,16 @@
     "check": {
       "compute": "60 * 30 * 40 / 1000",
       "equals": "72"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-015",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6356,7 +6695,7 @@
       },
       {
         "id": "d",
-        "text": "Cylinder: radius 2 cm, height 10 cm"
+        "text": "Triangular prism: triangle with base 4 cm and height 3 cm, length 10 cm"
       },
       {
         "id": "e",
@@ -6369,7 +6708,7 @@
     ],
     "hints": [
       "Prism: area of cross-section × length.",
-      "Cylinder: πr²h."
+      "Area of a triangle = ½ × base × height."
     ],
     "explain": {
       "steps": [
@@ -6380,7 +6719,7 @@
         },
         {
           "phase": "solve",
-          "text": "6 × 5 × 4 = 120 ✓. 5³ = 125. 12 × 10 = 120 ✓. 40π ≈ 125.7. 10 × 6 × 4 = 240.",
+          "text": "6 × 5 × 4 = 120 ✓. 5³ = 125. 12 × 10 = 120 ✓. ½ × 4 × 3 × 10 = 60. 10 × 6 × 4 = 240.",
           "figure": null
         },
         {
@@ -6392,7 +6731,7 @@
     },
     "distractorAnalysis": {
       "b": "5 × 5 × 5 = 125 cm³, not 120 cm³.",
-      "d": "π × 2² × 10 = 40π ≈ 125.7 cm³. Using π ≈ 3 would give 120, but that is not exact.",
+      "d": "Forgot the ½ in the triangle's area. ½ × 4 × 3 = 6 cm², so the volume is 6 × 10 = 60 cm³.",
       "e": "10 × 6 × 4 = 240 cm³."
     },
     "accessibility": {
@@ -6407,12 +6746,16 @@
     "check": {
       "compute": "6 * 5 * 4",
       "equals": "120"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6469,12 +6812,16 @@
     "check": {
       "compute": "2.4 * 1000",
       "equals": "2400"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6542,12 +6889,16 @@
     "check": {
       "compute": "Math.round(3.14159265 * 3600)",
       "equals": "11310"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6573,7 +6924,17 @@
         {
           "phase": "understand",
           "text": "The width, height and diagonal make a right-angled triangle.",
-          "figure": null
+          "figure": {
+            "kind": "sides",
+            "props": {
+              "shape": "right-triangle",
+              "sides": [
+                "45 cm",
+                "d",
+                "80 cm"
+              ]
+            }
+          }
         },
         {
           "phase": "solve",
@@ -6604,12 +6965,16 @@
     "check": {
       "compute": "Math.round((80 * 80 + 45 * 45) ** 0.5 * 10) / 10",
       "equals": "91.8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6686,12 +7051,16 @@
     "check": {
       "compute": "Math.round(3.14159265 * 1.5 * 1.5 * 2 * 1000 / 100) * 100",
       "equals": "14100"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-105",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6726,8 +7095,18 @@
       "steps": [
         {
           "phase": "understand",
-          "text": "Surface area = 2 triangles + 3 rectangles.",
-          "figure": null
+          "text": "Surface area = 2 triangles + 3 rectangles. The triangle's right angle is between the 3 cm and 4 cm sides.",
+          "figure": {
+            "kind": "sides",
+            "props": {
+              "shape": "right-triangle",
+              "sides": [
+                "3 cm",
+                "5 cm",
+                "4 cm"
+              ]
+            }
+          }
         },
         {
           "phase": "solve",
@@ -6758,12 +7137,16 @@
     "check": {
       "compute": "2 * (3 * 4 / 2) + (3 + 4 + 5) * 10",
       "equals": "132"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-measurement-106",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "measurement",
@@ -6776,9 +7159,7 @@
     "answer": {
       "accept": [
         "3.1",
-        "3.1 cm",
-        "3.14",
-        "3.14 cm"
+        "3.1 cm"
       ],
       "caseSensitive": false
     },
@@ -6806,6 +7187,7 @@
       ]
     },
     "distractorAnalysis": {
+      "3.14": "Gave two decimal places. The question asks for one decimal place: 3.1.",
       "12.6": "Used the diameter (10 cm) in place of the radius.",
       "0.6": "Used π × r × h (π × 5 × 12) instead of π × r² × h."
     },
@@ -6821,12 +7203,16 @@
     "check": {
       "compute": "Math.round(3.14159265 * 25 * 12 / 300 * 10) / 10",
       "equals": "3.1"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -6890,12 +7276,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-shape-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -6963,12 +7353,16 @@
     "check": {
       "compute": "4 * 50000 / 100000",
       "equals": "2"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -6976,7 +7370,18 @@
     "level": "foundation",
     "type": "short",
     "stem": "Two angles of a triangle are **48°** and **67°**. What is the third angle in degrees?",
-    "figure": null,
+    "figure": {
+      "kind": "sides",
+      "props": {
+        "shape": "triangle",
+        "sides": [],
+        "angles": [
+          "48°",
+          "?",
+          "67°"
+        ]
+      }
+    },
     "options": null,
     "answer": {
       "accept": [
@@ -7013,7 +7418,7 @@
       "245": "Subtracted from 360°. The angles in a triangle add to 180°."
     },
     "accessibility": {
-      "figureAlt": null,
+      "figureAlt": "A triangle with two angles marked 48° and 67°. The third angle is marked with a question mark.",
       "audio": false
     },
     "testEligibility": "practice",
@@ -7024,12 +7429,16 @@
     "check": {
       "compute": "180 - 48 - 67",
       "equals": "65"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7097,12 +7506,16 @@
     "check": {
       "compute": "180 - 72",
       "equals": "108"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7191,12 +7604,16 @@
     "check": {
       "compute": "8 * 10 / 4",
       "equals": "20"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7267,12 +7684,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-shape-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7340,12 +7761,16 @@
     "check": {
       "compute": "900 / 18",
       "equals": "50"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7422,12 +7847,16 @@
     "check": {
       "compute": "(8 - 2) * 180 / 8",
       "equals": "135"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7522,12 +7951,16 @@
     "check": {
       "compute": "8 * 3 * 3",
       "equals": "72"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7584,12 +8017,16 @@
     "check": {
       "compute": "40 - 10",
       "equals": "30"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7670,12 +8107,16 @@
     "check": {
       "compute": "180 - 135",
       "equals": "45"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7743,12 +8184,16 @@
     "check": {
       "compute": "7.4 * 25000 / 100000",
       "equals": "1.85"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7805,12 +8250,16 @@
     "check": {
       "compute": "Math.round(15.3 * 1.6 / 2.4 * 10) / 10",
       "equals": "10.2"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-shape-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "shape",
@@ -7866,12 +8315,16 @@
     "check": {
       "compute": "360 / (180 - 156)",
       "equals": "15"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -7939,12 +8392,16 @@
     "check": {
       "compute": "(2 + 8) / 2",
       "equals": "5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8008,12 +8465,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-location-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8022,36 +8483,19 @@
     "type": "mc",
     "stem": "Point P is at **(−1, 2)**. Which point is **4 units to the right** of P?",
     "figure": {
-      "kind": "grid",
+      "kind": "plane",
       "props": {
-        "cols": 7,
-        "rows": 7,
-        "colLabels": [
-          "−3",
-          "−2",
-          "−1",
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "rowLabels": [
-          "3",
-          "2",
-          "1",
-          "0",
-          "−1",
-          "−2",
-          "−3"
-        ],
-        "cells": [
+        "xmin": -3,
+        "xmax": 3,
+        "ymin": -3,
+        "ymax": 3,
+        "points": [
           {
-            "c": 2,
-            "r": 1,
-            "text": "P"
+            "x": -1,
+            "y": 2,
+            "label": "P"
           }
-        ],
-        "size": 40
+        ]
       }
     },
     "options": [
@@ -8088,42 +8532,32 @@
           "phase": "solve",
           "text": "x: −1 + 4 = 3. y stays 2. The point is (3, 2).",
           "figure": {
-            "kind": "grid",
+            "kind": "plane",
             "props": {
-              "cols": 7,
-              "rows": 7,
-              "colLabels": [
-                "−3",
-                "−2",
-                "−1",
-                "0",
-                "1",
-                "2",
-                "3"
-              ],
-              "rowLabels": [
-                "3",
-                "2",
-                "1",
-                "0",
-                "−1",
-                "−2",
-                "−3"
-              ],
-              "cells": [
+              "xmin": -3,
+              "xmax": 3,
+              "ymin": -3,
+              "ymax": 3,
+              "points": [
                 {
-                  "c": 2,
-                  "r": 1,
-                  "text": "P"
+                  "x": -1,
+                  "y": 2,
+                  "label": "P"
                 },
                 {
-                  "c": 6,
-                  "r": 1,
-                  "text": "✔",
-                  "hl": true
+                  "x": 3,
+                  "y": 2,
+                  "label": "Q"
                 }
               ],
-              "size": 40
+              "lines": [
+                [
+                  -1,
+                  2,
+                  3,
+                  2
+                ]
+              ]
             }
           }
         },
@@ -8140,7 +8574,7 @@
       "a": "Added 4 to both coordinates."
     },
     "accessibility": {
-      "figureAlt": "A coordinate grid with x from −3 to 3 and y from −3 to 3. Point P is marked at (−1, 2).",
+      "figureAlt": "A Cartesian plane with x and y from −3 to 3. Point P is plotted at (−1, 2).",
       "audio": false
     },
     "testEligibility": "practice",
@@ -8151,12 +8585,16 @@
     "check": {
       "compute": "-1 + 4",
       "equals": "3"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8188,33 +8626,44 @@
           "phase": "solve",
           "text": "Across: 7 − 1 = 6. Up: 10 − 2 = 8. d² = 36 + 64 = 100, so d = 10.",
           "figure": {
-            "kind": "table",
+            "kind": "plane",
             "props": {
-              "head": [
-                "",
-                "x",
-                "y"
+              "xmin": 0,
+              "xmax": 10,
+              "ymin": 0,
+              "ymax": 11,
+              "points": [
+                {
+                  "x": 1,
+                  "y": 2,
+                  "label": "(1, 2)"
+                },
+                {
+                  "x": 7,
+                  "y": 10,
+                  "label": "(7, 10)"
+                }
               ],
-              "rows": [
+              "lines": [
                 [
-                  "Point 1",
-                  "1",
-                  "2"
+                  1,
+                  2,
+                  7,
+                  10
                 ],
                 [
-                  "Point 2",
-                  "7",
-                  "10"
+                  1,
+                  2,
+                  7,
+                  2
                 ],
                 [
-                  "Difference",
-                  "6",
-                  "8"
+                  7,
+                  2,
+                  7,
+                  10
                 ]
-              ],
-              "hl": {
-                "row": 2
-              }
+              ]
             }
           }
         },
@@ -8241,12 +8690,16 @@
     "check": {
       "compute": "((7 - 1) ** 2 + (10 - 2) ** 2) ** 0.5",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8314,12 +8767,16 @@
     "check": {
       "compute": "2 * 0 - 1",
       "equals": "-1"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8387,12 +8844,16 @@
     "check": {
       "compute": "-2 + 5",
       "equals": "3"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8456,12 +8917,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-location-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8503,7 +8968,40 @@
         {
           "phase": "solve",
           "text": "A to M: x goes −1 → 3 (+4), y goes 4 → 1 (−3). From M: x 3 + 4 = 7, y 1 − 3 = −2. B = (7, −2).",
-          "figure": null
+          "figure": {
+            "kind": "plane",
+            "props": {
+              "xmin": -2,
+              "xmax": 8,
+              "ymin": -3,
+              "ymax": 5,
+              "points": [
+                {
+                  "x": -1,
+                  "y": 4,
+                  "label": "A"
+                },
+                {
+                  "x": 3,
+                  "y": 1,
+                  "label": "M"
+                },
+                {
+                  "x": 7,
+                  "y": -2,
+                  "label": "B"
+                }
+              ],
+              "lines": [
+                [
+                  -1,
+                  4,
+                  7,
+                  -2
+                ]
+              ]
+            }
+          }
         },
         {
           "phase": "check",
@@ -8529,12 +9027,16 @@
     "check": {
       "compute": "(-1 + 7) / 2",
       "equals": "3"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8565,7 +9067,47 @@
         {
           "phase": "solve",
           "text": "Across: 5. Down: 12. d² = 25 + 144 = 169, so d = 13.",
-          "figure": null
+          "figure": {
+            "kind": "plane",
+            "props": {
+              "xmin": -4,
+              "xmax": 5,
+              "ymin": -10,
+              "ymax": 3,
+              "points": [
+                {
+                  "x": -3,
+                  "y": 2,
+                  "label": "(−3, 2)"
+                },
+                {
+                  "x": 2,
+                  "y": -10,
+                  "label": "(2, −10)"
+                }
+              ],
+              "lines": [
+                [
+                  -3,
+                  2,
+                  2,
+                  -10
+                ],
+                [
+                  -3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  -10
+                ]
+              ]
+            }
+          }
         },
         {
           "phase": "check",
@@ -8591,12 +9133,16 @@
     "check": {
       "compute": "((2 - (-3)) ** 2 + (-10 - 2) ** 2) ** 0.5",
       "equals": "13"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8698,12 +9244,16 @@
     "check": {
       "compute": "(-5) * (-5) + 5 * 5",
       "equals": "50"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8771,12 +9321,16 @@
     "check": {
       "compute": "(-4 + 2) / 2",
       "equals": "-1"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8833,12 +9387,16 @@
     "check": {
       "compute": "Math.round((6 * 6 + 8.5 * 8.5) ** 0.5 * 10) / 10",
       "equals": "10.4"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8906,12 +9464,16 @@
     "check": {
       "compute": "-0.5 * 6 + 4",
       "equals": "1"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-location-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "location",
@@ -8968,12 +9530,16 @@
     "check": {
       "compute": "((10 - (-2)) ** 2 + (-2 - 3) ** 2) ** 0.5 / 26 * 60",
       "equals": "30"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9029,12 +9595,16 @@
     "check": {
       "compute": "(2 + 5 + 9 + 11 + 13) / 5",
       "equals": "8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9102,58 +9672,49 @@
     "check": {
       "compute": "5 / (3 + 5 + 2)",
       "equals": "0.5"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
     "learningObjective": "Read the median from a five-number summary.",
     "level": "foundation",
     "type": "mc",
-    "stem": "The table summarises the heights (in cm) of plants in a school garden. What is the **median** height?",
+    "stem": "The box plot shows the heights (in cm) of plants in a school garden. What is the **median** height?",
     "figure": {
-      "kind": "table",
+      "kind": "boxplot",
       "props": {
-        "head": [
-          "Statistic",
-          "Height (cm)"
-        ],
+        "from": 10,
+        "to": 40,
+        "tick": 2,
         "rows": [
-          [
-            "Minimum",
-            "12"
-          ],
-          [
-            "Lower quartile (Q1)",
-            "18"
-          ],
-          [
-            "Median",
-            "25"
-          ],
-          [
-            "Upper quartile (Q3)",
-            "31"
-          ],
-          [
-            "Maximum",
-            "40"
-          ]
+          {
+            "label": "Plants",
+            "min": 12,
+            "q1": 18,
+            "med": 24,
+            "q3": 32,
+            "max": 40
+          }
         ]
       }
     },
     "options": [
       {
         "id": "a",
-        "text": "13 cm"
+        "text": "14 cm"
       },
       {
         "id": "b",
-        "text": "25 cm"
+        "text": "24 cm"
       },
       {
         "id": "c",
@@ -9167,46 +9728,50 @@
     "answer": "b",
     "hints": [
       "A box plot shows five numbers: minimum, Q1, median, Q3, maximum.",
-      "Find the median row."
+      "Which of the five numbers is shown by the line inside the box?"
     ],
     "explain": {
       "steps": [
         {
           "phase": "understand",
-          "text": "The median is the middle value, the line inside the box of a box plot.",
+          "text": "The median is the middle value. On a box plot it is the line inside the box.",
           "figure": null
         },
         {
           "phase": "solve",
-          "text": "The table gives the median as 25 cm.",
+          "text": "The line inside the box is at 24 cm, so the median height is 24 cm.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "25 is between Q1 (18) and Q3 (31), as a median must be. ✓",
+          "text": "24 is between Q1 (18) and Q3 (32), as a median must be. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
-      "a": "13 is the interquartile range (31 − 18).",
-      "c": "Found halfway between the minimum and maximum. The median is its own value in the summary.",
+      "a": "14 is the interquartile range (32 − 18), the width of the box.",
+      "c": "Found halfway between the minimum and maximum (12 and 40). The median is the line inside the box, which does not have to be in the middle.",
       "d": "28 is the range (40 − 12)."
     },
     "accessibility": {
-      "figureAlt": "A table: minimum 12, lower quartile 18, median 25, upper quartile 31, maximum 40.",
+      "figureAlt": "A box plot of plant heights on a scale from 10 to 40 cm. The whiskers reach from 12 cm to 40 cm. The box goes from 18 cm to 32 cm, with a line inside the box at 24 cm.",
       "audio": false
     },
     "testEligibility": "practice",
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-data-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9237,7 +9802,24 @@
         {
           "phase": "solve",
           "text": "IQR = Q3 − Q1 = 22 − 10 = 12 mm.",
-          "figure": null
+          "figure": {
+            "kind": "boxplot",
+            "props": {
+              "from": 0,
+              "to": 30,
+              "tick": 5,
+              "rows": [
+                {
+                  "label": "Rain",
+                  "min": 4,
+                  "q1": 10,
+                  "med": 15,
+                  "q3": 22,
+                  "max": 30
+                }
+              ]
+            }
+          }
         },
         {
           "phase": "check",
@@ -9263,12 +9845,16 @@
     "check": {
       "compute": "22 - 10",
       "equals": "12"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9369,12 +9955,16 @@
     "check": {
       "compute": "2 * 6",
       "equals": "12"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9474,12 +10064,16 @@
     "check": {
       "compute": "6 + 4",
       "equals": "10"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9543,12 +10137,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-data-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9603,12 +10201,16 @@
     "check": {
       "compute": "(6 * 15 - 30) / 5",
       "equals": "12"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9700,12 +10302,16 @@
     "check": {
       "compute": "Math.round(2 / 6 * 1 / 5 * 15)",
       "equals": "1"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9780,12 +10386,16 @@
     "check": {
       "compute": "(3 + 5 + 5 + 6 + 8 + 9 + 20) / 7",
       "equals": "8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9853,12 +10463,16 @@
     "check": {
       "compute": "2 / 6 * 3",
       "equals": "1"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -9979,53 +10593,46 @@
     "check": {
       "compute": "(0 * 4 + 1 * 6 + 2 * 7 + 3 * 3) / 20",
       "equals": "1.45"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
     "learningObjective": "Compare two box plots using median and IQR.",
     "level": "yearlevel",
     "type": "mc",
-    "stem": "The table gives the five-number summaries for the long-jump distances of two sports teams. Which statement is true?",
+    "stem": "The box plots show the long-jump distances (in metres) of two sports teams, the Emus and the Wombats. Which statement is true?",
     "figure": {
-      "kind": "table",
+      "kind": "boxplot",
       "props": {
-        "head": [
-          "",
-          "Kookaburras",
-          "Wombats"
-        ],
+        "from": 2,
+        "to": 4,
+        "tick": 0.2,
         "rows": [
-          [
-            "Minimum",
-            "2.1 m",
-            "2.2 m"
-          ],
-          [
-            "Q1",
-            "2.6 m",
-            "2.8 m"
-          ],
-          [
-            "Median",
-            "3.0 m",
-            "3.2 m"
-          ],
-          [
-            "Q3",
-            "3.4 m",
-            "3.5 m"
-          ],
-          [
-            "Maximum",
-            "4.0 m",
-            "3.9 m"
-          ]
+          {
+            "label": "Emus",
+            "min": 2,
+            "q1": 2.6,
+            "med": 3,
+            "q3": 3.4,
+            "max": 4
+          },
+          {
+            "label": "Wombats",
+            "min": 2.2,
+            "q1": 2.8,
+            "med": 3.2,
+            "q3": 3.4,
+            "max": 3.8
+          }
         ]
       }
     },
@@ -10036,7 +10643,7 @@
       },
       {
         "id": "b",
-        "text": "The Kookaburras have the higher median."
+        "text": "The Emus have the higher median."
       },
       {
         "id": "c",
@@ -10044,13 +10651,13 @@
       },
       {
         "id": "d",
-        "text": "The Kookaburras have the smaller IQR."
+        "text": "The Emus have the smaller IQR."
       }
     ],
     "answer": "c",
     "hints": [
-      "IQR = Q3 − Q1. Range = maximum − minimum.",
-      "Work out both for each team."
+      "The median is the line in the box. IQR = Q3 − Q1 (the width of the box). Range = maximum − minimum.",
+      "Read the five numbers for each team, then compare."
     ],
     "explain": {
       "steps": [
@@ -10061,7 +10668,7 @@
         },
         {
           "phase": "solve",
-          "text": "Medians: 3.0 and 3.2 → Wombats higher. IQR: 0.8 and 0.7 → Wombats smaller. Range: 1.9 and 1.7.",
+          "text": "Medians: Emus 3.0, Wombats 3.2 → Wombats higher. IQR: Emus 0.8, Wombats 0.6 → Wombats smaller. Range: Emus 2.0, Wombats 1.6.",
           "figure": null
         },
         {
@@ -10072,12 +10679,12 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The Kookaburras' median is 3.0 m, which is less than the Wombats' 3.2 m.",
-      "a": "Wombats' range is 3.9 − 2.2 = 1.7 m. Kookaburras' range is 4.0 − 2.1 = 1.9 m, which is larger.",
-      "d": "Kookaburras' IQR is 3.4 − 2.6 = 0.8 m. Wombats' is 3.5 − 2.8 = 0.7 m, which is smaller."
+      "b": "The Emus' median is 3.0 m, which is less than the Wombats' 3.2 m.",
+      "a": "The Wombats' range is 3.8 − 2.2 = 1.6 m. The Emus' range is 4.0 − 2.0 = 2.0 m, which is larger.",
+      "d": "The Emus' IQR is 3.4 − 2.6 = 0.8 m (a wider box). The Wombats' is 3.4 − 2.8 = 0.6 m, which is smaller."
     },
     "accessibility": {
-      "figureAlt": "A table. Kookaburras: minimum 2.1 m, Q1 2.6 m, median 3.0 m, Q3 3.4 m, maximum 4.0 m. Wombats: minimum 2.2 m, Q1 2.8 m, median 3.2 m, Q3 3.5 m, maximum 3.9 m.",
+      "figureAlt": "Two box plots on a scale from 2.0 m to 4.0 m. Emus: whiskers from 2.0 m to 4.0 m, box from 2.6 m to 3.4 m, line inside the box at 3.0 m. Wombats: whiskers from 2.2 m to 3.8 m, box from 2.8 m to 3.4 m, line inside the box at 3.2 m.",
       "audio": false
     },
     "testEligibility": "form:y9-numeracy-A",
@@ -10086,14 +10693,18 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "check": {
-      "compute": "Math.round((3.5 - 2.8) * 10) / 10",
-      "equals": "0.7"
+      "compute": "Math.round((3.4 - 2.8) * 10) / 10",
+      "equals": "0.6"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-data-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "data",
@@ -10149,12 +10760,16 @@
     "check": {
       "compute": "240 * 0.35",
       "equals": "84"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-001",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10237,12 +10852,16 @@
     "check": {
       "compute": "Math.round(4.6872 * 100) / 100",
       "equals": "4.69"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-002",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10325,12 +10944,16 @@
     "check": {
       "compute": "Math.round(38462 / 1000) * 1000",
       "equals": "38000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-003",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10398,12 +11021,16 @@
     "check": {
       "compute": "50 * 20",
       "equals": "1000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-004",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10471,12 +11098,16 @@
     "check": {
       "compute": "Math.round(0.004726 * 10000) / 10000",
       "equals": "0.0047"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-005",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10544,12 +11175,16 @@
     "check": {
       "compute": "Math.round(2638500 / 10000) * 10000",
       "equals": "2640000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-006",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10617,12 +11252,16 @@
     "check": {
       "compute": "600 * 0.5 / 3",
       "equals": "100"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-007",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10677,12 +11316,16 @@
     "check": {
       "compute": "Math.round(2 / 11 * 1000) / 1000",
       "equals": "0.182"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-008",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10775,12 +11418,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-placevalue-009",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -10859,12 +11506,16 @@
     "calculator": false,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+    }
   },
   {
     "id": "num-y9-placevalue-010",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -11008,12 +11659,16 @@
     "check": {
       "compute": "Math.round(0.07049 * 100) / 100",
       "equals": "0.07"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-101",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -11067,7 +11722,7 @@
     "distractorAnalysis": {
       "a": "Rounded down too far. 7.0496 is more than 7.0.",
       "c": "Rounded to two decimal places.",
-      "d": "Looked at the 9 instead of the digit straight after the first decimal place, which is 4."
+      "d": "Rounded in steps (7.0496 → 7.050 → 7.05 → 7.1). Round only once, using the digit straight after the first decimal place, which is 4."
     },
     "accessibility": {
       "figureAlt": null,
@@ -11081,12 +11736,16 @@
     "check": {
       "compute": "Math.round(7.0496 * 10) / 10",
       "equals": "7"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-102",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -11154,31 +11813,34 @@
     "check": {
       "compute": "Math.round(4917000 / 100000) * 100000",
       "equals": "4900000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-103",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
     "learningObjective": "Round a calculator answer to three significant figures.",
     "level": "advanced",
     "type": "short",
-    "stem": "Use a calculator to work out **17.3² ÷ 4.1**. Give your answer to **3 significant figures**.",
+    "stem": "Use a calculator to work out **18.7² ÷ 4.1**. Give your answer to **3 significant figures**.",
     "figure": null,
     "options": null,
     "answer": {
       "accept": [
-        "73.0",
-        "73"
+        "85.3"
       ],
       "caseSensitive": false
     },
     "hints": [
-      "17.3² = 17.3 × 17.3.",
-      "299.29 ÷ 4.1 = 72.997…"
+      "18.7² = 18.7 × 18.7.",
+      "349.69 ÷ 4.1 = 85.29…"
     ],
     "explain": {
       "steps": [
@@ -11189,20 +11851,22 @@
         },
         {
           "phase": "solve",
-          "text": "17.3² = 299.29. 299.29 ÷ 4.1 = 72.997… To 3 s.f.: 73.0.",
+          "text": "18.7² = 349.69. 349.69 ÷ 4.1 = 85.290… The 3 significant figures are 8, 5, 2 and the next digit is 9, so round up: 85.3.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "17² = 289 and 289 ÷ 4 ≈ 72, so about 73 makes sense. ✓",
+          "text": "Estimate: 19² = 361 and 361 ÷ 4 ≈ 90, so an answer in the 80s makes sense. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
-      "72.9": "Cut off the digits without rounding. 72.997… rounds up to 73.0.",
-      "8.44": "Worked out 17.3 × 2 instead of 17.3².",
-      "8.4": "Worked out 17.3 × 2 instead of 17.3²."
+      "85": "Gave only 2 significant figures.",
+      "85.2": "Cut off the digits without rounding. 85.29… rounds up to 85.3.",
+      "85.29": "Gave 4 significant figures. 3 significant figures are 8, 5 and 2, then round.",
+      "9.12": "Worked out 18.7 × 2 instead of 18.7².",
+      "9.1": "Worked out 18.7 × 2 instead of 18.7²."
     },
     "accessibility": {
       "figureAlt": null,
@@ -11214,14 +11878,18 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "check": {
-      "compute": "Math.round(17.3 * 17.3 / 4.1 * 10) / 10",
-      "equals": "73"
+      "compute": "Math.round(18.7 * 18.7 / 4.1 * 10) / 10",
+      "equals": "85.3"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   },
   {
     "id": "num-y9-placevalue-104",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -11289,6 +11957,10 @@
     "check": {
       "compute": "Math.round(299792458 / 1000000) * 1000000",
       "equals": "300000000"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
     }
   }
 ]
