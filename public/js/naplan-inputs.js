@@ -35,6 +35,8 @@
     if (it.type === "drag") {
       const v = arr(a ? a.given : value), right = a ? arr(a.answer) : [];
       const byId = (id) => it.options.find((o) => o.id === id);
+      // not answered: just the right order
+      if (a && !v.length) return `<p class="ni-how">${esc(L("Right order:", "알맞은 순서:"))}</p><ol class="ni-right">${right.map((id) => `<li>${md((byId(id) || {}).text || "")}</li>`).join("")}</ol>`;
       const slots = it.options.map((_, k) => {
         const id = v[k], o = id && byId(id);
         const mark = a && o ? (right[k] === id ? " ok" : " bad") : "";
