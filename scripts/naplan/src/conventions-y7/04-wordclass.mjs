@@ -95,7 +95,7 @@ export default [
     why: { b: "'destroyed' is used as a verb here.", c: "'was destroyed' is a verb, and the subject is 'The community'.", d: "'was destroyed' is a verb. The subject 'wetland' is an ordinary noun." },
     hints: ["Look for a noun that comes from a verb.", "destroy → destruction."],
     u: "Nominalisation turns an action into a thing: destroy → destruction.",
-    s: "In the first sentence, the subject is 'The destruction of the wetland' — the action has become a noun.", sf: pos("The destruction/noun of the wetland/noun upset/verb the community./noun"),
+    s: "In 'The destruction of the wetland upset the community.', the subject is 'The destruction of the wetland' — the action has become a noun.", sf: pos("The destruction/noun of the wetland/noun upset/verb the community./noun"),
     c: "'destruction' can have 'the' before it, so it is a noun. ✓" },
   { n: 12, lv: "a", obj: "Recognise that a word can belong to different word classes.",
     stem: "In which sentence is **light** used as an **adjective**?",

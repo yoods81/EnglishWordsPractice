@@ -42,6 +42,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "-cede, -ceed, -sede 중 무엇일까요?",
+      "steps": [
+        "'seed' 소리로 끝나는 낱말은 '-cede', '-ceed', '-sede'로 쓸 수 있어요.",
+        "'-ceed'를 쓰는 흔한 낱말은 'exceed', 'proceed', 'succeed' 세 개뿐이에요. '-sede'는 'supersede' 하나뿐이에요. 나머지는 모두 '-cede'를 써요('precede', 'recede', 'concede').",
+        "'proceed'는 '-ceed' 세 낱말 중 하나니까 p-r-o-c-e-e-d로 써요. ✓"
+      ],
+      "answerText": "proceed"
     }
   },
   {
@@ -82,6 +91,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "복잡한 목록의 세미콜론",
+      "steps": [
+        "항목마다 이름과 맡은 일, 두 부분이 있어요. 항목 안의 쉼표 때문에 목록이 헷갈려요.",
+        "항목 안의 쉼표는 그대로 둬요. 항목 사이에는 세미콜론을 찍고, 마지막 'and' 앞에도 찍어요.",
+        "이제 여섯 명이 아니라 세 명이라는 것이 분명해요. ✓"
+      ],
+      "answerText": "We need Ana, the goalkeeper; Ben, the captain; and Cy, the coach."
     }
   },
   {
@@ -131,6 +149,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "Neither … nor: 더 가까운 주어에 맞춰요",
+      "steps": [
+        "'neither A nor B'(그리고 'either A or B')에서 동사는 동사에 더 가까운 주어에 맞춰요.",
+        "동사에 가장 가까운 주어는 단수인 'the coach'니까 동사는 'was'예요.",
+        "순서를 바꿔 봐요: 'Neither the coach nor the players were late.' 이제 더 가까운 주어가 복수라서 동사도 바뀌어요. ✓"
+      ],
+      "answerText": "was"
     }
   },
   {
@@ -203,6 +230,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "명사화: 동사를 명사로",
+      "steps": [
+        "명사화는 동사(와 형용사)를 명사로 바꿔요. 격식 있는 글이나 학술적인 글에서 많이 써요.",
+        "won → victory, celebrated → celebration. 이 명사들을 문장의 중심 생각으로 삼아요.",
+        "뜻은 같지만 문장이 더 격식 있게 들려요. -tion, -ment, -ness 같은 끝말을 눈여겨봐요. ✓"
+      ],
+      "answerText": "The team's victory led to a loud celebration."
     }
   },
   {
@@ -252,6 +288,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "매달린 수식어(dangling modifier)",
+      "steps": [
+        "'Walking to school' 같은 앞에 온 구는 쉼표 바로 뒤에 오는 주어를 꾸며 줘요.",
+        "원래 문장에서는 쉼표 뒤의 주어가 'the rain'이라서, 비가 학교에 걸어가고 있었다는 뜻이 돼요. 실제로 걸어간 사람을 쉼표 뒤에 써요.",
+        "다른 방법: 'As I was walking to school, the rain started to fall.' 이제 앞에 온 절에서 걸어간 사람이 밝혀져요. ✓"
+      ],
+      "answerText": "Walking to school, I felt the rain start to fall."
     }
   }
 ]

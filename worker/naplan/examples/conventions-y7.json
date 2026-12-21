@@ -43,6 +43,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "-able을 쓸까, -ible을 쓸까?",
+      "steps": [
+        "기본 낱말 'rely'는 그 자체로 완전한 낱말이니까 끝은 보통 -able이에요. ('visible', 'possible' 같은 낱말은 접미사를 빼면 완전한 낱말이 아니에요.)",
+        "'rely'는 자음 + y로 끝나니까 y를 i로 바꿔요: reli + able = reliable.",
+        "아는 낱말로 확인해 보세요: depend → dependable. 완전한 낱말 + -able. ✓"
+      ],
+      "answerText": "reliable"
     }
   },
   {
@@ -83,6 +92,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "콜론일까, 세미콜론일까?",
+      "steps": [
+        "빈칸 뒤에 오는 말을 보세요. 'everyone helps pack up'은 그 규칙 하나가 무엇인지 설명해요.",
+        "콜론(:)은 완전한 절 뒤에서 설명이나 목록을 이끌어요. 세미콜론(;)은 관련 있고 무게가 같은 두 절을 이어요.",
+        "콜론은 '바로 이거예요'라는 뜻이에요: 규칙은 모두가 정리를 돕는 거예요. ✓"
+      ],
+      "answerText": ":"
     }
   },
   {
@@ -132,6 +150,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "진짜 주어 찾기",
+      "steps": [
+        "중심 명사를 찾아요. 'of excursion rules'는 어떤 목록인지 알려 줄 뿐이에요.",
+        "주어는 단수인 'The list'니까 동사는 'is'예요.",
+        "'of' 부분을 가려 보세요: 'The list is on the noticeboard.' ✓"
+      ],
+      "answerText": "is"
     }
   },
   {
@@ -200,6 +227,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "형용사일까, 부사일까?",
+      "steps": [
+        "이 낱말이 무엇을 꾸미는지 물어보세요. 코알라가 어떻게 올라갔는지 알려 주니까 동사 'climbed'를 꾸며요.",
+        "동사를 꾸미는 말은 부사예요. 많은 부사는 형용사 + -ly예요: slow → slowly.",
+        "명사에는 'slow'(a slow koala), 동사에는 'slowly'(climbed slowly)를 써요. ✓"
+      ],
+      "answerText": "slowly"
     }
   },
   {
@@ -249,6 +285,15 @@
     "review": {
       "autoCheck": "2026-12-21",
       "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "종속절 찾기",
+      "steps": [
+        "종속절에는 주어와 동사가 있지만 혼자서는 문장이 될 수 없어요. 흔히 until, because, when, although 같은 낱말로 시작해요.",
+        "'until the rain stopped'에는 주어(the rain)와 동사(stopped)가 있지만, 뒷말을 기다리게 해요.",
+        "'We played inside'는 혼자서도 뜻이 통하니까 주절이에요. ✓"
+      ],
+      "answerText": "until the rain stopped"
     }
   }
 ]

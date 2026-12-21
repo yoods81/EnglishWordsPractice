@@ -67,7 +67,7 @@ export default [
     why: { b: "'she' could be Ava or Grace.", c: "Both 'she's could mean Ava or Grace.", d: "'she' could be Ava or Grace." },
     hints: ["In each sentence, ask: who does 'she' stand for?", "A pronoun is clear when only one person could be meant."],
     u: "When two people are named, 'she' can be unclear.",
-    s: "In the first sentence, 'Ava was tired' names her directly, and 'she' must be Ava.", sf: clue("Ava was tired, so she went home after talking to Grace.", "Ava", "she"),
+    s: "In 'Ava was tired, so she went home after talking to Grace.', 'Ava was tired' names her directly, and 'she' must be Ava.", sf: clue("Ava was tired, so she went home after talking to Grace.", "Ava", "she"),
     c: "There is only one person 'she' can be: Ava. ✓" },
   { n: 9, lv: "y", obj: "Find a verb that breaks the tense of the sentence.",
     stem: TAP("When the bell rang, the students packed up and leave the room."),

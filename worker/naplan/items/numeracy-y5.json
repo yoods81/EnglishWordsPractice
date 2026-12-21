@@ -15333,5 +15333,3662 @@
         "a": "두 배로 하지 않고 매번 3을 더했어요."
       }
     }
+  },
+  {
+    "id": "num-y5-placevalue-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Write a 5-digit number from words with zeros in some places.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which number is **forty thousand and sixty**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "4060"
+      },
+      {
+        "id": "b",
+        "text": "40 060"
+      },
+      {
+        "id": "c",
+        "text": "40 600"
+      },
+      {
+        "id": "d",
+        "text": "400 060"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Forty thousand is 4 ten thousands.",
+      "Sixty is 6 tens. Which places are empty?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Forty thousand = 40 000 and sixty = 60.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "40 000 + 60 = 40 060: 4 ten thousands, 0 thousands, 0 hundreds, 6 tens, 0 ones.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Ten thousands",
+                "Thousands",
+                "Hundreds",
+                "Tens",
+                "Ones"
+              ],
+              "rows": [
+                [
+                  "4",
+                  "0",
+                  "0",
+                  "6",
+                  "0"
+                ]
+              ],
+              "hl": [
+                0,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Read it back: forty thousand and sixty. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Put the 6 in the hundreds place. Sixty is 6 tens.",
+      "a": "Left out a zero, so this is four thousand and sixty.",
+      "d": "Added an extra zero, so this is four hundred thousand and sixty."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "40000 + 60",
+      "equals": "40060"
+    }
+  },
+  {
+    "id": "num-y5-placevalue-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Order decimals with one and two decimal places.",
+    "level": "yearlevel",
+    "type": "drag",
+    "stem": "Put these numbers in order from **smallest** to **largest**.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "1.3"
+      },
+      {
+        "id": "b",
+        "text": "1.5"
+      },
+      {
+        "id": "c",
+        "text": "1.35"
+      },
+      {
+        "id": "d",
+        "text": "1.08"
+      }
+    ],
+    "answer": [
+      "d",
+      "a",
+      "c",
+      "b"
+    ],
+    "hints": [
+      "All the numbers have 1 one. Compare the tenths next.",
+      "Write 1.3 as 1.30 and 1.5 as 1.50."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Compare place by place: ones, then tenths, then hundredths.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Tenths: 1.08 has 0, 1.3 and 1.35 have 3, 1.5 has 5. 1.30 is less than 1.35. Order: 1.08, 1.3, 1.35, 1.5.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "number",
+                "ones",
+                "tenths",
+                "hundredths"
+              ],
+              "rows": [
+                [
+                  "1.08",
+                  "1",
+                  "0",
+                  "8"
+                ],
+                [
+                  "1.3",
+                  "1",
+                  "3",
+                  "0"
+                ],
+                [
+                  "1.35",
+                  "1",
+                  "3",
+                  "5"
+                ],
+                [
+                  "1.5",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "1.08 < 1.30 < 1.35 < 1.50. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "A number with more digits after the point is not always bigger. Write each with two decimal places: 1.08, 1.30, 1.35, 1.50, then compare the tenths first."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-placevalue-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Name the value of a digit in a decimal.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "What is the value of the digit **3** in **5.38**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "3 hundredths"
+      },
+      {
+        "id": "b",
+        "text": "3 tens"
+      },
+      {
+        "id": "c",
+        "text": "3 ones"
+      },
+      {
+        "id": "d",
+        "text": "3 tenths"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "The first place after the decimal point is tenths.",
+      "Which place is the 3 in?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "After the point the places are tenths, then hundredths.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "5.38 = 5 ones, 3 tenths and 8 hundredths. The 3 is worth 3 tenths (0.3).",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "ones",
+                "tenths",
+                "hundredths"
+              ],
+              "rows": [
+                [
+                  "5",
+                  "3",
+                  "8"
+                ]
+              ],
+              "hl": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "5 + 0.3 + 0.08 = 5.38. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "The hundredths place is the 2nd place after the point. The 3 is in the 1st place.",
+      "c": "The ones digit is 5, before the point.",
+      "b": "There are no tens in 5.38."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-placevalue-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Find which 5-digit number is closest to a given number.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which number is **closest** to **30 000**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "29 890"
+      },
+      {
+        "id": "b",
+        "text": "29 950"
+      },
+      {
+        "id": "c",
+        "text": "30 080"
+      },
+      {
+        "id": "d",
+        "text": "30 110"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Find how far each number is from 30 000.",
+      "29 950 is 50 less than 30 000."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Closest means the smallest difference, whether the number is above or below.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "30 000 − 29 950 = 50. 30 080 − 30 000 = 80. 30 000 − 29 890 = 110. 30 110 − 30 000 = 110. The smallest is 50.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 29850,
+              "to": 30150,
+              "tick": 50,
+              "minor": 10,
+              "jumps": [
+                {
+                  "from": 29950,
+                  "to": 30000,
+                  "label": "50"
+                },
+                {
+                  "from": 30000,
+                  "to": 30080,
+                  "label": "80"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "50 is less than 80 and 110. ✓ 29 950 is closest.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "30 080 starts with 30, but it is 80 away. 29 950 is only 50 away.",
+      "a": "29 890 is 110 away from 30 000.",
+      "d": "30 110 is 110 away from 30 000."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "30000 - 29950",
+      "equals": "50"
+    }
+  },
+  {
+    "id": "num-y5-addition-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Add two 4-digit numbers without regrouping.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "5627 + 1350 = ?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "6977"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Add the thousands, hundreds, tens and ones separately.",
+      "5000 + 1000, 600 + 300, 20 + 50, 7 + 0."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Line up the places and add each one.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Thousands 5 + 1 = 6, hundreds 6 + 3 = 9, tens 2 + 5 = 7, ones 7 + 0 = 7. Answer 6977.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "6977 − 1350 = 5627. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "4277": "Subtracted instead of adding."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "5627 + 1350",
+      "equals": "6977"
+    }
+  },
+  {
+    "id": "num-y5-addition-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Subtract from a number with zeros.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "A water tank held **5000 L**. The family used **1835 L**. How many litres are left?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "3165",
+        "3165 L",
+        "3165 litres"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Left means subtract: 5000 − 1835.",
+      "Count up from 1835: to 1900, to 2000, then to 5000."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Find what is left: 5000 − 1835.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Count up from 1835: + 65 → 1900, + 100 → 2000, + 3000 → 5000. 65 + 100 + 3000 = 3165 L.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 1500,
+              "to": 5000,
+              "tick": 500,
+              "minor": 100,
+              "jumps": [
+                {
+                  "from": 1835,
+                  "to": 2000,
+                  "label": "+165"
+                },
+                {
+                  "from": 2000,
+                  "to": 5000,
+                  "label": "+3000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "3165 + 1835 = 5000. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "3265": "Regrouped but forgot that the hundreds became 9.",
+      "4835": "Took the smaller digit from the bigger digit in each column. 0 − 5 needs regrouping.",
+      "6835": "Added instead of subtracting."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "5000 - 1835",
+      "equals": "3165"
+    }
+  },
+  {
+    "id": "num-y5-addition-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Add 4-digit numbers with regrouping in a 'more than' problem.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "At the fete, **2468** raffle tickets were sold on Saturday. On Sunday, **1395 more** tickets were sold than on Saturday. How many tickets were sold on **Sunday**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "1073"
+      },
+      {
+        "id": "b",
+        "text": "3763"
+      },
+      {
+        "id": "c",
+        "text": "3863"
+      },
+      {
+        "id": "d",
+        "text": "6331"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "Sunday = Saturday + 1395.",
+      "Add 2468 + 1395 and watch the carries."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Sunday had 1395 more than Saturday, so add: 2468 + 1395.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Ones 8 + 5 = 13 (carry 1). Tens 6 + 9 + 1 = 16 (carry 1). Hundreds 4 + 3 + 1 = 8. Thousands 2 + 1 = 3. Answer 3863.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "name": "Sat",
+                  "parts": [
+                    {
+                      "value": 2468
+                    }
+                  ]
+                },
+                {
+                  "name": "Sun",
+                  "parts": [
+                    {
+                      "value": 2468
+                    },
+                    {
+                      "value": 1395,
+                      "label": "1395 more"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "3863 − 1395 = 2468. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Subtracted. 'More than' Saturday means add.",
+      "d": "Found Saturday and Sunday together. The question asks for Sunday only.",
+      "b": "Forgot to carry the hundred: 6 tens + 9 tens + 1 ten = 16 tens."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "2468 + 1395",
+      "equals": "3863"
+    }
+  },
+  {
+    "id": "num-y5-addition-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Find a missing part when three numbers make a total.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "Three numbers add to **1000**. Two of them are **275** and **448**. What is the third number?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "277"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Add the two numbers you know.",
+      "275 + 448 = 723. What adds to 723 to make 1000?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Total − the parts you know = the missing part.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "275 + 448 = 723. 1000 − 723 = 277.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "parts": [
+                    {
+                      "value": 275
+                    },
+                    {
+                      "value": 448
+                    },
+                    {
+                      "value": 277,
+                      "label": "?",
+                      "unknown": true
+                    }
+                  ]
+                }
+              ],
+              "total": 1000
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "275 + 448 + 277 = 1000. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "377": "Made a mistake regrouping: 1000 − 723 is 277.",
+      "723": "Added the two numbers but did not take them from 1000.",
+      "1723": "Added all the numbers instead of finding the missing one."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "1000 - 275 - 448",
+      "equals": "277"
+    }
+  },
+  {
+    "id": "num-y5-multiplication-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Recall a division fact.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "63 ÷ 9 = ?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "7"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "How many 9s make 63?",
+      "Think: 9 × ☐ = 63."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Division is the reverse of multiplication: 9 × ? = 63.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "9 × 7 = 63, so 63 ÷ 9 = 7.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "7 × 9 = 63. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "8": "Used the wrong fact: 8 × 9 = 72.",
+      "54": "Took 9 away instead of dividing.",
+      "72": "Added 9 instead of dividing."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "63 / 9",
+      "equals": "7"
+    }
+  },
+  {
+    "id": "num-y5-multiplication-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Identify multiples of 8.",
+    "level": "yearlevel",
+    "type": "multi",
+    "stem": "Which **two** numbers are **multiples of 8**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "32"
+      },
+      {
+        "id": "b",
+        "text": "56"
+      },
+      {
+        "id": "c",
+        "text": "28"
+      },
+      {
+        "id": "d",
+        "text": "18"
+      },
+      {
+        "id": "e",
+        "text": "44"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "hints": [
+      "Count by 8s: 8, 16, 24, …",
+      "Which of the numbers are in the 8 times table?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A multiple of 8 is in the 8 times table.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "8, 16, 24, 32, 40, 48, 56. So 32 = 8 × 4 and 56 = 8 × 7.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "× 8",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "rows": [
+                [
+                  "",
+                  "8",
+                  "16",
+                  "24",
+                  "32",
+                  "40",
+                  "48",
+                  "56"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "28, 18 and 44 are not in the list. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "28 is a multiple of 4 and 7, but 8 × 3 = 24 and 8 × 4 = 32.",
+      "d": "18 ends in 8, but it is not in the 8 times table.",
+      "e": "44 is a multiple of 4, but 8 × 5 = 40 and 8 × 6 = 48."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "32 % 8 + 56 % 8",
+      "equals": "0"
+    }
+  },
+  {
+    "id": "num-y5-multiplication-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Multiply a 2-digit number by a 1-digit number in a money context.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "A school buys **36** boxes of tissues. Each box costs **$4**. How much is that altogether?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$40"
+      },
+      {
+        "id": "b",
+        "text": "$124"
+      },
+      {
+        "id": "c",
+        "text": "$144"
+      },
+      {
+        "id": "d",
+        "text": "$1224"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "36 × 4: split 36 into 30 and 6.",
+      "30 × 4 = 120 and 6 × 4 = 24."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Each box costs $4, so multiply: 36 × 4.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "30 × 4 = 120. 6 × 4 = 24. 120 + 24 = 144. The tissues cost $144.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "×",
+                "30",
+                "6"
+              ],
+              "rows": [
+                [
+                  "4",
+                  "120",
+                  "24"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Estimate: 40 × 4 = 160, a bit more than 144. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Forgot to carry: 6 × 4 = 24 gives 2 tens to add to 3 × 4 = 12 tens.",
+      "a": "Added 36 + 4 instead of multiplying.",
+      "d": "Wrote 3 × 4 = 12 and 6 × 4 = 24 side by side."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "36 * 4",
+      "equals": "144"
+    }
+  },
+  {
+    "id": "num-y5-multiplication-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Use the distributive property to split a multiplication.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which is the same as **18 × 12**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "18 × 10 + 18 × 2"
+      },
+      {
+        "id": "b",
+        "text": "10 × 12 + 8"
+      },
+      {
+        "id": "c",
+        "text": "18 × 10 + 2"
+      },
+      {
+        "id": "d",
+        "text": "18 + 12 × 10"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "12 = 10 + 2.",
+      "18 × 12 means 18 lots of 10 and 18 lots of 2."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "You can split one number into parts and multiply each part.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "12 = 10 + 2, so 18 × 12 = 18 × 10 + 18 × 2 = 180 + 36 = 216.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "×",
+                "10",
+                "2"
+              ],
+              "rows": [
+                [
+                  "18",
+                  "180",
+                  "36"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "18 × 12 = 216 and 180 + 36 = 216. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Multiplied 18 by the 10 but just added the 2. The 2 must be multiplied by 18 as well.",
+      "d": "Added 18 instead of multiplying by it.",
+      "b": "Split 18 into 10 and 8, but did not multiply the 8 by 12."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "18 * 10 + 18 * 2",
+      "equals": "216"
+    }
+  },
+  {
+    "id": "num-y5-fractions-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Find how many eighths make one half.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "How many **eighths** are in **one half**?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "4"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "How many eighths make a whole?",
+      "Half of the whole is half of 8 eighths."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "8 eighths make one whole.",
+          "figure": {
+            "kind": "fraction",
+            "props": {
+              "shape": "bar",
+              "parts": 8,
+              "shaded": 4
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "Half of 8 eighths is 4 eighths. So 4/8 = 1/2.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "4/8 + 4/8 = 8/8 = 1 whole. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "2": "Used the 2 from one half. The question asks how many eighths.",
+      "8": "Gave the eighths in a whole, not in a half.",
+      "16": "Doubled 8 instead of halving."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "8 / 2",
+      "equals": "4"
+    }
+  },
+  {
+    "id": "num-y5-fractions-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Write tenths as a decimal.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which decimal is the same as **3/10**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "0.03"
+      },
+      {
+        "id": "b",
+        "text": "0.3"
+      },
+      {
+        "id": "c",
+        "text": "3.0"
+      },
+      {
+        "id": "d",
+        "text": "3.10"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "The first place after the point is tenths.",
+      "3 tenths means 0 ones and 3 tenths."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Tenths go in the first place after the decimal point.",
+          "figure": {
+            "kind": "fraction",
+            "props": {
+              "shape": "bar",
+              "parts": 10,
+              "shaded": 3
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "3/10 = 3 tenths = 0.3.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "0.3 is less than 1, just like 3/10. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "0.03 is 3 hundredths, not 3 tenths.",
+      "d": "Wrote the 3 and the 10 side by side. 3.10 is more than 3.",
+      "c": "3.0 is 3 wholes."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "3 / 10",
+      "equals": "0.3"
+    }
+  },
+  {
+    "id": "num-y5-fractions-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Subtract fractions with related denominators.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Sam ran **2/3** of a lap. Lily ran **5/6** of a lap. How much **further** did Lily run?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "1/6"
+      },
+      {
+        "id": "b",
+        "text": "7/9"
+      },
+      {
+        "id": "c",
+        "text": "3/6"
+      },
+      {
+        "id": "d",
+        "text": "3/3"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Change 2/3 into sixths.",
+      "2/3 = 4/6. Now find 5/6 − 4/6."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "To subtract, both fractions need the same bottom number. Thirds can be made into sixths.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "2/3 = 4/6. 5/6 − 4/6 = 1/6. Lily ran 1/6 of a lap further.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "name": "Sam",
+                  "parts": [
+                    {
+                      "value": 4,
+                      "label": "4/6"
+                    },
+                    {
+                      "value": 2,
+                      "label": ""
+                    }
+                  ]
+                },
+                {
+                  "name": "Lily",
+                  "parts": [
+                    {
+                      "value": 5,
+                      "label": "5/6"
+                    },
+                    {
+                      "value": 1,
+                      "label": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "4/6 + 1/6 = 5/6. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Subtracted the tops and the bottoms. The fractions must have the same bottom number first.",
+      "c": "Took 2 from 5 but did not change 2/3 into sixths.",
+      "b": "Added the tops and the bottoms instead of subtracting."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-fractions-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Find the whole when a fraction of it is known.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "**2/5** of the students in a class are boys. There are **12** boys. How many students are in the class?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "30"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "2 fifths of the class is 12 students. What is 1 fifth?",
+      "1 fifth is 6. The whole class is 5 fifths."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "2/5 of the class = 12 students. Find 1/5, then 5/5.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "parts": [
+                    {
+                      "value": 6,
+                      "label": "boys"
+                    },
+                    {
+                      "value": 6,
+                      "label": "boys"
+                    },
+                    {
+                      "value": 6,
+                      "label": "?",
+                      "unknown": true
+                    },
+                    {
+                      "value": 6,
+                      "label": "?",
+                      "unknown": true
+                    },
+                    {
+                      "value": 6,
+                      "label": "?",
+                      "unknown": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "12 ÷ 2 = 6 students in each fifth. 5 × 6 = 30 students.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "2/5 of 30 = 30 ÷ 5 × 2 = 12. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "6": "Found one fifth but did not go on to the whole class.",
+      "17": "Added 12 and 5.",
+      "24": "Thought 12 was half the class and doubled it."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "12 / 2 * 5",
+      "equals": "30"
+    }
+  },
+  {
+    "id": "num-y5-money-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Find how many coins of one kind make a dollar amount.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "How many **20c** coins make **$3**?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "15"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "$1 = 100c. How many 20c coins make $1?",
+      "5 coins make $1. How many make $3?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "$3 = 300c. Find how many 20c are in 300c.",
+          "figure": {
+            "kind": "coins",
+            "props": {
+              "set": [
+                20,
+                20,
+                20,
+                20,
+                20
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "5 × 20c = $1. For $3 we need 3 × 5 = 15 coins.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "15 × 20c = 300c = $3. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "5": "Found how many 20c coins make $1, not $3.",
+      "60": "Multiplied 3 by 20 instead of finding how many 20c are in $3.",
+      "150": "Divided 300 by 2 instead of by 20."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "300 / 20",
+      "equals": "15"
+    }
+  },
+  {
+    "id": "num-y5-money-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Multiply an amount of money by a 1-digit number.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "Movie tickets cost **$12.50** each. How much do **4** tickets cost? Write the amount in dollars.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "50",
+        "$50",
+        "50.00",
+        "$50.00"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Multiply the dollars and the cents separately.",
+      "4 × $12 = $48 and 4 × 50c = $2."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "4 tickets at $12.50 each: 4 × $12.50.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "4 × $12 = $48. 4 × 50c = $2. $48 + $2 = $50.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "$12.50 + $12.50 = $25, and $25 + $25 = $50. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "48": "Forgot the 50c in each ticket.",
+      "48.50": "Multiplied the dollars by 4 but not the 50c.",
+      "16.50": "Added 4 instead of multiplying."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "4 * 1250 / 100",
+      "equals": "50"
+    }
+  },
+  {
+    "id": "num-y5-money-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Find the cheapest way to buy items sold in packs and singly.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "A shop sells pens in packs of **3 for $2.40**, or single pens for **90c** each. What is the **cheapest** way to pay for exactly **7** pens?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$5.60"
+      },
+      {
+        "id": "b",
+        "text": "$5.70"
+      },
+      {
+        "id": "c",
+        "text": "$6.30"
+      },
+      {
+        "id": "d",
+        "text": "$7.20"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "How many packs of 3 fit into 7 pens?",
+      "2 packs make 6 pens. Then buy 1 single pen."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Packs are cheaper per pen (80c each), so use as many packs as possible.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "2 packs = 6 pens for 2 × $2.40 = $4.80. Add 1 single pen for 90c. $4.80 + $0.90 = $5.70.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Choice",
+                "Cost"
+              ],
+              "rows": [
+                [
+                  "7 single pens",
+                  "$6.30"
+                ],
+                [
+                  "2 packs + 1 single",
+                  "$5.70"
+                ],
+                [
+                  "3 packs (9 pens)",
+                  "$7.20"
+                ]
+              ],
+              "hl": {
+                "row": 1
+              }
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "$5.70 is less than $6.30 and $7.20. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "This is 7 single pens. Two packs are cheaper than 6 single pens.",
+      "d": "Bought 3 packs (9 pens). That is more pens and more money than needed.",
+      "a": "Worked out 80c a pen and used it for all 7 pens, but the 7th pen cannot be bought at the pack price."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "(2 * 240 + 90) / 100",
+      "equals": "5.7"
+    }
+  },
+  {
+    "id": "num-y5-time-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Convert minutes to seconds.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "How many **seconds** are in **2 minutes**?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "120"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "How many seconds are in 1 minute?",
+      "2 minutes = 60 + 60 seconds."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "1 minute = 60 seconds.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "2 × 60 = 120 seconds.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "120 ÷ 60 = 2 minutes. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "60": "Gave the seconds in 1 minute.",
+      "62": "Added 2 to 60 instead of multiplying.",
+      "200": "Used 100 seconds in a minute. There are 60."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "2 * 60",
+      "equals": "120"
+    }
+  },
+  {
+    "id": "num-y5-time-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Use a calendar to find a date that crosses into the next month.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Today is **Monday 28 April**. Mila's party is **in 5 days**. When is the party? (April has 30 days.)",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Friday 2 May"
+      },
+      {
+        "id": "b",
+        "text": "Saturday 2 May"
+      },
+      {
+        "id": "c",
+        "text": "Sunday 4 May"
+      },
+      {
+        "id": "d",
+        "text": "Saturday 3 May"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Count on 5 days from Monday 28 April.",
+      "After 30 April comes 1 May."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Count forward 5 days. April ends on the 30th.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Tue 29 April, Wed 30 April, Thu 1 May, Fri 2 May, Sat 3 May.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Day",
+                "Date"
+              ],
+              "rows": [
+                [
+                  "Mon",
+                  "28 April"
+                ],
+                [
+                  "Tue",
+                  "29 April"
+                ],
+                [
+                  "Wed",
+                  "30 April"
+                ],
+                [
+                  "Thu",
+                  "1 May"
+                ],
+                [
+                  "Fri",
+                  "2 May"
+                ],
+                [
+                  "Sat",
+                  "3 May"
+                ]
+              ],
+              "hl": {
+                "row": 5
+              }
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Monday + 5 days = Saturday, and 28 + 5 = 33 → 33 − 30 = 3 May. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Counted today as one of the 5 days.",
+      "c": "Counted 6 days instead of 5.",
+      "b": "Got the day right but thought April had 31 days."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-time-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Convert minutes to hours and minutes.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "A movie is **135 minutes** long. How long is that in hours and minutes?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "2 h 15 min"
+      },
+      {
+        "id": "b",
+        "text": "1 h 35 min"
+      },
+      {
+        "id": "c",
+        "text": "13 h 5 min"
+      },
+      {
+        "id": "d",
+        "text": "1 h 15 min"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "1 hour = 60 minutes, 2 hours = 120 minutes.",
+      "135 − 120 = ?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Find how many whole hours (groups of 60) fit into 135 minutes.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "2 hours = 120 minutes. 135 − 120 = 15. So 135 minutes = 2 h 15 min.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 0,
+              "to": 150,
+              "tick": 30,
+              "minor": 15,
+              "jumps": [
+                {
+                  "from": 0,
+                  "to": 60,
+                  "label": "1 h"
+                },
+                {
+                  "from": 60,
+                  "to": 120,
+                  "label": "1 h"
+                },
+                {
+                  "from": 120,
+                  "to": 135,
+                  "label": "15 min"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "60 + 60 + 15 = 135. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Treated an hour as 100 minutes.",
+      "d": "Found the 15 minutes left over but counted only 1 hour. 120 minutes is 2 hours.",
+      "c": "Split the digits of 135 into 13 and 5."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "135 - 2 * 60",
+      "equals": "15"
+    }
+  },
+  {
+    "id": "num-y5-time-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Use a timetable to find the latest train that arrives in time.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Lucy must be at **Central** by **10:15**. What is the **latest** train she can catch from **Park St**?",
+    "figure": {
+      "kind": "table",
+      "props": {
+        "head": [
+          "Park St",
+          "Central"
+        ],
+        "rows": [
+          [
+            "9:12",
+            "9:48"
+          ],
+          [
+            "9:37",
+            "10:13"
+          ],
+          [
+            "9:52",
+            "10:28"
+          ],
+          [
+            "10:07",
+            "10:43"
+          ]
+        ],
+        "caption": "Train timetable"
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "9:52"
+      },
+      {
+        "id": "b",
+        "text": "9:12"
+      },
+      {
+        "id": "c",
+        "text": "10:07"
+      },
+      {
+        "id": "d",
+        "text": "9:37"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Look at the Central column: which trains arrive by 10:15?",
+      "Of those trains, which leaves Park St last?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "She must ARRIVE by 10:15, so check the arrival times first.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Arrivals: 9:48 ✓, 10:13 ✓, 10:28 ✗, 10:43 ✗. The later of the two good trains leaves Park St at 9:37.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Park St",
+                "Central"
+              ],
+              "rows": [
+                [
+                  "9:12",
+                  "9:48"
+                ],
+                [
+                  "9:37",
+                  "10:13"
+                ],
+                [
+                  "9:52",
+                  "10:28"
+                ],
+                [
+                  "10:07",
+                  "10:43"
+                ]
+              ],
+              "caption": "Train timetable",
+              "hl": {
+                "row": 1
+              }
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The 9:37 train arrives at 10:13, 2 minutes before 10:15. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "The 9:12 train gets there in time, but it is not the latest one that does.",
+      "a": "The 9:52 train arrives at 10:28, which is after 10:15.",
+      "c": "The 10:07 train leaves before 10:15 but arrives at 10:43, which is too late."
+    },
+    "accessibility": {
+      "figureAlt": "A train timetable with two columns, Park St and Central. Train 1 leaves Park St at 9:12 and arrives at Central at 9:48. Train 2: 9:37 to 10:13. Train 3: 9:52 to 10:28. Train 4: 10:07 to 10:43.",
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-measurement-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "learningObjective": "Choose a sensible unit for a long distance.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which unit is best for measuring the distance from **Perth** to **Broome**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "kilometres"
+      },
+      {
+        "id": "b",
+        "text": "centimetres"
+      },
+      {
+        "id": "c",
+        "text": "millimetres"
+      },
+      {
+        "id": "d",
+        "text": "metres"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Perth and Broome are far apart.",
+      "Which unit is used on road signs between towns?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Pick the unit that gives a sensible number for the size of the thing.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Towns that are far apart are measured in kilometres.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "1 km = 1000 m, so kilometres keep the number small for a long trip. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Metres are good for a room or a sports field, but the number would be huge for a trip between towns.",
+      "b": "Centimetres are for small things like a pencil.",
+      "c": "Millimetres are for tiny things like an ant."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-measurement-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "learningObjective": "Find the perimeter of a square from its side length.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "A square garden has sides of **5 m**. A fence goes all the way around it. How long is the fence?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "10 m"
+      },
+      {
+        "id": "b",
+        "text": "15 m"
+      },
+      {
+        "id": "c",
+        "text": "20 m"
+      },
+      {
+        "id": "d",
+        "text": "25 m"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "The fence goes around all 4 sides.",
+      "A square has 4 equal sides."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The fence length is the perimeter: the distance all the way around.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "4 sides × 5 m = 20 m.",
+          "figure": {
+            "kind": "shape",
+            "props": {
+              "items": [
+                {
+                  "kind": "square",
+                  "label": "5 m on each side",
+                  "hl": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "5 + 5 + 5 + 5 = 20. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Found the area (5 × 5) instead of the distance around.",
+      "a": "Added only 2 sides.",
+      "b": "Added only 3 sides."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "4 * 5",
+      "equals": "20"
+    }
+  },
+  {
+    "id": "num-y5-measurement-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "learningObjective": "Convert litres to millilitres and divide.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "A jug holds **1.2 L** of water. Ava fills glasses with **200 mL** each. How many glasses can she fill?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "6"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Change 1.2 L into millilitres.",
+      "1.2 L = 1200 mL. How many 200s make 1200?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Use the same unit: 1 L = 1000 mL, so 1.2 L = 1200 mL.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "1200 ÷ 200 = 6 glasses.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "parts": [
+                    {
+                      "value": 200
+                    },
+                    {
+                      "value": 200
+                    },
+                    {
+                      "value": 200
+                    },
+                    {
+                      "value": 200
+                    },
+                    {
+                      "value": 200
+                    },
+                    {
+                      "value": 200
+                    }
+                  ]
+                }
+              ],
+              "total": "1200 mL"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "6 × 200 mL = 1200 mL = 1.2 L. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "5": "Used 1 L = 1000 mL and forgot the extra 0.2 L.",
+      "60": "Treated 1.2 L as 12 000 mL."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "1200 / 200",
+      "equals": "6"
+    }
+  },
+  {
+    "id": "num-y5-measurement-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "learningObjective": "Compare masses written in different units.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Four parcels have these masses. Which parcel is the **lightest**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "1 kg 20 g"
+      },
+      {
+        "id": "b",
+        "text": "0.9 kg"
+      },
+      {
+        "id": "c",
+        "text": "800 g"
+      },
+      {
+        "id": "d",
+        "text": "0.75 kg"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Change every mass into grams.",
+      "1 kg = 1000 g, so 0.75 kg = 750 g."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "To compare, write all the masses in the same unit.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "0.75 kg = 750 g, 800 g, 1 kg 20 g = 1020 g, 0.9 kg = 900 g. The lightest is 750 g.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Parcel",
+                "In grams"
+              ],
+              "rows": [
+                [
+                  "0.75 kg",
+                  "750 g"
+                ],
+                [
+                  "800 g",
+                  "800 g"
+                ],
+                [
+                  "1 kg 20 g",
+                  "1020 g"
+                ],
+                [
+                  "0.9 kg",
+                  "900 g"
+                ]
+              ],
+              "hl": {
+                "row": 0
+              }
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "750 < 800 < 900 < 1020. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "800 g is less than 1 kg, but 0.75 kg is only 750 g.",
+      "a": "Looked only at the 20 g. This parcel is more than 1 kg.",
+      "b": "0.9 kg is 900 g."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "0.75 * 1000",
+      "equals": "750"
+    }
+  },
+  {
+    "id": "num-y5-shape-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "shape",
+    "learningObjective": "Know the size of a right angle in degrees.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "How many **degrees** are in a **right angle**?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "90",
+        "90°"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "A right angle is a square corner.",
+      "A full turn is 360°. A right angle is a quarter turn."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A right angle is a quarter of a full turn.",
+          "figure": {
+            "kind": "shape",
+            "props": {
+              "items": [
+                {
+                  "kind": "angle",
+                  "deg": 90
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "360° ÷ 4 = 90°.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "4 right angles make a full turn: 4 × 90 = 360. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "45": "45° is half a right angle.",
+      "180": "180° is a straight angle — two right angles.",
+      "360": "360° is a full turn."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "360 / 4",
+      "equals": "90"
+    }
+  },
+  {
+    "id": "num-y5-shape-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "shape",
+    "learningObjective": "Know the number of faces of common 3D objects.",
+    "level": "yearlevel",
+    "type": "multi",
+    "stem": "Which **two** objects have **exactly 6 faces**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "cube"
+      },
+      {
+        "id": "b",
+        "text": "rectangular prism"
+      },
+      {
+        "id": "c",
+        "text": "square-based pyramid"
+      },
+      {
+        "id": "d",
+        "text": "triangular prism"
+      },
+      {
+        "id": "e",
+        "text": "cylinder"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "hints": [
+      "Think of a dice and a shoebox.",
+      "Count the faces: top, bottom and the sides."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A face is a flat surface of a 3D object.",
+          "figure": {
+            "kind": "shape",
+            "props": {
+              "items": [
+                {
+                  "kind": "cube"
+                },
+                {
+                  "kind": "prism"
+                },
+                {
+                  "kind": "pyramid"
+                },
+                {
+                  "kind": "triangular-prism"
+                },
+                {
+                  "kind": "cylinder"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "A cube has 6 square faces. A rectangular prism (like a shoebox) has 6 rectangle faces.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Pyramid 5, triangular prism 5, cylinder 2 flat faces. ✓ Only the cube and rectangular prism have 6.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "A square-based pyramid has 5 faces: 1 square and 4 triangles.",
+      "d": "A triangular prism has 5 faces: 2 triangles and 3 rectangles.",
+      "e": "A cylinder has 2 flat circle faces and 1 curved surface."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-shape-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "shape",
+    "learningObjective": "Identify an obtuse angle from its size.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which angle is **obtuse**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "45°"
+      },
+      {
+        "id": "b",
+        "text": "90°"
+      },
+      {
+        "id": "c",
+        "text": "120°"
+      },
+      {
+        "id": "d",
+        "text": "180°"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "An obtuse angle is bigger than a right angle.",
+      "It is also smaller than a straight angle (180°)."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Obtuse angles are between 90° and 180°.",
+          "figure": {
+            "kind": "shape",
+            "props": {
+              "items": [
+                {
+                  "kind": "angle",
+                  "deg": 120,
+                  "hl": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "120° is more than 90° and less than 180°, so it is obtuse.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "45° acute, 90° right, 180° straight. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "90° is a right angle.",
+      "a": "45° is an acute angle: less than 90°.",
+      "d": "180° is a straight angle."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-shape-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "shape",
+    "learningObjective": "Find the size of a fraction of a full turn in degrees.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "A wheel turns **three quarters** of a full turn. How many degrees does it turn?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "270",
+        "270°"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "A full turn is 360°.",
+      "One quarter of 360° is 90°."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A full turn is 360°. Find three quarters of it.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "360° ÷ 4 = 90° for one quarter. 3 × 90° = 270°.",
+          "figure": {
+            "kind": "fraction",
+            "props": {
+              "shape": "circle",
+              "parts": 4,
+              "shaded": 3
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "270° + 90° = 360°, a full turn. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "75": "Treated a full turn as 100°.",
+      "90": "Found one quarter of a turn, not three quarters.",
+      "180": "Found half a turn."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "360 / 4 * 3",
+      "equals": "270"
+    }
+  },
+  {
+    "id": "num-y5-location-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "location",
+    "learningObjective": "Give the grid reference of a place on a map.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Look at the map. In which square is the **jetty** (⛵)?",
+    "figure": {
+      "kind": "grid",
+      "props": {
+        "cols": 5,
+        "rows": 5,
+        "colLabels": true,
+        "rowLabels": true,
+        "compass": true,
+        "cells": [
+          {
+            "c": 2,
+            "r": 0,
+            "text": "🏪"
+          },
+          {
+            "c": 0,
+            "r": 1,
+            "text": "🏠"
+          },
+          {
+            "c": 4,
+            "r": 2,
+            "text": "⛵"
+          },
+          {
+            "c": 3,
+            "r": 3,
+            "text": "🌳"
+          },
+          {
+            "c": 1,
+            "r": 4,
+            "text": "🚉"
+          }
+        ]
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "D3"
+      },
+      {
+        "id": "b",
+        "text": "C5"
+      },
+      {
+        "id": "c",
+        "text": "E2"
+      },
+      {
+        "id": "d",
+        "text": "E3"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Find the column letter above the jetty.",
+      "Then find the row number beside it."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Write the column letter first, then the row number.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The jetty is in column E and row 3: E3.",
+          "figure": {
+            "kind": "grid",
+            "props": {
+              "cols": 5,
+              "rows": 5,
+              "colLabels": true,
+              "rowLabels": true,
+              "compass": true,
+              "cells": [
+                {
+                  "c": 2,
+                  "r": 0,
+                  "text": "🏪"
+                },
+                {
+                  "c": 0,
+                  "r": 1,
+                  "text": "🏠"
+                },
+                {
+                  "c": 4,
+                  "r": 2,
+                  "text": "⛵",
+                  "hl": true
+                },
+                {
+                  "c": 3,
+                  "r": 3,
+                  "text": "🌳"
+                },
+                {
+                  "c": 1,
+                  "r": 4,
+                  "text": "🚉"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "E is the 5th column, 3 is the 3rd row. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Swapped the letter and the number.",
+      "c": "Miscounted the rows. The jetty is in row 3.",
+      "a": "Miscounted the columns. The jetty is in the last column, E."
+    },
+    "accessibility": {
+      "figureAlt": "A town map grid with columns A to E and rows 1 to 5, and a compass with north at the top. It shows a shop, a house, a jetty with a boat, a park and a train station.",
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-location-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "location",
+    "learningObjective": "Describe the direction from one place to another using compass points.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Look at the map. In which direction is the **park** from the **house**?",
+    "figure": {
+      "kind": "grid",
+      "props": {
+        "cols": 5,
+        "rows": 5,
+        "colLabels": true,
+        "rowLabels": true,
+        "compass": true,
+        "cells": [
+          {
+            "c": 2,
+            "r": 0,
+            "text": "🏪"
+          },
+          {
+            "c": 0,
+            "r": 1,
+            "text": "🏠"
+          },
+          {
+            "c": 4,
+            "r": 2,
+            "text": "⛵"
+          },
+          {
+            "c": 3,
+            "r": 3,
+            "text": "🌳"
+          },
+          {
+            "c": 1,
+            "r": 4,
+            "text": "🚉"
+          }
+        ]
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "south-east"
+      },
+      {
+        "id": "b",
+        "text": "north-west"
+      },
+      {
+        "id": "c",
+        "text": "south-west"
+      },
+      {
+        "id": "d",
+        "text": "north-east"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Start at the house (A2). Is the park to the left or right?",
+      "Is the park higher or lower on the map?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "North is at the top, so right is east and down is south.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "From the house in A2, the park in D4 is to the right (east) and lower (south). That is south-east.",
+          "figure": {
+            "kind": "grid",
+            "props": {
+              "cols": 5,
+              "rows": 5,
+              "colLabels": true,
+              "rowLabels": true,
+              "compass": true,
+              "cells": [
+                {
+                  "c": 2,
+                  "r": 0,
+                  "text": "🏪"
+                },
+                {
+                  "c": 0,
+                  "r": 1,
+                  "text": "🏠",
+                  "hl": true
+                },
+                {
+                  "c": 4,
+                  "r": 2,
+                  "text": "⛵"
+                },
+                {
+                  "c": 3,
+                  "r": 3,
+                  "text": "🌳",
+                  "hl": true
+                },
+                {
+                  "c": 1,
+                  "r": 4,
+                  "text": "🚉"
+                }
+              ],
+              "path": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "From the park, the house is north-west — the opposite. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "The park is lower on the map than the house. Lower means south, not north.",
+      "c": "This is the direction from the park to the house.",
+      "b": "This is the opposite direction."
+    },
+    "accessibility": {
+      "figureAlt": "A town map grid with columns A to E and rows 1 to 5, and a compass with north at the top. A shop is in C1, a house in A2, a jetty in E3, a park in D4 and a train station in B5.",
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-location-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "location",
+    "learningObjective": "Use a map scale where 2 cm stands for a distance.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "On a map, **2 cm** stands for **5 km**. Two towns are **8 cm** apart on the map. How far apart are they really? Write the number of kilometres.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "20",
+        "20 km",
+        "20 kilometres"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "How many lots of 2 cm are in 8 cm?",
+      "8 ÷ 2 = 4. Each 2 cm is 5 km."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Each 2 cm on the map is 5 km in real life.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "8 cm ÷ 2 cm = 4 lots. 4 × 5 km = 20 km.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Map",
+                "2 cm",
+                "4 cm",
+                "6 cm",
+                "8 cm"
+              ],
+              "rows": [
+                [
+                  "Real",
+                  "5 km",
+                  "10 km",
+                  "15 km",
+                  "20 km"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "1 cm = 2.5 km, and 8 × 2.5 = 20. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "13": "Added 8 and 5.",
+      "16": "Doubled 8 instead of using the scale.",
+      "40": "Used 1 cm for 5 km. The scale says 2 cm for 5 km."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "8 / 2 * 5",
+      "equals": "20"
+    }
+  },
+  {
+    "id": "num-y5-data-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "data",
+    "learningObjective": "Read a table to find the smallest value.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which tree was planted the **least**?",
+    "figure": {
+      "kind": "table",
+      "props": {
+        "head": [
+          "Tree",
+          "Number planted"
+        ],
+        "rows": [
+          [
+            "Gum",
+            "46"
+          ],
+          [
+            "Wattle",
+            "38"
+          ],
+          [
+            "Bottlebrush",
+            "29"
+          ],
+          [
+            "Banksia",
+            "41"
+          ]
+        ],
+        "caption": "Tree-planting day"
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "wattle"
+      },
+      {
+        "id": "b",
+        "text": "gum"
+      },
+      {
+        "id": "c",
+        "text": "bottlebrush"
+      },
+      {
+        "id": "d",
+        "text": "banksia"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "Look at the Number planted column.",
+      "Find the smallest number."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Least means the smallest number.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The numbers are 46, 38, 29 and 41. The smallest is 29: bottlebrush.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Tree",
+                "Number planted"
+              ],
+              "rows": [
+                [
+                  "Gum",
+                  "46"
+                ],
+                [
+                  "Wattle",
+                  "38"
+                ],
+                [
+                  "Bottlebrush",
+                  "29"
+                ],
+                [
+                  "Banksia",
+                  "41"
+                ]
+              ],
+              "caption": "Tree-planting day",
+              "hl": {
+                "row": 2
+              }
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "29 < 38 < 41 < 46. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Gum trees were planted the most (46).",
+      "a": "Wattle (38) is more than bottlebrush (29).",
+      "d": "Banksia (41) is more than bottlebrush (29)."
+    },
+    "accessibility": {
+      "figureAlt": "A table of trees planted on tree-planting day: gum 46, wattle 38, bottlebrush 29, banksia 41.",
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y5-data-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "data",
+    "learningObjective": "Read a column graph with a scale of 20 and find a total.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "How many house points did the four houses score **altogether**?",
+    "figure": {
+      "kind": "graph",
+      "props": {
+        "type": "column",
+        "labels": [
+          "Red",
+          "Blue",
+          "Green",
+          "Gold"
+        ],
+        "values": [
+          140,
+          90,
+          120,
+          60
+        ],
+        "title": "House points this term",
+        "step": 20,
+        "max": 160,
+        "yLabel": "Points"
+      }
+    },
+    "options": null,
+    "answer": {
+      "accept": [
+        "410"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Read each column: Red, Blue, Green, Gold.",
+      "Blue is halfway between 80 and 100."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Read each column, then add the four numbers.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Red 140 + Blue 90 + Green 120 + Gold 60. 140 + 60 = 200, 90 + 120 = 210. 200 + 210 = 410.",
+          "figure": {
+            "kind": "graph",
+            "props": {
+              "type": "column",
+              "labels": [
+                "Red",
+                "Blue",
+                "Green",
+                "Gold"
+              ],
+              "values": [
+                140,
+                90,
+                120,
+                60
+              ],
+              "title": "House points this term",
+              "step": 20,
+              "max": 160,
+              "yLabel": "Points",
+              "hl": 1
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "410 − 140 − 90 − 120 = 60, which is Gold. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "4": "Counted the columns instead of adding the points.",
+      "350": "Left out one of the houses.",
+      "400": "Read Blue as 80 instead of 90. Its column is halfway between 80 and 100."
+    },
+    "accessibility": {
+      "figureAlt": "A column graph called House points this term. The scale goes up in 20s to 160. Red 140, Blue 90 (halfway between 80 and 100), Green 120, Gold 60.",
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "140 + 90 + 120 + 60",
+      "equals": "410"
+    }
+  },
+  {
+    "id": "num-y5-data-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "data",
+    "learningObjective": "Judge which comparison statement about a graph is true.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Look at the house points graph. Which is **true**?",
+    "figure": {
+      "kind": "graph",
+      "props": {
+        "type": "column",
+        "labels": [
+          "Red",
+          "Blue",
+          "Green",
+          "Gold"
+        ],
+        "values": [
+          140,
+          90,
+          120,
+          60
+        ],
+        "title": "House points this term",
+        "step": 20,
+        "max": 160,
+        "yLabel": "Points"
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Blue scored 50 more points than Gold."
+      },
+      {
+        "id": "b",
+        "text": "Green scored twice as many points as Gold."
+      },
+      {
+        "id": "c",
+        "text": "Red scored more points than Blue and Gold together."
+      },
+      {
+        "id": "d",
+        "text": "Blue scored half as many points as Red."
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Read all four columns first.",
+      "Check each sentence with the numbers."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Red 140, Blue 90, Green 120, Gold 60. Test each sentence.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Green 120 and Gold 60: 60 × 2 = 120, so Green scored twice as many as Gold.",
+          "figure": {
+            "kind": "graph",
+            "props": {
+              "type": "column",
+              "labels": [
+                "Red",
+                "Blue",
+                "Green",
+                "Gold"
+              ],
+              "values": [
+                140,
+                90,
+                120,
+                60
+              ],
+              "title": "House points this term",
+              "step": 20,
+              "max": 160,
+              "yLabel": "Points",
+              "hl": 2
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The other three sentences do not match the numbers. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Blue and Gold together have 90 + 60 = 150 points, which is more than Red's 140.",
+      "a": "Blue (90) is only 30 more than Gold (60).",
+      "d": "Half of Red's 140 is 70, but Blue has 90."
+    },
+    "accessibility": {
+      "figureAlt": "A column graph called House points this term. The scale goes up in 20s to 160. Red 140, Blue 90 (halfway between 80 and 100), Green 120, Gold 60.",
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "60 * 2",
+      "equals": "120"
+    }
+  },
+  {
+    "id": "num-y5-patterns-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "patterns",
+    "learningObjective": "Find the number that breaks an adding pattern.",
+    "level": "yearlevel",
+    "type": "hotspot",
+    "stem": "This pattern adds the same number each time, but one number is wrong. Tap the **wrong** number.",
+    "figure": null,
+    "options": [
+      {
+        "id": "w1",
+        "text": "4,"
+      },
+      {
+        "id": "w2",
+        "text": "11,"
+      },
+      {
+        "id": "w3",
+        "text": "18,"
+      },
+      {
+        "id": "w4",
+        "text": "25,"
+      },
+      {
+        "id": "w5",
+        "text": "33,"
+      },
+      {
+        "id": "w6",
+        "text": "39,"
+      },
+      {
+        "id": "w7",
+        "text": "46"
+      }
+    ],
+    "answer": "w5",
+    "hints": [
+      "Find the jump between the first few numbers.",
+      "What is 25 + 7?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Find the rule from the first numbers: 4 → 11 → 18 is + 7 each time.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "25 + 7 = 32, but the pattern shows 33. 32 + 7 = 39 fits again, so 33 is the wrong number.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "With 32: 4, 11, 18, 25, 32, 39, 46 — every jump is 7. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "The pattern adds 7 each time: 4, 11, 18, 25, 32, 39, 46. 25 + 7 is 32, so 33 does not fit."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "25 + 7",
+      "equals": "32"
+    }
+  },
+  {
+    "id": "num-y5-patterns-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "patterns",
+    "learningObjective": "Continue a pattern that adds tenths.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "What is the next number in the pattern?\n\n1.2, 1.5, 1.8, 2.1, ☐",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "2.4"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Find the jump: 1.2 to 1.5.",
+      "The jump is 0.3. What is 2.1 + 0.3?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Each number is 0.3 more than the one before.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "2.1 + 0.3 = 2.4.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 1.2,
+              "to": 2.4,
+              "tick": 0.3,
+              "minor": 0.1,
+              "jumps": [
+                {
+                  "from": 1.2,
+                  "to": 1.5,
+                  "label": "+0.3"
+                },
+                {
+                  "from": 1.5,
+                  "to": 1.8,
+                  "label": "+0.3"
+                },
+                {
+                  "from": 1.8,
+                  "to": 2.1,
+                  "label": "+0.3"
+                },
+                {
+                  "from": 2.1,
+                  "to": 2.4,
+                  "label": "+0.3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "2.4 − 2.1 = 0.3, the same jump as the others. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "2.2": "Added 1 tenth. The pattern adds 3 tenths each time.",
+      "2.11": "Wrote 1.8 + 0.3 as 2.11 by adding 3 to the hundredths.",
+      "3.1": "Added 1 whole instead of 3 tenths."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "(21 + 3) / 10",
+      "equals": "2.4"
+    }
+  },
+  {
+    "id": "num-y5-patterns-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "numeracy",
+    "strand": "patterns",
+    "learningObjective": "Find a missing number in an equation with operations on both sides.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "What number goes in the box?\n\n☐ × 7 = 56 − 14",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "42"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Work out the right side first: 56 − 14.",
+      "Now find the number that times 7 makes 42."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Both sides of = have the same value. Start with the side you can work out.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "56 − 14 = 42. ☐ × 7 = 42. 6 × 7 = 42, so the box is 6.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "6 × 7 = 42 and 56 − 14 = 42. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Worked out 56 ÷ 7 and forgot to take away 14 first.",
+      "d": "Worked out 56 − 14 = 42 but did not divide by 7.",
+      "a": "Worked out 14 ÷ 7."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "(56 - 14) / 7",
+      "equals": "6"
+    }
   }
 ]

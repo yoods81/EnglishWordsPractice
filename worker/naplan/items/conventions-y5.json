@@ -14547,5 +14547,4263 @@
         "c": "'Firstly'는 차례대로 나열할 때 맨 처음에 써요."
       }
     }
+  },
+  {
+    "id": "col-y5-spelling-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Spell a past tense verb with the augh pattern.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nBen __cought__ the ball with one hand.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "caught"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "This is the past tense of 'catch'.",
+      "It uses the same pattern as 'taught' and 'daughter'."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'caught' is the past tense of catch. The or sound is spelt augh.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Ben cought the ball with one hand.",
+              "marks": [
+                {
+                  "word": "cought",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "c + augh + t = caught, like taught.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "caught",
+              "parts": [
+                "c",
+                "augh",
+                "t"
+              ],
+              "focus": 1,
+              "rule": "augh, like taught"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Ben caught the ball with one hand. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Ben caught the ball with one hand.",
+              "marks": [
+                {
+                  "word": "caught",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "cought": "Used ou. The past tense of 'catch' is spelt with au: caught.",
+      "cort": "Wrote the word the way it sounds. It is spelt with augh."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Make the plural of a noun ending in consonant + y.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nWe picked ripe __cherrys__ from the tree.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "cherries"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "The word for one is 'cherry'. What letter comes before the y?",
+      "Consonant + y: change the y to i, then add -es."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "cherry ends in r + y, a consonant and then y.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We picked ripe cherrys from the tree.",
+              "marks": [
+                {
+                  "word": "cherrys",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "Change y to i and add -es: cherry → cherri + es = cherries.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "cherries",
+              "parts": [
+                "cherri",
+                "es"
+              ],
+              "focus": 1,
+              "rule": "consonant + y → ies"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We picked ripe cherries from the tree. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We picked ripe cherries from the tree.",
+              "marks": [
+                {
+                  "word": "cherries",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "cherrys": "Just added s. When a word ends in consonant + y, change the y to i and add -es.",
+      "cherryes": "Added -es but kept the y."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Find a misspelt word with the -le ending.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word in this sentence is spelt **incorrectly**?\n\nThe stabel was full of hay for the horses.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "stabel"
+      },
+      {
+        "id": "b",
+        "text": "full"
+      },
+      {
+        "id": "c",
+        "text": "hay"
+      },
+      {
+        "id": "d",
+        "text": "horses"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Say each word slowly.",
+      "One word ends in a sound like 'bul'. How is that ending usually spelt?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Check each word.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The stabel was full of hay for the horses.",
+              "marks": [
+                {
+                  "word": "stabel",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "'stable' ends in -le: s-t-a-b-l-e.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "stable",
+              "parts": [
+                "sta",
+                "ble"
+              ],
+              "focus": 1,
+              "rule": "-le ending"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The stable was full of hay for the horses. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The stable was full of hay for the horses.",
+              "marks": [
+                {
+                  "word": "stable",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "'full' is spelt correctly.",
+      "c": "'hay' is spelt correctly.",
+      "d": "'horses' is spelt correctly."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Recognise the correct spelling of a word with ough.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word is spelt correctly?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "thougth"
+      },
+      {
+        "id": "b",
+        "text": "thort"
+      },
+      {
+        "id": "c",
+        "text": "thought"
+      },
+      {
+        "id": "d",
+        "text": "thougt"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "This word uses the letters ough.",
+      "It is th + ough + t."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'thought' uses the ough pattern, which can say 'or'.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "thought",
+              "parts": [
+                "th",
+                "ough",
+                "t"
+              ],
+              "focus": 1,
+              "rule": "ough"
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "th + ough + t = thought.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "I thought it would rain today. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "I thought it would rain today.",
+              "marks": [
+                {
+                  "word": "thought",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Wrote the word the way it sounds.",
+      "d": "Left out the h in ough.",
+      "a": "Put an extra h at the end."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-205",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Double the last consonant before adding -ing.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nMum took us __shoping__ for new school shoes.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "shopping"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "The base word is 'shop'.",
+      "Short word, short vowel, one consonant at the end: double it before -ing."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The base word is shop: one short vowel (o) and one consonant (p).",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Mum took us shoping for new school shoes.",
+              "marks": [
+                {
+                  "word": "shoping",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "shop → shopp → shopping.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "shopping",
+              "parts": [
+                "shop",
+                "p",
+                "ing"
+              ],
+              "focus": 1,
+              "rule": "shop + p + ing"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Mum took us shopping for new school shoes. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Mum took us shopping for new school shoes.",
+              "marks": [
+                {
+                  "word": "shopping",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "shoping": "Did not double the p. 'shoping' would rhyme with 'hoping'.",
+      "shoppin": "Left out the g at the end of -ing."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-206",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Choose the correct homophone: blew or blue.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nThe wind ______ the leaves off the tree.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "blue"
+      },
+      {
+        "id": "b",
+        "text": "blewed"
+      },
+      {
+        "id": "c",
+        "text": "bloo"
+      },
+      {
+        "id": "d",
+        "text": "blew"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "The word is the past tense of 'blow'.",
+      "Two words sound the same: one is a colour, one is what the wind did."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The wind did something to the leaves, so we need a verb.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The past tense of blow is blew.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "The wind blew the leaves off the tree. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The wind blew the leaves off the tree.",
+              "marks": [
+                {
+                  "word": "blew",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "'blue' is a colour.",
+      "c": "This is not a word.",
+      "b": "'blow' does not add -ed. Its past tense is blew."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-207",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Spell a word where the er sound is written ear.",
+    "level": "foundation",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nIn maths we __lern__ about shapes.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "learn"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "The er sound in this word is spelt with three letters.",
+      "Think of 'early' and 'earth'."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The er sound can be spelt er, ir, ur or ear.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "In maths we lern about shapes.",
+              "marks": [
+                {
+                  "word": "lern",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "In this word it is ear, like early: l-ear-n.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "learn",
+              "parts": [
+                "l",
+                "ear",
+                "n"
+              ],
+              "focus": 1,
+              "rule": "er sound: ear"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "In maths we learn about shapes. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "In maths we learn about shapes.",
+              "marks": [
+                {
+                  "word": "learn",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "lern": "Wrote the er sound with e-r. In this word it is spelt ear.",
+      "lurn": "Used ur. This word is spelt with ear."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-208",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Add -ly to a word that ends in l.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nThe water was __realy__ cold this morning.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "really"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "The base word is 'real'.",
+      "Keep the whole base word, then add -ly."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "really = real + ly.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The water was realy cold this morning.",
+              "marks": [
+                {
+                  "word": "realy",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "real + ly = really. One l from 'real' and one from '-ly'.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "really",
+              "parts": [
+                "real",
+                "ly"
+              ],
+              "focus": 1,
+              "rule": "real + ly"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The water was really cold this morning. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The water was really cold this morning.",
+              "marks": [
+                {
+                  "word": "really",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "realy": "Used one l. The base word 'real' ends in l, and -ly adds another.",
+      "reely": "Used ee. The base word is 'real'."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-209",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Drop the final e before adding -ing.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nThe twins were __argueing__ about whose turn it was.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "arguing"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "The base word is 'argue'.",
+      "When a word ends in e, drop the e before adding -ing."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The base word argue ends in e.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The twins were argueing about whose turn it was.",
+              "marks": [
+                {
+                  "word": "argueing",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "argue − e + ing = arguing.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "arguing",
+              "parts": [
+                "argu",
+                "ing"
+              ],
+              "focus": 0,
+              "rule": "argue − e + ing"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The twins were arguing about whose turn it was. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The twins were arguing about whose turn it was.",
+              "marks": [
+                {
+                  "word": "arguing",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "argueing": "Kept the e. Drop the e from 'argue' before adding -ing.",
+      "arguring": "Added an r that is not in 'argue'."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-210",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Find a misspelt word with an unstressed vowel.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which word in this sentence is spelt **incorrectly**?\n\nOur school carnivel had races, games and a sausage sizzle.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "school"
+      },
+      {
+        "id": "b",
+        "text": "carnivel"
+      },
+      {
+        "id": "c",
+        "text": "races"
+      },
+      {
+        "id": "d",
+        "text": "sausage"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Clap each longer word.",
+      "One word has a last part that sounds like 'vul'. Which vowel is it?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Check each word.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Our school carnivel had races, games and a sausage sizzle.",
+              "marks": [
+                {
+                  "word": "carnivel",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "Clap it: car-ni-val. The last part is val, with an a.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "carnival",
+              "parts": [
+                "car",
+                "ni",
+                "val"
+              ],
+              "focus": 2,
+              "rule": "car + ni + val"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Our school carnival had races, games and a sausage sizzle. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Our school carnival had races, games and a sausage sizzle.",
+              "marks": [
+                {
+                  "word": "carnival",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "'school' is spelt correctly.",
+      "c": "'races' is spelt correctly.",
+      "d": "'sausage' is spelt correctly, even though the end sounds like 'ij'."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-211",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Recognise the correct spelling of a month with a hidden r.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which word is spelt correctly?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Febuary"
+      },
+      {
+        "id": "b",
+        "text": "February"
+      },
+      {
+        "id": "c",
+        "text": "Februery"
+      },
+      {
+        "id": "d",
+        "text": "Febrary"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Clap it slowly: Feb – ru – ar – y.",
+      "There is an r straight after the b."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Many people say 'Febuary', but the written word has an r after the b.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "February",
+              "parts": [
+                "Feb",
+                "ru",
+                "ar",
+                "y"
+              ],
+              "focus": 1,
+              "rule": "Feb + ru"
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "F-e-b-r-u-a-r-y: February.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "In Australia, February is the last month of summer. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "In Australia, February is the last month of summer.",
+              "marks": [
+                {
+                  "word": "February",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Left out the first r, which is often not said.",
+      "d": "Left out the u.",
+      "c": "Spelt the end -ery. It is -ary."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-212",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Find a misspelt word where the er sound is written our.",
+    "level": "yearlevel",
+    "type": "hotspot",
+    "stem": "One word in this sentence is spelt **incorrectly**. Tap the word.",
+    "figure": null,
+    "options": [
+      {
+        "id": "w1",
+        "text": "The"
+      },
+      {
+        "id": "w2",
+        "text": "explorers"
+      },
+      {
+        "id": "w3",
+        "text": "carried"
+      },
+      {
+        "id": "w4",
+        "text": "enough"
+      },
+      {
+        "id": "w5",
+        "text": "food"
+      },
+      {
+        "id": "w6",
+        "text": "and"
+      },
+      {
+        "id": "w7",
+        "text": "water"
+      },
+      {
+        "id": "w8",
+        "text": "for"
+      },
+      {
+        "id": "w9",
+        "text": "the"
+      },
+      {
+        "id": "w10",
+        "text": "long"
+      },
+      {
+        "id": "w11",
+        "text": "jurney."
+      }
+    ],
+    "answer": "w11",
+    "hints": [
+      "Look at the longer words.",
+      "One word has an er sound that is spelt our, like 'journal'."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'jurney' uses ur for the er sound.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The explorers carried enough food and water for the long jurney.",
+              "marks": [
+                {
+                  "word": "jurney.",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "In 'journey', the er sound is spelt our: j-our-ney.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "journey",
+              "parts": [
+                "jour",
+                "ney"
+              ],
+              "focus": 0,
+              "rule": "our says 'er'"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The explorers carried enough food and water for the long journey. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The explorers carried enough food and water for the long journey.",
+              "marks": [
+                {
+                  "word": "journey.",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "Check each word. Only one is spelt wrongly.",
+      "w2": "'explorers' is spelt correctly.",
+      "w4": "'enough' is spelt correctly. It uses the ough pattern.",
+      "w3": "'carried' is spelt correctly: carry → carri + ed."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-213",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Use the ie spelling.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nThe vase broke into tiny __peices__.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "pieces"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Use the rule: i before e, except after c.",
+      "Is there a c straight before the vowels?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'pieces' means small bits. The long e sound is spelt with i and e.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The vase broke into tiny peices.",
+              "marks": [
+                {
+                  "word": "peices.",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "There is no c before the vowels, so it is ie: p-ie-ces.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "pieces",
+              "parts": [
+                "pie",
+                "ces"
+              ],
+              "focus": 0,
+              "rule": "i before e"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The vase broke into tiny pieces. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The vase broke into tiny pieces.",
+              "marks": [
+                {
+                  "word": "pieces.",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "peices": "Swapped the i and e. There is no c straight before the vowels, so it is ie.",
+      "peaces": "'peace' means calm and quiet. This word means small bits."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-214",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Change y to i before adding -est.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nThat is the __heavyest__ bag I have ever carried.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "heaviest"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "The base word is 'heavy'.",
+      "Consonant + y: change the y to i, then add -est."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The base word heavy ends in a consonant (v) and then y.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "That is the heavyest bag I have ever carried.",
+              "marks": [
+                {
+                  "word": "heavyest",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "heavy → heavi + est = heaviest.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "heaviest",
+              "parts": [
+                "heavi",
+                "est"
+              ],
+              "focus": 0,
+              "rule": "heavy → heavi + est"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "That is the heaviest bag I have ever carried. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "That is the heaviest bag I have ever carried.",
+              "marks": [
+                {
+                  "word": "heaviest",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "heavyest": "Kept the y. Change the y to i before adding -est.",
+      "heavist": "Left out the e in -est."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-215",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Choose the correct homophone: whether or weather.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nWe will play the game ______ it rains or not.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "wether"
+      },
+      {
+        "id": "b",
+        "text": "wheather"
+      },
+      {
+        "id": "c",
+        "text": "whether"
+      },
+      {
+        "id": "d",
+        "text": "weather"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "One of these words means 'if'.",
+      "The word that means 'if' starts with wh, like 'which'."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The gap needs a word that means 'if', not a word about rain and sun.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'whether' means 'if': whether it rains or not.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "We will play the game whether it rains or not. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We will play the game whether it rains or not.",
+              "marks": [
+                {
+                  "word": "whether",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "'weather' is about rain, sun and wind. Here we need a word that means 'if'.",
+      "a": "'wether' is a different word (a male sheep).",
+      "b": "This is not a word."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-216",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Spell a word with one c and a double s.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nIs it __neccessary__ to bring a hat to the carnival?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "necessary"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Clap it: ne – ces – sar – y.",
+      "Think of a shirt: one collar (one c), two sleeves (two s's)."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Clap it: ne + ces + sar + y.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Is it neccessary to bring a hat to the carnival?",
+              "marks": [
+                {
+                  "word": "neccessary",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "One c, then a double s: ne-ces-sar-y.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "necessary",
+              "parts": [
+                "ne",
+                "ces",
+                "sar",
+                "y"
+              ],
+              "focus": 1,
+              "rule": "one c, double s"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Is it necessary to bring a hat to the carnival? ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Is it necessary to bring a hat to the carnival?",
+              "marks": [
+                {
+                  "word": "necessary",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "neccessary": "Doubled the c. There is one c and a double s.",
+      "necesary": "Used one s. This word has a double s."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-217",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Spell a word with two sets of double letters.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nI felt __embarassed__ when I tripped on the stage.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "embarrassed"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "This word has two pairs of double letters.",
+      "em – bar – rassed: double r, then double s."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Clap it: em + bar + rassed.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "I felt embarassed when I tripped on the stage.",
+              "marks": [
+                {
+                  "word": "embarassed",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "Double r and double s: em-bar-rass-ed.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "embarrassed",
+              "parts": [
+                "em",
+                "bar",
+                "rass",
+                "ed"
+              ],
+              "focus": 2,
+              "rule": "rr and ss"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "I felt embarrassed when I tripped on the stage. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "I felt embarrassed when I tripped on the stage.",
+              "marks": [
+                {
+                  "word": "embarrassed",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "embarassed": "Used one r. This word has a double r and a double s.",
+      "embarrased": "Used one s. This word has a double r and a double s."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-218",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Find a misspelt compound word.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which word in this sentence is spelt **incorrectly**?\n\nWe spotted a cassowary on our walk through the rainforrest.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "spotted"
+      },
+      {
+        "id": "b",
+        "text": "cassowary"
+      },
+      {
+        "id": "c",
+        "text": "walk"
+      },
+      {
+        "id": "d",
+        "text": "rainforrest"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "One word is made of two smaller words.",
+      "rain + forest. How many r's does 'forest' have?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Check each word. One is a compound word: rain + forest.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We spotted a cassowary on our walk through the rainforrest.",
+              "marks": [
+                {
+                  "word": "rainforrest.",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "'forest' has one r, so rain + forest = rainforest.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "rainforest",
+              "parts": [
+                "rain",
+                "for",
+                "est"
+              ],
+              "focus": 1,
+              "rule": "rain + forest"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We spotted a cassowary on our walk through the rainforest. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We spotted a cassowary on our walk through the rainforest.",
+              "marks": [
+                {
+                  "word": "rainforest.",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "'spotted' is spelt correctly: spot + t + ed.",
+      "b": "'cassowary' is spelt correctly.",
+      "c": "'walk' is spelt correctly."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-219",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Recognise the correct spelling of a word with a hidden n.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which word is spelt correctly?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "environment"
+      },
+      {
+        "id": "b",
+        "text": "enviroment"
+      },
+      {
+        "id": "c",
+        "text": "envirement"
+      },
+      {
+        "id": "d",
+        "text": "environmant"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Clap it slowly: en – vi – ron – ment.",
+      "There is an n at the end of the third part."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Many people say 'enviroment', but the written word has an n before -ment.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "environment",
+              "parts": [
+                "en",
+                "vi",
+                "ron",
+                "ment"
+              ],
+              "focus": 2,
+              "rule": "ron + ment"
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "en-vi-ron-ment: environment.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "We must look after the environment. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We must look after the environment.",
+              "marks": [
+                {
+                  "word": "environment.",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Left out the n that is hard to hear before -ment.",
+      "c": "Left out the n and wrote e instead of o.",
+      "d": "Spelt the ending -mant. It is -ment."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-220",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Spell a word with the -ant ending and the au pattern.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nWe had dinner at a Thai __restaurent__ for Dad's birthday.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "restaurant"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Clap it: res – tau – rant.",
+      "The middle part is spelt t-a-u, and the end is -ant."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Clap it: res + tau + rant.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We had dinner at a Thai restaurent for Dad's birthday.",
+              "marks": [
+                {
+                  "word": "restaurent",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "res-tau-rant: restaurant.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "restaurant",
+              "parts": [
+                "res",
+                "tau",
+                "rant"
+              ],
+              "focus": 2,
+              "rule": "-ant ending"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We had dinner at a Thai restaurant for Dad's birthday. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We had dinner at a Thai restaurant for Dad's birthday.",
+              "marks": [
+                {
+                  "word": "restaurant",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "restaurent": "Spelt the end -ent. This word ends in -ant.",
+      "resturant": "Left out the a in 'au'."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-221",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Find the misspelt word in a list.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which word is spelt **incorrectly**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "calendar"
+      },
+      {
+        "id": "b",
+        "text": "vegetable"
+      },
+      {
+        "id": "c",
+        "text": "temperature"
+      },
+      {
+        "id": "d",
+        "text": "goverment"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Clap each word and check every part.",
+      "One word is made from a verb + -ment. A letter in the middle is hard to hear."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Check each word part by part.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "government",
+              "parts": [
+                "gov",
+                "ern",
+                "ment"
+              ],
+              "focus": 1,
+              "rule": "govern + ment"
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "'government' = govern + ment. The n is hard to hear, but it is there.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "The government builds roads and schools. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The government builds roads and schools.",
+              "marks": [
+                {
+                  "word": "government",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "'calendar' is spelt correctly. It ends in -ar.",
+      "c": "'temperature' is spelt correctly: tem-per-a-ture.",
+      "b": "'vegetable' is spelt correctly: veg-e-ta-ble."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-spelling-222",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Tell apart two words that sound alike: lightning and lightening.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nWe saw a flash of __lightening__ during the storm.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "lightning"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "The base word is 'light'.",
+      "The flash in a storm has no e after the t."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'lightening' is a real word, but it means making something lighter or brighter.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We saw a flash of lightening during the storm.",
+              "marks": [
+                {
+                  "word": "lightening",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "The flash in a storm is light + ning = lightning.",
+          "figure": {
+            "kind": "syllables",
+            "props": {
+              "word": "lightning",
+              "parts": [
+                "light",
+                "ning"
+              ],
+              "focus": 1,
+              "rule": "no e: light + ning"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We saw a flash of lightning during the storm. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We saw a flash of lightning during the storm.",
+              "marks": [
+                {
+                  "word": "lightning",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "lightening": "'lightening' means making something lighter. The flash in a storm is spelt without an e: lightning.",
+      "litening": "Left out the gh and added an e."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-punctuation-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use capital letters for days, titles and names.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which sentence uses capital letters correctly?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Last Tuesday, Dr Patel visited our Class."
+      },
+      {
+        "id": "b",
+        "text": "Last tuesday, Dr Patel visited our class."
+      },
+      {
+        "id": "c",
+        "text": "Last Tuesday, dr Patel visited our class."
+      },
+      {
+        "id": "d",
+        "text": "Last Tuesday, Dr Patel visited our class."
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Find the day of the week and the person's title and name.",
+      "Days, titles and names start with a capital letter."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Capitals go on the first word, days of the week, titles and names.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Last (first word), Tuesday (a day), Dr Patel (title and name).",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Last Tuesday, Dr Patel visited our class.",
+              "marks": [
+                {
+                  "word": "Last",
+                  "type": "fix"
+                },
+                {
+                  "word": "Tuesday,",
+                  "type": "fix"
+                },
+                {
+                  "word": "Dr",
+                  "type": "fix"
+                },
+                {
+                  "word": "Patel",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Every capital is the first word, a day, a title or a name. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Days of the week need a capital letter.",
+      "c": "A title in front of a name, like Dr or Mrs, needs a capital letter.",
+      "a": "'class' is not a name, so it does not need a capital."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-punctuation-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use an apostrophe in a contraction.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nWe ______ finished our project yet.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "have'nt"
+      },
+      {
+        "id": "b",
+        "text": "havn't"
+      },
+      {
+        "id": "c",
+        "text": "haven't"
+      },
+      {
+        "id": "d",
+        "text": "havent"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "The word is a short way to say 'have not'.",
+      "The apostrophe goes where the o in 'not' was taken out."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "haven't is the short form of 'have not'.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "have + not → take out the o → haven't.",
+          "figure": {
+            "kind": "punctuation",
+            "props": {
+              "before": "have not",
+              "after": "haven't"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We haven't finished our project yet. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Left out the apostrophe that shows a letter is missing.",
+      "a": "Put the apostrophe in the wrong place. It goes where the o of 'not' was.",
+      "b": "Left out the e of 'have'."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-punctuation-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use apostrophes for ownership and contractions, not for plurals.",
+    "level": "yearlevel",
+    "type": "multi",
+    "stem": "Which **two** sentences use apostrophes correctly?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The koala's fur was thick and grey."
+      },
+      {
+        "id": "b",
+        "text": "We bought three mango's at the market."
+      },
+      {
+        "id": "c",
+        "text": "Mum said we're having pasta tonight."
+      },
+      {
+        "id": "d",
+        "text": "The dog wagged it's tail."
+      },
+      {
+        "id": "e",
+        "text": "Lots of student's walk to school."
+      }
+    ],
+    "answer": [
+      "a",
+      "c"
+    ],
+    "hints": [
+      "For each apostrophe, ask: does it show belonging or missing letters?",
+      "Words that just mean 'more than one' never need an apostrophe."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "An apostrophe shows that something belongs to someone, or that letters are missing.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "the koala's fur (the fur of the koala) ✓. we're (we are) ✓. The others put an apostrophe on a plural or on 'its'.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Two sentences use apostrophes correctly. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "'mangoes' is just a plural. Nothing belongs to the mangoes, so there is no apostrophe.",
+      "d": "'it's' means 'it is'. The tail belongs to the dog: its tail.",
+      "e": "'students' is just a plural. Nothing belongs to them here."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-punctuation-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use a comma after a sentence-opening adverb.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which sentence is punctuated correctly?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Luckily, the rain stopped before the race."
+      },
+      {
+        "id": "b",
+        "text": "Luckily, the rain stopped, before the race."
+      },
+      {
+        "id": "c",
+        "text": "Luckily the rain stopped, before the race."
+      },
+      {
+        "id": "d",
+        "text": "Luckily the rain, stopped before the race."
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Which word at the start tells us how the speaker feels about what happened?",
+      "Put a comma after an opening word like 'Luckily', and nowhere else here."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'Luckily' is an opening word that comments on the whole sentence.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Put a comma after 'Luckily'. The rest of the sentence needs no comma.",
+          "figure": {
+            "kind": "punctuation",
+            "props": {
+              "before": "Luckily the rain stopped before the race.",
+              "after": "Luckily, the rain stopped before the race."
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Read it aloud. There is one small pause, after 'Luckily'. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "The comma splits 'the rain' from what it did.",
+      "c": "No comma is needed before 'before the race'.",
+      "b": "The first comma is right, but the second one is not needed."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-punctuation-205",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use an apostrophe with an irregular plural owner.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "The change room is for all the men in the team. Which sentence is correct?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The man's change room is next to the pool."
+      },
+      {
+        "id": "b",
+        "text": "The men's change room is next to the pool."
+      },
+      {
+        "id": "c",
+        "text": "The mens' change room is next to the pool."
+      },
+      {
+        "id": "d",
+        "text": "The mens change room is next to the pool."
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Who owns the change room: one man or many men?",
+      "'men' is plural but does not end in s. Add an apostrophe and s."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The room belongs to the men. 'men' is a plural that does not end in s.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Plural not ending in s: add 's. men + 's = men's.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The men's change room is next to the pool.",
+              "marks": [
+                {
+                  "word": "men's",
+                  "type": "insert",
+                  "value": "'"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Like children's and women's: men's. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "'men' is already plural. Add 's, not s'.",
+      "d": "Left out the apostrophe that shows the room belongs to the men.",
+      "a": "'man's' means one man. The room is for all the men."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-punctuation-206",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Punctuate direct speech that is split by the speaker's name.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which sentence is punctuated correctly?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "“If we hurry,” said Noah, “we can catch the early bus.”"
+      },
+      {
+        "id": "b",
+        "text": "“If we hurry” said Noah “we can catch the early bus.”"
+      },
+      {
+        "id": "c",
+        "text": "“If we hurry, said Noah, we can catch the early bus.”"
+      },
+      {
+        "id": "d",
+        "text": "“If we hurry,” said Noah, “We can catch the early bus.”"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Find the exact words Noah said. Are they one sentence or two?",
+      "When one spoken sentence is split, the second part does not start with a capital letter."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Noah says one sentence: 'If we hurry, we can catch the early bus.' It is split by 'said Noah'.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Close the speech marks after 'If we hurry,', add a comma after 'said Noah', then open them again with a small 'we'.",
+          "figure": {
+            "kind": "punctuation",
+            "props": {
+              "before": "If we hurry said Noah we can catch the early bus.",
+              "after": "“If we hurry,” said Noah, “we can catch the early bus.”"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Only Noah's words are inside the speech marks, and his sentence keeps going after 'said Noah'. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Noah is still saying the same sentence, so 'we' does not need a capital letter.",
+      "c": "'said Noah' is not spoken, so it must be outside the speech marks.",
+      "b": "Commas are needed before and after 'said Noah'."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-punctuation-207",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use apostrophes for a singular owner and a contraction in one sentence.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "One team is playing in the final. Which sentence is correct?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "The teams coach said their ready for the final."
+      },
+      {
+        "id": "b",
+        "text": "The teams' coach said they're ready for the final."
+      },
+      {
+        "id": "c",
+        "text": "The team's coach said their ready for the final."
+      },
+      {
+        "id": "d",
+        "text": "The team's coach said they're ready for the final."
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Two words need checking: who owns the coach, and what does 'they ___ ready' mean?",
+      "One team owns the coach → team's. 'they are ready' → they're."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "There are two jobs for apostrophes here: ownership and a contraction.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The coach of one team = the team's coach. They are ready = they're ready.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The team's coach said they're ready for the final.",
+              "marks": [
+                {
+                  "word": "team's",
+                  "type": "fix"
+                },
+                {
+                  "word": "they're",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "The team's coach said they're ready for the final. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "The coach belongs to the team, so 'team's' needs an apostrophe. 'their' means belonging to them, not 'they are'.",
+      "c": "'team's' is right, but 'their ready' should be 'they're ready' (they are ready).",
+      "b": "'teams'' means more than one team. There is only one team."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-grammar-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Choose the past tense of an irregular verb.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nLast summer, my family ______ to Tasmania.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "flown"
+      },
+      {
+        "id": "b",
+        "text": "flew"
+      },
+      {
+        "id": "c",
+        "text": "fly"
+      },
+      {
+        "id": "d",
+        "text": "flies"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "'Last summer' tells you when it happened.",
+      "fly → ? It does not add -ed."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'Last summer' shows the past.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Last summer, my family ______ to Tasmania.",
+              "marks": [
+                {
+                  "word": "Last",
+                  "type": "clue"
+                },
+                {
+                  "word": "summer,",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "The past tense of fly is flew.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Last summer, my family flew to Tasmania. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Last summer, my family flew to Tasmania.",
+              "marks": [
+                {
+                  "word": "flew",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "'fly' is the present tense, but 'Last summer' shows the past.",
+      "d": "'flies' is the present tense for one person or thing.",
+      "a": "'flown' needs a helping verb (have flown)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-grammar-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Match the verb to a plural subject in the present tense.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nMy grandparents ______ in a house near the beach.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "is live"
+      },
+      {
+        "id": "b",
+        "text": "living"
+      },
+      {
+        "id": "c",
+        "text": "live"
+      },
+      {
+        "id": "d",
+        "text": "lives"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "Is the subject one person or more than one?",
+      "My grandparents = they. They ___ near the beach."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'My grandparents' means more than one person: they.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "My grandparents ______ in a house near the beach.",
+              "marks": [
+                {
+                  "word": "grandparents",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "They live → My grandparents live.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "My grandparents live in a house near the beach. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "My grandparents live in a house near the beach.",
+              "marks": [
+                {
+                  "word": "live",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "'lives' goes with one person (she lives). Grandparents are more than one.",
+      "b": "'living' needs a helping verb (are living).",
+      "a": "'is' does not go with 'live' here, and 'is' is for one."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-grammar-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Use have (not of) after should.",
+    "level": "yearlevel",
+    "type": "hotspot",
+    "stem": "One word in this sentence is used **incorrectly**. Tap the word.",
+    "figure": null,
+    "options": [
+      {
+        "id": "w1",
+        "text": "We"
+      },
+      {
+        "id": "w2",
+        "text": "should"
+      },
+      {
+        "id": "w3",
+        "text": "of"
+      },
+      {
+        "id": "w4",
+        "text": "brought"
+      },
+      {
+        "id": "w5",
+        "text": "our"
+      },
+      {
+        "id": "w6",
+        "text": "raincoats"
+      },
+      {
+        "id": "w7",
+        "text": "today."
+      }
+    ],
+    "answer": "w3",
+    "hints": [
+      "When we speak quickly, 'should have' sounds like 'should of'.",
+      "After should, could or would, write 'have'."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'should of' is written the way 'should've' sounds.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We should of brought our raincoats today.",
+              "marks": [
+                {
+                  "word": "of",
+                  "type": "wrong"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "The correct words are 'should have'.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We should have brought our raincoats today.",
+              "marks": [
+                {
+                  "word": "have",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We should have brought our raincoats today. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "Say the sentence slowly. One small word is written the way it sounds, not the way it should be.",
+      "w2": "'should' is correct. The word after it is the problem.",
+      "w4": "'brought' is the right form after 'should have'."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-grammar-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Use were with a plural subject in the past tense.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nElla and her friends ______ at the library when the fire alarm went off.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "were"
+      },
+      {
+        "id": "b",
+        "text": "was"
+      },
+      {
+        "id": "c",
+        "text": "be"
+      },
+      {
+        "id": "d",
+        "text": "is"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "How many people were at the library?",
+      "'went off' shows the past. Past tense for more than one: were."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'Ella and her friends' is more than one person, and 'went off' shows the past.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Ella and her friends ______ at the library when the fire alarm went off.",
+              "marks": [
+                {
+                  "word": "friends",
+                  "type": "clue"
+                },
+                {
+                  "word": "went",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "More than one + past → were.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Ella and her friends were at the library when the fire alarm went off. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Ella and her friends were at the library when the fire alarm went off.",
+              "marks": [
+                {
+                  "word": "were",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "'was' is for one person. 'Ella and her friends' is more than one.",
+      "d": "'is' is present and for one, but 'went off' shows the past.",
+      "c": "'be' does not fit here."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-grammar-205",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Use an adverb (not an adjective) to describe a verb.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nThe baby slept ______ after his bath.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "peaceful"
+      },
+      {
+        "id": "b",
+        "text": "more peaceful"
+      },
+      {
+        "id": "c",
+        "text": "peacefully"
+      },
+      {
+        "id": "d",
+        "text": "peace"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "The word tells how the baby slept.",
+      "Words that tell how often end in -ly."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The missing word describes the verb 'slept'. It tells how.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The baby slept ______ after his bath.",
+              "marks": [
+                {
+                  "word": "slept",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "To describe a verb, use an adverb: peaceful + ly = peacefully.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "The baby slept peacefully after his bath. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The baby slept peacefully after his bath.",
+              "marks": [
+                {
+                  "word": "peacefully",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "'peaceful' is an adjective. It describes a noun (a peaceful baby), not how someone slept.",
+      "d": "'peace' is a noun.",
+      "b": "'more peaceful' compares, and it is still an adjective."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-grammar-206",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Choose a relative pronoun for a thing.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nThe book ______ I borrowed from the library was about sharks.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "whose"
+      },
+      {
+        "id": "b",
+        "text": "who"
+      },
+      {
+        "id": "c",
+        "text": "where"
+      },
+      {
+        "id": "d",
+        "text": "that"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "The missing word links back to 'The book'.",
+      "Is a book a person, a place or a thing?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The missing word joins extra information to 'The book', which is a thing.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The book ______ I borrowed from the library was about sharks.",
+              "marks": [
+                {
+                  "word": "book",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "For things, use 'that' (or 'which').",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "The book that I borrowed from the library was about sharks. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "The book that I borrowed from the library was about sharks.",
+              "marks": [
+                {
+                  "word": "that",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "'who' is for people, not things.",
+      "a": "'whose' shows belonging (the girl whose bag…).",
+      "c": "'where' is for places."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-grammar-207",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Use the past perfect after if with would have.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nI would have helped you if you ______ me.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "would asked"
+      },
+      {
+        "id": "b",
+        "text": "had asked"
+      },
+      {
+        "id": "c",
+        "text": "has asked"
+      },
+      {
+        "id": "d",
+        "text": "have asked"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "The sentence is about something in the past that did not happen.",
+      "would have … if … had …"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "'would have helped' is about the past: you did not ask, so I did not help.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "I would have helped you if you ______ me.",
+              "marks": [
+                {
+                  "word": "would",
+                  "type": "clue"
+                },
+                {
+                  "word": "have",
+                  "type": "clue"
+                },
+                {
+                  "word": "helped",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "With 'would have', the if-part uses had + verb: if you had asked.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "I would have helped you if you had asked me. ✓",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "I would have helped you if you had asked me.",
+              "marks": [
+                {
+                  "word": "had",
+                  "type": "fix"
+                },
+                {
+                  "word": "asked",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "'have asked' does not fit with 'would have helped', which is about the past.",
+      "c": "'has' goes with he, she or it, not you.",
+      "a": "'would' is followed by the base form (would ask), and it does not fit after 'if' here."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-wordclass-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Identify an adjective.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word in this sentence is an **adjective**?\n\nThe noisy cockatoos landed on the fence.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "noisy"
+      },
+      {
+        "id": "b",
+        "text": "cockatoos"
+      },
+      {
+        "id": "c",
+        "text": "landed"
+      },
+      {
+        "id": "d",
+        "text": "fence"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "An adjective describes a noun.",
+      "What kind of cockatoos were they?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "An adjective tells us more about a noun.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'noisy' describes the cockatoos.",
+          "figure": {
+            "kind": "posColour",
+            "props": {
+              "words": [
+                {
+                  "w": "The",
+                  "pos": null
+                },
+                {
+                  "w": "noisy",
+                  "pos": "adjective"
+                },
+                {
+                  "w": "cockatoos",
+                  "pos": "noun"
+                },
+                {
+                  "w": "landed",
+                  "pos": "verb"
+                },
+                {
+                  "w": "on",
+                  "pos": null
+                },
+                {
+                  "w": "the",
+                  "pos": null
+                },
+                {
+                  "w": "fence.",
+                  "pos": "noun"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "What kind of cockatoos? Noisy ones. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "'cockatoos' names the birds (noun).",
+      "c": "'landed' is the action (verb).",
+      "d": "'fence' names a thing (noun)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-wordclass-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Identify the verb in a sentence.",
+    "level": "yearlevel",
+    "type": "hotspot",
+    "stem": "Tap the **verb** in this sentence.",
+    "figure": null,
+    "options": [
+      {
+        "id": "w1",
+        "text": "The"
+      },
+      {
+        "id": "w2",
+        "text": "lifeguard"
+      },
+      {
+        "id": "w3",
+        "text": "carefully"
+      },
+      {
+        "id": "w4",
+        "text": "checked"
+      },
+      {
+        "id": "w5",
+        "text": "the"
+      },
+      {
+        "id": "w6",
+        "text": "flags"
+      },
+      {
+        "id": "w7",
+        "text": "on"
+      },
+      {
+        "id": "w8",
+        "text": "the"
+      },
+      {
+        "id": "w9",
+        "text": "beach."
+      }
+    ],
+    "answer": "w4",
+    "hints": [
+      "A verb tells what someone does.",
+      "What did the lifeguard do to the flags?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Find the action in the sentence.",
+          "figure": {
+            "kind": "posColour",
+            "props": {
+              "words": [
+                {
+                  "w": "The",
+                  "pos": null
+                },
+                {
+                  "w": "lifeguard",
+                  "pos": "noun"
+                },
+                {
+                  "w": "carefully",
+                  "pos": "adverb"
+                },
+                {
+                  "w": "checked",
+                  "pos": null
+                },
+                {
+                  "w": "the",
+                  "pos": null
+                },
+                {
+                  "w": "flags",
+                  "pos": "noun"
+                },
+                {
+                  "w": "on",
+                  "pos": null
+                },
+                {
+                  "w": "the",
+                  "pos": null
+                },
+                {
+                  "w": "beach.",
+                  "pos": "noun"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "The lifeguard checked the flags. 'checked' is the verb.",
+          "figure": {
+            "kind": "posColour",
+            "props": {
+              "words": [
+                {
+                  "w": "The",
+                  "pos": null
+                },
+                {
+                  "w": "lifeguard",
+                  "pos": "noun"
+                },
+                {
+                  "w": "carefully",
+                  "pos": "adverb"
+                },
+                {
+                  "w": "checked",
+                  "pos": "verb"
+                },
+                {
+                  "w": "the",
+                  "pos": null
+                },
+                {
+                  "w": "flags",
+                  "pos": "noun"
+                },
+                {
+                  "w": "on",
+                  "pos": null
+                },
+                {
+                  "w": "the",
+                  "pos": null
+                },
+                {
+                  "w": "beach.",
+                  "pos": "noun"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Can you do it? 'I checked.' ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "A verb is the action word: what did the lifeguard do?",
+      "w3": "'carefully' tells how the lifeguard checked. It is an adverb.",
+      "w2": "'lifeguard' names a person. It is a noun.",
+      "w6": "'flags' names things. It is a noun."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-wordclass-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Identify a preposition.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which word in this sentence is a **preposition**?\n\nThe students raced towards the canteen at lunchtime.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "students"
+      },
+      {
+        "id": "b",
+        "text": "raced"
+      },
+      {
+        "id": "c",
+        "text": "towards"
+      },
+      {
+        "id": "d",
+        "text": "lunchtime"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "A preposition shows where or when something is, compared with something else.",
+      "Which word tells the direction the students raced?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A preposition links a noun to the rest of the sentence: in, on, under, towards, at …",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'towards' tells where the students raced: towards the canteen.",
+          "figure": {
+            "kind": "posColour",
+            "props": {
+              "words": [
+                {
+                  "w": "The",
+                  "pos": null
+                },
+                {
+                  "w": "students",
+                  "pos": "noun"
+                },
+                {
+                  "w": "raced",
+                  "pos": "verb"
+                },
+                {
+                  "w": "towards",
+                  "pos": "preposition"
+                },
+                {
+                  "w": "the",
+                  "pos": null
+                },
+                {
+                  "w": "canteen",
+                  "pos": "noun"
+                },
+                {
+                  "w": "at",
+                  "pos": "preposition"
+                },
+                {
+                  "w": "lunchtime.",
+                  "pos": "noun"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "raced where? towards the canteen. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "'students' names people (noun).",
+      "b": "'raced' is the action (verb).",
+      "d": "'lunchtime' names a time (noun)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-wordclass-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Recognise when the same word is used as an adjective.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "In which sentence is **light** an **adjective**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "We will light the candles on the cake."
+      },
+      {
+        "id": "b",
+        "text": "The light from the torch was dim."
+      },
+      {
+        "id": "c",
+        "text": "Please turn on the light."
+      },
+      {
+        "id": "d",
+        "text": "My school bag is very light today."
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "An adjective describes a noun.",
+      "In which sentence does 'light' tell what something is like?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The same word can be a noun, a verb or an adjective. Look at its job in each sentence.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'My school bag is very light': light describes the bag (not heavy), so it is an adjective.",
+          "figure": {
+            "kind": "posColour",
+            "props": {
+              "words": [
+                {
+                  "w": "My",
+                  "pos": null
+                },
+                {
+                  "w": "school",
+                  "pos": null
+                },
+                {
+                  "w": "bag",
+                  "pos": "noun"
+                },
+                {
+                  "w": "is",
+                  "pos": null
+                },
+                {
+                  "w": "very",
+                  "pos": null
+                },
+                {
+                  "w": "light",
+                  "pos": "adjective"
+                },
+                {
+                  "w": "today.",
+                  "pos": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "You can put 'very' in front of it: very light. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "'the light' is a thing (noun).",
+      "a": "'will light' is what we will do (verb).",
+      "b": "'The light' is a thing (noun)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-wordclass-205",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Identify an adverb that tells how often.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which word in this sentence is an **adverb**?\n\nOur team often trains after school.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "team"
+      },
+      {
+        "id": "b",
+        "text": "often"
+      },
+      {
+        "id": "c",
+        "text": "trains"
+      },
+      {
+        "id": "d",
+        "text": "school"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "An adverb can tell how, when, where or how often.",
+      "How often does the team train?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Adverbs do not always end in -ly. Some tell how often.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'often' tells how often the team trains, so it is an adverb.",
+          "figure": {
+            "kind": "posColour",
+            "props": {
+              "words": [
+                {
+                  "w": "Our",
+                  "pos": null
+                },
+                {
+                  "w": "team",
+                  "pos": "noun"
+                },
+                {
+                  "w": "often",
+                  "pos": "adverb"
+                },
+                {
+                  "w": "trains",
+                  "pos": "verb"
+                },
+                {
+                  "w": "after",
+                  "pos": null
+                },
+                {
+                  "w": "school.",
+                  "pos": "noun"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "trains how often? often. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "'team' names a group (noun).",
+      "c": "'trains' is the action (verb).",
+      "d": "'school' names a place (noun)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-sentence-201",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "sentence",
+    "learningObjective": "Recognise a statement.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which sentence is a **statement**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Look at the platypus!"
+      },
+      {
+        "id": "b",
+        "text": "Do platypuses lay eggs?"
+      },
+      {
+        "id": "c",
+        "text": "Platypuses lay eggs."
+      },
+      {
+        "id": "d",
+        "text": "What a strange animal the platypus is!"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "A statement tells a fact or an idea.",
+      "Which one just tells you something?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A statement tells something. It usually ends with a full stop.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'Platypuses lay eggs.' tells a fact.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "It does not ask, command or show strong feeling. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "This asks something (question).",
+      "a": "This tells someone to do something (command).",
+      "d": "This shows strong feeling (exclamation)."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-sentence-202",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "sentence",
+    "learningObjective": "Order sentences to make a paragraph.",
+    "level": "yearlevel",
+    "type": "drag",
+    "stem": "Put these sentences in the best order to make a paragraph.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "First, we planted the seeds in small pots."
+      },
+      {
+        "id": "b",
+        "text": "When the seedlings were tall enough, we moved them into the garden bed."
+      },
+      {
+        "id": "c",
+        "text": "By the end of term, the sunflowers were taller than our teacher."
+      },
+      {
+        "id": "d",
+        "text": "Our class grew sunflowers this term."
+      }
+    ],
+    "answer": [
+      "d",
+      "a",
+      "b",
+      "c"
+    ],
+    "hints": [
+      "Which sentence tells you what the whole paragraph is about?",
+      "Follow the time words."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A paragraph starts with a topic sentence. Time words order the rest.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Topic (grew sunflowers) → First (plant seeds) → When they were tall enough (move them) → By the end of term (taller than the teacher).",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "The seeds must be planted before they can grow tall. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "Start with the sentence that tells what the paragraph is about. Then follow the time words: First → When the seedlings were tall enough → By the end of term."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-sentence-203",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "sentence",
+    "learningObjective": "Use since to show time.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which word best completes the sentence?\n\nWe have lived in Adelaide ______ I was three years old.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "since"
+      },
+      {
+        "id": "b",
+        "text": "until"
+      },
+      {
+        "id": "c",
+        "text": "unless"
+      },
+      {
+        "id": "d",
+        "text": "because"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "'have lived' means we started living there and still do.",
+      "Which word means 'from that time until now'?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "We started living in Adelaide when I was three, and we still live there.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We have lived in Adelaide ______ I was three years old.",
+              "marks": [
+                {
+                  "word": "have",
+                  "type": "clue"
+                },
+                {
+                  "word": "lived",
+                  "type": "clue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "'since' means from that time until now.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We have lived in Adelaide since I was three years old.",
+              "marks": [
+                {
+                  "word": "since",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We have lived in Adelaide since I was three years old. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "'until' means up to a time, but we still live there ('have lived').",
+      "c": "'unless' means 'if not'.",
+      "d": "'because' gives a reason. Being three is not why we live there."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-sentence-204",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "sentence",
+    "learningObjective": "Combine two sentences with where.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which is the best way to join these sentences?\n\nWe visited the farm. My grandfather grew up there.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "We visited the farm, my grandfather grew up there."
+      },
+      {
+        "id": "b",
+        "text": "We visited the farm where my grandfather grew up."
+      },
+      {
+        "id": "c",
+        "text": "We visited the farm where my grandfather grew up there."
+      },
+      {
+        "id": "d",
+        "text": "We visited the farm who my grandfather grew up."
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "The farm is a place.",
+      "'where' can join the two and takes the place of 'there'."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The second sentence tells us about the farm, which is a place.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Use 'where' to join them, and take out 'there'.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "We visited the farm where my grandfather grew up.",
+              "marks": [
+                {
+                  "word": "where",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "We visited the farm where my grandfather grew up. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "A comma by itself cannot join two sentences.",
+      "d": "'who' is for people. A farm is a place.",
+      "c": "'where' already means 'there', so 'there' is not needed."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y5-sentence-205",
+    "version": 1,
+    "status": "draft",
+    "year": 5,
+    "domain": "conventions",
+    "strand": "sentence",
+    "learningObjective": "Choose a connective that introduces an example.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which word best completes the sentence?\n\nSome Australian animals are nocturnal. ______, possums, bilbies and bats are all active at night.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "Finally"
+      },
+      {
+        "id": "b",
+        "text": "Instead"
+      },
+      {
+        "id": "c",
+        "text": "For example"
+      },
+      {
+        "id": "d",
+        "text": "However"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "How is the second sentence linked to the first?",
+      "Possums, bilbies and bats are nocturnal animals. Are they a contrast or examples?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The second sentence names some nocturnal animals. It gives examples.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "'For example' introduces examples.",
+          "figure": {
+            "kind": "sentence",
+            "props": {
+              "text": "Some Australian animals are nocturnal. For example, possums, bilbies and bats are all active at night.",
+              "marks": [
+                {
+                  "word": "For",
+                  "type": "fix"
+                },
+                {
+                  "word": "example,",
+                  "type": "fix"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Nocturnal means active at night, so the animals are examples. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "'However' shows a contrast, but the second sentence agrees with the first.",
+      "b": "'Instead' shows that one thing replaces another.",
+      "a": "'Finally' shows the last step or the end of a list."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y5-conventions-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
   }
 ]

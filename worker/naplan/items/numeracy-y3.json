@@ -13339,5 +13339,3213 @@
         "90": "80 다음의 수를 답했어요."
       }
     }
+  },
+  {
+    "id": "num-y3-placevalue-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Write a 3-digit number from words when the tens place is empty.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which number is **two hundred and eight**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "28"
+      },
+      {
+        "id": "b",
+        "text": "208"
+      },
+      {
+        "id": "c",
+        "text": "280"
+      },
+      {
+        "id": "d",
+        "text": "2008"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Two hundred means 2 hundreds.",
+      "There are no tens. Which digit holds an empty place?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Two hundred and eight has 2 hundreds, 0 tens and 8 ones.",
+          "figure": {
+            "kind": "placeValue",
+            "props": {
+              "hundreds": 2,
+              "tens": 0,
+              "ones": 8
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "Write one digit in each place: 2 hundreds, 0 tens, 8 ones → 208.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "200 + 8 = 208. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Put the 8 in the tens place. Eight on its own means 8 ones.",
+      "d": "Wrote 200 and 8 side by side instead of one digit in each place.",
+      "a": "Left out the 0 that holds the empty tens place."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "200 + 8",
+      "equals": "208"
+    }
+  },
+  {
+    "id": "num-y3-placevalue-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Order 4-digit numbers from smallest to largest.",
+    "level": "yearlevel",
+    "type": "drag",
+    "stem": "Put these numbers in order from **smallest** to **largest**.",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "2504"
+      },
+      {
+        "id": "b",
+        "text": "2045"
+      },
+      {
+        "id": "c",
+        "text": "2405"
+      },
+      {
+        "id": "d",
+        "text": "2450"
+      }
+    ],
+    "answer": [
+      "b",
+      "c",
+      "d",
+      "a"
+    ],
+    "hints": [
+      "Every number has 2 thousands. Look at the hundreds digit next.",
+      "Two numbers have 4 hundreds. Compare their tens digits."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Compare numbers place by place, starting with the biggest place.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Thousands are all 2. Hundreds: 2045 has 0, 2405 and 2450 have 4, 2504 has 5. For the two with 4 hundreds, 2405 has 0 tens and 2450 has 5 tens. Order: 2045, 2405, 2450, 2504.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "Thousands",
+                "Hundreds",
+                "Tens",
+                "Ones"
+              ],
+              "rows": [
+                [
+                  "2",
+                  "4",
+                  "0",
+                  "5"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Each number is bigger than the one before it. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "All the numbers have 2 thousands, so compare the hundreds next: 0, 4, 4 and 5. 2405 and 2450 both have 4 hundreds, so compare their tens: 0 tens is less than 5 tens."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-placevalue-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Find 1 less than a 4-digit number when several digits change.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "What number is **1 less** than **2000**?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "1999"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "1 less means count back one.",
+      "What number comes just before 2000 when you count?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "1 less than 2000 is the number just before 2000.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "2000 has no ones, tens or hundreds to take from, so 1 thousand becomes 9 hundreds, 9 tens and 10 ones. Take 1 one away: 1999.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 1995,
+              "to": 2000,
+              "tick": 5,
+              "minor": 1,
+              "jumps": [
+                {
+                  "from": 2000,
+                  "to": 1999,
+                  "label": "−1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "1999 + 1 = 2000. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "1000": "Took away 1000 instead of 1.",
+      "1990": "Took away 10 instead of 1.",
+      "2001": "Added 1 instead of taking 1 away."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "2000 - 1",
+      "equals": "1999"
+    }
+  },
+  {
+    "id": "num-y3-placevalue-204",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Rename a number when one place has more than 9.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which number is the same as **3 hundreds, 12 tens and 4 ones**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "324"
+      },
+      {
+        "id": "b",
+        "text": "424"
+      },
+      {
+        "id": "c",
+        "text": "1504"
+      },
+      {
+        "id": "d",
+        "text": "3124"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "12 tens is 120.",
+      "Add 300 + 120 + 4."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "12 tens is more than 9 tens, so some of it becomes hundreds. 10 tens = 1 hundred.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "12 tens = 1 hundred and 2 tens. So the number has 3 + 1 = 4 hundreds, 2 tens and 4 ones: 424.",
+          "figure": {
+            "kind": "placeValue",
+            "props": {
+              "hundreds": 4,
+              "tens": 2,
+              "ones": 4
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "300 + 120 + 4 = 424. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Wrote 3, 12 and 4 side by side. Each place can only hold one digit.",
+      "a": "Used only the 2 from 12 tens and lost the other 10 tens.",
+      "c": "Treated 12 tens as 12 hundreds."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "300 + 12 * 10 + 4",
+      "equals": "424"
+    }
+  },
+  {
+    "id": "num-y3-addition-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Add a multiple of ten to a 2-digit number in a story.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "There are **28** children on the oval. **10 more** children join them. How many children are on the oval now?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "18"
+      },
+      {
+        "id": "b",
+        "text": "29"
+      },
+      {
+        "id": "c",
+        "text": "38"
+      },
+      {
+        "id": "d",
+        "text": "48"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "Join means add.",
+      "Adding 10 makes the tens digit go up by one."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "10 more children join, so we add: 28 + 10.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "28 has 2 tens. One more ten makes 3 tens. The ones stay at 8. 28 + 10 = 38.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 20,
+              "to": 40,
+              "tick": 10,
+              "minor": 2,
+              "jumps": [
+                {
+                  "from": 28,
+                  "to": 38,
+                  "label": "+10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "38 − 10 = 28. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Took 10 away instead of adding 10.",
+      "b": "Added 1 instead of 10.",
+      "d": "Added 20 instead of 10."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "28 + 10",
+      "equals": "38"
+    }
+  },
+  {
+    "id": "num-y3-addition-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Use a compensation strategy to find an equal sum.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which has the **same answer** as **19 + 26**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "10 + 36"
+      },
+      {
+        "id": "b",
+        "text": "20 + 26"
+      },
+      {
+        "id": "c",
+        "text": "19 + 25"
+      },
+      {
+        "id": "d",
+        "text": "20 + 25"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Work out 19 + 26 first.",
+      "If you give 1 to 19, what must happen to 26 so the total stays the same?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "19 + 26 = 45. We want another sum that is also 45.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Move 1 from 26 to 19: 19 + 1 = 20 and 26 − 1 = 25. 20 + 25 = 45.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "parts": [
+                    {
+                      "value": 19
+                    },
+                    {
+                      "value": 26
+                    }
+                  ]
+                },
+                {
+                  "parts": [
+                    {
+                      "value": 20
+                    },
+                    {
+                      "value": 25
+                    }
+                  ]
+                }
+              ],
+              "total": 45
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "20 + 26 = 46, 19 + 25 = 44 and 10 + 36 = 46. ✓ Only 20 + 25 makes 45.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Added 1 to 19 but did not take 1 from 26, so this is 1 more.",
+      "c": "Took 1 from 26 but did not add 1 to 19, so this is 1 less.",
+      "a": "Took 9 from 19 but added 10 to 26, so this is 1 more."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "20 + 25",
+      "equals": "45"
+    }
+  },
+  {
+    "id": "num-y3-addition-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Add a 3-digit and a 2-digit number with regrouping.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "Lena read **125** pages on the weekend and **48** pages on Monday. How many pages did she read altogether?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "173"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Altogether means add: 125 + 48.",
+      "Add the ones first: 5 + 8 = 13. Carry the ten."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Altogether means add: 125 + 48.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Ones: 5 + 8 = 13, write 3 and carry 1 ten. Tens: 2 + 4 + 1 = 7. Hundreds: 1. Answer 173.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 125,
+              "to": 175,
+              "tick": 25,
+              "minor": 5,
+              "jumps": [
+                {
+                  "from": 125,
+                  "to": 165,
+                  "label": "+40"
+                },
+                {
+                  "from": 165,
+                  "to": 173,
+                  "label": "+8"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "173 − 48 = 125. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "77": "Took away instead of adding.",
+      "163": "Forgot to carry the ten: 5 + 8 = 13 makes 1 ten and 3 ones."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "125 + 48",
+      "equals": "173"
+    }
+  },
+  {
+    "id": "num-y3-addition-204",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Find a missing number that makes both sides equal.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "What number goes in the box?\n\n☐ + 27 = 50 + 18",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "23"
+      },
+      {
+        "id": "b",
+        "text": "41"
+      },
+      {
+        "id": "c",
+        "text": "68"
+      },
+      {
+        "id": "d",
+        "text": "95"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Work out the right side first: 50 + 18.",
+      "Now find the number that adds to 27 to make 68."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The = sign means both sides have the same value. First find the right side.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "50 + 18 = 68. So ☐ + 27 = 68. 68 − 27 = 41.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "parts": [
+                    {
+                      "value": 41,
+                      "label": "☐",
+                      "unknown": true
+                    },
+                    {
+                      "value": 27
+                    }
+                  ]
+                }
+              ],
+              "total": 68
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "41 + 27 = 68 and 50 + 18 = 68. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Worked out 50 − 27 and left out the 18.",
+      "c": "Gave the total of the right side, 50 + 18, not the missing number.",
+      "d": "Added 27 to 68 instead of taking it away."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "50 + 18 - 27",
+      "equals": "41"
+    }
+  },
+  {
+    "id": "num-y3-multiplication-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Match an array to a multiplication.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which number sentence matches this array?",
+    "figure": {
+      "kind": "array",
+      "props": {
+        "rows": 2,
+        "cols": 6
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "2 × 2"
+      },
+      {
+        "id": "b",
+        "text": "6 × 6"
+      },
+      {
+        "id": "c",
+        "text": "2 × 6"
+      },
+      {
+        "id": "d",
+        "text": "2 + 6"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "Count the rows.",
+      "Count the dots in one row."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "An array shows equal rows. Rows × dots in each row.",
+          "figure": {
+            "kind": "array",
+            "props": {
+              "rows": 2,
+              "cols": 6
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "There are 2 rows and each row has 6 dots. That is 2 × 6.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "2 × 6 = 12, and there are 12 dots. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Added the rows and the dots in a row. An array is equal groups, so multiply.",
+      "b": "Used the number in a row twice. There are only 2 rows.",
+      "a": "Used the number of rows twice. Each row has 6 dots."
+    },
+    "accessibility": {
+      "figureAlt": "An array of dots: 2 rows with 6 dots in each row.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "2 * 6",
+      "equals": "12"
+    }
+  },
+  {
+    "id": "num-y3-multiplication-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Solve a grouping division problem.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "Mr Tran has **30** tennis balls. He puts **5** balls in each tube. How many tubes does he fill?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "6"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "How many groups of 5 make 30?",
+      "Count by 5s to 30."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Putting 5 in each tube means making groups of 5: 30 ÷ 5.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Count by 5s: 5, 10, 15, 20, 25, 30. That is 6 groups, so he fills 6 tubes.",
+          "figure": {
+            "kind": "array",
+            "props": {
+              "rows": 6,
+              "cols": 5
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "6 × 5 = 30. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "25": "Took 5 away once instead of making groups of 5.",
+      "35": "Added instead of dividing.",
+      "150": "Multiplied instead of dividing."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "30 / 5",
+      "equals": "6"
+    }
+  },
+  {
+    "id": "num-y3-multiplication-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Recognise multiplications with the same product.",
+    "level": "yearlevel",
+    "type": "multi",
+    "stem": "Which **two** have the answer **20**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "4 × 5"
+      },
+      {
+        "id": "b",
+        "text": "2 × 10"
+      },
+      {
+        "id": "c",
+        "text": "5 + 4"
+      },
+      {
+        "id": "d",
+        "text": "10 + 2"
+      },
+      {
+        "id": "e",
+        "text": "3 × 6"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "hints": [
+      "Work out each one.",
+      "4 groups of 5 and 2 groups of 10."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Find the answer to each one and look for 20.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "4 × 5 = 20 and 2 × 10 = 20.",
+          "figure": {
+            "kind": "array",
+            "props": {
+              "rows": 4,
+              "cols": 5
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "5 + 4 = 9, 10 + 2 = 12, 3 × 6 = 18. ✓ Only two make 20.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "5 + 4 = 9. Adding is not the same as multiplying.",
+      "d": "10 + 2 = 12. Adding is not the same as multiplying.",
+      "e": "3 × 6 = 18, not 20."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "4 * 5",
+      "equals": "20"
+    }
+  },
+  {
+    "id": "num-y3-multiplication-204",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "multiplication",
+    "learningObjective": "Solve a two-step problem with equal groups and some extra.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "The seats on a minibus are in rows of **4**. There are **7** full rows of people and **2** more people in the back row. How many people are on the bus?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "30"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "First find the people in the 7 full rows.",
+      "7 × 4 = 28. Then add the 2 people in the back row."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "There are 7 rows of 4, and 2 extra people.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "7 × 4 = 28. 28 + 2 = 30 people.",
+          "figure": {
+            "kind": "array",
+            "props": {
+              "rows": 7,
+              "cols": 4
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Count by 4s seven times: 4, 8, 12, 16, 20, 24, 28. Then 29, 30. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "13": "Added 4 + 7 + 2 instead of multiplying first.",
+      "28": "Found the people in the full rows but forgot the 2 in the back row.",
+      "32": "Counted the back row as a full row of 4. It only has 2 people."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "7 * 4 + 2",
+      "equals": "30"
+    }
+  },
+  {
+    "id": "num-y3-fractions-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Name the parts of a whole cut into 4 equal pieces.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "A sandwich is cut into **4 equal** pieces. What is each piece called?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "one third"
+      },
+      {
+        "id": "b",
+        "text": "one half"
+      },
+      {
+        "id": "c",
+        "text": "one fifth"
+      },
+      {
+        "id": "d",
+        "text": "one quarter"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Count the equal pieces: 4.",
+      "One of 4 equal pieces has a special name."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The name of each piece depends on how many equal pieces make the whole.",
+          "figure": {
+            "kind": "fraction",
+            "props": {
+              "shape": "bar",
+              "parts": 4,
+              "shaded": 1
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "The whole is cut into 4 equal pieces, so each piece is one quarter.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "4 quarters make one whole sandwich. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "A half is one of 2 equal pieces.",
+      "a": "A third is one of 3 equal pieces.",
+      "c": "A fifth is one of 5 equal pieces."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-fractions-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Name the fraction of a bar that is not shaded.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "What fraction of the bar is **not** shaded?",
+    "figure": {
+      "kind": "fraction",
+      "props": {
+        "shape": "bar",
+        "parts": 6,
+        "shaded": 2
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "2/6"
+      },
+      {
+        "id": "b",
+        "text": "2/4"
+      },
+      {
+        "id": "c",
+        "text": "4/6"
+      },
+      {
+        "id": "d",
+        "text": "6/4"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "How many equal parts are there altogether?",
+      "How many parts are white?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The bottom number is how many equal parts there are. The top number is how many we are talking about.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "There are 6 equal parts. 2 are shaded, so 4 are not shaded. The fraction not shaded is 4/6.",
+          "figure": {
+            "kind": "fraction",
+            "props": {
+              "shape": "bar",
+              "parts": 6,
+              "shaded": 2,
+              "count": true
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "2/6 shaded + 4/6 not shaded = 6/6, the whole bar. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "This is the fraction that is shaded. The question asks for the part that is not shaded.",
+      "b": "Compared the shaded parts with the white parts. The bottom number is all the parts.",
+      "d": "Put the numbers the wrong way up. The bottom number is how many equal parts make the whole."
+    },
+    "accessibility": {
+      "figureAlt": "A bar cut into 6 equal parts. The first 2 parts are shaded and the rest are white.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-fractions-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Find a half of a half of a collection.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "There are **16** cupcakes. **Half** of them have pink icing. **Half** of the pink ones also have sprinkles. How many cupcakes have pink icing **and** sprinkles?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "4"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "First find half of 16.",
+      "Now find half of that number."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "First find the pink cupcakes, then find half of those.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Half of 16 = 8 pink cupcakes. Half of 8 = 4 have sprinkles too.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "parts": [
+                    {
+                      "value": 8,
+                      "label": "pink"
+                    },
+                    {
+                      "value": 8,
+                      "label": "not pink"
+                    }
+                  ]
+                },
+                {
+                  "parts": [
+                    {
+                      "value": 4,
+                      "label": "sprinkles"
+                    },
+                    {
+                      "value": 4
+                    },
+                    {
+                      "value": 8
+                    }
+                  ]
+                }
+              ],
+              "total": 16
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "4 + 4 = 8 pink, and 8 + 8 = 16 cupcakes. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "2": "Halved three times instead of two times.",
+      "8": "Stopped after the first half. Only half of the pink cupcakes have sprinkles.",
+      "12": "Added the halves instead of finding half of the pink ones."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "16 / 2 / 2",
+      "equals": "4"
+    }
+  },
+  {
+    "id": "num-y3-money-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Recognise a group of coins that makes $1.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which coins make exactly **$1**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "ten 5c coins"
+      },
+      {
+        "id": "b",
+        "text": "five 10c coins"
+      },
+      {
+        "id": "c",
+        "text": "two 20c coins and one 50c coin"
+      },
+      {
+        "id": "d",
+        "text": "two 50c coins"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "$1 is the same as 100c.",
+      "Add up the coins in each group."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "$1 = 100 cents. Find the group that adds to 100c.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "50c + 50c = 100c = $1.",
+          "figure": {
+            "kind": "coins",
+            "props": {
+              "set": [
+                50,
+                50
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Five 10c = 50c, 20c + 20c + 50c = 90c, ten 5c = 50c. ✓ Only two 50c coins make $1.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Five 10c coins make 50c, not $1.",
+      "c": "20c + 20c + 50c = 90c, which is 10c short of $1.",
+      "a": "Ten 5c coins make 50c, not $1."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-money-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Add two amounts in cents.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "A pencil costs **35c** and an eraser costs **40c**. How much do they cost together? Write the amount in cents.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "75",
+        "75c",
+        "75 cents"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Together means add.",
+      "Add the tens: 30c + 40c. Then add the 5c."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Together means add: 35c + 40c.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "30c + 40c = 70c. 70c + 5c = 75c.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 35,
+              "to": 75,
+              "tick": 5,
+              "minor": 5,
+              "jumps": [
+                {
+                  "from": 35,
+                  "to": 75,
+                  "label": "+40c"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "75c − 40c = 35c. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "5": "Found the difference instead of adding."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "35 + 40",
+      "equals": "75"
+    }
+  },
+  {
+    "id": "num-y3-money-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Find change after buying two items.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Ruby has **$5**. She buys a juice for **$2.40** and a muffin for **$1.80**. How much money does she have **left**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "$0.80"
+      },
+      {
+        "id": "b",
+        "text": "$1.20"
+      },
+      {
+        "id": "c",
+        "text": "$2.60"
+      },
+      {
+        "id": "d",
+        "text": "$4.20"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "First find how much she spends: $2.40 + $1.80.",
+      "She spends $4.20. Count up from $4.20 to $5."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Find the total she spends, then the money left from $5.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "$2.40 + $1.80 = $4.20. From $4.20, count up 80c to reach $5. She has 80c left.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 4.2,
+              "to": 5,
+              "tick": 0.2,
+              "minor": 0.1,
+              "money": true,
+              "jumps": [
+                {
+                  "from": 4.2,
+                  "to": 5,
+                  "label": "+80c"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "$4.20 + $0.80 = $5.00. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Took the dollars and cents apart: 5 − 4 = $1, and kept the 20c as extra. But 0c − 20c needs regrouping: $5.00 − $4.20 = $0.80.",
+      "c": "Only took away the juice. She bought the muffin too.",
+      "d": "This is how much she spent, not how much is left."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "(500 - 240 - 180) / 100",
+      "equals": "0.8"
+    }
+  },
+  {
+    "id": "num-y3-time-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Know the order of the months.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which month comes **straight after** June?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "May"
+      },
+      {
+        "id": "b",
+        "text": "August"
+      },
+      {
+        "id": "c",
+        "text": "July"
+      },
+      {
+        "id": "d",
+        "text": "December"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "Say the months in order from January.",
+      "… April, May, June, …"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "The months come in the same order every year.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "January, February, March, April, May, June, July … July comes straight after June.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "June is the 6th month and July is the 7th. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "May comes just before June, not after.",
+      "b": "August comes two months after June. July is in between.",
+      "d": "December is the last month of the year."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-time-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Read quarter to the hour on an analogue clock.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "What time does the clock show?",
+    "figure": {
+      "kind": "clock",
+      "props": {
+        "time": "10:45",
+        "label": false
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "quarter to 11"
+      },
+      {
+        "id": "b",
+        "text": "quarter past 11"
+      },
+      {
+        "id": "c",
+        "text": "quarter past 9"
+      },
+      {
+        "id": "d",
+        "text": "quarter to 10"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "The long hand on 9 means quarter to the next hour.",
+      "Which hour is the short hand moving towards?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "When the long hand points to 9, it is quarter to the next hour.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The short hand is between 10 and 11, moving towards 11. So it is quarter to 11 (10:45).",
+          "figure": {
+            "kind": "clock",
+            "props": {
+              "time": "10:45"
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "15 more minutes and the long hand reaches 12: then it is 11 o'clock. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Read the long hand at 9 as the hour. The short hand shows the hour.",
+      "d": "Used the hour the short hand has just passed. Quarter to means 15 minutes before the next hour.",
+      "b": "Quarter past would have the long hand on 3, not 9."
+    },
+    "accessibility": {
+      "figureAlt": "An analogue clock. The long hand points to 9. The short hand is most of the way from 10 to 11.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-time-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Find a duration in hours across midday.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "The school fete runs from **8 am** to **3 pm**. How many **hours** is that?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "7"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Count from 8 am to 12 midday first.",
+      "Then count from 12 midday to 3 pm."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Split the time at 12 midday.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "8 am to 12 midday is 4 hours. 12 midday to 3 pm is 3 hours. 4 + 3 = 7 hours.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "From",
+                "To",
+                "Hours"
+              ],
+              "rows": [
+                [
+                  "8 am",
+                  "12 midday",
+                  "4"
+                ],
+                [
+                  "12 midday",
+                  "3 pm",
+                  "3"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Count on: 9, 10, 11, 12, 1, 2, 3 — that is 7 hours. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "5": "Took 3 from 8. The times are on different sides of midday.",
+      "11": "Added 8 and 3."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "12 - 8 + 3",
+      "equals": "7"
+    }
+  },
+  {
+    "id": "num-y3-measurement-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "learningObjective": "Choose something that is measured in litres.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which of these would you measure in **litres**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "the mass of an apple"
+      },
+      {
+        "id": "b",
+        "text": "the water in a bath"
+      },
+      {
+        "id": "c",
+        "text": "the time to brush your teeth"
+      },
+      {
+        "id": "d",
+        "text": "the length of a pencil"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "Litres measure how much something holds.",
+      "Which one is a liquid in a container?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Litres measure capacity: how much a container holds.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "A bath holds water, so the water in a bath is measured in litres.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Length → cm, mass → g, time → minutes. ✓ Only the bath water uses litres.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "Length is measured in centimetres or metres.",
+      "a": "Mass is measured in grams or kilograms.",
+      "c": "Time is measured in seconds or minutes."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-measurement-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "learningObjective": "Estimate a length in metres.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Which is the best estimate of the **height of a classroom door**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "2 m"
+      },
+      {
+        "id": "b",
+        "text": "2 km"
+      },
+      {
+        "id": "c",
+        "text": "20 cm"
+      },
+      {
+        "id": "d",
+        "text": "20 m"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "A metre is about one big step.",
+      "A door is a bit taller than an adult."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Think about real things you know: an adult is a bit less than 2 m tall.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "A door is a little taller than an adult, so about 2 m.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "20 cm is too small, 20 m and 2 km are far too big. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "20 cm is about the length of a pencil case — far too short for a door.",
+      "d": "20 m is taller than a five-storey building.",
+      "b": "2 km is a long walk, not the height of a door."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-measurement-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "learningObjective": "Double a length with regrouping.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "Zac's block tower is **48 cm** tall. Mia's tower is **twice** as tall. How tall is Mia's tower? Write the number of centimetres.",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "96",
+        "96 cm"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Twice as tall means double: 48 + 48.",
+      "Double 40 and double 8, then add."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Twice as tall means double 48 cm.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Double 40 = 80. Double 8 = 16. 80 + 16 = 96 cm.",
+          "figure": {
+            "kind": "barModel",
+            "props": {
+              "rows": [
+                {
+                  "name": "Zac",
+                  "parts": [
+                    {
+                      "value": 48
+                    }
+                  ]
+                },
+                {
+                  "name": "Mia",
+                  "parts": [
+                    {
+                      "value": 48
+                    },
+                    {
+                      "value": 48
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "96 ÷ 2 = 48. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "24": "Halved instead of doubling.",
+      "50": "Added 2 instead of doubling.",
+      "86": "Forgot to carry the ten: 8 + 8 = 16 makes 1 ten and 6 ones."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "48 * 2",
+      "equals": "96"
+    }
+  },
+  {
+    "id": "num-y3-shape-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "shape",
+    "learningObjective": "Identify the 3D object with no flat faces.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which 3D object has **no flat faces**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "cylinder"
+      },
+      {
+        "id": "b",
+        "text": "cube"
+      },
+      {
+        "id": "c",
+        "text": "cone"
+      },
+      {
+        "id": "d",
+        "text": "sphere"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Think of a ball.",
+      "Which object is curved all over?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A flat face is a flat surface, like the side of a box.",
+          "figure": {
+            "kind": "shape",
+            "props": {
+              "items": [
+                {
+                  "kind": "sphere"
+                },
+                {
+                  "kind": "cube"
+                },
+                {
+                  "kind": "cylinder"
+                },
+                {
+                  "kind": "cone"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "solve",
+          "text": "A sphere is round like a ball. It is curved all over, so it has no flat faces.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "Cube 6 flat faces, cylinder 2, cone 1, sphere 0. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "A cube has 6 flat faces.",
+      "a": "A cylinder has 2 flat circle faces at its ends.",
+      "c": "A cone has 1 flat circle face at its base."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-shape-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "shape",
+    "learningObjective": "Identify 2D shapes with 4 sides.",
+    "level": "yearlevel",
+    "type": "multi",
+    "stem": "Which **two** shapes have **exactly 4 sides**?",
+    "figure": {
+      "kind": "shape",
+      "props": {
+        "items": [
+          {
+            "kind": "rhombus",
+            "label": "rhombus"
+          },
+          {
+            "kind": "trapezium",
+            "label": "trapezium"
+          },
+          {
+            "kind": "pentagon",
+            "label": "pentagon"
+          },
+          {
+            "kind": "triangle",
+            "label": "triangle"
+          },
+          {
+            "kind": "hexagon",
+            "label": "hexagon"
+          }
+        ]
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "rhombus"
+      },
+      {
+        "id": "b",
+        "text": "trapezium"
+      },
+      {
+        "id": "c",
+        "text": "pentagon"
+      },
+      {
+        "id": "d",
+        "text": "triangle"
+      },
+      {
+        "id": "e",
+        "text": "hexagon"
+      }
+    ],
+    "answer": [
+      "a",
+      "b"
+    ],
+    "hints": [
+      "Count the sides of each shape in the picture.",
+      "Shapes with 4 sides are called quadrilaterals."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Count the straight sides of each shape.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Rhombus: 4 sides. Trapezium: 4 sides. Pentagon 5, triangle 3, hexagon 6.",
+          "figure": {
+            "kind": "shape",
+            "props": {
+              "items": [
+                {
+                  "kind": "rhombus",
+                  "label": "4",
+                  "hl": true
+                },
+                {
+                  "kind": "trapezium",
+                  "label": "4",
+                  "hl": true
+                },
+                {
+                  "kind": "pentagon",
+                  "label": "5"
+                },
+                {
+                  "kind": "triangle",
+                  "label": "3"
+                },
+                {
+                  "kind": "hexagon",
+                  "label": "6"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Only the rhombus and the trapezium have 4 sides. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "A pentagon has 5 sides.",
+      "d": "A triangle has 3 sides.",
+      "e": "A hexagon has 6 sides."
+    },
+    "accessibility": {
+      "figureAlt": "Five shapes in a row, each with its name under it: rhombus, trapezium, pentagon, triangle and hexagon.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-shape-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "shape",
+    "learningObjective": "Recognise a line of symmetry in capital letters.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Which capital letter has a **line of symmetry**?",
+    "figure": null,
+    "options": [
+      {
+        "id": "a",
+        "text": "G"
+      },
+      {
+        "id": "b",
+        "text": "A"
+      },
+      {
+        "id": "c",
+        "text": "J"
+      },
+      {
+        "id": "d",
+        "text": "F"
+      }
+    ],
+    "answer": "b",
+    "hints": [
+      "A line of symmetry splits a shape into two halves that match like a mirror.",
+      "Imagine folding each letter down the middle."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "If you fold along a line of symmetry, both halves match exactly.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Fold A down the middle from the top point: the left side matches the right side.",
+          "figure": null
+        },
+        {
+          "phase": "check",
+          "text": "F, G and J do not match when folded any way. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "d": "F has no line of symmetry. Its arms only point one way.",
+      "a": "G has no line of symmetry. The bar on its right side has nothing to match it on the left.",
+      "c": "J has no line of symmetry. Its hook only curves one way."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-location-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "location",
+    "learningObjective": "Find what is in a square from its grid reference.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Look at the zoo map. What is in square **C3**?",
+    "figure": {
+      "kind": "grid",
+      "props": {
+        "cols": 5,
+        "rows": 4,
+        "colLabels": true,
+        "rowLabels": true,
+        "compass": true,
+        "cells": [
+          {
+            "c": 1,
+            "r": 0,
+            "text": "🦘"
+          },
+          {
+            "c": 2,
+            "r": 1,
+            "text": "🦜"
+          },
+          {
+            "c": 3,
+            "r": 1,
+            "text": "🐨"
+          },
+          {
+            "c": 4,
+            "r": 1,
+            "text": "🐧"
+          },
+          {
+            "c": 2,
+            "r": 2,
+            "text": "🐊"
+          },
+          {
+            "c": 0,
+            "r": 3,
+            "text": "🍦"
+          }
+        ]
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "parrot"
+      },
+      {
+        "id": "b",
+        "text": "koala"
+      },
+      {
+        "id": "c",
+        "text": "kangaroo"
+      },
+      {
+        "id": "d",
+        "text": "crocodile"
+      }
+    ],
+    "answer": "d",
+    "hints": [
+      "Find column C along the top.",
+      "Go down column C to row 3."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "A grid reference gives the column letter first, then the row number.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Column C, row 3 has the crocodile.",
+          "figure": {
+            "kind": "grid",
+            "props": {
+              "cols": 5,
+              "rows": 4,
+              "colLabels": true,
+              "rowLabels": true,
+              "compass": true,
+              "cells": [
+                {
+                  "c": 1,
+                  "r": 0,
+                  "text": "🦘"
+                },
+                {
+                  "c": 2,
+                  "r": 1,
+                  "text": "🦜"
+                },
+                {
+                  "c": 3,
+                  "r": 1,
+                  "text": "🐨"
+                },
+                {
+                  "c": 4,
+                  "r": 1,
+                  "text": "🐧"
+                },
+                {
+                  "c": 2,
+                  "r": 2,
+                  "text": "🐊",
+                  "hl": true
+                },
+                {
+                  "c": 0,
+                  "r": 3,
+                  "text": "🍦"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "C is the 3rd column and 3 is the 3rd row. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "The parrot is in C2. Row 3 is one row lower.",
+      "b": "The koala is in D2.",
+      "c": "The kangaroo is in B1."
+    },
+    "accessibility": {
+      "figureAlt": "A zoo map grid with columns A to E and rows 1 to 4, and a compass with north at the top. It shows a kangaroo, a parrot, a koala, a penguin, a crocodile and an ice-cream kiosk.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-location-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "location",
+    "learningObjective": "Give the grid reference of a place on a map.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Look at the zoo map. Which square is the **ice-cream kiosk** (🍦) in?",
+    "figure": {
+      "kind": "grid",
+      "props": {
+        "cols": 5,
+        "rows": 4,
+        "colLabels": true,
+        "rowLabels": true,
+        "compass": true,
+        "cells": [
+          {
+            "c": 1,
+            "r": 0,
+            "text": "🦘"
+          },
+          {
+            "c": 2,
+            "r": 1,
+            "text": "🦜"
+          },
+          {
+            "c": 3,
+            "r": 1,
+            "text": "🐨"
+          },
+          {
+            "c": 4,
+            "r": 1,
+            "text": "🐧"
+          },
+          {
+            "c": 2,
+            "r": 2,
+            "text": "🐊"
+          },
+          {
+            "c": 0,
+            "r": 3,
+            "text": "🍦"
+          }
+        ]
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "A4"
+      },
+      {
+        "id": "b",
+        "text": "B4"
+      },
+      {
+        "id": "c",
+        "text": "D1"
+      },
+      {
+        "id": "d",
+        "text": "A3"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Which column letter is above the kiosk?",
+      "Which row number is beside the kiosk?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Write the column letter first, then the row number.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The kiosk is in the first column, A, and the bottom row, 4. So it is in A4.",
+          "figure": {
+            "kind": "grid",
+            "props": {
+              "cols": 5,
+              "rows": 4,
+              "colLabels": true,
+              "rowLabels": true,
+              "compass": true,
+              "cells": [
+                {
+                  "c": 1,
+                  "r": 0,
+                  "text": "🦘"
+                },
+                {
+                  "c": 2,
+                  "r": 1,
+                  "text": "🦜"
+                },
+                {
+                  "c": 3,
+                  "r": 1,
+                  "text": "🐨"
+                },
+                {
+                  "c": 4,
+                  "r": 1,
+                  "text": "🐧"
+                },
+                {
+                  "c": 2,
+                  "r": 2,
+                  "text": "🐊"
+                },
+                {
+                  "c": 0,
+                  "r": 3,
+                  "text": "🍦",
+                  "hl": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Column A, row 4. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Swapped the letter and the number: the kiosk is in column A and row 4, not column D and row 1.",
+      "d": "Miscounted the rows. The kiosk is in the bottom row, row 4.",
+      "b": "Miscounted the columns. The kiosk is in the first column, A."
+    },
+    "accessibility": {
+      "figureAlt": "A zoo map grid with columns A to E and rows 1 to 4, and a compass with north at the top. It shows a kangaroo, a parrot, a koala, a penguin, a crocodile and an ice-cream kiosk.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-location-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "location",
+    "learningObjective": "Follow directions on a grid map.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "Ivy is at the **kangaroo** in B1. She walks **2 squares east**, then **1 square south**. Which animal does she reach?",
+    "figure": {
+      "kind": "grid",
+      "props": {
+        "cols": 5,
+        "rows": 4,
+        "colLabels": true,
+        "rowLabels": true,
+        "compass": true,
+        "cells": [
+          {
+            "c": 1,
+            "r": 0,
+            "text": "🦘"
+          },
+          {
+            "c": 2,
+            "r": 1,
+            "text": "🦜"
+          },
+          {
+            "c": 3,
+            "r": 1,
+            "text": "🐨"
+          },
+          {
+            "c": 4,
+            "r": 1,
+            "text": "🐧"
+          },
+          {
+            "c": 2,
+            "r": 2,
+            "text": "🐊"
+          },
+          {
+            "c": 0,
+            "r": 3,
+            "text": "🍦"
+          }
+        ]
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "crocodile"
+      },
+      {
+        "id": "b",
+        "text": "parrot"
+      },
+      {
+        "id": "c",
+        "text": "koala"
+      },
+      {
+        "id": "d",
+        "text": "penguin"
+      }
+    ],
+    "answer": "c",
+    "hints": [
+      "East is to the right on this map. South is down.",
+      "From B, 2 squares east is D."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "North is at the top, so east is to the right and south is down.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Start at B1. 2 squares east: C1, D1. 1 square south: D2. The koala is in D2.",
+          "figure": {
+            "kind": "grid",
+            "props": {
+              "cols": 5,
+              "rows": 4,
+              "colLabels": true,
+              "rowLabels": true,
+              "compass": true,
+              "cells": [
+                {
+                  "c": 1,
+                  "r": 0,
+                  "text": "🦘"
+                },
+                {
+                  "c": 2,
+                  "r": 1,
+                  "text": "🦜"
+                },
+                {
+                  "c": 3,
+                  "r": 1,
+                  "text": "🐨",
+                  "hl": true
+                },
+                {
+                  "c": 4,
+                  "r": 1,
+                  "text": "🐧"
+                },
+                {
+                  "c": 2,
+                  "r": 2,
+                  "text": "🐊"
+                },
+                {
+                  "c": 0,
+                  "r": 3,
+                  "text": "🍦"
+                }
+              ],
+              "path": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "D2 has the koala. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "a": "Swapped the moves: went 1 square east and 2 squares south.",
+      "b": "Counted the starting square as one of the 2 squares east.",
+      "d": "Moved 3 squares east instead of 2."
+    },
+    "accessibility": {
+      "figureAlt": "A zoo map grid with columns A to E and rows 1 to 4, and a compass with north at the top. A kangaroo is in B1, a parrot in C2, a koala in D2, a penguin in E2, a crocodile in C3 and an ice-cream kiosk in A4.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-data-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "data",
+    "learningObjective": "Read a tally chart.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "How many **galahs** did the class see?",
+    "figure": {
+      "kind": "graph",
+      "props": {
+        "type": "tally",
+        "labels": [
+          "Magpie",
+          "Galah",
+          "Kookaburra"
+        ],
+        "values": [
+          9,
+          4,
+          6
+        ],
+        "title": "Birds we saw at lunch"
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Find the galah row.",
+      "Count each tally mark. A bundle with a line across means 5."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Each tally mark is 1. A bundle of 4 with a line across is 5.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "The galah row has 4 single marks, so the class saw 4 galahs.",
+          "figure": {
+            "kind": "graph",
+            "props": {
+              "type": "tally",
+              "labels": [
+                "Magpie",
+                "Galah",
+                "Kookaburra"
+              ],
+              "values": [
+                9,
+                4,
+                6
+              ],
+              "title": "Birds we saw at lunch",
+              "hl": 1
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Magpies 9, galahs 4, kookaburras 6. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "b": "Counted one mark too many. Count each tally mark once.",
+      "c": "Read the kookaburra row.",
+      "d": "Read the magpie row."
+    },
+    "accessibility": {
+      "figureAlt": "A tally chart called Birds we saw at lunch. It has a row of tally marks for magpies, galahs and kookaburras.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "1 + 1 + 1 + 1",
+      "equals": "4"
+    }
+  },
+  {
+    "id": "num-y3-data-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "data",
+    "learningObjective": "Use a picture graph key where each picture stands for 2.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "How many laps did **Sam and Zoe** run **altogether**?",
+    "figure": {
+      "kind": "graph",
+      "props": {
+        "type": "picture",
+        "labels": [
+          "Sam",
+          "Zoe",
+          "Kai"
+        ],
+        "values": [
+          10,
+          6,
+          8
+        ],
+        "title": "Laps in the fun run",
+        "icon": "👟",
+        "key": 2,
+        "keyUnit": "laps"
+      }
+    },
+    "options": null,
+    "answer": {
+      "accept": [
+        "16"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Look at the key: each shoe means 2 laps.",
+      "Sam has 5 shoes and Zoe has 3 shoes."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Each shoe stands for 2 laps.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Sam: 5 shoes × 2 = 10 laps. Zoe: 3 shoes × 2 = 6 laps. 10 + 6 = 16 laps.",
+          "figure": {
+            "kind": "graph",
+            "props": {
+              "type": "picture",
+              "labels": [
+                "Sam",
+                "Zoe",
+                "Kai"
+              ],
+              "values": [
+                10,
+                6,
+                8
+              ],
+              "title": "Laps in the fun run",
+              "icon": "👟",
+              "key": 2,
+              "keyUnit": "laps",
+              "hl": 0
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Sam and Zoe have 8 shoes together. 8 × 2 = 16. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "4": "Found the difference between Sam and Zoe instead of the total.",
+      "8": "Counted the shoes but forgot that each shoe means 2 laps.",
+      "24": "Added all three children, including Kai."
+    },
+    "accessibility": {
+      "figureAlt": "A picture graph called Laps in the fun run. Each shoe means 2 laps. Sam has 5 shoes, Zoe has 3 shoes and Kai has 4 shoes.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "(5 + 3) * 2",
+      "equals": "16"
+    }
+  },
+  {
+    "id": "num-y3-data-203",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "data",
+    "learningObjective": "Compare columns on a graph using doubling.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "On which day did **twice as many** students come to the library as on **Wednesday**?",
+    "figure": {
+      "kind": "graph",
+      "props": {
+        "type": "column",
+        "labels": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "values": [
+          12,
+          18,
+          8,
+          16,
+          20
+        ],
+        "title": "Students in the library at lunch",
+        "step": 2,
+        "max": 20,
+        "yLabel": "Students"
+      }
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Thursday"
+      },
+      {
+        "id": "b",
+        "text": "Tuesday"
+      },
+      {
+        "id": "c",
+        "text": "Friday"
+      },
+      {
+        "id": "d",
+        "text": "Monday"
+      }
+    ],
+    "answer": "a",
+    "hints": [
+      "Read Wednesday first: 8 students.",
+      "Double 8 is 16. Which column reaches 16?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Twice as many means double the Wednesday number.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Wednesday has 8 students. Double 8 = 16. Thursday has 16 students.",
+          "figure": {
+            "kind": "graph",
+            "props": {
+              "type": "column",
+              "labels": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri"
+              ],
+              "values": [
+                12,
+                18,
+                8,
+                16,
+                20
+              ],
+              "title": "Students in the library at lunch",
+              "step": 2,
+              "max": 20,
+              "yLabel": "Students",
+              "hl": 3
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "8 + 8 = 16. ✓ Thursday has twice as many as Wednesday.",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "c": "Friday has the most students (20), but double 8 is 16, not 20.",
+      "d": "Monday has 12 students. That is 4 more than Wednesday, not twice as many.",
+      "b": "Tuesday has 18 students. Double 8 is 16."
+    },
+    "accessibility": {
+      "figureAlt": "A column graph called Students in the library at lunch. The scale goes up in 2s to 20. Monday 12, Tuesday 18, Wednesday 8, Thursday 16, Friday 20.",
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "8 * 2",
+      "equals": "16"
+    }
+  },
+  {
+    "id": "num-y3-patterns-201",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "patterns",
+    "learningObjective": "Find the number that breaks a counting pattern.",
+    "level": "yearlevel",
+    "type": "hotspot",
+    "stem": "This pattern counts by 3s, but one number is wrong. Tap the **wrong** number.",
+    "figure": null,
+    "options": [
+      {
+        "id": "w1",
+        "text": "3,"
+      },
+      {
+        "id": "w2",
+        "text": "6,"
+      },
+      {
+        "id": "w3",
+        "text": "9,"
+      },
+      {
+        "id": "w4",
+        "text": "12,"
+      },
+      {
+        "id": "w5",
+        "text": "16,"
+      },
+      {
+        "id": "w6",
+        "text": "18,"
+      },
+      {
+        "id": "w7",
+        "text": "21"
+      }
+    ],
+    "answer": "w5",
+    "hints": [
+      "Find the jump from one number to the next.",
+      "What is 12 + 3?"
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "In this pattern each number is 3 more than the one before.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "3, 6, 9, 12 all go up by 3. 12 + 3 = 15, but the pattern shows 16. 15 + 3 = 18 fits again, so 16 is the wrong number.",
+          "figure": {
+            "kind": "numberLine",
+            "props": {
+              "from": 9,
+              "to": 21,
+              "tick": 3,
+              "jumps": [
+                {
+                  "from": 9,
+                  "to": 12,
+                  "label": "+3"
+                },
+                {
+                  "from": 12,
+                  "to": 15,
+                  "label": "+3"
+                },
+                {
+                  "from": 15,
+                  "to": 18,
+                  "label": "+3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "With 15: 3, 6, 9, 12, 15, 18, 21 — every jump is 3. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "*": "The pattern adds 3 each time: 3, 6, 9, 12, 15, 18, 21. 12 + 3 is 15, so 16 does not fit."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "12 + 3",
+      "equals": "15"
+    }
+  },
+  {
+    "id": "num-y3-patterns-202",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "patterns",
+    "learningObjective": "Apply a two-step rule to a number.",
+    "level": "advanced",
+    "type": "short",
+    "stem": "The rule is **double the number, then add 1**. What number comes out when **6** goes in?",
+    "figure": null,
+    "options": null,
+    "answer": {
+      "accept": [
+        "13"
+      ],
+      "caseSensitive": false
+    },
+    "hints": [
+      "Do the first step: double 6.",
+      "Now add 1."
+    ],
+    "explain": {
+      "steps": [
+        {
+          "phase": "understand",
+          "text": "Do the two steps in order: first double, then add 1.",
+          "figure": null
+        },
+        {
+          "phase": "solve",
+          "text": "Double 6 = 12. 12 + 1 = 13.",
+          "figure": {
+            "kind": "table",
+            "props": {
+              "head": [
+                "In",
+                "Double",
+                "Add 1"
+              ],
+              "rows": [
+                [
+                  "6",
+                  "12",
+                  "13"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "phase": "check",
+          "text": "Work back: 13 − 1 = 12, and half of 12 is 6. ✓",
+          "figure": null
+        }
+      ]
+    },
+    "distractorAnalysis": {
+      "7": "Added 1 but forgot to double.",
+      "12": "Doubled but forgot to add 1.",
+      "14": "Added 1 first and then doubled. Follow the steps in order."
+    },
+    "accessibility": {
+      "figureAlt": null,
+      "audio": false
+    },
+    "testEligibility": "form:y3-numeracy-B",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null,
+    "check": {
+      "compute": "6 * 2 + 1",
+      "equals": "13"
+    }
   }
 ]

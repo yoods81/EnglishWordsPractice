@@ -1,0 +1,60 @@
+{
+  "id": "y3-conventions-B",
+  "title": "Test B",
+  "year": 3,
+  "domain": "conventions",
+  "version": 1,
+  "rulesVersion": "2026-1",
+  "parts": [
+    {
+      "id": "spelling",
+      "items": [
+        "col-y3-spelling-201",
+        "col-y3-spelling-202",
+        "col-y3-spelling-203",
+        "col-y3-spelling-204",
+        "col-y3-spelling-205",
+        "col-y3-spelling-206",
+        "col-y3-spelling-207",
+        "col-y3-spelling-208",
+        "col-y3-spelling-209",
+        "col-y3-spelling-210",
+        "col-y3-spelling-211",
+        "col-y3-spelling-212",
+        "col-y3-spelling-213",
+        "col-y3-spelling-214",
+        "col-y3-spelling-215",
+        "col-y3-spelling-216",
+        "col-y3-spelling-217",
+        "col-y3-spelling-218",
+        "col-y3-spelling-219",
+        "col-y3-spelling-220"
+      ]
+    },
+    {
+      "id": "grammar-punctuation",
+      "items": [
+        "col-y3-punctuation-201",
+        "col-y3-punctuation-202",
+        "col-y3-grammar-201",
+        "col-y3-grammar-202",
+        "col-y3-wordclass-201",
+        "col-y3-sentence-201",
+        "col-y3-punctuation-203",
+        "col-y3-punctuation-204",
+        "col-y3-punctuation-205",
+        "col-y3-grammar-203",
+        "col-y3-grammar-204",
+        "col-y3-wordclass-202",
+        "col-y3-sentence-202",
+        "col-y3-punctuation-206",
+        "col-y3-punctuation-207",
+        "col-y3-grammar-205",
+        "col-y3-grammar-206",
+        "col-y3-wordclass-203",
+        "col-y3-wordclass-204",
+        "col-y3-sentence-203"
+      ]
+    }
+  ]
+}
