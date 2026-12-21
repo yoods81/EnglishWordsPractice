@@ -1,0 +1,487 @@
+[
+  {
+    "id": "ex-num-y7-placevalue-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "level": "yearlevel",
+    "title": "Rounding to two decimal places",
+    "stem": "Round 8.2639 to two decimal places.",
+    "figure": null,
+    "answerText": "8.26",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Two decimal places means keep two digits after the point: 8.26… Look at the next digit to decide.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The next digit is 3, which is less than 5, so the 6 stays. 8.2639 → 8.26.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": 8.26,
+            "to": 8.27,
+            "tick": 0.01,
+            "minor": 0.001,
+            "jumps": [
+              {
+                "from": 8.2639,
+                "to": 8.26,
+                "label": "round down"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "8.2639 is 0.0039 from 8.26 but 0.0061 from 8.27, so 8.26 is nearer. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y7-integers-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "integers",
+    "level": "yearlevel",
+    "title": "Subtracting a negative number",
+    "stem": "Work out −2 − (−7).",
+    "figure": null,
+    "answerText": "5",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Subtracting a negative is the same as adding the positive: −2 − (−7) = −2 + 7.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Start at −2 and move 7 to the right: 2 steps to reach 0, then 5 more. The answer is 5.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": -5,
+            "to": 10,
+            "tick": 5,
+            "minor": 1,
+            "jumps": [
+              {
+                "from": -2,
+                "to": 0,
+                "label": "+2"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "label": "+5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Check: 5 + (−7) = −2. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y7-percentages-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "percentages",
+    "level": "yearlevel",
+    "title": "Finding a sale price",
+    "stem": "A $80 pair of shoes is 25% off. What is the sale price?",
+    "figure": null,
+    "answerText": "$60",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Sale price = original price − discount. 25% is one quarter.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "25% of $80 = $80 ÷ 4 = $20. $80 − $20 = $60.",
+        "figure": {
+          "kind": "barModel",
+          "props": {
+            "rows": [
+              {
+                "parts": [
+                  {
+                    "value": 60,
+                    "label": "$60 sale price"
+                  },
+                  {
+                    "value": 20,
+                    "label": "$20 off"
+                  }
+                ]
+              }
+            ],
+            "total": "$80"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "You pay 75% of $80: 0.75 × 80 = 60. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y7-algebra-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "algebra",
+    "level": "yearlevel",
+    "title": "Solving a two-step equation",
+    "stem": "Solve 3x − 4 = 11.",
+    "figure": null,
+    "answerText": "x = 5",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Undo the operations in reverse order: first the − 4, then the × 3. Do the same to both sides.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "3x − 4 = 11 → add 4: 3x = 15 → divide by 3: x = 5.",
+        "figure": {
+          "kind": "barModel",
+          "props": {
+            "rows": [
+              {
+                "parts": [
+                  {
+                    "value": 5,
+                    "label": "x"
+                  },
+                  {
+                    "value": 5,
+                    "label": "x"
+                  },
+                  {
+                    "value": 5,
+                    "label": "x"
+                  }
+                ]
+              }
+            ],
+            "total": "15"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "3 × 5 − 4 = 11. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y7-measurement-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "level": "yearlevel",
+    "title": "Volume of a rectangular prism",
+    "stem": "A box is 8 cm long, 5 cm wide and 4 cm high. What is its volume?",
+    "figure": null,
+    "answerText": "160 cm³",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Volume = length × width × height. It counts the 1 cm cubes that fit inside.",
+        "figure": {
+          "kind": "shape",
+          "props": {
+            "items": [
+              {
+                "kind": "prism",
+                "label": "8 × 5 × 4"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "One layer: 8 × 5 = 40 cubes. 4 layers: 40 × 4 = 160 cm³.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Another order: 5 × 4 × 8 = 20 × 8 = 160. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y7-shape-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "shape",
+    "level": "yearlevel",
+    "title": "Base angles of an isosceles triangle",
+    "stem": "An isosceles triangle has a 50° angle between its two equal sides. Find each of the other angles.",
+    "figure": null,
+    "answerText": "65°",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The two angles opposite the equal sides are equal, and all three angles add to 180°.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "180 − 50 = 130. 130 ÷ 2 = 65°. Each base angle is 65°.",
+        "figure": {
+          "kind": "shape",
+          "props": {
+            "items": [
+              {
+                "kind": "triangle",
+                "label": "50°, 65°, 65°",
+                "hl": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "50 + 65 + 65 = 180. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y7-location-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "location",
+    "level": "yearlevel",
+    "title": "Plotting a point in any quadrant",
+    "stem": "Describe how to plot the point (−3, −2).",
+    "figure": null,
+    "answerText": "3 left, then 2 down",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Start at the origin (0, 0). The first number moves across, the second moves up or down. Negative means left or down.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Go 3 units left (x = −3), then 2 units down (y = −2). The point is in the third quadrant.",
+        "figure": {
+          "kind": "grid",
+          "props": {
+            "cols": 9,
+            "rows": 9,
+            "colLabels": [
+              "−4",
+              "−3",
+              "−2",
+              "−1",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "rowLabels": [
+              "4",
+              "3",
+              "2",
+              "1",
+              "0",
+              "−1",
+              "−2",
+              "−3",
+              "−4"
+            ],
+            "shaded": [
+              [
+                4,
+                0
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                8,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ],
+            "cells": [
+              {
+                "c": 1,
+                "r": 6,
+                "text": "●",
+                "hl": true
+              }
+            ],
+            "path": [
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "alt": "A path from the origin 3 left then 2 down."
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Both coordinates are negative, so the point is bottom left. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y7-data-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "data",
+    "level": "yearlevel",
+    "title": "Mean and median of a data set",
+    "stem": "Find the mean and the median of 4, 10, 6, 8, 2.",
+    "figure": null,
+    "answerText": "mean 6, median 6",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Mean = total ÷ how many values. Median = the middle value once the data are in order.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Total: 4 + 10 + 6 + 8 + 2 = 30, so the mean is 30 ÷ 5 = 6. In order: 2, 4, 6, 8, 10, so the median is 6.",
+        "figure": {
+          "kind": "table",
+          "props": {
+            "head": [
+              "position",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "rows": [
+              [
+                "value",
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ]
+            ],
+            "hl": [
+              0,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Both are 6 because the values are spread evenly around 6. ✓",
+        "figure": null
+      }
+    ]
+  }
+]

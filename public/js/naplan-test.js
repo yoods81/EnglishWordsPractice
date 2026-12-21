@@ -266,7 +266,7 @@
     if (it.type === "mc") {
       return `<div class="np-opts${U.optCls(it)}" role="radiogroup" aria-label="${esc(L("Answer choices", "보기"))}">${it.options.map((o, k) => `<button type="button" class="np-opt${a.answer === o.id ? " pick" : ""}" role="radio" aria-checked="${a.answer === o.id}" data-nt-opt="${esc(o.id)}"><b aria-hidden="true">${"ABCD"[k] || k + 1}</b><span>${md(o.text)}</span></button>`).join("")}</div>`;
     }
-    return `<div class="np-input"><input id="nt-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" placeholder="${esc(L("Type your answer", "답을 쓰세요"))}" value="${esc(a.answer || "")}" maxlength="40"></div>`;
+    return `<div class="np-input"><input id="nt-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" placeholder="${esc(L("Type your answer", "답을 쓰세요"))}" value="${esc(a.answer || "")}" maxlength="40">${it.year >= 7 && it.domain === "numeracy" && it.numeric !== false ? `<button type="button" class="np-neg" data-ni-neg="nt-ans" aria-label="${esc(L("Add or remove a minus sign", "빼기 기호 넣기·빼기"))}">±</button>` : ""}</div>`;
   }
   function renderQuestion() {
     if (!T || !T.st) return;

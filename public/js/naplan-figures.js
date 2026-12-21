@@ -508,6 +508,74 @@
       return s;
     },
 
+    /* ---- Phase 9 (Years 7/9) ---- */
+    // Cartesian plane: { xmin, xmax, ymin, ymax, points: [{x, y, label}], lines: [[x1, y1, x2, y2]], polygon: [[x, y]...], ticks? }
+    plane(p) {
+      const xmin = Number(p.xmin ?? -5), xmax = Number(p.xmax ?? 5), ymin = Number(p.ymin ?? -5), ymax = Number(p.ymax ?? 5);
+      const nx = xmax - xmin, ny = ymax - ymin, cell = Math.max(18, Math.min(34, Math.floor(360 / Math.max(nx, ny)))), pad = 26;
+      const W = nx * cell + pad * 2, H = ny * cell + pad * 2;
+      const s = svg(W, H, p.label || "Coordinate plane");
+      const X = (x) => pad + (x - xmin) * cell, Y = (y) => pad + (ymax - y) * cell;
+      for (let x = xmin; x <= xmax; x++) el(s, "line", { x1: X(x), y1: Y(ymax), x2: X(x), y2: Y(ymin), class: "nf-gline", "stroke-width": 1 });
+      for (let y = ymin; y <= ymax; y++) el(s, "line", { x1: X(xmin), y1: Y(y), x2: X(xmax), y2: Y(y), class: "nf-gline", "stroke-width": 1 });
+      if (xmin <= 0 && xmax >= 0) el(s, "line", { x1: X(0), y1: Y(ymax) - 8, x2: X(0), y2: Y(ymin) + 8, class: "nf-axis", "stroke-width": 2.5 });
+      if (ymin <= 0 && ymax >= 0) el(s, "line", { x1: X(xmin) - 8, y1: Y(0), x2: X(xmax) + 8, y2: Y(0), class: "nf-axis", "stroke-width": 2.5 });
+      const step = Number(p.ticks || (Math.max(nx, ny) > 12 ? 2 : 1));
+      const ax = ymin <= 0 && ymax >= 0 ? Y(0) : Y(ymin), ay = xmin <= 0 && xmax >= 0 ? X(0) : X(xmin);
+      for (let x = xmin; x <= xmax; x++) if (x && x % step === 0) el(s, "text", { x: X(x), y: ax + 15, "text-anchor": "middle", "font-size": 12, class: "nf-t" }, String(x).replace("-", "−"));
+      for (let y = ymin; y <= ymax; y++) if (y && y % step === 0) el(s, "text", { x: ay - 6, y: Y(y) + 4, "text-anchor": "end", "font-size": 12, class: "nf-t" }, String(y).replace("-", "−"));
+      el(s, "text", { x: X(xmax) + 4, y: ax - 6, "font-size": 13, "font-style": "italic", class: "nf-t" }, "x");
+      el(s, "text", { x: ay + 6, y: Y(ymax) - 4, "font-size": 13, "font-style": "italic", class: "nf-t" }, "y");
+      if (Array.isArray(p.polygon) && p.polygon.length > 2) el(s, "polygon", { points: p.polygon.map(([x, y]) => `${X(x)},${Y(y)}`).join(" "), class: "nf-shape" });
+      (p.lines || []).forEach(([x1, y1, x2, y2]) => el(s, "line", { x1: X(x1), y1: Y(y1), x2: X(x2), y2: Y(y2), class: "nf-amber-s", "stroke-width": 3, fill: "none" }));
+      (p.points || []).forEach((pt, i) => {
+        el(s, "circle", { cx: X(pt.x), cy: Y(pt.y), r: 5.5, class: "nf-dot nf-anim", style: delay(i * 120) });
+        if (pt.label) el(s, "text", { x: X(pt.x) + 8, y: Y(pt.y) - 7, "font-size": 14, "font-weight": 700, class: "nf-t" }, pt.label);
+      });
+      return s;
+    },
+    // Box plots on one scale: { from, to, tick, rows: [{ label, min, q1, med, q3, max }] }
+    boxplot(p) {
+      const from = Number(p.from), to = Number(p.to), tick = Number(p.tick || 1), rows = p.rows || [];
+      const L0 = 90, R = 470, rowH = 56, W = 500, H = rows.length * rowH + 48;
+      const s = svg(W, H, p.label || "Box plot");
+      const X = (v) => L0 + (v - from) / (to - from) * (R - L0);
+      const axisY = rows.length * rowH + 14;
+      el(s, "line", { x1: L0, y1: axisY, x2: R, y2: axisY, class: "nf-axis", "stroke-width": 2 });
+      for (let v = from; v <= to + 1e-9; v += tick) { el(s, "line", { x1: X(v), y1: axisY, x2: X(v), y2: axisY + 6, class: "nf-axis", "stroke-width": 1.5 }); el(s, "text", { x: X(v), y: axisY + 22, "text-anchor": "middle", "font-size": 12, class: "nf-t" }, String(+v.toFixed(4))); }
+      rows.forEach((r, i) => {
+        const cy = i * rowH + 30;
+        el(s, "text", { x: L0 - 10, y: cy + 5, "text-anchor": "end", "font-size": 14, "font-weight": 700, class: "nf-t" }, r.label || "");
+        el(s, "line", { x1: X(r.min), y1: cy, x2: X(r.q1), y2: cy, class: "nf-axis", "stroke-width": 2 });
+        el(s, "line", { x1: X(r.q3), y1: cy, x2: X(r.max), y2: cy, class: "nf-axis", "stroke-width": 2 });
+        [r.min, r.max].forEach((v) => el(s, "line", { x1: X(v), y1: cy - 9, x2: X(v), y2: cy + 9, class: "nf-axis", "stroke-width": 2 }));
+        el(s, "rect", { x: X(r.q1), y: cy - 15, width: Math.max(2, X(r.q3) - X(r.q1)), height: 30, rx: 3, class: "nf-shape nf-anim", style: delay(i * 150) });
+        el(s, "line", { x1: X(r.med), y1: cy - 15, x2: X(r.med), y2: cy + 15, class: "nf-amber-s", "stroke-width": 3 });
+      });
+      return s;
+    },
+    // A triangle or rectangle with labelled sides: { shape: "right-triangle"|"triangle"|"rectangle", sides: ["6 cm", "8 cm", "?"], angles?: ["40°", …] }
+    sides(p) {
+      const W = 380, H = 250, s = svg(W, H, p.label || "Shape with labelled sides");
+      const lab = (x, y, t, anchor) => t && el(s, "text", { x, y, "text-anchor": anchor || "middle", "font-size": 16, "font-weight": 700, class: "nf-t" }, t);
+      const sd = p.sides || [], an = p.angles || [];
+      if (p.shape === "rectangle") {
+        el(s, "rect", { x: 70, y: 50, width: 240, height: 140, class: "nf-shape nf-anim" });
+        lab(190, 40, sd[0]); lab(322, 125, sd[1], "start");
+        return s;
+      }
+      const pts = p.shape === "right-triangle" ? [[80, 200], [80, 50], [300, 200]] : [[60, 200], [170, 50], [320, 200]];
+      el(s, "polygon", { points: pts.map((q) => q.join(",")).join(" "), class: "nf-shape nf-anim" });
+      if (p.shape === "right-triangle") el(s, "path", { d: "M80,184 h16 v16", fill: "none", class: "nf-axis", "stroke-width": 2 });
+      const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const m0 = mid(pts[0], pts[1]), m1 = mid(pts[1], pts[2]), m2 = mid(pts[2], pts[0]);
+      lab(m0[0] - 12, m0[1] + 5, sd[0], "end"); lab(m1[0] + 14, m1[1] - 6, sd[1], "start"); lab(m2[0], m2[1] + 26, sd[2]);
+      if (an[0]) lab(pts[0][0] + 30, pts[0][1] - 10, an[0], "start");
+      if (an[1]) lab(pts[1][0], pts[1][1] + 36, an[1]);
+      if (an[2]) lab(pts[2][0] - 34, pts[2][1] - 10, an[2], "end");
+      return s;
+    },
+
     posColour(p) {
       const d = document.createElement("div");
       d.className = "nf nf-anim nf-pos";

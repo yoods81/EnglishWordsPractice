@@ -28,3 +28,8 @@ export const marks = (text, list) => sentence(text, list.map(([word, type, value
 export const fix = (text, ...words) => marks(text, words.map((w) => [w, "fix"]));
 export const wrong = (text, ...words) => marks(text, words.map((w) => [w, "wrong"]));
 export const clue = (text, ...words) => marks(text, words.map((w) => [w, "clue"]));
+
+// Phase 9 (Years 7/9): coordinate plane, box plots, shapes with labelled sides
+export const plane = (o) => ({ kind: "plane", props: o });                       // { xmin, xmax, ymin, ymax, points: [{x,y,label}], lines: [[x1,y1,x2,y2]], polygon: [[x,y]] }
+export const boxplot = (from, to, tick, rows) => ({ kind: "boxplot", props: { from, to, tick, rows } }); // rows: [{ label, min, q1, med, q3, max }]
+export const sides = (shape, sideLabels, angles) => ({ kind: "sides", props: { shape, sides: sideLabels, ...(angles ? { angles } : {}) } }); // shape: right-triangle | triangle | rectangle

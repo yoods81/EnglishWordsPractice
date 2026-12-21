@@ -1,0 +1,293 @@
+[
+  {
+    "id": "ex-num-y9-integers-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "integers",
+    "level": "yearlevel",
+    "title": "Index laws for multiplying and dividing",
+    "stem": "Simplify 5³ × 5⁴ ÷ 5².",
+    "figure": null,
+    "answerText": "5⁵ (= 3125)",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "When the base is the same, add the indices to multiply and subtract them to divide.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "5³ × 5⁴ = 5³⁺⁴ = 5⁷. Then 5⁷ ÷ 5² = 5⁷⁻² = 5⁵.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Count the 5s: 3 + 4 = 7 on top, 2 cancel, 5 are left. 5⁵ = 3125. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y9-percentages-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "percentages",
+    "level": "yearlevel",
+    "title": "Percentage change",
+    "stem": "A school's enrolment grew from 640 students to 720 students. Find the percentage increase.",
+    "figure": null,
+    "answerText": "12.5%",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Percentage change compares the change with the ORIGINAL amount.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Increase = 720 − 640 = 80. 80 ÷ 640 = 0.125. 0.125 × 100 = 12.5%.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "10% of 640 = 64 and 2.5% = 16, so 12.5% = 80. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y9-algebra-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "algebra",
+    "level": "yearlevel",
+    "title": "Solving an equation with brackets",
+    "stem": "Solve 4(x + 2) = 2x + 20.",
+    "figure": null,
+    "answerText": "x = 6",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Expand the bracket, then get all the x terms on one side.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "4x + 8 = 2x + 20. Subtract 2x: 2x + 8 = 20. Subtract 8: 2x = 12. Divide by 2: x = 6.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Left: 4 × (6 + 2) = 32. Right: 2 × 6 + 20 = 32. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y9-measurement-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "level": "yearlevel",
+    "title": "Pythagoras' theorem",
+    "stem": "A right-angled triangle has shorter sides of 9 cm and 12 cm. Find the hypotenuse.",
+    "figure": null,
+    "answerText": "15 cm",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The hypotenuse c is opposite the right angle. c² = a² + b².",
+        "figure": {
+          "kind": "shape",
+          "props": {
+            "items": [
+              {
+                "kind": "right-triangle",
+                "label": "sides 9 cm and 12 cm"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "c² = 9² + 12² = 81 + 144 = 225. c = √225 = 15 cm.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "15 is the longest side, and 9 + 12 = 21 is longer than 15, as it must be. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y9-shape-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "shape",
+    "level": "yearlevel",
+    "title": "Finding a length in similar figures",
+    "stem": "Two photos are similar. The small one is 10 cm wide and 15 cm tall. The large one is 24 cm wide. How tall is the large photo?",
+    "figure": null,
+    "answerText": "36 cm",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Similar figures: every length is multiplied by the same scale factor.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Scale factor = 24 ÷ 10 = 2.4. Height = 15 × 2.4 = 36 cm.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Both photos are 1.5 times as tall as they are wide: 10 × 1.5 = 15 and 24 × 1.5 = 36. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y9-location-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "location",
+    "level": "yearlevel",
+    "title": "Midpoint and distance between two points",
+    "stem": "Find the midpoint and the length of the segment from A(−2, 1) to B(4, 9).",
+    "figure": null,
+    "answerText": "Midpoint (1, 5), length 10",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Midpoint: average the x values and the y values. Length: use Pythagoras on the change in x and y.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Midpoint: ((−2 + 4) ÷ 2, (1 + 9) ÷ 2) = (1, 5). Change in x = 6, change in y = 8. Length = √(36 + 64) = √100 = 10.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "From A to the midpoint is 3 across and 4 up, a distance of 5 — half of 10. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y9-data-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "data",
+    "level": "yearlevel",
+    "title": "Two-step probability",
+    "stem": "A spinner has 4 equal parts: 1 red and 3 blue. It is spun twice. Find the probability of red both times.",
+    "figure": null,
+    "answerText": "1/16",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The two spins are independent, so multiply the probabilities: P(A and B) = P(A) × P(B).",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "P(red) = 1/4 each time. P(red, red) = 1/4 × 1/4 = 1/16.",
+        "figure": {
+          "kind": "table",
+          "props": {
+            "head": [
+              "",
+              "R",
+              "B",
+              "B",
+              "B"
+            ],
+            "rows": [
+              [
+                "R",
+                "RR ✓",
+                "RB",
+                "RB",
+                "RB"
+              ],
+              [
+                "B",
+                "BR",
+                "BB",
+                "BB",
+                "BB"
+              ],
+              [
+                "B",
+                "BR",
+                "BB",
+                "BB",
+                "BB"
+              ],
+              [
+                "B",
+                "BR",
+                "BB",
+                "BB",
+                "BB"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "The grid has 16 equally likely outcomes and only one is red-red. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-num-y9-placevalue-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 9,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "level": "yearlevel",
+    "title": "Rounding to significant figures",
+    "stem": "Round 0.03862 to 2 significant figures.",
+    "figure": null,
+    "answerText": "0.039",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Significant figures start at the first non-zero digit. Zeros at the front only show place value.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The significant figures are 3, 8, 6, 2. Keep two: 0.038|62. The next digit is 6, so round 8 up to 9: 0.039.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "0.039 has two significant figures (3 and 9), and 0.03862 is closer to 0.039 than to 0.038. ✓",
+        "figure": null
+      }
+    ]
+  }
+]

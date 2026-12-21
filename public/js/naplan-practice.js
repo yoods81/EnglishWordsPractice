@@ -251,7 +251,7 @@
       }).join("")}</div>`;
     }
     const v = a ? a.given : (S.typed || "");
-    return `<div class="np-input"><input id="np-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" value="${esc(v)}"${a ? " disabled" : ""} maxlength="40">${a ? "" : `<button type="button" class="np-btn" data-np-check>${esc(L("Check", "확인"))}</button>`}</div>`;
+    return `<div class="np-input"><input id="np-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${it.domain === "numeracy" && it.numeric !== false ? 'inputmode="decimal"' : ""} aria-label="${esc(L("Your answer", "내 답"))}" value="${esc(v)}"${a ? " disabled" : ""} maxlength="40">${!a && it.year >= 7 && it.domain === "numeracy" && it.numeric !== false ? `<button type="button" class="np-neg" data-ni-neg="np-ans" aria-label="${esc(L("Add or remove a minus sign", "빼기 기호 넣기·빼기"))}">±</button>` : ""}${a ? "" : `<button type="button" class="np-btn" data-np-check>${esc(L("Check", "확인"))}</button>`}</div>`;
   }
   // Reading (Phase 9): the text before the question; the next question on the same text starts with it folded on phones
   function passageHtml(it, i) {

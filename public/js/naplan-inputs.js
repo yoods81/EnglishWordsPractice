@@ -141,3 +141,13 @@
 
   window.NaplanInputs = { calc, calcHtml, calcKey, isNew: (it) => NEW.includes(it.type), html, click, ready, text, passage, hint };
 })();
+/* ± key next to Year 7/9 number answers: phone number keypads have no minus sign. Toggles a leading "-" and
+   fires an input event so the page saves/handles it like typing. */
+document.addEventListener("click", function (e) {
+  const b = e.target.closest && e.target.closest("[data-ni-neg]"); if (!b) return;
+  const inp = document.getElementById(b.dataset.niNeg); if (!inp || inp.disabled) return;
+  const v = inp.value.trim();
+  inp.value = /^[-−]/.test(v) ? v.replace(/^[-−]\s*/, "") : "-" + v;
+  inp.dispatchEvent(new Event("input", { bubbles: true }));
+  inp.focus({ preventScroll: true });
+});

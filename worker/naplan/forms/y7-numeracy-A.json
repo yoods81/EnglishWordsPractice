@@ -1,0 +1,60 @@
+{
+  "id": "y7-numeracy-A",
+  "title": "Test A",
+  "year": 7,
+  "domain": "numeracy",
+  "version": 1,
+  "rulesVersion": "2026-1",
+  "parts": [
+    {
+      "id": "nocalc",
+      "items": [
+        "num-y7-placevalue-101",
+        "num-y7-integers-101",
+        "num-y7-percentages-101",
+        "num-y7-algebra-101",
+        "num-y7-measurement-101",
+        "num-y7-shape-101",
+        "num-y7-location-101",
+        "num-y7-placevalue-102",
+        "num-y7-integers-102",
+        "num-y7-algebra-102",
+        "num-y7-shape-102",
+        "num-y7-location-102"
+      ]
+    },
+    {
+      "id": "calc",
+      "items": [
+        "num-y7-integers-103",
+        "num-y7-percentages-102",
+        "num-y7-algebra-103",
+        "num-y7-data-101",
+        "num-y7-placevalue-103",
+        "num-y7-placevalue-104",
+        "num-y7-integers-104",
+        "num-y7-integers-105",
+        "num-y7-percentages-103",
+        "num-y7-percentages-104",
+        "num-y7-percentages-105",
+        "num-y7-algebra-104",
+        "num-y7-algebra-105",
+        "num-y7-measurement-102",
+        "num-y7-measurement-103",
+        "num-y7-measurement-105",
+        "num-y7-shape-103",
+        "num-y7-data-102",
+        "num-y7-data-103",
+        "num-y7-data-104",
+        "num-y7-placevalue-105",
+        "num-y7-integers-106",
+        "num-y7-percentages-106",
+        "num-y7-algebra-106",
+        "num-y7-measurement-104",
+        "num-y7-shape-104",
+        "num-y7-location-103",
+        "num-y7-data-105"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "id": "ex-col-y7-spelling-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "spelling",
+    "level": "yearlevel",
+    "title": "Choosing -able or -ible",
+    "stem": "Add the suffix to 'rely' to mean 'can be relied on'.",
+    "figure": null,
+    "answerText": "reliable",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The base word 'rely' is a whole word, so the ending is usually -able. (Words like 'visible' and 'possible' are not whole words without the suffix.)",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "'rely' ends in a consonant and y, so change y to i: reli + able = reliable.",
+        "figure": {
+          "kind": "syllables",
+          "props": {
+            "word": "reliable",
+            "parts": [
+              "re",
+              "li",
+              "able"
+            ],
+            "focus": 2,
+            "rule": "rely → reli + able"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Check with a word you know: depend → dependable. Whole word + -able. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-col-y7-punctuation-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "level": "yearlevel",
+    "title": "Colon or semicolon?",
+    "stem": "Choose a colon or a semicolon: We had one rule ___ everyone helps pack up.",
+    "figure": null,
+    "answerText": ":",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Look at what comes after the gap. 'everyone helps pack up' explains what the one rule is.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "A colon introduces an explanation or a list after a complete clause. A semicolon joins two related clauses of equal weight.",
+        "figure": {
+          "kind": "punctuation",
+          "props": {
+            "before": "We had one rule everyone helps pack up.",
+            "after": "We had one rule: everyone helps pack up."
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "The colon means 'here it is': the rule is that everyone helps pack up. ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-col-y7-grammar-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "grammar",
+    "level": "yearlevel",
+    "title": "Finding the real subject",
+    "stem": "Choose is or are: The list of excursion rules ___ on the noticeboard.",
+    "figure": null,
+    "answerText": "is",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Find the main noun. 'of excursion rules' only tells us what kind of list it is.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The subject is 'The list', which is singular, so the verb is 'is'.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "The list of excursion rules is on the noticeboard.",
+            "marks": [
+              {
+                "word": "list",
+                "type": "clue"
+              },
+              {
+                "word": "is",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Cover the 'of' phrase: 'The list is on the noticeboard.' ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-col-y7-wordclass-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "level": "yearlevel",
+    "title": "Adjective or adverb?",
+    "stem": "Choose: The koala climbed (slow / slowly) up the tree.",
+    "figure": null,
+    "answerText": "slowly",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Ask what the word describes. It tells us how the koala climbed, so it describes the verb 'climbed'.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Words that describe verbs are adverbs. Many adverbs are adjective + -ly: slow → slowly.",
+        "figure": {
+          "kind": "posColour",
+          "props": {
+            "words": [
+              {
+                "w": "The",
+                "pos": null
+              },
+              {
+                "w": "koala",
+                "pos": "noun"
+              },
+              {
+                "w": "climbed",
+                "pos": "verb"
+              },
+              {
+                "w": "slowly",
+                "pos": "adverb"
+              },
+              {
+                "w": "up",
+                "pos": null
+              },
+              {
+                "w": "the",
+                "pos": null
+              },
+              {
+                "w": "tree.",
+                "pos": "noun"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Use 'slow' for a noun (a slow koala) and 'slowly' for a verb (climbed slowly). ✓",
+        "figure": null
+      }
+    ]
+  },
+  {
+    "id": "ex-col-y7-sentence-yearlevel",
+    "version": 1,
+    "status": "draft",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "sentence",
+    "level": "yearlevel",
+    "title": "Finding the subordinate clause",
+    "stem": "Find the subordinate clause: We played inside until the rain stopped.",
+    "figure": null,
+    "answerText": "until the rain stopped",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "A subordinate clause has a subject and a verb but cannot stand on its own. It often starts with a word like until, because, when or although.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "'until the rain stopped' has a subject (the rain) and a verb (stopped), but it leaves you waiting for more.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "We played inside until the rain stopped.",
+            "marks": [
+              {
+                "word": "until",
+                "type": "clue"
+              },
+              {
+                "word": "stopped.",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "'We played inside' makes sense by itself, so it is the main clause. ✓",
+        "figure": null
+      }
+    ]
+  }
+]

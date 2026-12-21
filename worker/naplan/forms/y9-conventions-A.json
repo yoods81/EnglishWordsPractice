@@ -1,0 +1,70 @@
+{
+  "id": "y9-conventions-A",
+  "title": "Test A",
+  "year": 9,
+  "domain": "conventions",
+  "version": 2,
+  "rulesVersion": "2026-1",
+  "parts": [
+    {
+      "id": "spelling",
+      "items": [
+        "col-y9-spelling-101",
+        "col-y9-spelling-102",
+        "col-y9-spelling-103",
+        "col-y9-spelling-104",
+        "col-y9-spelling-105",
+        "col-y9-spelling-106",
+        "col-y9-spelling-107",
+        "col-y9-spelling-108",
+        "col-y9-spelling-109",
+        "col-y9-spelling-110",
+        "col-y9-spelling-111",
+        "col-y9-spelling-112",
+        "col-y9-spelling-113",
+        "col-y9-spelling-114",
+        "col-y9-spelling-115",
+        "col-y9-spelling-116",
+        "col-y9-spelling-117",
+        "col-y9-spelling-118",
+        "col-y9-spelling-119",
+        "col-y9-spelling-120",
+        "col-y9-spelling-121",
+        "col-y9-spelling-122",
+        "col-y9-spelling-123",
+        "col-y9-spelling-124",
+        "col-y9-spelling-125"
+      ]
+    },
+    {
+      "id": "grammar-punctuation",
+      "items": [
+        "col-y9-punctuation-101",
+        "col-y9-punctuation-102",
+        "col-y9-grammar-101",
+        "col-y9-grammar-102",
+        "col-y9-wordclass-101",
+        "col-y9-wordclass-102",
+        "col-y9-sentence-101",
+        "col-y9-sentence-102",
+        "col-y9-punctuation-103",
+        "col-y9-punctuation-104",
+        "col-y9-punctuation-105",
+        "col-y9-grammar-103",
+        "col-y9-grammar-104",
+        "col-y9-wordclass-103",
+        "col-y9-wordclass-104",
+        "col-y9-wordclass-105",
+        "col-y9-sentence-103",
+        "col-y9-sentence-104",
+        "col-y9-punctuation-106",
+        "col-y9-punctuation-107",
+        "col-y9-grammar-105",
+        "col-y9-grammar-106",
+        "col-y9-wordclass-106",
+        "col-y9-sentence-105",
+        "col-y9-sentence-106"
+      ]
+    }
+  ]
+}

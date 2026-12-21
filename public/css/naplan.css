@@ -48,6 +48,7 @@ html[data-theme="dark"] .nf .nf-bar-b { fill: #1e2a44; }
 .nf .nf-shape { fill: var(--nf-soft); stroke: var(--nf-acc); }
 .nf .nf-shape-hl { fill: var(--nf-amber-bg); stroke: var(--nf-amber); }
 .nf .nf-amber-s { stroke: var(--nf-amber); }
+.nf .nf-gline { stroke: var(--nf-muted); opacity: .35; }
 .nf .nf-ruler { fill: #f6e7b8; stroke: #b9963a; }
 html[data-theme="dark"] .nf .nf-ruler { fill: #3a3320; stroke: #a88a3c; }
 .nf .nf-dot-a { fill: var(--nf-block); stroke: var(--nf-block-s); stroke-width: 1.5; }
@@ -638,3 +639,4 @@ html[data-theme="dark"] .ni-word:hover, html[data-theme="dark"] .ni-word.pick { 
 .np-auto-note { margin: 8px 0 0; font-size: .88rem; line-height: 1.45; color: var(--muted, #5c6965); }
 .np-stage { text-align: center; }
 .np-stage p { margin: 6px 0 14px; }
+.np-neg { flex: none; min-width: 48px; border: 0; border-radius: 12px; background: #eef6f3; box-shadow: 0 2px 0 #d5e9e1; font: inherit; font-size: 1.3rem; font-weight: 700; color: #0b6b57; cursor: pointer; }

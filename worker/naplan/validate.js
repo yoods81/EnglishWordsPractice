@@ -12,7 +12,7 @@ const STATUSES = ["draft", "reviewed", "approved", "retired"];
 const LEVELS = ["foundation", "yearlevel", "advanced"];
 const TYPES = ["mc", "short", "multi", "drag", "hotspot"];
 const PHASES = ["understand", "solve", "check"];
-const FIGURES = ["numberLine", "placeValue", "barModel", "fraction", "clock", "coins", "sentence", "punctuation", "posColour", "syllables", "table", "graph", "grid", "shape", "ruler", "array", "jug"];
+const FIGURES = ["numberLine", "placeValue", "barModel", "fraction", "clock", "coins", "sentence", "punctuation", "posColour", "syllables", "table", "graph", "grid", "shape", "ruler", "array", "jug", "plane", "boxplot", "sides"];
 // American spellings that should be Australian in our text (whole words, case-insensitive).
 const US_WORDS = ["color", "colors", "colored", "favorite", "favorites", "center", "centers", "centimeter", "centimeters", "meter", "meters", "liter", "liters", "neighbor", "neighbors", "behavior", "organize", "organized", "realize", "realized", "recognize", "practice\\b(?= (?:the|my|your|his|her|our|their))", "gray", "mom", "math", "candy", "cookie", "cookies", "soccer", "fall\\b(?= (?:season|leaves))", "jello", "traveling", "traveled", "jewelry", "theater"];
 const US_RE = new RegExp("\\b(" + US_WORDS.join("|") + ")\\b", "i");

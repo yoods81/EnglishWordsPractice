@@ -55,6 +55,9 @@ export default [
 - 주제: 기존 11개(placevalue, addition, multiplication, fractions, money, time, measurement, shape, location, data, patterns) + `integers`(정수·거듭제곱·제곱근), `percentages`(분수·소수·백분율·비율), `algebra`(식·방정식·대입). 학년 수준: 호주 교육과정 v9 Year 7·9.
 - 시험지는 비계산기 파트(calc 없음)를 먼저 치고 잠김, 그다음 계산기 파트(`calc: true`). 비계산기 문제는 암산·간단한 필산으로 풀 수 있게, 계산기 문제는 계산기가 있어야 편한 수.
 
+- 그림(Phase 9 추가): `plane({ xmin, xmax, ymin, ymax, points: [{x, y, label}], lines: [[x1,y1,x2,y2]], polygon: [[x,y],…] })` 좌표평면, `boxplot(from, to, tick, [{ label, min, q1, med, q3, max }])` 상자 그림, `sides("right-triangle"|"triangle"|"rectangle", ["6 cm", "?", "8 cm"], angles?)` 변 길이 표시 도형.
+- 음수 답: 7·9학년 수리력 단답 칸 옆에 **± 단추**가 있어 휴대폰에서도 음수를 쓸 수 있다(−, – 도 채점에서 - 로 침). 음수 답 단답 문제도 괜찮다.
+
 ## 7·9학년 언어 규칙
 - 주제: spelling, punctuation, grammar, wordclass, sentence. 시험지 파트: 철자(spelling, 먼저 치고 잠김) → 문법·문장 부호.
 - 철자는 **교정형**(밑줄 낱말 고쳐 쓰기 `short`, 틀린 낱말 고르기 `mc`, 틀린 낱말 누르기 `hot`) 위주. 듣고 쓰기(`audio`)는 mp3가 따로 필요하므로 쓰지 않는다.
