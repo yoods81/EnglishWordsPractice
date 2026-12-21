@@ -5,7 +5,7 @@ const P5 = {
 
 The empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.
 
-First, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.
+First, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.
 
 Second, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.
 
@@ -47,7 +47,7 @@ export default [
     why: { b: "Guessed from the word 'bush'. The text is about growing plants that are food, not about eating outdoors.", c: "Weeds are mentioned, but a tool is never mentioned.", d: "Birds are in paragraph 4, but 'bush tucker' describes the garden's plants." },
     hints: ["Read paragraph 2 closely.", "What have lemon myrtle and finger limes been used as?"],
     u: "The writer gives clues to the meaning in the paragraph after the phrase is first used.",
-    s: "Paragraph 2 says these plants 'have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years'. So bush tucker is native Australian food.",
+    s: "Paragraph 2 says these plants 'have been used as food by Aboriginal peoples for thousands of years'. So bush tucker is native Australian food.",
     c: "A 'bush tucker garden' would be a garden of native food plants — that matches the whole text. ✓" },
   { n: 55, strand: "purpose", lv: "a", passage: P5, obj: "Explain why a writer includes a piece of evidence.",
     stem: "Why does Ana mention the **bird count** her class did last term?",

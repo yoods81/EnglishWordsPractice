@@ -2,7 +2,7 @@
   {
     "id": "ex-rd-y5-detail-foundation",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -27,12 +27,16 @@
         "text": "Check the name: the sentence with 'Asha' and 'best' says the old trains. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "ex-rd-y5-inference-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -57,12 +61,16 @@
         "text": "Test another feeling: if Mia were bored, she might yawn, not chew her lip. 'Nervous' fits all three clues. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "ex-rd-y5-purpose-advanced",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -87,6 +95,10 @@
         "text": "Check: the writer clearly knows the answer, because it is given straight away. So the question is there to hook the reader, not because the writer is unsure. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   }
 ]

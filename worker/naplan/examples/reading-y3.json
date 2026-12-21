@@ -2,7 +2,7 @@
   {
     "id": "ex-rd-y3-inference-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -27,12 +27,16 @@
         "text": "All three clues point the same way: it is probably raining. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "ex-rd-y3-main-idea-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -57,6 +61,10 @@
         "text": "Check: does 'How magpies look after their young' fit all three sentences? Nests, feeding, bringing food — yes. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   }
 ]

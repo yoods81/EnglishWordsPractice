@@ -5,7 +5,7 @@ const P = {
 
 Living in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.
 
-Salt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. If you lick one of these leaves, it tastes salty!
+Salt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. That is why the leaves of these mangroves can taste salty.
 
 Mangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.
 
@@ -23,7 +23,7 @@ export default [
     c: "The word 'another problem' in paragraph 3 shows paragraph 2 was about a problem too. ✓" },
   { n: 262, strand: "main-idea", lv: "a", passage: P, form: "A", obj: "Identify the main idea of a whole text.",
     stem: "Which sentence **best** tells the main idea of the whole text?",
-    mc: ["Mangroves are tough trees that live in a hard place and help sea creatures and the land.", "Mangrove leaves can taste salty.", "Baby fish, crabs and prawns hide from bigger animals.", "The tide comes in and goes out every day."], ans: "a",
+    mc: ["Mangroves are tough trees that live in a hard place and help sea creatures and the land.", "Some mangrove leaves can taste salty.", "Baby fish, crabs and prawns hide from bigger animals.", "The tide comes in and goes out every day."], ans: "a",
     why: { b: "This is one small fact from paragraph 3, not the main idea.", c: "This is a detail from paragraph 4.", d: "This is a detail from paragraph 1 that explains where mangroves grow." },
     hints: ["The main idea should fit every paragraph, not just one.", "Paragraphs 1–3 are about how mangroves survive. Paragraphs 4–5 are about how they help."],
     u: "A main idea covers the whole text. Details only cover one part.",
@@ -31,8 +31,8 @@ export default [
     c: "The other three choices are each true but come from just one paragraph. ✓" },
   { n: 263, strand: "purpose", lv: "a", passage: P, form: "A", obj: "Identify why a writer included the final paragraph.",
     stem: "Why did the writer **most likely** include the last paragraph?",
-    mc: ["to show why it is a good idea to look after mangroves", "to explain how mangroves get air", "to warn readers not to lick mangrove leaves", "to describe what mangrove roots look like"], ans: "a",
-    why: { b: "How mangroves get air is in paragraph 2.", c: "Licking the leaves is in paragraph 3, and the writer is not giving a warning.", d: "What the roots look like ('like pencils') is in paragraph 2." },
+    mc: ["to show why it is a good idea to look after mangroves", "to explain how mangroves get air", "to explain how mangroves get rid of salt", "to describe what mangrove roots look like"], ans: "a",
+    why: { b: "How mangroves get air is in paragraph 2.", c: "Getting rid of salt is in paragraph 3, not the last paragraph.", d: "What the roots look like ('like pencils') is in paragraph 2." },
     hints: ["Read the last sentence of the text.", "What does it say many towns now do?"],
     u: "The last paragraph of an information text often leaves the reader with an important message.",
     s: "The last paragraph says mangroves stop the shore from washing away 'in big storms'. Then: 'That is why many towns now look after their mangroves instead of clearing them.' It shows why looking after mangroves is a good idea.",

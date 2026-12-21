@@ -39,7 +39,7 @@ export default [
     u: "The text does not answer this question directly, so we link the beginning and the end.",
     s: "Marlee wanted to understand why it didn't rain during the drought. Dry days are exactly what a drought is, so a zero is useful information. At the end she says, 'Somebody has to write down the zeros. That's how you find out when things change.'",
     c: "The records later helped scientists understand 'how droughts begin and end' — which needs the dry days too. ✓" },
-  { n: 64, strand: "structure", lv: "a", passage: P6, obj: "Sequence the main events in a biography.",
+  { n: 64, strand: "structure", lv: "y", passage: P6, obj: "Sequence the main events in a biography.",
     stem: "Put these events from Marlee's life in the order they happened.",
     order: ["Her family's station has no proper rain for eighteen months.", "She starts measuring rain each morning before school.", "Her teacher sends her records to the weather bureau.", "She studies science at university.", "She helps set up weather stations across the outback.", "She tells a reporter about a letter from a Year 4 student."],
     why: { "*": "A biography usually follows a person's life in time order. Check clue words such as 'when she was eight', 'by the time she was twelve', 'over the next forty years' and 'when Marlee retired'." },

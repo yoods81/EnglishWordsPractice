@@ -59,7 +59,7 @@ export default [
     c: "Ollie's question, 'So your nan never got it?', and Nana's shake of the head confirm it. ✓" },
   { n: 45, strand: "main-idea", lv: "a", passage: P4, obj: "Identify the central idea of a story.",
     stem: "Which sentence best describes what this story is **mostly** about?",
-    mc: ["A lost message from the past brings a boy and his grandmother closer.", "A girl is brave enough to climb all the steps of a lighthouse.", "Library books should be returned on time and kept in good condition.", "A boy learns how to make scones with his grandmother."], ans: "a",
+    mc: ["A lost postcard from long ago connects a boy with his grandmother's childhood.", "A girl is brave enough to climb all the steps of a lighthouse.", "Library books should be returned on time and kept in good condition.", "A boy learns how to make scones with his grandmother."], ans: "a",
     why: { b: "This is only what the postcard describes. The story is about Ollie finding the card many years later.", c: "The book is old, but the story never gives a lesson about returning books.", d: "Nana is making scones, but that is a small detail of the setting." },
     hints: ["Think about the beginning, the middle and the end of the story.", "What does Nana add to the card at the end, and why?"],
     u: "The main idea covers the whole story, not just one part of it.",

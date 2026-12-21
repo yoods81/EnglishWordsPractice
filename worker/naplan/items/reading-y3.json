@@ -2,7 +2,7 @@
   {
     "id": "rd-y3-detail-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -72,12 +72,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -147,12 +151,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -222,12 +230,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -300,12 +312,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-015",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -375,12 +391,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-016",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -449,12 +469,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-017",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -531,12 +555,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-021",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -606,12 +634,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-022",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -681,12 +713,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-023",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -756,12 +792,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-024",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -834,12 +874,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-025",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -909,12 +953,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-031",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -984,12 +1032,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-032",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -1059,12 +1111,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-033",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -1134,12 +1190,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-034",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -1209,12 +1269,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-035",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -1281,7 +1345,7 @@
     "distractorAnalysis": {
       "b": "Paragraph 1 says they live in many places, 'from snowy mountains to hot, dry deserts'.",
       "d": "Paragraph 2 says the tongue is long, not short.",
-      "e": "Joey is the name for a baby kangaroo. A baby echidna is called a puggle."
+      "e": "Joey is a word for a baby kangaroo. Paragraph 4 says a baby echidna is called a puggle."
     },
     "accessibility": {
       "figureAlt": null,
@@ -1291,12 +1355,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-041",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -1366,12 +1434,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-042",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -1444,12 +1516,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-043",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -1519,12 +1595,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-044",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -1594,12 +1674,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-045",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -1669,12 +1753,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-051",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -1686,7 +1774,7 @@
     "passage": {
       "id": "y3-letter-to-nan",
       "title": "A Letter to Nan",
-      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was a wombat as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
+      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was an animal like a giant wombat, and it was as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
       "kind": "letter"
     },
     "options": [
@@ -1744,12 +1832,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-052",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -1761,7 +1853,7 @@
     "passage": {
       "id": "y3-letter-to-nan",
       "title": "A Letter to Nan",
-      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was a wombat as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
+      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was an animal like a giant wombat, and it was as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
       "kind": "letter"
     },
     "options": [
@@ -1819,12 +1911,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-053",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -1836,7 +1932,7 @@
     "passage": {
       "id": "y3-letter-to-nan",
       "title": "A Letter to Nan",
-      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was a wombat as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
+      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was an animal like a giant wombat, and it was as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
       "kind": "letter"
     },
     "options": [
@@ -1894,12 +1990,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-054",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -1911,7 +2011,7 @@
     "passage": {
       "id": "y3-letter-to-nan",
       "title": "A Letter to Nan",
-      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was a wombat as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
+      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was an animal like a giant wombat, and it was as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
       "kind": "letter"
     },
     "options": [
@@ -1969,12 +2069,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-055",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -1986,7 +2090,7 @@
     "passage": {
       "id": "y3-letter-to-nan",
       "title": "A Letter to Nan",
-      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was a wombat as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
+      "text": "Dear Nan,\n\nGuess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.\n\nThe best part was the room full of giant animals that lived in Australia a very long time ago. There was an animal like a giant wombat, and it was as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.\n\nWe also touched a real rock from space. It felt cold and much heavier than it looked.\n\nAt lunch, a seagull tried to steal Ava's sandwich, but she shooed it away just in time. Everyone laughed, even Ava.\n\nI was so tired on the train home that I nearly fell asleep on Ava's shoulder.\n\nI miss you. Please come and stay soon so I can tell you everything again!\n\nLove from,\nJonah",
       "kind": "letter"
     },
     "options": [
@@ -2044,12 +2148,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-061",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -2119,12 +2227,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-062",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -2201,12 +2313,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-063",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -2276,12 +2392,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-064",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -2351,12 +2471,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-065",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -2426,12 +2550,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-071",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -2501,12 +2629,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-072",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -2566,7 +2698,7 @@
     "distractorAnalysis": {
       "c": "The text says microbats use sound 'instead of their eyes'.",
       "b": "Hiding in caves is in paragraph 1. 'This is called echolocation' comes after the part about squeaks and echoes.",
-      "a": "That is how an echidna eats. The text never mentions a microbat's tongue."
+      "a": "The text never mentions a microbat's tongue. It says they find insects by sound."
     },
     "accessibility": {
       "figureAlt": null,
@@ -2576,12 +2708,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-073",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -2651,12 +2787,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-074",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -2726,12 +2866,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-075",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -2837,12 +2981,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-081",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -2912,12 +3060,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-082",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -2987,12 +3139,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-083",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -3062,12 +3218,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-084",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -3137,19 +3297,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-085",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
-    "learningObjective": "Put events in time order, including an event told as a memory.",
+    "learningObjective": "Recognise when a story goes back in time to tell an earlier event.",
     "level": "advanced",
-    "type": "drag",
-    "stem": "Put these events in the order they **really happened** (not the order they are told).",
+    "type": "mc",
+    "stem": "The story starts with Ollie at the side of the stage. Which of these things **happened first**, before that?",
     "figure": null,
     "passage": {
       "id": "y3-ollies-poem",
@@ -3160,57 +3324,49 @@
     "options": [
       {
         "id": "a",
-        "text": "The hall fills with clapping."
+        "text": "Ms Pappas called out Ollie's name."
       },
       {
         "id": "b",
-        "text": "Priya moves her hands like waves."
+        "text": "Ollie read his poem to the cat."
       },
       {
         "id": "c",
-        "text": "Ollie waits at the side of the stage."
+        "text": "Priya moved her hands like waves."
       },
       {
         "id": "d",
-        "text": "Ollie reads his poem to the cat."
-      },
-      {
-        "id": "e",
-        "text": "Ollie forgets the first line."
+        "text": "Ollie forgot the first line."
       }
     ],
-    "answer": [
-      "d",
-      "c",
-      "e",
-      "b",
-      "a"
-    ],
+    "answer": "b",
     "hints": [
-      "Which event happened at home, before the assembly?",
-      "Look for the word 'had' in paragraph 2."
+      "Paragraph 2 goes back in time. Which little word shows this?",
+      "Look for 'had' in paragraph 2: 'He had practised …', 'He had read …'."
     ],
     "explain": {
       "steps": [
         {
           "phase": "understand",
-          "text": "Stories sometimes go back in time. The word 'had' (as in 'had practised', 'had read') tells us something happened earlier.",
+          "text": "Stories sometimes step back in time. The word 'had' (as in 'had practised', 'had read') tells us something happened earlier.",
           "figure": null
         },
         {
           "phase": "solve",
-          "text": "Ollie read the poem to the cat at home, before the assembly. Then he waited by the stage, forgot the first line, saw Priya's hands, and finally the hall clapped.",
+          "text": "Paragraph 2 says: 'He had read it to Mum, to his little sister and even to the cat.' 'Had read' means this happened before the assembly, at home. Everything else in the choices happens at the assembly, after he waits by the stage.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "The story starts at the stage, then steps back to the practising — but in real time, the practising came first. ✓",
+          "text": "It makes sense: you practise a poem at home before you read it to the school. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
-      "*": "Paragraph 2 says Ollie 'had practised' — 'had' tells you this happened earlier, before he waited at the stage, even though it is told second."
+      "a": "Ms Pappas calls his name after he has been waiting at the side of the stage.",
+      "d": "He forgets the first line when he reaches the microphone, after he has waited.",
+      "c": "Priya moves her hands after Ollie forgets his line."
     },
     "accessibility": {
       "figureAlt": null,
@@ -3220,24 +3376,28 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-211",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
     "learningObjective": "Find a fact that is stated in a story.",
     "level": "foundation",
     "type": "mc",
-    "stem": "What did Grandpa use for the castle's windows?",
+    "stem": "What did Nonna use for the castle's windows?",
     "figure": null,
     "passage": {
       "id": "y3-a-sandcastle",
       "title": "The Moat",
-      "text": "On Sunday, Theo and his grandpa went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Grandpa.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Grandpa found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Grandpa.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
+      "text": "In the summer holidays, Theo and his nonna went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Nonna.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Nonna found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Nonna.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
       "kind": "narrative"
     },
     "options": [
@@ -3272,12 +3432,12 @@
         },
         {
           "phase": "solve",
-          "text": "Paragraph 3 ends: 'Grandpa found shells for the windows.'",
+          "text": "Paragraph 3 ends: 'Nonna found shells for the windows.'",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "The sentence names Grandpa and the windows together. ✓",
+          "text": "The sentence names Nonna and the windows together. ✓",
           "figure": null
         }
       ]
@@ -3295,12 +3455,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-212",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -3312,7 +3476,7 @@
     "passage": {
       "id": "y3-a-sandcastle",
       "title": "The Moat",
-      "text": "On Sunday, Theo and his grandpa went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Grandpa.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Grandpa found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Grandpa.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
+      "text": "In the summer holidays, Theo and his nonna went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Nonna.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Nonna found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Nonna.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
       "kind": "narrative"
     },
     "options": [
@@ -3370,12 +3534,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-213",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -3387,7 +3555,7 @@
     "passage": {
       "id": "y3-a-sandcastle",
       "title": "The Moat",
-      "text": "On Sunday, Theo and his grandpa went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Grandpa.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Grandpa found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Grandpa.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
+      "text": "In the summer holidays, Theo and his nonna went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Nonna.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Nonna found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Nonna.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
       "kind": "narrative"
     },
     "options": [
@@ -3401,7 +3569,7 @@
       },
       {
         "id": "c",
-        "text": "Theo and Grandpa pack wet sand into the bucket."
+        "text": "Theo and Nonna pack wet sand into the bucket."
       },
       {
         "id": "d",
@@ -3448,12 +3616,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-214",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -3465,13 +3637,13 @@
     "passage": {
       "id": "y3-a-sandcastle",
       "title": "The Moat",
-      "text": "On Sunday, Theo and his grandpa went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Grandpa.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Grandpa found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Grandpa.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
+      "text": "In the summer holidays, Theo and his nonna went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Nonna.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Nonna found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Nonna.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
       "kind": "narrative"
     },
     "options": [
       {
         "id": "a",
-        "text": "cross with Grandpa"
+        "text": "cross with Nonna"
       },
       {
         "id": "b",
@@ -3513,7 +3685,7 @@
     "distractorAnalysis": {
       "b": "The castle 'stood strong', so there was nothing to worry about.",
       "c": "Nothing in the story says Theo was tired or bored.",
-      "a": "Theo and Grandpa worked together happily; Theo was never cross."
+      "a": "Theo and Nonna worked together happily; Theo was never cross."
     },
     "accessibility": {
       "figureAlt": null,
@@ -3523,12 +3695,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-215",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -3540,7 +3716,7 @@
     "passage": {
       "id": "y3-a-sandcastle",
       "title": "The Moat",
-      "text": "On Sunday, Theo and his grandpa went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Grandpa.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Grandpa found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Grandpa.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
+      "text": "In the summer holidays, Theo and his nonna went to the beach. Theo brought his red bucket and a little spade.\n\n\"Let's build the biggest sandcastle on the beach,\" said Nonna.\n\nThey dug wet sand near the water and packed it into the bucket. Theo turned the bucket over and tapped it. When he lifted it up, a perfect tower stood on the sand. They made four towers and a wall to join them. Nonna found shells for the windows.\n\nThen Theo had an idea. He dug a deep ditch all the way around the castle.\n\n\"What's that for?\" asked Nonna.\n\n\"It's a moat,\" said Theo. \"It will keep the castle safe.\"\n\nSoon the tide came in. Water rushed into the moat and swirled around the walls. The castle stood strong, and Theo grinned from ear to ear.",
       "kind": "narrative"
     },
     "options": [
@@ -3550,11 +3726,11 @@
       },
       {
         "id": "b",
-        "text": "Theo and Grandpa build a sandcastle, and Theo's moat keeps it safe."
+        "text": "Theo and Nonna build a sandcastle, and Theo's moat keeps it safe."
       },
       {
         "id": "c",
-        "text": "Grandpa teaches Theo how to swim."
+        "text": "Nonna teaches Theo how to swim."
       },
       {
         "id": "d",
@@ -3563,7 +3739,7 @@
     ],
     "answer": "b",
     "hints": [
-      "What do Theo and Grandpa spend the whole story doing?",
+      "What do Theo and Nonna spend the whole story doing?",
       "Check what happens to the castle at the end."
     ],
     "explain": {
@@ -3575,7 +3751,7 @@
         },
         {
           "phase": "solve",
-          "text": "From paragraph 2 to the end, Theo and Grandpa build a castle. Theo adds a moat, and when the tide comes in the castle stays standing.",
+          "text": "From paragraph 2 to the end, Theo and Nonna build a castle. Theo adds a moat, and when the tide comes in the castle stays standing.",
           "figure": null
         },
         {
@@ -3598,12 +3774,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-221",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -3673,12 +3853,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-222",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -3748,12 +3932,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-223",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -3830,12 +4018,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-224",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -3905,12 +4097,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-225",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -3980,12 +4176,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-231",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -4055,12 +4255,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-232",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -4130,12 +4334,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-233",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -4205,12 +4413,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-234",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -4283,19 +4495,23 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-235",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
     "learningObjective": "Predict what would happen if a step was missed.",
     "level": "advanced",
     "type": "mc",
-    "stem": "What would **most likely** happen if you never added water and the paper towel dried out?",
+    "stem": "What would **most likely** happen if you skipped step 5 and the paper towel dried out completely?",
     "figure": null,
     "passage": {
       "id": "y3-a-bean-jar",
@@ -4310,7 +4526,7 @@
       },
       {
         "id": "b",
-        "text": "The beans would not grow."
+        "text": "The beans would dry out and stop growing."
       },
       {
         "id": "c",
@@ -4335,7 +4551,7 @@
         },
         {
           "phase": "solve",
-          "text": "Steps 3 and 5 both make sure the beans have water, and step 5 says to add more 'if the paper towel starts to dry out'. The beans need water to grow, so without it they would most likely not grow.",
+          "text": "Steps 3 and 5 both make sure the beans have water, and step 5 says to add more 'if the paper towel starts to dry out'. The beans need water to grow, so if the towel dried out completely they would most likely dry out and stop growing.",
           "figure": null
         },
         {
@@ -4358,12 +4574,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-241",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -4433,12 +4653,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-242",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -4508,12 +4732,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-243",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -4583,12 +4811,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-244",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -4658,12 +4890,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-detail-245",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "detail",
@@ -4740,24 +4976,28 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-251",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
     "learningObjective": "Work out a character's feelings from a description.",
     "level": "yearlevel",
     "type": "mc",
-    "stem": "'Ruby's heart thumped harder than any drum.' This shows that Ruby felt",
+    "stem": "'Mia's heart thumped harder than any drum.' This shows that Mia felt",
     "figure": null,
     "passage": {
       "id": "y3-a-drummer",
       "title": "The Quiet Drummer",
-      "text": "Ruby had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Ruby's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Ruby practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Ruby's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nRuby looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
+      "text": "Mia had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Mia's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Mia practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Mia's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nMia looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
       "kind": "narrative"
     },
     "options": [
@@ -4781,7 +5021,7 @@
     "answer": "d",
     "hints": [
       "When does your heart thump hard?",
-      "Ruby loves drums, and now the band needs a drummer."
+      "Mia loves drums, and now the band needs a drummer."
     ],
     "explain": {
       "steps": [
@@ -4792,7 +5032,7 @@
         },
         {
           "phase": "solve",
-          "text": "Ruby has played drums for a year, so the news is exciting. A heart thumping very hard also happens when you are nervous. So she felt excited and nervous.",
+          "text": "Mia has played drums for a year, so the news is exciting. A heart thumping very hard also happens when you are nervous. So she felt excited and nervous.",
           "figure": null
         },
         {
@@ -4804,8 +5044,8 @@
     },
     "distractorAnalysis": {
       "a": "A thumping heart is the opposite of bored or sleepy.",
-      "b": "Mr Tan just gave news; nothing shows Ruby was angry with him.",
-      "c": "Ruby wanted to be in the concert, so the news was not sad for her."
+      "b": "Mr Tan just gave news; nothing shows Mia was angry with him.",
+      "c": "Mia wanted to be in the concert, so the news was not sad for her."
     },
     "accessibility": {
       "figureAlt": null,
@@ -4815,38 +5055,42 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-252",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
     "learningObjective": "Understand a comparison (simile) in a story.",
     "level": "advanced",
     "type": "mc",
-    "stem": "'Ruby's feet stopped **as if they were stuck in mud**.' What does this tell us?",
+    "stem": "'Mia's feet stopped **as if they were stuck in mud**.' What does this tell us?",
     "figure": null,
     "passage": {
       "id": "y3-a-drummer",
       "title": "The Quiet Drummer",
-      "text": "Ruby had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Ruby's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Ruby practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Ruby's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nRuby looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
+      "text": "Mia had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Mia's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Mia practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Mia's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nMia looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
       "kind": "narrative"
     },
     "options": [
       {
         "id": "a",
-        "text": "Ruby had hurt her feet."
+        "text": "Mia had hurt her feet."
       },
       {
         "id": "b",
-        "text": "Ruby's shoes were too heavy."
+        "text": "Mia's shoes were too heavy."
       },
       {
         "id": "c",
-        "text": "Ruby suddenly felt too nervous to keep going."
+        "text": "Mia suddenly felt too nervous to keep going."
       },
       {
         "id": "d",
@@ -4856,7 +5100,7 @@
     "answer": "c",
     "hints": [
       "Is there really mud? 'As if' tells you it is a comparison.",
-      "What did Ruby just see at the door?"
+      "What did Mia just see at the door?"
     ],
     "explain": {
       "steps": [
@@ -4867,7 +5111,7 @@
         },
         {
           "phase": "solve",
-          "text": "Ruby has just seen three older kids, one twirling drumsticks 'like a magician'. Feet stuck in mud cannot move. Ruby was so nervous she could not make herself go on — then she 'turned around'.",
+          "text": "Mia has just seen three older kids, one twirling drumsticks 'like a magician'. Feet stuck in mud cannot move. Mia was so nervous she could not make herself go on — then she 'turned around'.",
           "figure": null
         },
         {
@@ -4879,7 +5123,7 @@
     },
     "distractorAnalysis": {
       "d": "This reads the words as real. The mud is only a comparison — the story never says it had rained.",
-      "a": "Nothing in the story says Ruby was hurt.",
+      "a": "Nothing in the story says Mia was hurt.",
       "b": "Her shoes are not mentioned; the comparison is about how she felt."
     },
     "accessibility": {
@@ -4890,24 +5134,28 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-253",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
     "learningObjective": "Explain why a character changes what they do.",
     "level": "advanced",
     "type": "mc",
-    "stem": "Why did Ruby head straight for the music room after talking to Jai?",
+    "stem": "Why did Mia head straight for the music room after talking to Jai?",
     "figure": null,
     "passage": {
       "id": "y3-a-drummer",
       "title": "The Quiet Drummer",
-      "text": "Ruby had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Ruby's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Ruby practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Ruby's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nRuby looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
+      "text": "Mia had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Mia's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Mia practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Mia's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nMia looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
       "kind": "narrative"
     },
     "options": [
@@ -4930,19 +5178,19 @@
     ],
     "answer": "b",
     "hints": [
-      "What news did Jai give Ruby?",
+      "What news did Jai give Mia?",
       "Read Jai's words again: 'He still hasn't found anyone…'"
     ],
     "explain": {
       "steps": [
         {
           "phase": "understand",
-          "text": "Something Jai said changed Ruby's mind. Find it.",
+          "text": "Something Jai said changed Mia's mind. Find it.",
           "figure": null
         },
         {
           "phase": "solve",
-          "text": "Jai said only two people tried out and Mr Tan 'still hasn't found anyone who can keep the beat'. Ruby had practised all week, so she knew she still had a chance — and she went straight to try out.",
+          "text": "Jai said only two people tried out and Mr Tan 'still hasn't found anyone who can keep the beat'. Mia had practised all week, so she knew she still had a chance — and she went straight to try out.",
           "figure": null
         },
         {
@@ -4953,8 +5201,8 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "Jai only passed on news; the story does not say Mr Tan sent for Ruby.",
-      "d": "Ruby's drums are at home; the story never says she left anything there.",
+      "a": "Jai only passed on news; the story does not say Mr Tan sent for Mia.",
+      "d": "Mia's drums are at home; the story never says she left anything there.",
       "c": "The story does not say where the older kids went."
     },
     "accessibility": {
@@ -4965,12 +5213,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-254",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -4982,7 +5234,7 @@
     "passage": {
       "id": "y3-a-drummer",
       "title": "The Quiet Drummer",
-      "text": "Ruby had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Ruby's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Ruby practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Ruby's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nRuby looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
+      "text": "Mia had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Mia's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Mia practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Mia's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nMia looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
       "kind": "narrative"
     },
     "options": [
@@ -4996,17 +5248,17 @@
       },
       {
         "id": "c",
-        "text": "Jai teaches Ruby how to play the drums."
+        "text": "Jai teaches Mia how to play the drums."
       },
       {
         "id": "d",
-        "text": "Some older kids are mean to Ruby at school."
+        "text": "Some older kids are mean to Mia at school."
       }
     ],
     "answer": "a",
     "hints": [
       "Who is the story mostly about?",
-      "What is hard for Ruby, and what does she do in the end?"
+      "What is hard for Mia, and what does she do in the end?"
     ],
     "explain": {
       "steps": [
@@ -5017,7 +5269,7 @@
         },
         {
           "phase": "solve",
-          "text": "At the start nobody knows Ruby plays. In the middle she is too nervous to try out. After Jai's news she goes back, and at the end she plays in the concert. It is about Ruby finding courage.",
+          "text": "At the start nobody knows Mia plays. In the middle she is too nervous to try out. After Jai's news she goes back, and at the end she plays in the concert. It is about Mia finding courage.",
           "figure": null
         },
         {
@@ -5028,9 +5280,9 @@
       ]
     },
     "distractorAnalysis": {
-      "d": "The older kids only wait at the door; they never speak to Ruby.",
-      "c": "Ruby already played the drums for a year. Jai only brings news.",
-      "b": "The concert is part of the story, but the story is about Ruby, not Mr Tan's planning."
+      "d": "The older kids only wait at the door; they never speak to Mia.",
+      "c": "Mia already played the drums for a year. Jai only brings news.",
+      "b": "The concert is part of the story, but the story is about Mia, not Mr Tan's planning."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5040,12 +5292,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-255",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -5057,7 +5313,7 @@
     "passage": {
       "id": "y3-a-drummer",
       "title": "The Quiet Drummer",
-      "text": "Ruby had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Ruby's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Ruby practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Ruby's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nRuby looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
+      "text": "Mia had played the drums in her bedroom for a whole year, but no one at school knew. When Mr Tan said the school band needed a drummer for the end-of-year concert, Mia's heart thumped harder than any drum.\n\n\"Anyone interested can try out at lunchtime on Friday,\" he said.\n\nAll week, Mia practised after school until her arms ached. But on Friday, when she reached the music room, she saw three older kids waiting at the door. One of them was twirling drumsticks between his fingers like a magician. Mia's feet stopped as if they were stuck in mud. She turned around and walked back to the playground.\n\nThat afternoon, her best friend Jai found her sitting alone under the big gum tree. \"Mr Tan said only two people tried out,\" he told her. \"He still hasn't found anyone who can keep the beat.\"\n\nMia looked down at her hands. Then she stood up, brushed the leaves off her shorts and headed straight for the music room.\n\nOn the night of the concert, the hall was packed. When the band played its final song, the loudest cheer of all was for the drummer at the back.",
       "kind": "narrative"
     },
     "options": [
@@ -5075,7 +5331,7 @@
       },
       {
         "id": "d",
-        "text": "Ruby"
+        "text": "Mia"
       }
     ],
     "answer": "d",
@@ -5092,12 +5348,12 @@
         },
         {
           "phase": "solve",
-          "text": "Ruby headed 'straight for the music room' to try out, and Mr Tan needed someone who could keep the beat. The story ends with a big cheer for the drummer, so it is most likely Ruby.",
+          "text": "Mia headed 'straight for the music room' to try out, and Mr Tan needed someone who could keep the beat. The story ends with a big cheer for the drummer, so it is most likely Mia.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "The title 'The Quiet Drummer' also points to Ruby, who kept her drumming quiet. ✓",
+          "text": "The title 'The Quiet Drummer' also points to Mia, who kept her drumming quiet. ✓",
           "figure": null
         }
       ]
@@ -5115,12 +5371,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-structure-261",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "structure",
@@ -5132,7 +5392,7 @@
     "passage": {
       "id": "y3-a-mangroves",
       "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. If you lick one of these leaves, it tastes salty!\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
+      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. That is why the leaves of these mangroves can taste salty.\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
       "kind": "informative"
     },
     "options": [
@@ -5190,12 +5450,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-main-idea-262",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "main-idea",
@@ -5207,7 +5471,7 @@
     "passage": {
       "id": "y3-a-mangroves",
       "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. If you lick one of these leaves, it tastes salty!\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
+      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. That is why the leaves of these mangroves can taste salty.\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
       "kind": "informative"
     },
     "options": [
@@ -5225,7 +5489,7 @@
       },
       {
         "id": "d",
-        "text": "Mangrove leaves can taste salty."
+        "text": "Some mangrove leaves can taste salty."
       }
     ],
     "answer": "b",
@@ -5265,12 +5529,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-purpose-263",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "purpose",
@@ -5282,7 +5550,7 @@
     "passage": {
       "id": "y3-a-mangroves",
       "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. If you lick one of these leaves, it tastes salty!\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
+      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. That is why the leaves of these mangroves can taste salty.\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
       "kind": "informative"
     },
     "options": [
@@ -5296,7 +5564,7 @@
       },
       {
         "id": "c",
-        "text": "to warn readers not to lick mangrove leaves"
+        "text": "to explain how mangroves get rid of salt"
       },
       {
         "id": "d",
@@ -5329,7 +5597,7 @@
     },
     "distractorAnalysis": {
       "b": "How mangroves get air is in paragraph 2.",
-      "c": "Licking the leaves is in paragraph 3, and the writer is not giving a warning.",
+      "c": "Getting rid of salt is in paragraph 3, not the last paragraph.",
       "d": "What the roots look like ('like pencils') is in paragraph 2."
     },
     "accessibility": {
@@ -5340,12 +5608,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-vocab-264",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "vocab",
@@ -5357,7 +5629,7 @@
     "passage": {
       "id": "y3-a-mangroves",
       "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. If you lick one of these leaves, it tastes salty!\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
+      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. That is why the leaves of these mangroves can taste salty.\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
       "kind": "informative"
     },
     "options": [
@@ -5484,12 +5756,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   },
   {
     "id": "rd-y3-inference-265",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "reading",
     "strand": "inference",
@@ -5501,7 +5777,7 @@
     "passage": {
       "id": "y3-a-mangroves",
       "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. If you lick one of these leaves, it tastes salty!\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
+      "text": "Most trees would die if salty sea water covered their roots every day. Mangroves are different. These tough trees grow along muddy shores around Australia, especially in the warm north, where the tide comes in and goes out every day.\n\nLiving in mud is hard for a tree. Mud has very little air in it, and roots need air. To solve this problem, many mangroves grow special roots that poke straight up out of the mud like pencils. These roots take in air when the tide is out.\n\nSalt is another problem. Some mangroves stop most of the salt from getting in through their roots. Others push extra salt out through their leaves. That is why the leaves of these mangroves can taste salty.\n\nMangroves are important for sea creatures. Their tangled roots make a safe place where baby fish, crabs and prawns can hide from bigger animals while they grow.\n\nMangroves also protect the land. Their roots slow down waves and hold the mud in place, so the shore does not wash away in big storms. That is why many towns now look after their mangroves instead of clearing them.",
       "kind": "informative"
     },
     "options": [
@@ -5566,6 +5842,10 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y3 review: 10 fixes"
+    }
   }
 ]

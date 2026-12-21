@@ -22,7 +22,7 @@ export default [
   { n: 72, strand: "vocab", lv: "a", passage: P7, obj: "Use a definition given in the text to explain a technical word.",
     stem: "What does **echolocation** mean in this text?",
     mc: ["finding things by listening to the echoes of your own sounds", "seeing in the dark with very large eyes", "sleeping in a cave during the day", "catching insects with a long tongue"], ans: "a",
-    why: { b: "The text says microbats use sound 'instead of their eyes'.", c: "Hiding in caves is in paragraph 1. 'This is called echolocation' comes after the part about squeaks and echoes.", d: "That is how an echidna eats. The text never mentions a microbat's tongue." },
+    why: { b: "The text says microbats use sound 'instead of their eyes'.", c: "Hiding in caves is in paragraph 1. 'This is called echolocation' comes after the part about squeaks and echoes.", d: "The text never mentions a microbat's tongue. It says they find insects by sound." },
     hints: ["The word comes after 'This is called …'. What does 'This' point back to?", "Read the sentences just before 'echolocation'."],
     u: "Sometimes a writer explains a hard word first and then names it. 'This is called …' points back to the explanation.",
     s: "Before the word, the text explains: the bat squeaks, the sound bounces off a moth and comes back as an echo, and the bat's ears catch the echo to find the moth. That is echolocation: echo + location (finding where something is).",

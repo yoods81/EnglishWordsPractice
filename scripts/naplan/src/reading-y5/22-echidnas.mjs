@@ -12,7 +12,7 @@ Echidnas have no teeth. Instead, they have a long, sticky tongue that flicks in 
 **A Mammal That Lays Eggs**
 Echidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.
 
-The only other mammal in the world that lays eggs is the platypus.`,
+Echidnas and the platypus are the only mammals in the world that lay eggs.`,
 };
 
 export default [

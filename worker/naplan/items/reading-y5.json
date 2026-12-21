@@ -2,7 +2,7 @@
   {
     "id": "rd-y5-detail-011",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -72,12 +72,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-012",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -147,12 +151,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-013",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -230,12 +238,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-014",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -305,12 +317,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-015",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -380,12 +396,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-021",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -396,8 +416,8 @@
     "figure": null,
     "passage": {
       "id": "y5-mangroves",
-      "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. Twice a day the tide rises around them, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
+      "title": "Forests Between the Tides",
+      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. In most of these places the tide rises around them twice a day, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
       "kind": "informative"
     },
     "options": [
@@ -455,12 +475,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-022",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -471,8 +495,8 @@
     "figure": null,
     "passage": {
       "id": "y5-mangroves",
-      "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. Twice a day the tide rises around them, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
+      "title": "Forests Between the Tides",
+      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. In most of these places the tide rises around them twice a day, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
       "kind": "informative"
     },
     "options": [
@@ -512,7 +536,7 @@
         },
         {
           "phase": "check",
-          "text": "The title 'Trees with Wet Feet' is about mangroves too, not fishing, harbours or tides. ✓",
+          "text": "The headings and the opening are all about the trees themselves. Fishing, harbours and tides are only small parts. ✓",
           "figure": null
         }
       ]
@@ -530,12 +554,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-023",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -546,8 +574,8 @@
     "figure": null,
     "passage": {
       "id": "y5-mangroves",
-      "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. Twice a day the tide rises around them, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
+      "title": "Forests Between the Tides",
+      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. In most of these places the tide rises around them twice a day, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
       "kind": "informative"
     },
     "options": [
@@ -605,12 +633,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-024",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -621,8 +653,8 @@
     "figure": null,
     "passage": {
       "id": "y5-mangroves",
-      "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. Twice a day the tide rises around them, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
+      "title": "Forests Between the Tides",
+      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. In most of these places the tide rises around them twice a day, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
       "kind": "informative"
     },
     "options": [
@@ -680,12 +712,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-025",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -696,8 +732,8 @@
     "figure": null,
     "passage": {
       "id": "y5-mangroves",
-      "title": "Mangroves: Trees with Wet Feet",
-      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. Twice a day the tide rises around them, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
+      "title": "Forests Between the Tides",
+      "text": "Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. In most of these places the tide rises around them twice a day, and twice a day it drains away again.\n\nLiving in the mud\nMud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.\n\nDealing with salt\nSalt can harm a plant, so mangroves have ways to deal with it. Some kinds stop most of the salt from getting into their roots. Others take in salty water and then push the extra salt out through their leaves. On a hot day you can sometimes see tiny white salt crystals on a mangrove leaf.\n\nA nursery for sea creatures\nThe tangle of roots under the water makes a safe hiding place. Young fish, prawns and crabs shelter there from bigger animals until they are large enough to swim out to sea. Many of the fish that people catch began their lives among mangrove roots.\n\nGuarding the coast\nMangroves also protect the land. Their roots hold the mud in place, and their thick branches slow down waves during storms. Without them, the shore would wash away much faster.\n\nIn the past, many mangrove forests were cleared to build harbours and houses. Today people understand how important these trees are, and in many places it is against the law to damage them.",
       "kind": "informative"
     },
     "options": [
@@ -762,12 +798,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-031",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -837,12 +877,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-purpose-032",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -912,12 +956,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-033",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -1020,12 +1068,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-034",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -1095,12 +1147,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-035",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -1170,12 +1226,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-041",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -1245,12 +1305,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-042",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -1320,12 +1384,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-043",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -1395,12 +1463,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-044",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -1477,12 +1549,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-045",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -1504,7 +1580,7 @@
       },
       {
         "id": "b",
-        "text": "A lost message from the past brings a boy and his grandmother closer."
+        "text": "A lost postcard from long ago connects a boy with his grandmother's childhood."
       },
       {
         "id": "c",
@@ -1552,12 +1628,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-purpose-051",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -1569,7 +1649,7 @@
     "passage": {
       "id": "y5-bush-tucker-garden",
       "title": "Why Our School Needs a Bush Tucker Garden",
-      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
+      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
       "kind": "persuasive"
     },
     "options": [
@@ -1627,12 +1707,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-052",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -1644,7 +1728,7 @@
     "passage": {
       "id": "y5-bush-tucker-garden",
       "title": "Why Our School Needs a Bush Tucker Garden",
-      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
+      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
       "kind": "persuasive"
     },
     "options": [
@@ -1750,12 +1834,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-053",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -1767,7 +1855,7 @@
     "passage": {
       "id": "y5-bush-tucker-garden",
       "title": "Why Our School Needs a Bush Tucker Garden",
-      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
+      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
       "kind": "persuasive"
     },
     "options": [
@@ -1825,12 +1913,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-054",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -1842,7 +1934,7 @@
     "passage": {
       "id": "y5-bush-tucker-garden",
       "title": "Why Our School Needs a Bush Tucker Garden",
-      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
+      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
       "kind": "persuasive"
     },
     "options": [
@@ -1877,7 +1969,7 @@
         },
         {
           "phase": "solve",
-          "text": "Paragraph 2 says these plants 'have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years'. So bush tucker is native Australian food.",
+          "text": "Paragraph 2 says these plants 'have been used as food by Aboriginal peoples for thousands of years'. So bush tucker is native Australian food.",
           "figure": null
         },
         {
@@ -1900,12 +1992,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-purpose-055",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -1917,7 +2013,7 @@
     "passage": {
       "id": "y5-bush-tucker-garden",
       "title": "Why Our School Needs a Bush Tucker Garden",
-      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal and Torres Strait Islander peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
+      "text": "by Ana, Year 5 Student Representative\n\nThe empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.\n\nFirst, a bush tucker garden would help us learn. Plants such as lemon myrtle, warrigal greens and finger limes have been used as food by Aboriginal peoples for thousands of years. Instead of only reading about these plants, we could grow them, smell them and, with the help of local Elders, learn how they are used.\n\nSecond, native plants suit our hot, dry summers. They need much less water than a lawn or a bed of roses. That means less work for our groundskeeper and a smaller water bill for the school.\n\nThird, the garden would bring wildlife back. Last term our class counted birds in the playground for a science project. We saw only four kinds, and most of them were noisy miners. Native flowers would attract honeyeaters, butterflies and native bees.\n\nSome people say a garden would cost too much. However, the Parents and Friends group has offered to run a sausage sizzle to raise money, and the local plant nursery has promised to donate twenty seedlings. All we need is permission and a few volunteers.\n\nImagine walking past the canteen and smelling lemon myrtle instead of dust. Please vote yes at the next school council meeting. Let's turn our most boring corner into our most interesting one.",
       "kind": "persuasive"
     },
     "options": [
@@ -1975,12 +2071,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-061",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -2050,12 +2150,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-062",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -2125,12 +2229,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-063",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -2200,17 +2308,21 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-064",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
     "learningObjective": "Sequence the main events in a biography.",
-    "level": "advanced",
+    "level": "yearlevel",
     "type": "drag",
     "stem": "Put these events from Marlee's life in the order they happened.",
     "figure": null,
@@ -2288,12 +2400,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-065",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -2363,12 +2479,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-071",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -2379,8 +2499,8 @@
     "figure": null,
     "passage": {
       "id": "y5-godwit-flight",
-      "title": "The Longest Flight",
-      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of northern Australia and New Zealand and flies north towards Alaska, stopping only once or twice along the way. A few months later it makes the return journey across the Pacific Ocean, and some godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure the longest flight in the bird world continues.",
+      "title": "The Godwit's Great Flight",
+      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of New Zealand and eastern Australia and flies north to Alaska, usually stopping once on the coasts of Asia to rest and feed. A few months later it makes the return journey across the Pacific Ocean, and many godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without once landing for food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure one of the greatest journeys in the bird world continues.",
       "kind": "informative"
     },
     "options": [
@@ -2438,12 +2558,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-072",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -2454,8 +2578,8 @@
     "figure": null,
     "passage": {
       "id": "y5-godwit-flight",
-      "title": "The Longest Flight",
-      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of northern Australia and New Zealand and flies north towards Alaska, stopping only once or twice along the way. A few months later it makes the return journey across the Pacific Ocean, and some godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure the longest flight in the bird world continues.",
+      "title": "The Godwit's Great Flight",
+      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of New Zealand and eastern Australia and flies north to Alaska, usually stopping once on the coasts of Asia to rest and feed. A few months later it makes the return journey across the Pacific Ocean, and many godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without once landing for food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure one of the greatest journeys in the bird world continues.",
       "kind": "informative"
     },
     "options": [
@@ -2513,12 +2637,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-purpose-073",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -2529,8 +2657,8 @@
     "figure": null,
     "passage": {
       "id": "y5-godwit-flight",
-      "title": "The Longest Flight",
-      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of northern Australia and New Zealand and flies north towards Alaska, stopping only once or twice along the way. A few months later it makes the return journey across the Pacific Ocean, and some godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure the longest flight in the bird world continues.",
+      "title": "The Godwit's Great Flight",
+      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of New Zealand and eastern Australia and flies north to Alaska, usually stopping once on the coasts of Asia to rest and feed. A few months later it makes the return journey across the Pacific Ocean, and many godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without once landing for food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure one of the greatest journeys in the bird world continues.",
       "kind": "informative"
     },
     "options": [
@@ -2588,12 +2716,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-074",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -2604,8 +2736,8 @@
     "figure": null,
     "passage": {
       "id": "y5-godwit-flight",
-      "title": "The Longest Flight",
-      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of northern Australia and New Zealand and flies north towards Alaska, stopping only once or twice along the way. A few months later it makes the return journey across the Pacific Ocean, and some godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure the longest flight in the bird world continues.",
+      "title": "The Godwit's Great Flight",
+      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of New Zealand and eastern Australia and flies north to Alaska, usually stopping once on the coasts of Asia to rest and feed. A few months later it makes the return journey across the Pacific Ocean, and many godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without once landing for food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure one of the greatest journeys in the bird world continues.",
       "kind": "informative"
     },
     "options": [
@@ -2640,7 +2772,7 @@
         },
         {
           "phase": "solve",
-          "text": "Paragraph 4 says fat is 'fuel for the journey', and paragraph 1 says they fly 'without food, water or rest'. A bird without enough fat would not have enough fuel to finish such a long flight.",
+          "text": "Paragraph 4 says fat is 'fuel for the journey', and paragraph 1 says they fly 'without once landing for food, water or rest'. A bird without enough fat would not have enough fuel to finish such a long flight.",
           "figure": null
         },
         {
@@ -2651,7 +2783,7 @@
       ]
     },
     "distractorAnalysis": {
-      "d": "The text says the flight is 'without food, water or rest' across the ocean, and the bird's stomach has shrunk.",
+      "d": "The text says the flight is 'without once landing for food, water or rest' across the ocean, and the bird's stomach has shrunk.",
       "b": "Being lighter helps a little, but the text says fat is the fuel. Without fuel, speed does not help.",
       "c": "The text links finding the way to the sun, stars and magnetic field — not to fat."
     },
@@ -2663,12 +2795,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-075",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -2679,8 +2815,8 @@
     "figure": null,
     "passage": {
       "id": "y5-godwit-flight",
-      "title": "The Longest Flight",
-      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of northern Australia and New Zealand and flies north towards Alaska, stopping only once or twice along the way. A few months later it makes the return journey across the Pacific Ocean, and some godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure the longest flight in the bird world continues.",
+      "title": "The Godwit's Great Flight",
+      "text": "Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of New Zealand and eastern Australia and flies north to Alaska, usually stopping once on the coasts of Asia to rest and feed. A few months later it makes the return journey across the Pacific Ocean, and many godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without once landing for food, water or rest.\n\nWhy would a bird weighing less than half a kilogram take on such a challenge?\n\nThe answer lies in food and daylight. During the Alaskan summer, the days are very long and the tundra is crawling with insects and worms. This makes it an ideal place for godwits to raise their chicks. But when autumn arrives in the north, the food disappears and the ground begins to freeze. Meanwhile, it is spring in the Southern Hemisphere, and the warm mudflats here are full of crabs, worms and shellfish. By flying south, the godwits follow the food.\n\nPreparing for the flight is hard work. In the weeks before they leave, godwits eat so much that about half of their body weight becomes fat, which is fuel for the journey. Remarkably, some of their inside organs, such as the stomach, shrink to make the bird lighter. They will not need to digest anything until they land.\n\nHow do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.\n\nSadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure one of the greatest journeys in the bird world continues.",
       "kind": "informative"
     },
     "options": [
@@ -2738,12 +2874,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-081",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -2813,12 +2953,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-082",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -2888,12 +3032,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-083",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -2975,12 +3123,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-084",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -3050,12 +3202,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-085",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -3125,12 +3281,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-211",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -3200,12 +3360,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-212",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -3275,12 +3439,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-213",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -3358,12 +3526,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-214",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -3433,12 +3605,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-215",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -3508,12 +3684,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-221",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -3525,7 +3705,7 @@
     "passage": {
       "id": "y5-echidnas",
       "title": "Echidnas: Spiky Survivors",
-      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nThe only other mammal in the world that lays eggs is the platypus.",
+      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nEchidnas and the platypus are the only mammals in the world that lay eggs.",
       "kind": "informative"
     },
     "options": [
@@ -3583,12 +3763,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-222",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -3600,7 +3784,7 @@
     "passage": {
       "id": "y5-echidnas",
       "title": "Echidnas: Spiky Survivors",
-      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nThe only other mammal in the world that lays eggs is the platypus.",
+      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nEchidnas and the platypus are the only mammals in the world that lay eggs.",
       "kind": "informative"
     },
     "options": [
@@ -3658,12 +3842,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-223",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -3675,7 +3863,7 @@
     "passage": {
       "id": "y5-echidnas",
       "title": "Echidnas: Spiky Survivors",
-      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nThe only other mammal in the world that lays eggs is the platypus.",
+      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nEchidnas and the platypus are the only mammals in the world that lay eggs.",
       "kind": "informative"
     },
     "options": [
@@ -3740,12 +3928,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-224",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -3757,7 +3949,7 @@
     "passage": {
       "id": "y5-echidnas",
       "title": "Echidnas: Spiky Survivors",
-      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nThe only other mammal in the world that lays eggs is the platypus.",
+      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nEchidnas and the platypus are the only mammals in the world that lay eggs.",
       "kind": "informative"
     },
     "options": [
@@ -3815,12 +4007,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-225",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -3832,7 +4028,7 @@
     "passage": {
       "id": "y5-echidnas",
       "title": "Echidnas: Spiky Survivors",
-      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nThe only other mammal in the world that lays eggs is the platypus.",
+      "text": "The short-beaked echidna is one of Australia's most unusual animals. It lives in almost every part of the country, from snowy mountains to dry deserts, and it is also found in New Guinea.\n\n**A Body Built for Digging**\nAn echidna is covered in sharp spines, which are actually a special kind of hair. Between the spines is a layer of softer fur that helps to keep it warm. Its legs are short and strong, and its long claws are perfect for digging. When an echidna is frightened, it can quickly dig straight down into the soil until only its spines are showing. If the ground is too hard, it curls up into a prickly ball instead.\n\n**Long Tongue, No Teeth**\nEchidnas have no teeth. Instead, they have a long, sticky tongue that flicks in and out of their snout to catch ants and termites. They crush their food between hard pads at the back of the tongue and the roof of the mouth.\n\n**A Mammal That Lays Eggs**\nEchidnas are mammals, but they are very different from most mammals because they lay eggs. The female lays a single soft egg and keeps it in a pouch on her belly. After about ten days, a tiny baby called a puggle hatches. The puggle stays in the pouch, drinking its mother's milk, until its spines begin to grow. Then its mother leaves it safely in a burrow and returns every few days to feed it.\n\nEchidnas and the platypus are the only mammals in the world that lay eggs.",
       "kind": "informative"
     },
     "options": [
@@ -3890,12 +4086,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-231",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -3907,7 +4107,7 @@
     "passage": {
       "id": "y5-bee-hotel",
       "title": "How to Build a Native Bee Hotel",
-      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north or east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
+      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box. Cut each piece so it has a solid joint at one end. Bees like tunnels that are closed at the back.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north-east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
       "kind": "procedure"
     },
     "options": [
@@ -3973,12 +4173,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-232",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -3990,7 +4194,7 @@
     "passage": {
       "id": "y5-bee-hotel",
       "title": "How to Build a Native Bee Hotel",
-      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north or east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
+      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box. Cut each piece so it has a solid joint at one end. Bees like tunnels that are closed at the back.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north-east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
       "kind": "procedure"
     },
     "options": [
@@ -4048,12 +4252,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-233",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -4065,7 +4273,7 @@
     "passage": {
       "id": "y5-bee-hotel",
       "title": "How to Build a Native Bee Hotel",
-      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north or east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
+      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box. Cut each piece so it has a solid joint at one end. Bees like tunnels that are closed at the back.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north-east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
       "kind": "procedure"
     },
     "options": [
@@ -4123,12 +4331,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-purpose-234",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -4140,7 +4352,7 @@
     "passage": {
       "id": "y5-bee-hotel",
       "title": "How to Build a Native Bee Hotel",
-      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north or east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
+      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box. Cut each piece so it has a solid joint at one end. Bees like tunnels that are closed at the back.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north-east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
       "kind": "procedure"
     },
     "options": [
@@ -4198,12 +4410,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-235",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -4215,7 +4431,7 @@
     "passage": {
       "id": "y5-bee-hotel",
       "title": "How to Build a Native Bee Hotel",
-      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north or east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
+      "text": "Australia has more than 1500 kinds of native bees. Most of them live alone rather than in hives, and many lay their eggs in narrow tunnels in wood or hollow stems. A bee hotel gives these busy pollinators a safe place to nest, and it is easy to build.\n\n**You will need**\n• a clean, unpainted wooden box about 15 centimetres deep, with one open side\n• bamboo canes or hollow plant stems\n• a small saw (ask an adult to help)\n• sandpaper\n• a short length of wire for hanging\n\n**Steps**\n1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box. Cut each piece so it has a solid joint at one end. Bees like tunnels that are closed at the back.\n2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.\n3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.\n4. Twist the wire around the box to make a hanger.\n5. Hang the hotel about one metre off the ground, facing north-east so that it catches the morning sun. Bees need warmth to get moving each day.\n6. Make sure there are plenty of flowers nearby, so your guests have food.\n\n**Caring for your hotel**\nDo not hang your bee hotel close to a bird feeder, because some birds eat bees. Check the hotel every few weeks. When you see a tunnel blocked with mud or chewed leaves, a bee has laid an egg inside and sealed the door. Leave it alone; a new bee will chew its way out in a few weeks or months.\n\nA bee hotel will not make honey, but it will help the plants in your garden and your whole neighbourhood.",
       "kind": "procedure"
     },
     "options": [
@@ -4273,12 +4489,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-purpose-241",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -4348,12 +4568,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-242",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -4423,12 +4647,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-243",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -4498,12 +4726,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-244",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -4580,12 +4812,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-245",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -4655,12 +4891,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-251",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -4670,27 +4910,27 @@
     "stem": "What is the writer's main point?",
     "figure": null,
     "passage": {
-      "id": "y5-school-garden",
-      "title": "Every School Needs a Kitchen Garden",
-      "text": "by Ari, Year 5\n\nPicture this: it is a sunny Thursday morning, and instead of sitting at their desks, a group of students is kneeling in the dirt, pulling up carrots they planted themselves. I believe every primary school in Australia should have a kitchen garden, and here is why.\n\nFirst, a garden is a classroom without walls. Students can practise maths by measuring garden beds and working out how many seedlings fit in each row. They learn science by watching seeds sprout, testing the soil and studying the insects that visit. Even writing improves when students keep a garden diary.\n\nSecond, kitchen gardens help children eat better. Many kids say they do not like vegetables, but it is a different story when they have grown the vegetables themselves. At my school, students who once refused to touch spinach now ask for second helpings of the spinach pie we cook with our harvest.\n\nThird, gardening teaches responsibility and teamwork. Plants do not water themselves. Each class at our school has a job roster, and if one group forgets to water, everyone can see the drooping leaves the next day. Nobody wants to let their classmates down.\n\nSome people argue that gardens cost too much and take time away from 'real' learning. However, a garden can begin with a few old wooden crates and a packet of seeds, and families are often happy to donate tools and compost. As for real learning, what could be more real than growing your own lunch?\n\nA kitchen garden gives students knowledge, healthier habits and a sense of pride. It is time every school picked up a shovel and started digging.",
+      "id": "y5-loose-parts",
+      "title": "Every School Needs Loose Parts Play",
+      "text": "by Ari, Year 5\n\nPicture this: the lunch bell rings, and instead of standing around the edge of the oval, a group of students is dragging old tyres, milk crates and lengths of rope into the middle of the playground. Ten minutes later they have built a pirate ship. I believe every primary school in Australia should have a loose parts play area, and here is why.\n\nFirst, loose parts help students think. A tyre and a plank do not come with instructions. Students have to plan, test their ideas and try again when the ship tips over. These are the same skills they need to solve problems in maths and science.\n\nSecond, loose parts help children include each other. A game of footy has only so many places on each team, but a cubby can always use another builder. At my school, students who used to spend lunchtime alone now join in, because there is a job for everyone, from carrying crates to designing the flag.\n\nThird, loose parts play teaches responsibility and teamwork. Each class takes a turn on the pack-up roster, and if one group forgets, everyone can see the mess at the start of the next lunchtime. Nobody wants to let their classmates down.\n\nSome people argue that a pile of old junk is unsafe and that lunchtime should be for 'proper' games like sport. However, teachers check every item before it goes into the play area, and there are simple rules, such as never stacking crates higher than your shoulders. As for proper games, what could be more proper than a game you have invented yourself?\n\nLoose parts give students new ideas, new friends and a sense of pride. It is time every school opened its storeroom and let students start building.",
       "kind": "persuasive"
     },
     "options": [
       {
         "id": "a",
-        "text": "Gardens cost too much money."
+        "text": "Old tyres and crates are unsafe for children."
       },
       {
         "id": "b",
-        "text": "Every primary school should have a kitchen garden."
+        "text": "Every primary school should have a loose parts play area."
       },
       {
         "id": "c",
-        "text": "Students should spend less time at their desks."
+        "text": "Students should stop playing sport at lunchtime."
       },
       {
         "id": "d",
-        "text": "Spinach pie is the best food to cook."
+        "text": "Pirate ships are the best thing to build at lunchtime."
       }
     ],
     "answer": "b",
@@ -4707,7 +4947,7 @@
         },
         {
           "phase": "solve",
-          "text": "Paragraph 1 says 'I believe every primary school in Australia should have a kitchen garden'. The last paragraph repeats it: 'It is time every school picked up a shovel.'",
+          "text": "Paragraph 1 says 'I believe every primary school in Australia should have a loose parts play area'. The last paragraph repeats it: 'It is time every school opened its storeroom and let students start building.'",
           "figure": null
         },
         {
@@ -4718,8 +4958,8 @@
       ]
     },
     "distractorAnalysis": {
-      "d": "Spinach pie is one example the writer uses, not the main point.",
-      "c": "The opening mentions desks, but the writer's argument is about gardens.",
+      "d": "The pirate ship is one example in the opening, not the main point.",
+      "c": "The writer compares loose parts with sport but never says sport should stop.",
       "a": "This is what some other people argue; the writer disagrees."
     },
     "accessibility": {
@@ -4730,12 +4970,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-purpose-252",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "purpose",
@@ -4745,15 +4989,15 @@
     "stem": "Why does the writer begin with **\"Picture this\"**?",
     "figure": null,
     "passage": {
-      "id": "y5-school-garden",
-      "title": "Every School Needs a Kitchen Garden",
-      "text": "by Ari, Year 5\n\nPicture this: it is a sunny Thursday morning, and instead of sitting at their desks, a group of students is kneeling in the dirt, pulling up carrots they planted themselves. I believe every primary school in Australia should have a kitchen garden, and here is why.\n\nFirst, a garden is a classroom without walls. Students can practise maths by measuring garden beds and working out how many seedlings fit in each row. They learn science by watching seeds sprout, testing the soil and studying the insects that visit. Even writing improves when students keep a garden diary.\n\nSecond, kitchen gardens help children eat better. Many kids say they do not like vegetables, but it is a different story when they have grown the vegetables themselves. At my school, students who once refused to touch spinach now ask for second helpings of the spinach pie we cook with our harvest.\n\nThird, gardening teaches responsibility and teamwork. Plants do not water themselves. Each class at our school has a job roster, and if one group forgets to water, everyone can see the drooping leaves the next day. Nobody wants to let their classmates down.\n\nSome people argue that gardens cost too much and take time away from 'real' learning. However, a garden can begin with a few old wooden crates and a packet of seeds, and families are often happy to donate tools and compost. As for real learning, what could be more real than growing your own lunch?\n\nA kitchen garden gives students knowledge, healthier habits and a sense of pride. It is time every school picked up a shovel and started digging.",
+      "id": "y5-loose-parts",
+      "title": "Every School Needs Loose Parts Play",
+      "text": "by Ari, Year 5\n\nPicture this: the lunch bell rings, and instead of standing around the edge of the oval, a group of students is dragging old tyres, milk crates and lengths of rope into the middle of the playground. Ten minutes later they have built a pirate ship. I believe every primary school in Australia should have a loose parts play area, and here is why.\n\nFirst, loose parts help students think. A tyre and a plank do not come with instructions. Students have to plan, test their ideas and try again when the ship tips over. These are the same skills they need to solve problems in maths and science.\n\nSecond, loose parts help children include each other. A game of footy has only so many places on each team, but a cubby can always use another builder. At my school, students who used to spend lunchtime alone now join in, because there is a job for everyone, from carrying crates to designing the flag.\n\nThird, loose parts play teaches responsibility and teamwork. Each class takes a turn on the pack-up roster, and if one group forgets, everyone can see the mess at the start of the next lunchtime. Nobody wants to let their classmates down.\n\nSome people argue that a pile of old junk is unsafe and that lunchtime should be for 'proper' games like sport. However, teachers check every item before it goes into the play area, and there are simple rules, such as never stacking crates higher than your shoulders. As for proper games, what could be more proper than a game you have invented yourself?\n\nLoose parts give students new ideas, new friends and a sense of pride. It is time every school opened its storeroom and let students start building.",
       "kind": "persuasive"
     },
     "options": [
       {
         "id": "a",
-        "text": "to tell readers to draw a picture of a garden"
+        "text": "to tell readers to draw a picture of a pirate ship"
       },
       {
         "id": "b",
@@ -4761,7 +5005,7 @@
       },
       {
         "id": "c",
-        "text": "to explain how to grow carrots"
+        "text": "to explain how to build a pirate ship"
       },
       {
         "id": "d",
@@ -4771,7 +5015,7 @@
     "answer": "d",
     "hints": [
       "What does 'picture' mean when someone says 'Picture this'?",
-      "How might a reader feel after imagining students pulling up carrots?"
+      "How might a reader feel after imagining students building a pirate ship?"
     ],
     "explain": {
       "steps": [
@@ -4782,7 +5026,7 @@
         },
         {
           "phase": "solve",
-          "text": "'Picture this' asks readers to imagine students happily pulling up carrots they planted. Seeing it in their minds makes readers interested before the writer gives reasons.",
+          "text": "'Picture this' asks readers to imagine students busily building a pirate ship out of tyres, crates and rope. Seeing it in their minds makes readers interested before the writer gives reasons.",
           "figure": null
         },
         {
@@ -4795,7 +5039,7 @@
     "distractorAnalysis": {
       "a": "'Picture this' means 'imagine this', not 'draw this'.",
       "b": "The writer is giving an opinion, not telling the story of one day.",
-      "c": "The text never gives steps for growing carrots."
+      "c": "The text never gives steps for building anything."
     },
     "accessibility": {
       "figureAlt": null,
@@ -4805,48 +5049,52 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-253",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
     "learningObjective": "Find the evidence a writer uses to support a reason.",
     "level": "foundation",
     "type": "mc",
-    "stem": "What example does the writer give to show that gardens help children eat better?",
+    "stem": "What example does the writer give to show that loose parts help children **include each other**?",
     "figure": null,
     "passage": {
-      "id": "y5-school-garden",
-      "title": "Every School Needs a Kitchen Garden",
-      "text": "by Ari, Year 5\n\nPicture this: it is a sunny Thursday morning, and instead of sitting at their desks, a group of students is kneeling in the dirt, pulling up carrots they planted themselves. I believe every primary school in Australia should have a kitchen garden, and here is why.\n\nFirst, a garden is a classroom without walls. Students can practise maths by measuring garden beds and working out how many seedlings fit in each row. They learn science by watching seeds sprout, testing the soil and studying the insects that visit. Even writing improves when students keep a garden diary.\n\nSecond, kitchen gardens help children eat better. Many kids say they do not like vegetables, but it is a different story when they have grown the vegetables themselves. At my school, students who once refused to touch spinach now ask for second helpings of the spinach pie we cook with our harvest.\n\nThird, gardening teaches responsibility and teamwork. Plants do not water themselves. Each class at our school has a job roster, and if one group forgets to water, everyone can see the drooping leaves the next day. Nobody wants to let their classmates down.\n\nSome people argue that gardens cost too much and take time away from 'real' learning. However, a garden can begin with a few old wooden crates and a packet of seeds, and families are often happy to donate tools and compost. As for real learning, what could be more real than growing your own lunch?\n\nA kitchen garden gives students knowledge, healthier habits and a sense of pride. It is time every school picked up a shovel and started digging.",
+      "id": "y5-loose-parts",
+      "title": "Every School Needs Loose Parts Play",
+      "text": "by Ari, Year 5\n\nPicture this: the lunch bell rings, and instead of standing around the edge of the oval, a group of students is dragging old tyres, milk crates and lengths of rope into the middle of the playground. Ten minutes later they have built a pirate ship. I believe every primary school in Australia should have a loose parts play area, and here is why.\n\nFirst, loose parts help students think. A tyre and a plank do not come with instructions. Students have to plan, test their ideas and try again when the ship tips over. These are the same skills they need to solve problems in maths and science.\n\nSecond, loose parts help children include each other. A game of footy has only so many places on each team, but a cubby can always use another builder. At my school, students who used to spend lunchtime alone now join in, because there is a job for everyone, from carrying crates to designing the flag.\n\nThird, loose parts play teaches responsibility and teamwork. Each class takes a turn on the pack-up roster, and if one group forgets, everyone can see the mess at the start of the next lunchtime. Nobody wants to let their classmates down.\n\nSome people argue that a pile of old junk is unsafe and that lunchtime should be for 'proper' games like sport. However, teachers check every item before it goes into the play area, and there are simple rules, such as never stacking crates higher than your shoulders. As for proper games, what could be more proper than a game you have invented yourself?\n\nLoose parts give students new ideas, new friends and a sense of pride. It is time every school opened its storeroom and let students start building.",
       "kind": "persuasive"
     },
     "options": [
       {
         "id": "a",
-        "text": "Plants droop if they are not watered."
+        "text": "Everyone can see the mess if a group forgets to pack up."
       },
       {
         "id": "b",
-        "text": "Students measure garden beds in maths."
+        "text": "Students have to plan and test their ideas."
       },
       {
         "id": "c",
-        "text": "Students who refused spinach now ask for more spinach pie."
+        "text": "Students who used to spend lunchtime alone now join in."
       },
       {
         "id": "d",
-        "text": "Families donate tools and compost."
+        "text": "Teachers check every item before it is used."
       }
     ],
     "answer": "c",
     "hints": [
       "Find the paragraph that begins 'Second'.",
-      "Which food does the writer talk about?"
+      "Which students does the writer say have changed?"
     ],
     "explain": {
       "steps": [
@@ -4857,19 +5105,19 @@
         },
         {
           "phase": "solve",
-          "text": "Paragraph 3 (beginning 'Second') is about eating better. Its example is the students 'who once refused to touch spinach now ask for second helpings of the spinach pie'.",
+          "text": "Paragraph 3 (beginning 'Second') is about including each other. Its example is from the writer's school: 'students who used to spend lunchtime alone now join in'.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "The example matches the reason: children eat vegetables they have grown. ✓",
+          "text": "The example matches the reason: there is 'a job for everyone', so nobody is left out. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
-      "b": "That example supports the reason about learning, not eating.",
-      "d": "That example answers the argument about cost.",
+      "b": "That example supports the reason about thinking, not including others.",
+      "d": "That example answers the worry about safety.",
       "a": "That example supports the reason about responsibility."
     },
     "accessibility": {
@@ -4880,12 +5128,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-254",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -4895,9 +5147,9 @@
     "stem": "What does the writer do in the paragraph that begins **\"Some people argue\"**?",
     "figure": null,
     "passage": {
-      "id": "y5-school-garden",
-      "title": "Every School Needs a Kitchen Garden",
-      "text": "by Ari, Year 5\n\nPicture this: it is a sunny Thursday morning, and instead of sitting at their desks, a group of students is kneeling in the dirt, pulling up carrots they planted themselves. I believe every primary school in Australia should have a kitchen garden, and here is why.\n\nFirst, a garden is a classroom without walls. Students can practise maths by measuring garden beds and working out how many seedlings fit in each row. They learn science by watching seeds sprout, testing the soil and studying the insects that visit. Even writing improves when students keep a garden diary.\n\nSecond, kitchen gardens help children eat better. Many kids say they do not like vegetables, but it is a different story when they have grown the vegetables themselves. At my school, students who once refused to touch spinach now ask for second helpings of the spinach pie we cook with our harvest.\n\nThird, gardening teaches responsibility and teamwork. Plants do not water themselves. Each class at our school has a job roster, and if one group forgets to water, everyone can see the drooping leaves the next day. Nobody wants to let their classmates down.\n\nSome people argue that gardens cost too much and take time away from 'real' learning. However, a garden can begin with a few old wooden crates and a packet of seeds, and families are often happy to donate tools and compost. As for real learning, what could be more real than growing your own lunch?\n\nA kitchen garden gives students knowledge, healthier habits and a sense of pride. It is time every school picked up a shovel and started digging.",
+      "id": "y5-loose-parts",
+      "title": "Every School Needs Loose Parts Play",
+      "text": "by Ari, Year 5\n\nPicture this: the lunch bell rings, and instead of standing around the edge of the oval, a group of students is dragging old tyres, milk crates and lengths of rope into the middle of the playground. Ten minutes later they have built a pirate ship. I believe every primary school in Australia should have a loose parts play area, and here is why.\n\nFirst, loose parts help students think. A tyre and a plank do not come with instructions. Students have to plan, test their ideas and try again when the ship tips over. These are the same skills they need to solve problems in maths and science.\n\nSecond, loose parts help children include each other. A game of footy has only so many places on each team, but a cubby can always use another builder. At my school, students who used to spend lunchtime alone now join in, because there is a job for everyone, from carrying crates to designing the flag.\n\nThird, loose parts play teaches responsibility and teamwork. Each class takes a turn on the pack-up roster, and if one group forgets, everyone can see the mess at the start of the next lunchtime. Nobody wants to let their classmates down.\n\nSome people argue that a pile of old junk is unsafe and that lunchtime should be for 'proper' games like sport. However, teachers check every item before it goes into the play area, and there are simple rules, such as never stacking crates higher than your shoulders. As for proper games, what could be more proper than a game you have invented yourself?\n\nLoose parts give students new ideas, new friends and a sense of pride. It is time every school opened its storeroom and let students start building.",
       "kind": "persuasive"
     },
     "options": [
@@ -4907,11 +5159,11 @@
       },
       {
         "id": "b",
-        "text": "gives a brand-new reason for gardens"
+        "text": "gives a brand-new reason for loose parts play"
       },
       {
         "id": "c",
-        "text": "tells a story about the school garden"
+        "text": "tells a story about building a cubby"
       },
       {
         "id": "d",
@@ -4932,7 +5184,7 @@
         },
         {
           "phase": "solve",
-          "text": "The paragraph gives other people's view (gardens 'cost too much' and take time from 'real' learning). Then, after 'However', the writer argues back: gardens can be cheap, and growing lunch is real learning.",
+          "text": "The paragraph gives other people's view (old junk is 'unsafe', and lunchtime should be for 'proper' games). Then, after 'However', the writer argues back: items are checked, there are simple rules, and an invented game is a proper game.",
           "figure": null
         },
         {
@@ -4955,24 +5207,28 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-255",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
     "learningObjective": "Explain why a writer uses quotation marks around a word.",
     "level": "advanced",
     "type": "mc",
-    "stem": "Why does the writer put the word **'real'** in quotation marks in paragraph 5?",
+    "stem": "Why does the writer put the word **'proper'** in quotation marks in paragraph 5?",
     "figure": null,
     "passage": {
-      "id": "y5-school-garden",
-      "title": "Every School Needs a Kitchen Garden",
-      "text": "by Ari, Year 5\n\nPicture this: it is a sunny Thursday morning, and instead of sitting at their desks, a group of students is kneeling in the dirt, pulling up carrots they planted themselves. I believe every primary school in Australia should have a kitchen garden, and here is why.\n\nFirst, a garden is a classroom without walls. Students can practise maths by measuring garden beds and working out how many seedlings fit in each row. They learn science by watching seeds sprout, testing the soil and studying the insects that visit. Even writing improves when students keep a garden diary.\n\nSecond, kitchen gardens help children eat better. Many kids say they do not like vegetables, but it is a different story when they have grown the vegetables themselves. At my school, students who once refused to touch spinach now ask for second helpings of the spinach pie we cook with our harvest.\n\nThird, gardening teaches responsibility and teamwork. Plants do not water themselves. Each class at our school has a job roster, and if one group forgets to water, everyone can see the drooping leaves the next day. Nobody wants to let their classmates down.\n\nSome people argue that gardens cost too much and take time away from 'real' learning. However, a garden can begin with a few old wooden crates and a packet of seeds, and families are often happy to donate tools and compost. As for real learning, what could be more real than growing your own lunch?\n\nA kitchen garden gives students knowledge, healthier habits and a sense of pride. It is time every school picked up a shovel and started digging.",
+      "id": "y5-loose-parts",
+      "title": "Every School Needs Loose Parts Play",
+      "text": "by Ari, Year 5\n\nPicture this: the lunch bell rings, and instead of standing around the edge of the oval, a group of students is dragging old tyres, milk crates and lengths of rope into the middle of the playground. Ten minutes later they have built a pirate ship. I believe every primary school in Australia should have a loose parts play area, and here is why.\n\nFirst, loose parts help students think. A tyre and a plank do not come with instructions. Students have to plan, test their ideas and try again when the ship tips over. These are the same skills they need to solve problems in maths and science.\n\nSecond, loose parts help children include each other. A game of footy has only so many places on each team, but a cubby can always use another builder. At my school, students who used to spend lunchtime alone now join in, because there is a job for everyone, from carrying crates to designing the flag.\n\nThird, loose parts play teaches responsibility and teamwork. Each class takes a turn on the pack-up roster, and if one group forgets, everyone can see the mess at the start of the next lunchtime. Nobody wants to let their classmates down.\n\nSome people argue that a pile of old junk is unsafe and that lunchtime should be for 'proper' games like sport. However, teachers check every item before it goes into the play area, and there are simple rules, such as never stacking crates higher than your shoulders. As for proper games, what could be more proper than a game you have invented yourself?\n\nLoose parts give students new ideas, new friends and a sense of pride. It is time every school opened its storeroom and let students start building.",
       "kind": "persuasive"
     },
     "options": [
@@ -4982,11 +5238,11 @@
       },
       {
         "id": "b",
-        "text": "because it is the title of a book"
+        "text": "because it is the name of a game"
       },
       {
         "id": "c",
-        "text": "to show they disagree that only classroom work is real learning"
+        "text": "to show they disagree that only games like sport are proper games"
       },
       {
         "id": "d",
@@ -4995,7 +5251,7 @@
     ],
     "answer": "c",
     "hints": [
-      "Who thinks garden work is not 'real' learning — the writer or other people?",
+      "Who thinks loose parts are not 'proper' games — the writer or other people?",
       "Read the last sentence of the paragraph."
     ],
     "explain": {
@@ -5007,20 +5263,20 @@
         },
         {
           "phase": "solve",
-          "text": "Other people say gardens take time from 'real' learning. The writer uses quotation marks to show doubt about that idea, then argues: 'what could be more real than growing your own lunch?'",
+          "text": "Other people say lunchtime should be for 'proper' games like sport. The writer uses quotation marks to show doubt about that idea, then argues: 'what could be more proper than a game you have invented yourself?'",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "The writer's own use of 'real' at the end has no quotation marks — that is the writer's meaning. ✓",
+          "text": "The writer's own use of 'proper' at the end has no quotation marks — that is the writer's meaning. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
       "a": "No character is speaking; the writer is reporting an opinion.",
-      "b": "No book is mentioned.",
-      "d": "'Real' is spelt the normal way."
+      "b": "'Proper' is not the name of a game; sport is given as an example.",
+      "d": "'Proper' is spelt the normal way."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5030,12 +5286,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-261",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -5047,7 +5307,7 @@
     "passage": {
       "id": "y5-coral-spawning",
       "title": "The Night the Reef Comes Alive",
-      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release their eggs into the sea at almost exactly the same moment. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nEach coral releases tiny round bundles, coloured pink, orange or white, which drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nReleasing eggs at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
+      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release tiny bundles of eggs and sperm into the sea within the same few hours. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nThe round bundles, coloured pink, orange or white, drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nSpawning at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
       "kind": "informative"
     },
     "options": [
@@ -5105,12 +5365,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-detail-262",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "detail",
@@ -5122,7 +5386,7 @@
     "passage": {
       "id": "y5-coral-spawning",
       "title": "The Night the Reef Comes Alive",
-      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release their eggs into the sea at almost exactly the same moment. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nEach coral releases tiny round bundles, coloured pink, orange or white, which drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nReleasing eggs at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
+      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release tiny bundles of eggs and sperm into the sea within the same few hours. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nThe round bundles, coloured pink, orange or white, drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nSpawning at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
       "kind": "informative"
     },
     "options": [
@@ -5187,12 +5451,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-263",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -5204,7 +5472,7 @@
     "passage": {
       "id": "y5-coral-spawning",
       "title": "The Night the Reef Comes Alive",
-      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release their eggs into the sea at almost exactly the same moment. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nEach coral releases tiny round bundles, coloured pink, orange or white, which drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nReleasing eggs at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
+      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release tiny bundles of eggs and sperm into the sea within the same few hours. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nThe round bundles, coloured pink, orange or white, drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nSpawning at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
       "kind": "informative"
     },
     "options": [
@@ -5262,12 +5530,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-264",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -5279,7 +5551,7 @@
     "passage": {
       "id": "y5-coral-spawning",
       "title": "The Night the Reef Comes Alive",
-      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release their eggs into the sea at almost exactly the same moment. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nEach coral releases tiny round bundles, coloured pink, orange or white, which drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nReleasing eggs at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
+      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release tiny bundles of eggs and sperm into the sea within the same few hours. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nThe round bundles, coloured pink, orange or white, drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nSpawning at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
       "kind": "informative"
     },
     "options": [
@@ -5337,12 +5609,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-265",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -5354,7 +5630,7 @@
     "passage": {
       "id": "y5-coral-spawning",
       "title": "The Night the Reef Comes Alive",
-      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release their eggs into the sea at almost exactly the same moment. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nEach coral releases tiny round bundles, coloured pink, orange or white, which drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nReleasing eggs at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
+      "text": "For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release tiny bundles of eggs and sperm into the sea within the same few hours. Scientists call this event mass spawning.\n\n**What sets it off?**\nCorals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.\n\n**A blizzard in reverse**\nThe round bundles, coloured pink, orange or white, drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.\n\n**Why all at once?**\nSpawning at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.\n\n**Watching for change**\nScientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.",
       "kind": "informative"
     },
     "options": [
@@ -5412,12 +5688,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-vocab-271",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "vocab",
@@ -5429,7 +5709,7 @@
     "passage": {
       "id": "y5-violin-solo",
       "title": "The Sign",
-      "text": "Priya had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Priya could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nPriya lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO PRIYA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nPriya took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
+      "text": "Hana had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Hana could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nHana lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO HANA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nHana took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
       "kind": "narrative"
     },
     "options": [
@@ -5439,15 +5719,15 @@
       },
       {
         "id": "b",
-        "text": "Priya's fingers were covered in ice."
+        "text": "Hana's fingers were covered in ice."
       },
       {
         "id": "c",
-        "text": "Priya's fingers felt stiff and cold because she was nervous."
+        "text": "Hana's fingers felt stiff and cold because she was nervous."
       },
       {
         "id": "d",
-        "text": "Priya had dropped her violin in cold water."
+        "text": "Hana had dropped her violin in cold water."
       }
     ],
     "answer": "c",
@@ -5464,12 +5744,12 @@
         },
         {
           "phase": "solve",
-          "text": "The violin and bow were ready, 'however' her fingers were not. Nerves can make fingers feel cold and stiff, so 'turned to ice' shows how nervous Priya was.",
+          "text": "The violin and bow were ready, 'however' her fingers were not. Nerves can make fingers feel cold and stiff, so 'turned to ice' shows how nervous Hana was.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "The word 'however' shows a contrast: everything was ready except Priya herself. ✓",
+          "text": "The word 'however' shows a contrast: everything was ready except Hana herself. ✓",
           "figure": null
         }
       ]
@@ -5487,12 +5767,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-272",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
@@ -5504,31 +5788,31 @@
     "passage": {
       "id": "y5-violin-solo",
       "title": "The Sign",
-      "text": "Priya had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Priya could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nPriya lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO PRIYA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nPriya took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
+      "text": "Hana had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Hana could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nHana lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO HANA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nHana took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
       "kind": "narrative"
     },
     "options": [
       {
         "id": "a",
-        "text": "to show that Mr Okafor was angry with Priya"
+        "text": "to show that Mr Okafor was angry with Hana"
       },
       {
         "id": "b",
-        "text": "to show that his words did not really help Priya feel better"
+        "text": "to show that his words were a habit and did not really calm Hana"
       },
       {
         "id": "c",
-        "text": "to show that Priya was his favourite student"
+        "text": "to show that Hana was his favourite student"
       },
       {
         "id": "d",
-        "text": "to show that Mr Okafor thought Priya would play badly"
+        "text": "to show that Mr Okafor thought Hana would play badly"
       }
     ],
     "answer": "b",
     "hints": [
       "If someone comforts you without looking at you, how might it feel?",
-      "Who does finally help Priya feel better later in the story?"
+      "Who does finally help Hana feel better later in the story?"
     ],
     "explain": {
       "steps": [
@@ -5539,12 +5823,12 @@
         },
         {
           "phase": "solve",
-          "text": "He did not look at Priya, and he says the same words to everyone. So his comfort felt automatic, and Priya was still nervous. This sets up the sign later — Dev's sign is what really helps her.",
+          "text": "He did not look at Hana, and he says the same words to everyone. So his comfort felt automatic, and Hana was still nervous. This sets up the sign later — Dev's sign is what really helps her.",
           "figure": null
         },
         {
           "phase": "check",
-          "text": "After he speaks, Priya's nerves continue: her first note is 'thin and shaky'. ✓",
+          "text": "After he speaks, Hana's nerves continue: her first note is 'thin and shaky'. ✓",
           "figure": null
         }
       ]
@@ -5562,24 +5846,28 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-inference-273",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "inference",
     "learningObjective": "Interpret a character's words and actions at the end of a story.",
     "level": "advanced",
     "type": "mc",
-    "stem": "At the end, Priya folds the sign carefully, puts it in her violin case and says **\"Ask me again tomorrow\"** while smiling. What does this suggest?",
+    "stem": "At the end, Hana folds the sign carefully, puts it in her violin case and says **\"Ask me again tomorrow\"** while smiling. What does this suggest?",
     "figure": null,
     "passage": {
       "id": "y5-violin-solo",
       "title": "The Sign",
-      "text": "Priya had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Priya could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nPriya lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO PRIYA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nPriya took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
+      "text": "Hana had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Hana could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nHana lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO HANA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nHana took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
       "kind": "narrative"
     },
     "options": [
@@ -5602,7 +5890,7 @@
     ],
     "answer": "a",
     "hints": [
-      "What does Priya do with the sign? Would you do that with something you hated?",
+      "What does Hana do with the sign? Would you do that with something you hated?",
       "Is she smiling or frowning when she speaks?"
     ],
     "explain": {
@@ -5637,12 +5925,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-structure-274",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "structure",
@@ -5654,29 +5946,29 @@
     "passage": {
       "id": "y5-violin-solo",
       "title": "The Sign",
-      "text": "Priya had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Priya could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nPriya lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO PRIYA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nPriya took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
+      "text": "Hana had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Hana could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nHana lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO HANA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nHana took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
       "kind": "narrative"
     },
     "options": [
       {
         "id": "a",
-        "text": "Priya checks her violin backstage."
+        "text": "Hana checks her violin backstage."
       },
       {
         "id": "b",
-        "text": "Priya slides the sign into her violin case."
+        "text": "Hana slides the sign into her violin case."
       },
       {
         "id": "c",
-        "text": "Priya sees Dev's sign."
+        "text": "Hana sees Dev's sign."
       },
       {
         "id": "d",
-        "text": "Priya sees her family through the curtain."
+        "text": "Hana sees her family through the curtain."
       },
       {
         "id": "e",
-        "text": "Priya plays a shaky first note."
+        "text": "Hana plays a shaky first note."
       }
     ],
     "answer": [
@@ -5720,12 +6012,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   },
   {
     "id": "rd-y5-main-idea-275",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 5,
     "domain": "reading",
     "strand": "main-idea",
@@ -5737,7 +6033,7 @@
     "passage": {
       "id": "y5-violin-solo",
       "title": "The Sign",
-      "text": "Priya had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Priya could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nPriya lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO PRIYA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nPriya took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
+      "text": "Hana had practised the solo a hundred times in her bedroom, where the only audience was a row of stuffed animals and a sleepy cat. Tonight, the audience was three hundred people on plastic chairs in the school hall, and every one of them seemed to be watching the stage.\n\nBackstage, she checked her violin for the fourth time. The strings were in tune. Her bow was ready. Her fingers, however, had turned to ice.\n\n\"You'll be fine,\" said Mr Okafor, the music teacher, without looking up from his clipboard. He said that to everyone.\n\nThrough a gap in the curtain, Hana could see her family in the third row: Mum with her phone already raised, Dad pretending not to be nervous, and her little brother Dev, swinging his legs and holding something on his lap. It was the cardboard sign he had been colouring all week. She had told him not to bring it. She had told him it was embarrassing.\n\nThe choir finished. The applause faded. Mr Okafor nodded at her, and suddenly the stage lights were so bright that the hall beyond them disappeared into a warm, buzzing darkness.\n\nHana lifted the violin to her chin. The first note came out thin and shaky, like a question nobody had asked. Her bow trembled. For one terrible second she thought about walking off.\n\nThen she saw it, held high above the third row in the glow of the exit sign: a lopsided rainbow, a stick-figure girl with a violin, and four wobbly words in purple pencil — GO HANA YOU ROCK.\n\nSomething in her chest loosened. The next note was steadier, and the one after that steadier still. By the final bars, she had stopped counting and started playing.\n\nAfterwards, in the car park, Dev asked if she was still cross about the sign.\n\nHana took it from him, folded it carefully and slid it into her violin case. \"Ask me again tomorrow,\" she said, smiling.",
       "kind": "narrative"
     },
     "options": [
@@ -5755,7 +6051,7 @@
       },
       {
         "id": "d",
-        "text": "a girl who gets through her nerves with help from her brother's support"
+        "text": "a girl who overcomes her nerves with her little brother's support"
       }
     ],
     "answer": "d",
@@ -5772,7 +6068,7 @@
         },
         {
           "phase": "solve",
-          "text": "Priya is very nervous (fingers 'turned to ice', a shaky first note). Seeing Dev's sign calms her, and she plays well. So the story is about overcoming nerves with her brother's support.",
+          "text": "Hana is very nervous (fingers 'turned to ice', a shaky first note). Seeing Dev's sign calms her, and she plays well. So the story is about overcoming nerves with her brother's support.",
           "figure": null
         },
         {
@@ -5783,8 +6079,8 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "Mr Okafor appears briefly; the story follows Priya.",
-      "c": "Dev made the sign, but the story is told from Priya's side.",
+      "b": "Mr Okafor appears briefly; the story follows Hana.",
+      "c": "Dev made the sign, but the story is told from Hana's side.",
       "a": "Dev asks a question in the car park; there is no argument."
     },
     "accessibility": {
@@ -5795,6 +6091,10 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+    }
   }
 ]

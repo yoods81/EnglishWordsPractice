@@ -1,16 +1,16 @@
 // Reading Y5 — Test A, passage 6 (informative). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P = {
   id: "y5-coral-spawning", title: "The Night the Reef Comes Alive", kind: "informative",
-  text: `For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release their eggs into the sea at almost exactly the same moment. Scientists call this event mass spawning.
+  text: `For most of the year, the corals of the Great Barrier Reef seem to do very little. They sit in the warm, clear water, growing only a few centimetres each year. But on a handful of nights in late spring, something remarkable happens: millions of corals release tiny bundles of eggs and sperm into the sea within the same few hours. Scientists call this event mass spawning.
 
 **What sets it off?**
 Corals have no eyes or brains, so how do they know when to spawn? Researchers believe they respond to a combination of signals. First, the water must have warmed to the right temperature after winter. Second, the corals seem to sense the light of the moon, and spawning usually begins a few nights after a full moon. Finally, they respond to the darkness that follows sunset. When all three signals line up, the corals act together.
 
 **A blizzard in reverse**
-Each coral releases tiny round bundles, coloured pink, orange or white, which drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.
+The round bundles, coloured pink, orange or white, drift slowly upwards. Divers who have seen spawning often describe it as an underwater snowstorm — except that the 'snow' falls up. At the surface, the bundles break apart and mix with those from other corals of the same kind, making tiny new coral babies called larvae.
 
 **Why all at once?**
-Releasing eggs at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.
+Spawning at the same time gives corals a better chance of success. Fish and other sea creatures feast on the bundles, but there are far too many for them to eat. Enough survive to drift away, settle on the sea floor and begin new coral colonies.
 
 **Watching for change**
 Scientists study spawning closely because it shows how healthy the reef is. Warmer oceans can stress corals and may affect how often and how successfully they spawn. By understanding this extraordinary night, researchers hope to find ways to help the reef recover and keep growing for future generations.`,

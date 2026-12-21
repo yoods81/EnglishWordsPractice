@@ -5,7 +5,7 @@ const P5 = {
 
 Guess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.
 
-The best part was the room full of giant animals that lived in Australia a very long time ago. There was a wombat as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.
+The best part was the room full of giant animals that lived in Australia a very long time ago. There was an animal like a giant wombat, and it was as big as a car! It is called a diprotodon. I stood next to its skeleton, and it was much taller than me. Mr Tran took a photo, so I will show you when you visit.
 
 We also touched a real rock from space. It felt cold and much heavier than it looked.
 

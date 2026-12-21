@@ -48,7 +48,7 @@ export default [
   { n: 35, strand: "detail", lv: "f", passage: P3, obj: "Find two facts that are stated in an information text.",
     stem: "Which **two** things does the text say about echidnas?",
     multi: ["They do not have teeth.", "They live only in deserts.", "They lay eggs.", "They have short tongues.", "Their babies are called joeys."], ans: ["a", "c"],
-    why: { b: "Paragraph 1 says they live in many places, 'from snowy mountains to hot, dry deserts'.", d: "Paragraph 2 says the tongue is long, not short.", e: "Joey is the name for a baby kangaroo. A baby echidna is called a puggle." },
+    why: { b: "Paragraph 1 says they live in many places, 'from snowy mountains to hot, dry deserts'.", d: "Paragraph 2 says the tongue is long, not short.", e: "Joey is a word for a baby kangaroo. Paragraph 4 says a baby echidna is called a puggle." },
     hints: ["Check each choice against the words in the text.", "Paragraphs 2 and 4 will help."],
     u: "Only choose things the text actually says.",
     s: "Paragraph 2 says: 'It does not have any teeth.' Paragraph 4 says: 'they are mammals that lay eggs'.",

@@ -11,11 +11,11 @@ const P = {
 • a short length of wire for hanging
 
 **Steps**
-1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box.
+1. Ask an adult to cut the bamboo into pieces a little shorter than the depth of the box. Cut each piece so it has a solid joint at one end. Bees like tunnels that are closed at the back.
 2. Rub the cut ends with sandpaper until they are smooth. Rough edges can tear a bee's delicate wings.
 3. Pack the pieces into the box with the open ends facing out. They should fit so firmly that none slide out when the box is tipped.
 4. Twist the wire around the box to make a hanger.
-5. Hang the hotel about one metre off the ground, facing north or east so that it catches the morning sun. Bees need warmth to get moving each day.
+5. Hang the hotel about one metre off the ground, facing north-east so that it catches the morning sun. Bees need warmth to get moving each day.
 6. Make sure there are plenty of flowers nearby, so your guests have food.
 
 **Caring for your hotel**

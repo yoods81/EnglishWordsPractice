@@ -1,7 +1,7 @@
 // Reading Y5 — passage 2 (informative). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P2 = {
-  id: "y5-mangroves", title: "Mangroves: Trees with Wet Feet", kind: "informative",
-  text: `Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. Twice a day the tide rises around them, and twice a day it drains away again.
+  id: "y5-mangroves", title: "Forests Between the Tides", kind: "informative",
+  text: `Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. In most of these places the tide rises around them twice a day, and twice a day it drains away again.
 
 Living in the mud
 Mud near the sea holds very little air, and roots need air to stay alive. Many mangroves solve this problem with special roots that poke straight up out of the mud like rows of pencils. When the tide is out, these roots take in air through tiny holes.
@@ -34,7 +34,7 @@ export default [
     hints: ["Look at the title and the headings together.", "Which choice covers every section, not just one?"],
     u: "The main idea is what the whole text is about. A detail is only in one part.",
     s: "The headings are 'Living in the mud', 'Dealing with salt', 'A nursery for sea creatures' and 'Guarding the coast'. The first two explain how mangroves survive; the last two explain why they matter.",
-    c: "The title 'Trees with Wet Feet' is about mangroves too, not fishing, harbours or tides. ✓" },
+    c: "The headings and the opening are all about the trees themselves. Fishing, harbours and tides are only small parts. ✓" },
   { n: 23, strand: "structure", lv: "f", passage: P2, obj: "Use headings to find information in a text.",
     stem: "Under which heading would you find out where **young prawns** hide?",
     mc: ["A nursery for sea creatures", "Living in the mud", "Dealing with salt", "Guarding the coast"], ans: "a",

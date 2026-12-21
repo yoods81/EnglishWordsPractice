@@ -1,7 +1,7 @@
 // Reading Y5 — passage 7 (explanation). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P7 = {
-  id: "y5-godwit-flight", title: "The Longest Flight", kind: "informative",
-  text: `Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of northern Australia and New Zealand and flies north towards Alaska, stopping only once or twice along the way. A few months later it makes the return journey across the Pacific Ocean, and some godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without food, water or rest.
+  id: "y5-godwit-flight", title: "The Godwit's Great Flight", kind: "informative",
+  text: `Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of New Zealand and eastern Australia and flies north to Alaska, usually stopping once on the coasts of Asia to rest and feed. A few months later it makes the return journey across the Pacific Ocean, and many godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without once landing for food, water or rest.
 
 Why would a bird weighing less than half a kilogram take on such a challenge?
 
@@ -11,7 +11,7 @@ Preparing for the flight is hard work. In the weeks before they leave, godwits e
 
 How do they find their way? Scientists think godwits may use the position of the sun and stars, and perhaps even Earth's magnetic field, like a built-in compass. They also choose their moment carefully, often leaving when the winds will push them along.
 
-Sadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure the longest flight in the bird world continues.`,
+Sadly, many of the mudflats that godwits depend on, especially the places where they stop to rest, are disappearing under new buildings and ports. Protecting these feeding grounds is the only way to make sure one of the greatest journeys in the bird world continues.`,
 };
 
 export default [
@@ -42,10 +42,10 @@ export default [
   { n: 74, strand: "inference", lv: "a", passage: P7, obj: "Use information in a text to predict an outcome.",
     stem: "What would **most likely** happen to a godwit that set off before it had stored enough fat?",
     mc: ["It might run out of energy before it reached land.", "It could stop and eat while flying over the ocean.", "It would fly faster because it was lighter.", "It would be better at finding its way by the stars."], ans: "a",
-    why: { b: "The text says the flight is 'without food, water or rest' across the ocean, and the bird's stomach has shrunk.", c: "Being lighter helps a little, but the text says fat is the fuel. Without fuel, speed does not help.", d: "The text links finding the way to the sun, stars and magnetic field — not to fat." },
+    why: { b: "The text says the flight is 'without once landing for food, water or rest' across the ocean, and the bird's stomach has shrunk.", c: "Being lighter helps a little, but the text says fat is the fuel. Without fuel, speed does not help.", d: "The text links finding the way to the sun, stars and magnetic field — not to fat." },
     hints: ["What does the text say fat is for?", "Can the bird eat during the flight?"],
     u: "To predict, use what the text says about why godwits need to prepare.",
-    s: "Paragraph 4 says fat is 'fuel for the journey', and paragraph 1 says they fly 'without food, water or rest'. A bird without enough fat would not have enough fuel to finish such a long flight.",
+    s: "Paragraph 4 says fat is 'fuel for the journey', and paragraph 1 says they fly 'without once landing for food, water or rest'. A bird without enough fat would not have enough fuel to finish such a long flight.",
     c: "This explains why the writer says 'Preparing for the flight is hard work'. ✓" },
   { n: 75, strand: "structure", lv: "a", passage: P7, obj: "Explain how the final paragraph of an explanation differs from the rest.",
     stem: "How is the **last paragraph** different from the paragraphs before it?",
