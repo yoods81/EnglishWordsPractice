@@ -15,8 +15,8 @@ const wrap = (sql) => { let a = []; const st = { bind: (...x) => { a = x; return
 const env = { SESSION_SECRET: "secret", DB: { prepare: wrap, batch: async (s) => { s.forEach((x) => x._exec()); return []; } } };
 async function cookie(id, role) { const exp = Date.now() + 1e6, p = `${id}.${role}.${exp}`; const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("secret"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return `${p}.${Buffer.from(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(p))).toString("hex")}`; }
-async function call(who, method, path, body) {
-  const h = { "content-type": "application/json" };
+async function call(who, method, path, body, extra) {
+  const h = Object.assign({ "content-type": "application/json" }, extra || {});
   if (who) h.cookie = `ywp_session=${encodeURIComponent(await cookie(who.id, who.role))}`;
   const res = await worker.fetch(new Request("https://x.test/api" + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined }), env);
   return { status: res.status, data: await res.json().catch(() => null) };
@@ -338,4 +338,32 @@ test("W18 Full Test list: Resume and last score per account; result compares onl
   assert.equal(l2.open, null); assert.equal(l2.last.attemptId, l1.open.attemptId);
   const other = (await call(paid, "GET", "/naplan/forms?year=7&domain=numeracy")).data.forms[0];
   assert.equal(other.last, null, "another account sees none of it");
+});
+
+test("W19 Korean edition: X-Lang ko sends Korean hints, steps, mistake notes, tip and worked example; English otherwise", async () => {
+  const it = items.find((i) => i.id === "num-y3-addition-001"), ex = exAdd;
+  const wrongKey = Object.keys(it.distractorAnalysis)[0];
+  it.ko = { hints: it.hints.map((_, k) => `힌트 ${k + 1}`), steps: it.explain.steps.map((_, k) => `단계 ${k + 1}`),
+    why: Object.fromEntries(Object.keys(it.distractorAnalysis).map((k) => [k, "받아올림을 잊었어요."])), tip: "팁이에요." };
+  ex.ko = { title: "예시 제목", steps: ex.steps.map((_, k) => `예시 ${k + 1}`) };
+  const KO = { "x-lang": "ko" };
+  try {
+    let r = await call(null, "POST", "/naplan/practice/answer", { itemId: it.id, answer: wrongKey }, KO);
+    assert.equal(r.data.correct, false);
+    assert.deepEqual(r.data.hints, it.ko.hints);
+    assert.deepEqual(r.data.explain.steps.map((s) => s.text), it.ko.steps);
+    assert.deepEqual(r.data.explain.steps.map((s) => s.figure), it.explain.steps.map((s) => s.figure || null).map((f, k) => it.explain.steps[k].figure), "figures stay");
+    assert.equal(r.data.mistake, "받아올림을 잊었어요.");
+    assert.equal(r.data.tip, "팁이에요.");
+    r = await call(null, "POST", "/naplan/practice/answer", { itemId: it.id, answer: wrongKey });
+    assert.deepEqual(r.data.hints, it.hints, "English screen keeps English");
+    assert.ok(!("tip" in r.data) || r.data.tip == null);
+    assert.deepEqual((await call(null, "POST", "/naplan/practice/hint", { itemId: it.id, n: 1 }, KO)).data.hints, ["힌트 1"]);
+    const e = await call(null, "GET", "/naplan/example?year=3&domain=numeracy&strand=addition&level=yearlevel&lang=ko");
+    assert.equal(e.data.example.title, "예시 제목"); assert.equal(e.data.example.steps[0].text, "예시 1");
+    // a Korean block that does not match the English (wrong number of steps) is ignored
+    it.ko.steps = ["하나"];
+    r = await call(null, "POST", "/naplan/practice/answer", { itemId: it.id, answer: wrongKey }, KO);
+    assert.deepEqual(r.data.hints, it.hints);
+  } finally { delete it.ko; delete ex.ko; }
 });

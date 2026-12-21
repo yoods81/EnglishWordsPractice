@@ -56,8 +56,26 @@ export function publicItem(it) {
 }
 
 // The part of an item a student sees after answering (Practice) or after the test (Full Test).
-export function explanation(it) {
-  return { answer: it.answer, explain: it.explain, hints: it.hints, distractorAnalysis: it.distractorAnalysis };
+// lang "ko" (Phase 8): hints, step texts and mistake notes in Korean when the item has a Korean version
+// (built from scripts/naplan/ko/, only when it matches the current English); figures and the question stay as they are.
+export function explanation(it, lang) {
+  const k = koOf(it, lang);
+  if (!k) return { answer: it.answer, explain: it.explain, hints: it.hints, distractorAnalysis: it.distractorAnalysis };
+  return { answer: it.answer, hints: k.hints, distractorAnalysis: k.why, tip: k.tip || null,
+    explain: { ...it.explain, steps: it.explain.steps.map((st, i) => ({ ...st, text: k.steps[i] })) } };
+}
+const koOf = (it, lang) => (lang === "ko" && it && it.ko && Array.isArray(it.ko.steps) && it.ko.steps.length === it.explain.steps.length ? it.ko : null);
+export function hintsFor(it, lang) { const k = koOf(it, lang); return k ? k.hints : it.hints; }
+// A worked example as the student sees it, in Korean when there is a Korean version.
+export function exampleFor(ex, lang) {
+  const k = lang === "ko" && ex.ko && Array.isArray(ex.ko.steps) && ex.ko.steps.length === ex.steps.length ? ex.ko : null;
+  return { id: ex.id, version: ex.version, strand: ex.strand, level: ex.level, title: k ? k.title : ex.title, stem: ex.stem, figure: ex.figure || null,
+    answerText: (k && k.answerText) || ex.answerText, steps: k ? ex.steps.map((st, i) => ({ ...st, text: k.steps[i] })) : ex.steps };
+}
+// The language a request asks for: header X-Lang (the app's api helpers send it) or ?lang=.
+export function langOf(request, url) {
+  const v = (request && request.headers && request.headers.get("x-lang")) || (url && url.searchParams && url.searchParams.get("lang")) || "";
+  return v === "ko" ? "ko" : "en";
 }
 
 // spaces between a number and its unit do not matter ("74 mm" = "74mm"), and cm2/m2 mean cm²/m²
@@ -99,8 +117,9 @@ export function grade(it, given) {
 }
 
 // The mistake note for a wrong answer (by option id, or by the typed value for short answers).
-export function mistakeFor(it, given) {
-  const d = it.distractorAnalysis || {};
+export function mistakeFor(it, given, lang) {
+  const k = koOf(it, lang);
+  const d = (k ? k.why : it.distractorAnalysis) || {};
   if (typeof given === "string") return d[given] || d[norm(given, false)] || null;
   return null;
 }

@@ -487,7 +487,7 @@
       : `<div class="np-input"><input type="text" value="${esc(given || "")}" disabled aria-label="${esc(L("Your answer", "내 답"))}"></div>`;
     const a = Object.assign({ given, hintsUsed: 0 }, x);
     const block = given == null
-      ? `<div class="np-res bad"><span class="np-res-ic" aria-hidden="true">–</span><div><h3>${esc(L("Not answered", "안 푼 문제"))}</h3><p>${esc(L("The answer is", "정답은"))} <b>${esc(U.answerText(it, x))}</b></p></div></div><div class="np-steps">${((x.explain && x.explain.steps) || []).map((s, j) => U.stepHtml(s, j)).join("")}</div>`
+      ? `<div class="np-res bad"><span class="np-res-ic" aria-hidden="true">–</span><div><h3>${esc(L("Not answered", "안 푼 문제"))}</h3><p>${esc(L("The answer is", "정답은"))} <b>${esc(U.answerText(it, x))}</b></p></div></div><div class="np-steps">${((x.explain && x.explain.steps) || []).map((s, j) => U.stepHtml(s, j)).join("")}</div>${U.tipHtml(x)}`
       : U.resultBlock(it, a);
     paint(`<div class="np nt"><button type="button" class="np-back" data-nt-results>← ${esc(L("Back to my results", "결과로 돌아가기"))}</button>
       <div class="np-card"><p class="np-meta">${esc(L(`Question ${k + 1}`, `${k + 1}번 문제`))} · ${esc(U.strandName(it.strand))}</p><p class="np-stem">${md(it.stem)}</p>${U.audioOf(it) ? `<button type="button" class="np-playword" data-nt-audioreview="${k}">🔊 ${esc(L("Hear the word", "단어 듣기"))}</button>` : ""}${U.fig(it.figure, "", U.altOf(it))}${opts}</div>

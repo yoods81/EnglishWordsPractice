@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { audioFile } from "./audio-name.mjs";
+import { koFor, koForExample } from "./ko-src.mjs";
 
 // --check: build in memory and report files that differ from what is on disk (used by npm test N8).
 const CHECK = process.argv.includes("--check");
@@ -107,12 +108,12 @@ function expand(domain, year, strand, x, plan) {
     curriculumCode: null, difficultyScore: null, estimatedTime: null,
   };
   if (x.compute) it.check = { compute: x.compute[0], equals: String(x.compute[1]) };
-  if (x.ko) it.ko = x.ko;
   return it;
 }
 
 // fields that make up "the content" (what a reviewer and the admin approved)
-const contentOf = (it) => { const { version, status, review, ...rest } = it; return rest; };
+// Korean text (Phase 8, scripts/naplan/ko/) is not content: adding or fixing a translation keeps the English approval.
+const contentOf = (it) => { const { version, status, review, ko, ...rest } = it; return rest; };
 
 async function buildBank(name) {
   const [domain, y] = name.split("-y"), year = Number(y), dir = path.join(SRC, name);
@@ -149,6 +150,11 @@ async function buildBank(name) {
   };
   const itemsFile = path.join(ROOT, `worker/naplan/items/${name}.json`), exFile = path.join(ROOT, `worker/naplan/examples/${name}.json`);
   const ch = keep(itemsFile, items), che = keep(exFile, examples);
+  // Korean edition: attach translations whose fingerprint matches the English they were made from
+  const koFile = path.join(ROOT, `scripts/naplan/ko/${name}.json`), tr = readJson(koFile, {});
+  let koN = 0, koMissing = 0;
+  for (const it of items) { const k = koFor(it, tr[it.id]); if (k) { it.ko = k; koN++; } else koMissing++; }
+  for (const ex of examples) { const k = koForExample(ex, tr[ex.id]); if (k) { ex.ko = k; koN++; } else koMissing++; }
   write(itemsFile, JSON.stringify(items, null, 2) + "\n");
   write(exFile, JSON.stringify(examples, null, 2) + "\n");
   // forms: items with form "A" → forms/y3-numeracy-A.json, in formOrder (strand order) then source order
@@ -170,7 +176,7 @@ async function buildBank(name) {
     write(file, JSON.stringify(form, null, 2) + "\n");
   }
   const lv = (l) => items.filter((i) => i.testEligibility === "practice" && i.level === l).length;
-  if (!CHECK) console.log(`${name}: ${items.length} items (practice f/y/a ${lv("foundation")}/${lv("yearlevel")}/${lv("advanced")}, forms ${Object.entries(byForm).map(([k, v]) => k + " " + v.length).join(", ") || "none"}), ${examples.length} examples; content changed: ${ch} items, ${che} examples`);
+  if (!CHECK) console.log(`${name}: ${items.length} items (practice f/y/a ${lv("foundation")}/${lv("yearlevel")}/${lv("advanced")}, forms ${Object.entries(byForm).map(([k, v]) => k + " " + v.length).join(", ") || "none"}), ${examples.length} examples; content changed: ${ch} items, ${che} examples; Korean ${koN}, needs translation ${koMissing}`);
 }
 
 const arg = process.argv.slice(2).find((a) => !a.startsWith("--"));

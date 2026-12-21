@@ -13,7 +13,7 @@
 //   GET /api/naplan/mistakes?slot=&year=&domain= -> { tier, total, items:[{ item, myAnswer, answer, explain, hints, mistake, source, at }] }
 //   GET/PUT /api/admin/naplan/settings       -> { settings, defaults, log }
 import TypingCore from "../public/js/typing-core.js";
-import { getBank, publicItem, explanation, mistakeFor } from "./naplan/bank.js";
+import { getBank, publicItem, explanation, mistakeFor, langOf } from "./naplan/bank.js";
 import { guestId } from "./usage.js";
 
 export const NAP_DEFAULTS = { guestDaily: 10, freeDaily: 30, coinCorrect: 2, coinDailyCap: 40, testBonus: 30, testBonusMinPct: 80 };
@@ -258,7 +258,7 @@ export async function progressFor(env, session, slot, year, now) {
   return out;
 }
 
-export async function mistakesFor(env, session, slot, year, domain) {
+export async function mistakesFor(env, session, slot, year, domain, lang) {
   const tier = tierOf(session);
   const hist = await history(env, session.id, slot);
   let list = mistakesOf(hist).filter((a) => (!year || a.year === year) && (!domain || a.domain === domain));
@@ -270,7 +270,7 @@ export async function mistakesFor(env, session, slot, year, domain) {
       let given = null;
       try { given = JSON.parse(a.answer); } catch (e) { /* stored by the server, always JSON */ }
       return Object.assign({ item: publicItem(a.it), myAnswer: given, at: a.at, source: a.mode === "test" ? { mode: "test", title: a.formTitle } : { mode: "practice" } },
-        explanation(a.it), { mistake: mistakeFor(a.it, given) });
+        explanation(a.it, lang), { mistake: mistakeFor(a.it, given, lang) });
     }),
   };
 }
@@ -327,7 +327,7 @@ export async function handleNaplanProgress(route, request, env, url, h, session,
   if (route === "/naplan/mistakes") {
     if (!session) return h.json({ error: "login_required" }, 401);
     const domain = url.searchParams.get("domain") || null;
-    return h.json(await mistakesFor(env, session, slotOf(url.searchParams.get("slot")), year, domain));
+    return h.json(await mistakesFor(env, session, slotOf(url.searchParams.get("slot")), year, domain, langOf(request, url)));
   }
   return null;
 }

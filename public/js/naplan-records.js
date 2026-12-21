@@ -24,7 +24,7 @@
   const year = () => (window.NaplanHub ? NaplanHub.targetYear() : 3);
   const available = () => !!(window.NaplanHub && NaplanHub.meta && NaplanHub.meta.open);
   async function get(path) {
-    const r = await fetch("/api" + path, { credentials: "same-origin", cache: "no-store" });
+    const r = await fetch("/api" + path, { credentials: "same-origin", cache: "no-store", headers: { "x-lang": currentLang === "ko" ? "ko" : "en" } });
     if (!r.ok) throw new Error("http_" + r.status);
     return r.json();
   }

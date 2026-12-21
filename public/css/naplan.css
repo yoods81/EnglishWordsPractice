@@ -252,6 +252,9 @@ html[data-theme="dark"] .np-playword { background: #1fae8c; box-shadow: 0 3px 0 
 .np-res p b { color: var(--text); }
 .np-mistake { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #fff1e6; font-size: .94rem; line-height: 1.45; }
 .np-mistake b { color: #a64d10; }
+/* Korean edition tip (Phase 8): soft mint note under the steps, not a button — no border, no pill */
+.np-tip { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: #e8f7f1; font-size: .94rem; line-height: 1.5; }
+.np-tip b { color: #0b7a62; margin-right: 4px; }
 .np-steps { display: grid; gap: 14px; margin: 4px 0 16px; }
 .np-step { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
 .np-step-n { width: 34px; height: 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; color: #fff; background: var(--accent); box-shadow: 0 2px 0 var(--accent-dark); }
@@ -345,6 +348,8 @@ html[data-theme="dark"] .np-hints p b, html[data-theme="dark"] .np-hintbtn, html
 html[data-theme="dark"] .np-msg { color: #f5d38a; }
 html[data-theme="dark"] .np-mistake { background: #3d2616; }
 html[data-theme="dark"] .np-mistake b { color: #ffb37a; }
+html[data-theme="dark"] .np-tip { background: #173a31; }
+html[data-theme="dark"] .np-tip b { color: #7fe0c4; }
 html[data-theme="dark"] .np-split div { background: #1b2b25; }
 html[data-theme="dark"] .np-start { background: linear-gradient(180deg, #17302a, #1a2533); box-shadow: 0 3px 0 #23463d; }
 html[data-theme="dark"] .np-arr, html[data-theme="dark"] .np-cat { box-shadow: 0 2px 0 #23463d; }

@@ -28,7 +28,7 @@
 //        sample the admin approved one by one (decision 8). Test-form items are never bulk-approved.
 //   GET  /api/admin/naplan/examples?year=&domain=            -> { examples:[example + state + problems] }   (approve via /flag with the example id)
 import TypingCore from "../public/js/typing-core.js";
-import { getBank, publicItem, explanation, grade, mistakeFor, testRules, YEARS, DOMAINS, LEVELS } from "./naplan/bank.js";
+import { getBank, publicItem, explanation, grade, mistakeFor, hintsFor, exampleFor, langOf, testRules, YEARS, DOMAINS, LEVELS } from "./naplan/bank.js";
 import { itemProblems, exampleProblems } from "./naplan/validate.js";
 import { readNapSettings, tierOf, isPremium, napWho, napCap, napLimit, napTake, practiceCoins, testBonus, handleNaplanProgress } from "./naplan-progress.js";
 
@@ -142,7 +142,7 @@ async function practiceItem(env, h, session, body) {
   return { it, attempt };
 }
 
-async function practiceHint(env, h, session, body, now) {
+async function practiceHint(env, h, session, body, now, lang) {
   const { it, attempt, err } = await practiceItem(env, h, session, body);
   if (err) return err;
   const n = int(body.n, 1, it.hints.length, 1);
@@ -152,7 +152,7 @@ async function practiceHint(env, h, session, body, now) {
        ON CONFLICT(attempt_id, item_id) DO UPDATE SET hints_used = MAX(naplan_answers.hints_used, excluded.hints_used) WHERE naplan_answers.answer IS NULL`
     ).bind(attempt.id, it.id, it.version, n, today(now), now).run();
   }
-  return h.json({ hints: it.hints.slice(0, n), hintCount: it.hints.length });
+  return h.json({ hints: hintsFor(it, lang).slice(0, n), hintCount: it.hints.length });
 }
 
 async function practiceAnswer(env, h, session, body, now, request) {
@@ -164,7 +164,8 @@ async function practiceAnswer(env, h, session, body, now, request) {
   const { settings } = await readNapSettings(env);
   const tier = tierOf(session);
   const { who, setCookie } = await napWho(request, env, session);
-  const reply = (correct, hints, given, extra) => h.json(Object.assign({ correct, hintsUsed: hints, ...explanation(it), mistake: correct ? null : mistakeFor(it, given) }, extra || {}), 200, setCookie ? { "set-cookie": setCookie } : {});
+  const lang = langOf(request);
+  const reply = (correct, hints, given, extra) => h.json(Object.assign({ correct, hintsUsed: hints, ...explanation(it, lang), mistake: correct ? null : mistakeFor(it, given, lang) }, extra || {}), 200, setCookie ? { "set-cookie": setCookie } : {});
   const slot = attempt ? Number(attempt.slot) || 0 : 0;
   if (attempt) {
     const prev = await env.DB.prepare("SELECT answer, correct, hints_used FROM naplan_answers WHERE attempt_id = ? AND item_id = ?").bind(attempt.id, it.id).first();
@@ -262,7 +263,7 @@ async function testState(env, h, attempt, now) {
   });
 }
 
-async function testResult(env, h, attempt, now) {
+async function testResult(env, h, attempt, now, lang) {
   const form = getBank().formById.get(attempt.form_id);
   const { byId } = getBank();
   const { results } = await env.DB.prepare("SELECT item_id, item_version, answer, correct, flagged FROM naplan_answers WHERE attempt_id = ?").bind(attempt.id).all();
@@ -273,7 +274,7 @@ async function testResult(env, h, attempt, now) {
     const given = r && r.answer != null ? JSON.parse(r.answer) : null;
     const correct = !!(r && r.correct);
     return Object.assign({ item: publicItem(it), myAnswer: given, correct, flagged: !!(r && r.flagged), versionShown: r ? Number(r.item_version) : it.version },
-      explanation(it), { mistake: given != null && !correct ? mistakeFor(it, given) : null });
+      explanation(it, lang), { mistake: given != null && !correct ? mistakeFor(it, given, lang) : null });
   });
   // Score change is shown only against an earlier sitting of the same test (plan: Test A and B are not compared).
   const prev = await env.DB.prepare("SELECT score, total, submitted_at FROM naplan_attempts WHERE user_id = ? AND slot = ? AND form_id = ? AND mode = 'test' AND status IN ('submitted', 'expired') AND id != ? AND submitted_at < ? ORDER BY submitted_at DESC LIMIT 1")
@@ -324,10 +325,10 @@ async function handleTest(route, request, env, url, h, session, now) {
   attempt = await expireIfDue(env, attempt, now);
   const closed = !OPEN.includes(attempt.status);
 
-  if (route === "/naplan/test/result" && isGet) return closed ? testResult(env, h, attempt, now) : h.json({ error: "not_finished" }, 409);
+  if (route === "/naplan/test/result" && isGet) return closed ? testResult(env, h, attempt, now, langOf(request, url)) : h.json({ error: "not_finished" }, 409);
   if (route === "/naplan/test/submit" && request.method === "POST") {
     if (!closed) attempt = await finish(env, attempt, "submitted", Math.min(now, Number(attempt.deadline_at) + GRACE_MS));
-    return testResult(env, h, attempt, now);
+    return testResult(env, h, attempt, now, langOf(request, url));
   }
   if (closed) return h.json({ closed: true, status: attempt.status }, route === "/naplan/test/state" ? 200 : 409);
   if (route === "/naplan/test/state" && isGet) return testState(env, h, attempt, now);
@@ -531,7 +532,7 @@ export async function handleNaplan(route, request, env, url, h) {
     const list = getBank().examples.filter((ex) => ex.year === year && ex.domain === domain && ex.strand === strand && exampleVisible(ex, stateOf(states, ex)));
     list.sort((a, b) => Math.abs((order[a.level] ?? 1) - (order[level] ?? 1)) - Math.abs((order[b.level] ?? 1) - (order[level] ?? 1)));
     const ex = list[0];
-    return h.json({ example: ex ? { id: ex.id, version: ex.version, strand: ex.strand, level: ex.level, title: ex.title, stem: ex.stem, figure: ex.figure || null, answerText: ex.answerText, steps: ex.steps } : null });
+    return h.json({ example: ex ? exampleFor(ex, langOf(request, url)) : null });
   }
 
   if (route === "/naplan/forms" && request.method === "GET") {
@@ -564,7 +565,7 @@ export async function handleNaplan(route, request, env, url, h) {
   const body = await readBody(request);
   if (!body) return h.json({ error: "bad_request" }, 400);
   if (route === "/naplan/practice/start") return practiceStart(env, h, session, body, now, request);
-  if (route === "/naplan/practice/hint") return practiceHint(env, h, session, body, now);
+  if (route === "/naplan/practice/hint") return practiceHint(env, h, session, body, now, langOf(request, url));
   if (route === "/naplan/practice/answer") return practiceAnswer(env, h, session, body, now, request);
 
   if (route === "/naplan/report") {

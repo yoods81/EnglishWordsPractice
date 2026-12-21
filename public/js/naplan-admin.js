@@ -167,6 +167,18 @@
     });
   }
 
+  // Korean edition (Phase 8): what the Korean screen shows instead of the English hints / steps / mistake notes
+  function koHtml(it) {
+    const k = it.ko;
+    if (!k) return `<h4>한국어판</h4><p class="nap-adm-hint">${esc(L("No Korean version yet — the Korean screen shows the English text.", "아직 한국어판이 없어요. 한국어 화면에도 영어 해설이 나와요."))}</p>`;
+    const why = Object.entries(k.why || {}).map(([key, v]) => `<li>${esc(key)} — ${esc(v)}</li>`).join("");
+    return `<details class="nap-adm-ko"><summary>한국어판${k.tip ? " · 한국 학생 팁 있음" : ""}</summary>
+      ${k.title ? `<h4>제목</h4><p>${esc(k.title)}</p>` : ""}
+      ${k.hints ? `<h4>힌트</h4><ol>${k.hints.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>` : ""}
+      <h4>해설</h4>${(k.steps || []).map((t) => `<p>${md(t)}</p>`).join("")}
+      ${why ? `<h4>실수 설명</h4><ul>${why}</ul>` : ""}
+      ${k.tip ? `<h4>한국 학생 팁</h4><p>${md(k.tip)}</p>` : ""}</details>`;
+  }
   function body(it) {
     const P = PHASE(), st = it.state;
     if (it.isExample) it = Object.assign({}, it, { options: [], hints: [], learningObjective: "", explain: { steps: it.steps }, distractorAnalysis: {} });
@@ -188,6 +200,7 @@
       <h4>${esc(L("Hints", "힌트"))}</h4><ol>${it.hints.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>`}
       <h4>${esc(it.isExample ? L("Steps", "풀이 단계") : L("Explanation", "해설"))}</h4>
       ${it.explain.steps.map((s, i) => `<div class="nap-adm-step"><b>${esc(P[s.phase] || s.phase)}</b><p>${md(s.text)}</p><div data-step="${i}"></div></div>`).join("")}
+      ${koHtml(it)}
       ${it.accessibility && it.accessibility.figureAlt ? `<h4>${esc(L("Picture description", "그림 설명(화면 읽기용)"))}</h4><p>${esc(it.accessibility.figureAlt)}</p>` : ""}
       ${it.problems.length ? `<div class="nap-adm-problems"><b>${esc(L("Automatic check problems", "자동 검사 문제"))}</b><ul>${it.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}
       ${st.disabled ? `<p class="nap-adm-hint">${esc(L("Switched off: ", "꺼진 이유: "))}${esc(st.disabledReason || "")}</p>` : ""}

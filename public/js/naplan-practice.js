@@ -30,8 +30,10 @@
 
   /* ---------- small helpers ---------- */
   async function api(path, body) {
-    const res = await fetch("/api" + path, body === undefined ? { credentials: "same-origin", cache: "no-store" }
-      : { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    // X-Lang: the server sends Korean hints, explanations and mistake notes to the Korean screen (Phase 8)
+    const lang = currentLang === "ko" ? "ko" : "en";
+    const res = await fetch("/api" + path, body === undefined ? { credentials: "same-origin", cache: "no-store", headers: { "x-lang": lang } }
+      : { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-lang": lang }, body: JSON.stringify(body) });
     const data = await res.json().catch(() => null);
     if (!res.ok) { const e = new Error((data && data.error) || "http_" + res.status); e.status = res.status; e.data = data; throw e; }
     return data;
@@ -351,7 +353,11 @@
       : `<div class="np-res bad"><span class="np-res-ic" aria-hidden="true">!</span><div><h3>${esc(L("Not quite", "아쉬워요"))}</h3><p>${esc(L("The answer is", "정답은"))} <b>${esc(answerText(it, a))}</b>${esc(L(endStop(answerText(it, a)) + (it.type === "mc" ? " You chose " : " You wrote "), ". 내 답: "))}${esc(givenText(it, a.given))}${esc(L(endStop(givenText(it, a.given)), ""))}</p></div></div>`;
     const mistake = !a.correct && a.mistake ? `<p class="np-mistake"><b>${esc(L("What happened:", "왜 틀렸을까:"))}</b> ${md(a.mistake)}</p>` : "";
     const steps = ((a.explain && a.explain.steps) || []).map((st, k) => stepHtml(st, k)).join("");
-    return `${head}${mistake}<div class="np-steps">${steps}</div>`;
+    return `${head}${mistake}<div class="np-steps">${steps}</div>${tipHtml(a)}`;
+  }
+  // Korean edition (Phase 8): a common mistake for Korean-speaking students, sent only with Korean explanations
+  function tipHtml(a) {
+    return a && a.tip && currentLang === "ko" ? `<p class="np-tip"><b>${esc("한국 학생 팁")}</b> ${md(a.tip)}</p>` : "";
   }
   function renderAnswered() {
     setScreen("answered");
@@ -490,7 +496,7 @@
   });
 
   // shared with the Full Test player (naplan-test.js): same question text, pictures and explanation blocks
-  window.NaplanUI = { coinHtml, animateCoins, optCls, api, md, esc, plain, fig, flushFigs, altOf, audioOf, stepHtml, resultBlock, answerText, givenText, strandName, slot, DOMAIN, DISCLAIMER, L };
+  window.NaplanUI = { coinHtml, animateCoins, optCls, api, md, esc, plain, fig, flushFigs, altOf, audioOf, stepHtml, resultBlock, tipHtml, answerText, givenText, strandName, slot, DOMAIN, DISCLAIMER, L };
   window.NaplanPractice = {
     open: openStart,
     leave() { if (S) toHub(); },
