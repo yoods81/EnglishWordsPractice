@@ -9,7 +9,7 @@ I didn't think it was a tragedy. I thought it was arithmetic. Two hundred and tw
 
 "You're probably right," he had said, and gone on threading film through a projector that was older than my parents. He was the only person in the district who still knew how. The Regent had switched to digital years ago for new releases, but on the last Saturday of every month Mr Ferris ran something old and real, on reels that arrived in battered tin canisters, and he let me watch from the booth.
 
-On the final night, the town turned up. All of it. People I had never seen inside the building queued down the footpath and around the corner past the bakery. We sold out for the first time since the eighties, according to Mr Ferris, and the kiosk ran out of choc-tops before the ads had finished. I stopped counting the money. It didn't matter any more, and besides, my hands were shaking, which was probably the cold.
+On the final night, the town turned up. All of it. People I had never seen inside the building queued down the footpath and around the corner past the bakery. We sold out for the first time since the eighties, according to Mr Ferris, and the kiosk ran out of choc-tops before the ads had finished. I stopped counting the money. It didn't matter any more, and besides, my hands were shaking, which I put down to the draught from the foyer doors.
 
 Mr Ferris had chosen a film I had never heard of, in black and white, about a woman who kept a lighthouse. I didn't watch much of it. Mostly I watched the beam. From the little window of the booth you could see it stretch across the darkness above all those heads, a long cone of dust and light that seemed solid enough to walk along. Every face in the theatre was turned up towards the place where it landed.
 
@@ -34,12 +34,12 @@ export default [
     s: "'nobody who wrote angry letters … had bought a ticket in years'. Mrs Okafor calls it 'a tragedy' but has not seen a film since the narrator was in Year 4. The narrator thinks people who did not come cannot complain.",
     c: "The 'arithmetic' paragraph (thirty tickets on a good night) supports this view. ✓" },
   { n: 272, strand: "inference", lv: "a", passage: P, form: "A", obj: "Recognise when a narrator's explanation is unreliable.",
-    stem: "The narrator says, 'my hands were shaking, which was probably the cold.' What does this most suggest?",
+    stem: "The narrator says, 'my hands were shaking, which I put down to the draught from the foyer doors.' What does this most suggest?",
     mc: ["The narrator is more emotional about the closing than they are willing to admit.", "The heating in the cinema had finally broken down.", "The narrator was nervous about handling so much money.", "The narrator was ill on the final night."], ans: "a",
-    why: { b: "The heating is noisy, but nothing says it broke; and the narrator only says 'probably'.", c: "The narrator has just 'stopped counting the money', so money is not the worry.", d: "There is no sign of illness anywhere in the story." },
-    hints: ["What has the narrator just seen happen at the cinema?", "Why might someone give a reason that sounds unsure, like 'probably'?"],
+    why: { b: "The heating is noisy, but nothing says it broke. The narrator blames a draught, and even that sounds like an excuse.", c: "The narrator has just 'stopped counting the money', so money is not the worry.", d: "There is no sign of illness anywhere in the story." },
+    hints: ["What has the narrator just seen happen at the cinema?", "Why might someone blame something as small as a draught?"],
     u: "A first-person narrator does not always tell us their true feelings. Readers can see more than the narrator says.",
-    s: "The narrator has just watched the whole town arrive for the last night. Shaking hands suggest strong emotion, but the narrator blames 'probably the cold'. This weak excuse shows they are hiding — perhaps even from themselves — how much they care.",
+    s: "The narrator has just watched the whole town arrive for the last night. Shaking hands suggest strong emotion, but the narrator blames 'the draught from the foyer doors'. This weak excuse shows they are hiding — perhaps even from themselves — how much they care.",
     c: "Other details, like keeping the program, point the same way. ✓" },
   { n: 273, strand: "inference", lv: "a", passage: P, form: "A", obj: "Interpret a symbol in a narrative.",
     stem: "At the end of the film, 'the beam folded itself back into the lens and was gone.' What does this image most suggest?",

@@ -19,7 +19,7 @@ My lunch is a stone in my bag.
 The older kids are giants, laughing high above me
 in a language made of jokes I don't get.
 
-In maths a girl called Priya lends me a ruler
+In maths a girl called Lena lends me a ruler
 and rolls her eyes at the clock with me
 as the minutes crawl past on their hands and knees.
 By science we share a secret joke
@@ -55,7 +55,7 @@ export default [
     why: { b: "It is the minutes, not the students, that 'crawl' — this is not meant literally.", c: "Nothing says the clock is broken; it just seems slow.", d: "Crawling is slow, so the lesson feels long, not short." },
     hints: ["Who or what is doing the crawling?", "Is crawling a fast or a slow way to move?"],
     u: "Personification gives human actions to something that is not human — here, time.",
-    s: "Minutes cannot really crawl. By giving them 'hands and knees', the poet shows that the lesson feels as if it is moving at a crawl — very slowly. Priya 'rolls her eyes at the clock' for the same reason.",
+    s: "Minutes cannot really crawl. By giving them 'hands and knees', the poet shows that the lesson feels as if it is moving at a crawl — very slowly. Lena 'rolls her eyes at the clock' for the same reason.",
     c: "Try it: 'as the minutes pass very slowly'. The meaning fits the eye-rolling. ✓" },
   { n: 263, strand: "vocab", lv: "y", passage: P, form: "A", obj: "Identify a word chosen for its sound (onomatopoeia).",
     stem: "Tap the word in these lines that **imitates a sound**.",
@@ -69,7 +69,7 @@ export default [
     stem: "How does the speaker's mood change from the beginning to the end of the poem?",
     mc: ["from feeling lost and alone to feeling confident and at home", "from feeling happy to feeling homesick", "from feeling bored to feeling scared", "it stays nervous the whole way through"], ans: "a",
     why: { b: "It is the other way round: the worry is at the start, the ease at the end.", c: "The speaker is never bored, and is far less scared by the end.", d: "The last stanza shows confidence: 'I don't look at the map. / I just go.'" },
-    hints: ["Compare the first two stanzas with the last one.", "What changes after Priya lends the ruler?"],
+    hints: ["Compare the first two stanzas with the last one.", "What changes after Lena lends the ruler?"],
     u: "To track mood, compare how the speaker feels at different points in the poem.",
     s: "Stanzas 1–3: 'lost', 'everyone except me', 'my lunch is a stone'. Stanza 4: a friend and a shared joke. Stanza 5: finding the library alone and helping someone else. Last stanza: the gates are 'only gates' and the speaker takes stairs 'two at a time'.",
     c: "The poem moves step by step — friendship, independence, then confidence. ✓" },

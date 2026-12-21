@@ -7,7 +7,7 @@ The cause is not mysterious. Dark surfaces such as asphalt roads and roofs absor
 
 Heat also builds up because of how cities are shaped. Tall buildings packed close together trap warm air in narrow streets and block breezes that might otherwise carry it away. Cars, air-conditioning units and factories add their own waste heat. The result is a city that warms quickly during the day and refuses to cool down at night.
 
-Those warm nights matter more than many people think. The human body recovers from a hot day by cooling off overnight. When temperatures stay high after dark, elderly people, young children and anyone with heart or lung conditions are placed under extra strain. Hospitals in several Australian cities report more admissions during heatwaves, and researchers believe hot nights are a major reason.
+Those warm nights matter more than many people think. The human body recovers from a hot day by cooling off overnight. When temperatures stay high after dark, elderly people, young children and anyone with heart or lung conditions are placed under extra strain. Hospitals in several Australian cities report more admissions during heatwaves, and researchers believe hot nights are an important part of the reason.
 
 Fortunately, the problem can be reduced. Some councils now paint roads and roofs in pale colours that reflect sunlight instead of absorbing it. In trials, a light-grey road coating lowered the surface temperature by around ten degrees, though the air just above it changed far less. Other councils are planting street trees, building "green roofs" covered in plants, and replacing concrete playgrounds with shaded grass. Water features, from fountains to wetlands, can also help.
 

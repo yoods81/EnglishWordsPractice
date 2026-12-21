@@ -35,7 +35,7 @@ export default [
     hints: ["The sentence says the animals 'go to work'.", "Think of people who work at night in a hospital. What is their working time called?"],
     u: "Many words have more than one meaning. The rest of the sentence shows which meaning fits.",
     s: "The animals 'go to work' when 'the sun goes down'. A shift is a group of workers who take over at a set time, so the night animals are like a second team of workers taking over from the day animals.",
-    c: "Try it: 'a second group of animals that works at night goes to work.' The meaning fits. ✓" },
+    c: "Try it: 'a second team of animals, working at a different time, goes to work.' The meaning fits. ✓" },
   { n: 223, strand: "main-idea", lv: "f", passage: P, form: "A", obj: "Identify the main idea of a section of a text.",
     stem: "What is the section headed **Not blind at all** mainly about?",
     mc: ["A common saying about bats is untrue, because microbats can see.", "Microbats are completely blind and rely only on sound.", "Bats see better than any other animal.", "People should not use sayings about animals."], ans: "a",

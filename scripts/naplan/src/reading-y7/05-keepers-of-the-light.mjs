@@ -30,7 +30,7 @@ export default [
     hints: ["What problem did paragraph 2 describe?", "What did the new lens do about that problem?"],
     u: "Use the paragraphs around the word. 'The real' suggests something that finally worked after earlier attempts.",
     s: "Paragraph 2 says most light 'escaped in every direction except the one that mattered'. The new lens 'bent the scattered light into a single powerful beam'. That is a discovery that finally solved the problem — a breakthrough.",
-    c: "Try it: 'The real important discovery came in the nineteenth century' — it fits. ✓" },
+    c: "Try it: 'The important discovery that solved the problem came in the nineteenth century' — it fits. ✓" },
   { n: 53, strand: "purpose", lv: "a", passage: P5, obj: "Infer the writer's attitude from the ending of an information text.",
     stem: "The text ends by calling lighthouses 'a reminder of the people who once kept watch through the longest nights'. What does this ending suggest about the writer's attitude?",
     mc: ["The writer admires the keepers and the hard work they did.", "The writer wants lighthouse keepers to be brought back.", "The writer thinks satellite navigation is unsafe.", "The writer believes keepers had an easy life."], ans: "a",

@@ -93,7 +93,7 @@ export default [
   { n: 251, strand: "vocab", lv: "y", passage: P, form: "A", obj: "Interpret figurative language in a poem.",
     stem: "The poem opens: 'The house is learning to echo.' What does this line suggest?",
     mc: ["As the rooms are emptied, sounds bounce back because nothing is left to soften them.", "The house is old and falling apart.", "The family is shouting because they are angry.", "Someone in the house is practising singing."], ans: "a",
-    why: { b: "Nothing in the poem says the house is falling apart; it is being emptied.", c: "The family is busy and sad, not angry.", d: "This reads 'learning' too literally; the house itself is said to be learning." },
+    why: { b: "Nothing in the poem says the house is falling apart; it is being emptied.", c: "The family is busy and sad, not angry.", d: "This reads 'learning' as if a person were practising a sound. Nobody sings in the poem — it is the empty house that 'learns' to echo." },
     hints: ["Read the next three lines of the first stanza.", "Why do empty rooms sound different from full ones?"],
     u: "The house is given a human action ('learning'). This is personification.",
     s: "The next lines say 'Each room we empty / hands our voices back to us'. Without furniture and curtains, voices echo. The house is 'learning' this new sound as it empties.",

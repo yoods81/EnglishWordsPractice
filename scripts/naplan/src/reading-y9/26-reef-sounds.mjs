@@ -17,7 +17,7 @@ Listening, it turns out, may be one of the most useful things we can do for it.`
 };
 
 export default [
-  { n: 261, strand: "detail", lv: "y", passage: P, form: "A", obj: "Locate the result of an experiment described in a text.",
+  { n: 261, strand: "detail", lv: "f", passage: P, form: "A", obj: "Locate the result of an experiment described in a text.",
     stem: "According to paragraph 2, what did young fish do in tests?",
     mc: ["They swam towards recordings of healthy reefs.", "They swam towards recordings of open water.", "They ignored all the recordings.", "They swam away from all the speakers."], ans: "a",
     why: { b: "The fish swam away from open-water recordings, not towards them.", c: "The fish clearly reacted, so they did not ignore the sounds.", d: "They moved towards the speakers playing healthy-reef sounds." },

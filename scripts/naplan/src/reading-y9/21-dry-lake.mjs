@@ -7,7 +7,7 @@ He had lived in Merrigup for all of his fifteen years and had never found it int
 
 Ava was nine. She had arrived from Melbourne three days earlier, the morning after the biggest storm the district had seen in years, with a notebook, a magnifying glass and a list. The list was titled THINGS I WILL FIND. It had twenty-three items on it, and Jesse had never heard of most of them.
 
-"Shield shrimp," she read aloud as they walked out along the track. "Banded stilts. Salt crystals shaped like cubes. What's a shield shrimp?"
+"Brine shrimp," she read aloud as they walked out along the track. "Banded stilts. Salt crystals shaped like cubes. What's a brine shrimp?"
 
 "No idea," said Jesse, who knew perfectly well but did not feel like explaining.
 
@@ -31,7 +31,7 @@ Jesse almost told her that there was nothing much to know. Instead he looked bac
 
 "Not everything," he said. "The water won't last long. We'd better come back tomorrow."
 
-That night, when the reception finally returned, he caught himself searching for how long a shield shrimp egg can wait.`,
+That night, when the reception finally returned, he caught himself searching for how long a brine shrimp egg can wait.`,
 };
 
 export default [
@@ -53,7 +53,7 @@ export default [
     c: "'a thin, shining sheet' in the same sentence supports a mirror-like surface. ✓" },
   { n: 213, strand: "inference", lv: "f", passage: P, form: "A", obj: "Infer a character's attitude from a gap between words and thoughts.",
     stem: "\"No idea,\" said Jesse, who knew perfectly well but did not feel like explaining.\n\nWhat does this show about Jesse at this point in the story?",
-    mc: ["He is not yet willing to make an effort for Ava.", "He has forgotten what a shield shrimp is.", "He wants Ava to look it up in her notebook.", "He is too shy to speak to his cousin."], ans: "a",
+    mc: ["He is not yet willing to make an effort for Ava.", "He has forgotten what a brine shrimp is.", "He wants Ava to look it up in her notebook.", "He is too shy to speak to his cousin."], ans: "a",
     why: { b: "The sentence says he 'knew perfectly well', so he has not forgotten.", c: "Nothing suggests he is trying to teach her to look things up; he simply does not feel like explaining.", d: "He talks to her easily later, and the narrator gives a different reason." },
     hints: ["Does Jesse really have no idea?", "Why would someone pretend not to know an answer?"],
     u: "Jesse's words ('No idea') and the narrator's comment ('knew perfectly well') do not match.",
@@ -68,7 +68,7 @@ export default [
     s: "Ava reads her list on the track. At the edge, Jesse sees the water. Ava's shriek scares the birds. Jesse explains the shrimp and the birds. When the birds land again, she looks at him with admiration. On the way home he says they should come back.",
     c: "Each event leads to the next: the shriek leads to the question, and the explanation leads to the admiration. ✓" },
   { n: 215, strand: "inference", lv: "y", passage: P, form: "A", obj: "Interpret a detail that mirrors a character's change.",
-    stem: "Jesse explains that shield shrimp hatch 'from eggs that sit in the dry mud for years, waiting for rain'. How does this detail connect to Jesse himself?",
+    stem: "Jesse explains that brine shrimp hatch 'from eggs that sit in the dry mud for years, waiting for rain'. How does this detail connect to Jesse himself?",
     mc: ["Like the eggs, Jesse's interest in his home has been waiting, and it comes to life when something new happens.", "Like the eggs, Jesse is stuck in Merrigup and will never leave.", "Like the shrimp, Jesse is too small to be noticed by others.", "Like the birds, Jesse plans to fly far away from the town."], ans: "a",
     why: { b: "The story is about Jesse changing, not about being stuck; the eggs do hatch.", c: "Ava notices and admires Jesse, so he is not unnoticed.", d: "At the end he wants to come back tomorrow, not leave." },
     hints: ["What happens to the eggs once the rain comes?", "How is Jesse different at the end compared with the start?"],

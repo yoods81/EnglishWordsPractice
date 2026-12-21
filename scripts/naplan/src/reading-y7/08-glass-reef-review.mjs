@@ -45,7 +45,7 @@ export default [
     stem: "Why does the reviewer say the villain 'belongs in a much sillier film'?",
     mc: ["His over-the-top behaviour does not match the quiet, serious tone of the rest of the film.", "The reviewer thinks the villain is the funniest and best character.", "The reviewer thinks the whole film should have been a comedy.", "The villain's voice actor was too young for the part."], ans: "a",
     why: { b: "The sentence starts 'Less successful is the villain', so it is a criticism, not praise.", c: "The reviewer praises the film for trusting its audience 'to sit with silence' — they do not want it sillier.", d: "Nothing is said about the actor's age." },
-    hints: ["What does the opening paragraph say kind of film this is?", "Is twirling sunglasses and announcing your plans a subtle way to act?"],
+    hints: ["What does the paragraph about the dark cave scene say about the kind of film this is?", "Is twirling sunglasses and announcing your plans a subtle way to act?"],
     u: "A criticism often compares one part of a work with the rest. Ask what the villain does not fit with.",
     s: "The review praises a film that 'trusts its audience to sit with silence'. A villain who 'twirls his sunglasses and practically announces his plans' is exaggerated and obvious, so he clashes with that careful, quiet style.",
     c: "'Less successful' and 'sillier' both show it is a criticism about fitting the film's tone. ✓" },

@@ -2,7 +2,7 @@
   {
     "id": "ex-rd-y9-purpose-yearlevel",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "reading",
     "strand": "purpose",
@@ -27,12 +27,16 @@
         "text": "Check: the writer is explaining, not persuading or entertaining, so a comparison that makes the idea clearer fits the text's purpose. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+    }
   },
   {
     "id": "ex-rd-y9-inference-advanced",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 9,
     "domain": "reading",
     "strand": "inference",
@@ -57,6 +61,10 @@
         "text": "Test the other reading: if he were truly calm, he would have no reason to reread his cards so often. The clues point to nerves. ✓",
         "figure": null
       }
-    ]
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+    }
   }
 ]

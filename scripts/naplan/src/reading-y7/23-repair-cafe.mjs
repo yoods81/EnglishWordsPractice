@@ -57,7 +57,7 @@ export default [
     stem: "Who is the writer **mainly** trying to persuade?",
     mc: ["the town's councillors, who can approve the repair café", "shop owners who sell toasters", "her uncle and grandfather", "people who live in other countries"], ans: "a",
     why: { b: "Shops are mentioned once in the opening story; she does not speak to them or ask them to act.", c: "They already support the idea — her grandfather has 'offered to run the bike table'.", d: "Shipping across the world is mentioned as part of a reason; her request is to her own town." },
-    hints: ["Read the second-last paragraph closely.", "Who does the writer 'urge' to do something?"],
+    hints: ["Read the last paragraph before Ana's name closely.", "Who does the writer 'urge' to do something?"],
     u: "The audience is the group the writer wants to act. Look at who she asks to do something.",
     s: "Near the end she writes, 'I urge every councillor to support a trial of six repair cafés.' She also says 'Our council has a fantastic opportunity'. The councillors have the power to use the hall, so they are her main audience.",
     c: "Her uncle and grandfather appear as examples that support her case, not as the people she needs to convince. ✓" },

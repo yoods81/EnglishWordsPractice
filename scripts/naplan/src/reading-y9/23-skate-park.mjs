@@ -1,7 +1,7 @@
 // Reading Y9 — Test A, passage 3 (editorial). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P = {
   id: "y9t-skate-park", title: "Editorial: A Car Park Is Not a Community", kind: "persuasive",
-  text: `Last Tuesday, Wattle Creek Shire Council quietly released a plan to demolish the Marsh Road skate park and replace it with forty-two parking bays for the new shopping centre. The plan was buried on page nineteen of a seventy-page report. If you blinked, you missed it. This newspaper believes residents deserve better than to have a much-loved public space disappear without a proper conversation.
+  text: `Last Tuesday, Ironbark Shire Council quietly released a plan to demolish the Marsh Road skate park and replace it with forty-two parking bays for the new shopping centre. The plan was buried on page nineteen of a seventy-page report. If you blinked, you missed it. This newspaper believes residents deserve better than to have a much-loved public space disappear without a proper conversation.
 
 Let us be fair to the council. Parking near the shopping centre is genuinely difficult on weekends, and some older residents have complained that they cannot find a space close to the entrance. These concerns are real, and nobody wants a grandparent struggling across a busy road with heavy bags.
 

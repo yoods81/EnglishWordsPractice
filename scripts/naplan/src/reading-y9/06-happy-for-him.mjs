@@ -9,7 +9,7 @@ Dev was so excited he couldn't stop talking about it on the bus home. The traini
 
 The next week, he had to miss our usual Saturday session of the online building game we play, because of squad training. I didn't mind. I played on my own and built an enormous castle with a moat, and I didn't invite anyone else because I wanted to see how fast I could finish it solo. When Dev messaged to ask how it went, I left him on read for a while, but only because I was busy. Then I sent a thumbs-up, which is a perfectly friendly emoji.
 
-Mum keeps asking if I want to "talk about it". There is nothing to talk about. I have simply decided swimming isn't really my thing anymore. I've quit squad training — the local one, I mean, the one Dev and I used to go to together at six in the morning. It's a much better use of my time to sleep in. Nobody needs to read anything into that.
+Mum keeps asking if I want to "talk about it". She says boys my age bottle things up. There is nothing to talk about. I have simply decided swimming isn't really my thing anymore. I've quit squad training — the local one, I mean, the one Dev and I used to go to together at six in the morning. It's a much better use of my time to sleep in. Nobody needs to read anything into that.
 
 Last night Dev knocked on our front door. He'd brought back the goggles I lent him in Year 6, the blue ones with the cracked strap. He said he'd found them in his kit and thought I might want them for summer. He stood on the step for a long time, like he was waiting for me to say something.
 
@@ -41,15 +41,15 @@ export default [
     c: "Even his mum notices, asking if he wants to 'talk about it'. ✓" },
   { n: 63, strand: "detail", lv: "a", passage: P6, obj: "Select evidence from a narrative that undercuts a narrator's claims.",
     stem: "Which **two** things that the narrator **does** best suggest he is not as happy as he claims?",
-    multi: ["He leaves Dev's message unanswered for a while.", "He says the squad camp is in Bendigo.", "He quits the early-morning training he used to do with Dev.", "He mentions that Dev's coach once swam at the Commonwealth Games.", "He says Dev brought back the blue goggles."], ans: ["a", "c"],
-    why: { b: "This is just a fact Dev told him on the bus; it says nothing about the narrator's feelings.",
-      d: "Again, this is Dev's news, repeated. It is not something the narrator does.",
-      e: "Bringing back the goggles is Dev's action, not the narrator's — though what the narrator does with them afterwards is telling." },
-    hints: ["The question asks about the narrator's own actions, not facts or Dev's actions.", "Which actions push Dev away or end things they shared?"],
+    multi: ["He leaves Dev's message unanswered for a while.", "He reads the squad list on the noticeboard.", "He quits the early-morning training he used to do with Dev.", "He lent Dev his blue goggles back in Year 6.", "He catches the bus home with Dev."], ans: ["a", "c"],
+    why: { b: "Anyone would read the list after the trials. Reading it does not show how he feels — it is what he does next that matters.",
+      d: "This happened years earlier, before the trials. It shows they were once close friends, not that he is unhappy now.",
+      e: "Riding the bus together is normal for friends. On the bus he listens and even laughs, so this action does not undercut his claim." },
+    hints: ["Some of the narrator's actions are just ordinary things anyone would do.", "Which actions push Dev away or end things they shared?"],
     u: "We need two actions by the narrator that go against his claim to be 'genuinely happy'.",
     s: "Paragraph 4: he 'left him on read for a while'. Paragraph 5: he quits 'the one Dev and I used to go to together'. Both put distance between him and Dev, even though he gives innocent-sounding reasons.",
     c: "His explanations — 'only because I was busy', 'better use of my time' — are exactly the excuses an unreliable narrator would make. ✓" },
-  { n: 64, strand: "inference", lv: "a", passage: P6, obj: "Recognise dramatic irony at the end of a narrative.",
+  { n: 64, strand: "inference", lv: "a", passage: P6, obj: "Recognise irony created by an unreliable narrator at the end of a story.",
     stem: "'My eyes were a bit itchy, but that's the chlorine. It stays in your system for weeks.' Why is this explanation **ironic**?",
     mc: ["He has quit training, so chlorine is unlikely — the reader can tell he has been crying.", "Chlorine really does stay in the body for weeks, so he is telling the truth.", "He is allergic to chlorine, which is why he quit swimming.", "He is joking so that Dev will laugh."], ans: "a",
     why: { b: "Whether or not chlorine lingers, the story has given strong clues that the real cause is sadness.",

@@ -5,7 +5,7 @@ const P = {
 
 Over millions of years, much of the Australian landscape has burned again and again. Plants that could not cope with fire disappeared from fire-prone areas, while those that could survive it, or even take advantage of it, spread. Today, scientists group these survival strategies into two broad types: resprouters and reseeders.
 
-Resprouters survive the fire itself. Many eucalypts, for example, have buds hidden beneath their thick bark. After a fire has passed, these buds burst into life, and within weeks the charred trunks are covered in fuzzy red and green leaves. Other resprouters, such as grass trees, protect their growing points deep inside a tightly packed trunk, or underground in a swollen woody root called a lignotuber.
+Resprouters survive the fire itself. Many eucalypts, for example, have buds hidden beneath their thick bark. After a fire has passed, these buds burst into life, and within weeks the charred trunks are covered in fuzzy red and green leaves. Other resprouters hide their buds where the heat cannot reach. Grass trees protect their growing point deep inside a tightly packed trunk of old leaf bases, while many mallee eucalypts keep buds underground in a swollen woody root called a lignotuber.
 
 Reseeders take a different approach. The adult plants are often killed by fire, but their seeds are not. Some banksias and hakeas keep their seeds locked inside woody capsules on the plant for years. The capsules are sealed with a kind of resin that only melts in intense heat. When a fire sweeps through, the capsules split open and drop their seeds onto freshly cleared ground, where there is plenty of light, little competition from other plants and a layer of nutrient-rich ash.
 
@@ -39,7 +39,7 @@ export default [
     stem: "According to paragraph 4, which **two** things make freshly burnt ground a good place for released seeds?",
     multi: ["There is plenty of light.", "There is little competition from other plants.", "The soil stays cooler after a fire.", "Smoke water covers the ground.", "Animals have left the area."], ans: ["a", "b"],
     why: { c: "The text never says the soil is cooler.", d: "Smoke water is made by people in nurseries (paragraph 5); it does not cover burnt ground.", e: "Animals are mentioned in paragraph 7, about shelter, not as a reason the ground suits seeds." },
-    hints: ["Find the end of paragraph 4.", "The text lists three good conditions, and two of them are among the choices."],
+    hints: ["Find the end of paragraph 4.", "Check each choice against the words in the paragraph. Is it actually stated?"],
     u: "Paragraph 4 ends with a list of what the seeds find on freshly cleared ground.",
     s: "It lists 'plenty of light, little competition from other plants and a layer of nutrient-rich ash'. Light and little competition are both choices.",
     c: "The other choices do not appear in paragraph 4. ✓" },
