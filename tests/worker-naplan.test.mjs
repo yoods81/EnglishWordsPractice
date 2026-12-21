@@ -367,3 +367,26 @@ test("W19 Korean edition: X-Lang ko sends Korean hints, steps, mistake notes, ti
     assert.deepEqual(r.data.hints, it.hints);
   } finally { delete it.ko; delete ex.ko; }
 });
+
+test("W20 admin editor: edit -> new version waits for approval, history, revert to the file", async () => {
+  db.exec(fs.readFileSync(new URL("../migrations/0025_naplan_item_edits.sql", import.meta.url), "utf8"));
+  const id = "num-y3-placevalue-001", it0 = items.find((i) => i.id === id);
+  assert.equal((await call(free, "POST", "/admin/naplan/edit", { itemId: id, fields: { stem: "x" } })).status, 403);
+  // a broken edit is refused with the check problems
+  let r = await call(admin, "POST", "/admin/naplan/edit", { itemId: id, fields: { hints: [] } });
+  assert.equal(r.status, 400); assert.ok(r.data.problems.length);
+  r = await call(admin, "POST", "/admin/naplan/edit", { itemId: id, fields: { stem: it0.stem + " (edited)" }, note: "clearer" });
+  assert.equal(r.status, 200); assert.equal(r.data.version, it0.version * 100 + 1); assert.equal(r.data.status, "reviewed");
+  assert.equal(getBank().byId.get(id).stem, it0.stem + " (edited)");
+  // students no longer get it until the admin approves the edited version
+  let pr = await call(null, "POST", "/naplan/practice/answer", { itemId: id, answer: mc.answer });
+  assert.equal(pr.status, 404);
+  assert.equal((await call(admin, "POST", "/admin/naplan/flag", { itemId: id, kind: "approve", version: r.data.version })).status, 200);
+  pr = await call(null, "POST", "/naplan/practice/answer", { itemId: id, answer: mc.answer });
+  assert.equal(pr.status, 200);
+  const h = await call(admin, "GET", `/admin/naplan/edits?itemId=${id}`);
+  assert.equal(h.data.edits.length, 1); assert.equal(h.data.edits[0].note, "clearer");
+  // back to the file text: the file version again (approved in the file)
+  r = await call(admin, "POST", "/admin/naplan/edit", { itemId: id, revertTo: "file" });
+  assert.equal(r.data.version, it0.version); assert.equal(getBank().byId.get(id).stem, it0.stem);
+});

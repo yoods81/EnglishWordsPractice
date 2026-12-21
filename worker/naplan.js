@@ -28,7 +28,7 @@
 //        sample the admin approved one by one (decision 8). Test-form items are never bulk-approved.
 //   GET  /api/admin/naplan/examples?year=&domain=            -> { examples:[example + state + problems] }   (approve via /flag with the example id)
 import TypingCore from "../public/js/typing-core.js";
-import { getBank, publicItem, explanation, grade, mistakeFor, hintsFor, exampleFor, langOf, testRules, YEARS, DOMAINS, LEVELS } from "./naplan/bank.js";
+import { getBank, publicItem, explanation, grade, mistakeFor, hintsFor, exampleFor, langOf, testRules, syncEdits, fileItem as fileItemOf, EDITABLE, YEARS, DOMAINS, LEVELS } from "./naplan/bank.js";
 import { itemProblems, exampleProblems } from "./naplan/validate.js";
 import { readNapSettings, tierOf, isPremium, napWho, napCap, napLimit, napTake, practiceCoins, testBonus, handleNaplanProgress } from "./naplan-progress.js";
 
@@ -424,6 +424,44 @@ async function handleAdmin(route, request, env, url, h, session, now) {
     });
   }
 
+  /* Phase 9 editor: edit an item's text, see its edit history, go back to an older text or to the file */
+  if (route === "/admin/naplan/edits" && request.method === "GET") {
+    const id = url.searchParams.get("itemId") || "";
+    const { results } = await env.DB.prepare("SELECT id, base_version, seq, body, note, by_user, created_at FROM naplan_item_edits WHERE item_id = ? ORDER BY id DESC LIMIT 50").bind(id).all();
+    return h.json({ edits: (results || []).map((r) => ({ id: r.id, version: Number(r.base_version) * 100 + Number(r.seq), fileVersion: Number(r.base_version), toFile: r.body == null, body: r.body ? JSON.parse(r.body) : null, note: r.note, by: r.by_user, at: Number(r.created_at) })) });
+  }
+  if (route === "/admin/naplan/edit" && request.method === "POST") {
+    const body = await readBody(request);
+    const it = body && byId.get(body.itemId);
+    if (!it) return h.json({ error: "not_found" }, 404);
+    const fileItem = fileItemOf(it.id), fileVersion = fileItem.version;
+    let fields = null;
+    if (body.revertTo === "file") fields = null;
+    else if (body.revertTo) {
+      const old = await env.DB.prepare("SELECT body, base_version FROM naplan_item_edits WHERE id = ? AND item_id = ?").bind(Number(body.revertTo), it.id).first();
+      if (!old || Number(old.base_version) !== fileVersion) return h.json({ error: "bad_request" }, 400);
+      fields = old.body ? JSON.parse(old.body) : null;
+    } else {
+      if (!body.fields || typeof body.fields !== "object") return h.json({ error: "bad_request" }, 400);
+      fields = {};
+      for (const k of EDITABLE) if (k in body.fields) fields[k] = body.fields[k];
+      if (JSON.stringify(fields).length > 60000) return h.json({ error: "too_big" }, 400);
+      // the edited item must pass the same automatic checks as a built one
+      const trial = Object.assign({}, fileItem, fields, { version: 1, status: "reviewed" });
+      const problems = itemProblems(trial, { compute: false });
+      if (problems.length) return h.json({ error: "problems", problems }, 400);
+      if (fields.passage && fileItem.passage && fields.passage.id !== fileItem.passage.id) return h.json({ error: "problems", problems: ["passage id cannot change"] }, 400);
+    }
+    const last = await env.DB.prepare("SELECT MAX(seq) AS n FROM naplan_item_edits WHERE item_id = ? AND base_version = ?").bind(it.id, fileVersion).first();
+    const seq = (Number(last && last.n) || 0) + 1;
+    const note = typeof body.note === "string" ? body.note.trim().slice(0, 300) : "";
+    await env.DB.prepare("INSERT INTO naplan_item_edits (item_id, base_version, seq, body, note, by_user, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(it.id, fileVersion, seq, fields == null ? null : JSON.stringify(fields), note || (body.revertTo ? "revert" : "edit"), session.id, now).run();
+    const nb = await syncEdits(env, true);
+    const ni = nb.byId.get(it.id);
+    return h.json({ ok: true, version: ni.version, status: ni.status });
+  }
+
   if (route === "/admin/naplan/flag" && request.method === "POST") {
     const body = await readBody(request);
     const ex = body && !byId.get(body.itemId) ? getBank().examples.find((e) => e.id === body.itemId) : null;
@@ -504,6 +542,7 @@ export async function handleNaplan(route, request, env, url, h) {
   // domain, so the address Cloudflare reports is the check; at the edge it is always the real visitor's address)
   devDrafts = env.NAPLAN_DEV_DRAFTS === "on" && ["127.0.0.1", "::1"].includes(request.headers.get("cf-connecting-ip") || "");
   const session = await h.getSessionUser(request, env);
+  await syncEdits(env); // Phase 9: admin edits from D1 on top of the bank files
 
   // Phase 6: limits, progress, mistakes, admin NAPLAN settings — worker/naplan-progress.js
   const prog = await handleNaplanProgress(route, request, env, url, h, session, (v) => clampSlot(v, session));

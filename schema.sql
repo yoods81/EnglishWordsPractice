@@ -367,3 +367,16 @@ CREATE TABLE IF NOT EXISTS naplan_coins (
   PRIMARY KEY (user_id, slot, key)
 );
 CREATE INDEX IF NOT EXISTS idx_naplan_coins_day ON naplan_coins (user_id, slot, day);
+
+-- NAPLAN Prep Phase 9: admin item edits (migration 0025)
+CREATE TABLE IF NOT EXISTS naplan_item_edits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  item_id TEXT NOT NULL,
+  base_version INTEGER NOT NULL,
+  seq INTEGER NOT NULL,
+  body TEXT,
+  note TEXT,
+  by_user TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_naplan_edits_item ON naplan_item_edits (item_id, id);

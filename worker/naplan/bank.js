@@ -22,11 +22,51 @@ function build(items, forms, rules, examples) {
   return { items, byId, forms, formById, rules, examples: examples || [] };
 }
 
-let bank = build(ITEM_FILES.flat(), FORM_FILES, rules2026, EXAMPLE_FILES.flat());
+let base = build(ITEM_FILES.flat(), FORM_FILES, rules2026, EXAMPLE_FILES.flat());
+let bank = base;
+
+/* ---------- admin edits in D1 (Phase 9) ----------
+   The files are the starting point; an admin edit (table naplan_item_edits) replaces an item's text fields.
+   An edited item gets its own version (file version × 100 + edit number: 101, 102 …), so it is never confused
+   with a later file version, and it goes back to "reviewed": students see it only after the admin approves that
+   version. When the file version changes (the source was rebuilt), old edits no longer apply. */
+export const EDITABLE = ["stem", "learningObjective", "level", "options", "answer", "hints", "explain", "distractorAnalysis", "accessibility", "passage", "ko"];
+let editsAt = 0;
+export function applyEdits(rows) {
+  const latest = new Map();
+  for (const r of rows || []) { const cur = latest.get(r.item_id); if (!cur || Number(r.id) > Number(cur.id)) latest.set(r.item_id, r); }
+  if (!latest.size) { bank = base; return bank; }
+  const items = base.items.map((it) => {
+    const e = latest.get(it.id);
+    if (!e || Number(e.base_version) !== it.version || e.body == null) return it; // null body = back to the file
+    let body; try { body = JSON.parse(e.body); } catch (err) { return it; }
+    const out = Object.assign({}, it);
+    for (const k of EDITABLE) if (k in body) out[k] = body[k];
+    out.version = it.version * 100 + Number(e.seq || 1);
+    out.status = "reviewed";
+    out.edited = { editId: Number(e.id), at: Number(e.created_at), fileVersion: it.version };
+    return out;
+  });
+  bank = build(items, base.forms, base.rules, base.examples);
+  return bank;
+}
+// Read the edits at most every 30 s per Worker instance (admin saves refresh at once).
+export async function syncEdits(env, force) {
+  if (!env || !env.DB) return bank;
+  if (!force && Date.now() - editsAt < 30000) return bank;
+  editsAt = Date.now();
+  try {
+    const { results } = await env.DB.prepare("SELECT id, item_id, base_version, seq, body, created_at FROM naplan_item_edits WHERE id IN (SELECT MAX(id) FROM naplan_item_edits GROUP BY item_id)").all();
+    applyEdits(results || []);
+  } catch (e) { /* table not there yet (local DB before the migration): files only */ }
+  return bank;
+}
 
 export function getBank() { return bank; }
+// The item as it is in the files, before any admin edit (Phase 9 editor)
+export function fileItem(id) { return base.byId.get(id) || null; }
 // Tests swap in a fixture bank (approved items, a sample form) and restore the real one.
-export function __setBankForTests(b) { bank = b ? build(b.items || [], b.forms || [], b.rules || rules2026, b.examples || []) : build(ITEM_FILES.flat(), FORM_FILES, rules2026, EXAMPLE_FILES.flat()); }
+export function __setBankForTests(b) { base = bank = b ? build(b.items || [], b.forms || [], b.rules || rules2026, b.examples || []) : build(ITEM_FILES.flat(), FORM_FILES, rules2026, EXAMPLE_FILES.flat()); editsAt = 0; }
 
 // What a student's browser may see of an item: no answer, no explanation, no hints, no review notes.
 export function publicItem(it) {

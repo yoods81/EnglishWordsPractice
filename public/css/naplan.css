@@ -628,3 +628,9 @@ html[data-theme="dark"] .ni-passage { background: #2a2717; box-shadow: none; }
 html[data-theme="dark"] .ni-slot { background: #1c2b26; border-color: #2e4a40; }
 html[data-theme="dark"] .ni-word:hover, html[data-theme="dark"] .ni-word.pick { background: #1f3d34; }
 @media (min-width: 768px) { .ni-calc { bottom: 24px; right: 24px; } }
+/* Phase 9 admin item editor */
+.nap-ed textarea, .nap-ed input[type=text], .nap-ed select { width: 100%; box-sizing: border-box; font: inherit; font-size: .92rem; padding: 6px 8px; border-radius: 8px; border: 1px solid #c9d9d3; background: var(--card-bg); color: var(--text); }
+.nap-ed-row { display: grid; grid-template-columns: 70px 1fr; gap: 8px; align-items: start; margin: 4px 0; }
+.nap-ed-row > b { font-size: .82rem; padding-top: 8px; color: #0b7a62; word-break: break-all; }
+.nap-ed h4 { margin: 14px 0 4px; }
+.nap-adm-edits { margin-top: 8px; }

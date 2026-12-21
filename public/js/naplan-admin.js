@@ -211,10 +211,74 @@
           : `<input type="text" class="nap-adm-why" maxlength="300" placeholder="${esc(L("Reason (needed to switch off)", "끄는 이유(필수)"))}" aria-label="${esc(L("Reason", "이유"))}"><button type="button" class="adm-sq-btn adm-sq-no" data-act="disable">${esc(L("Switch off", "끄기"))}</button>`}
         ${st.openReports ? `<button type="button" class="adm-sq-btn adm-sq-go" data-act="resolve">${esc(L("Mark reports resolved", "신고 처리 완료"))}</button>` : ""}
         <button type="button" class="adm-manage-btn" data-act="log">${esc(L("Change log", "변경 기록"))}</button>
+        ${it.isExample ? "" : `<button type="button" class="adm-manage-btn" data-act="edit">✏️ ${esc(L("Edit", "고치기"))}</button><button type="button" class="adm-manage-btn" data-act="edits">${esc(L("Edit history", "고친 기록"))}</button>`}
       </div>
       ${!canApprove && !st.visible && !st.disabled && approveHint ? `<p class="nap-adm-hint">${esc(approveHint)}</p>` : ""}
       <ul class="nap-adm-log" hidden></ul>
+      <div class="nap-adm-edits" hidden></div>
+      <div class="nap-adm-editor" hidden></div>
     </div>`;
+  }
+
+  /* ---- Phase 9: item editor (text fields; saved in D1 as a new version that needs approval) ---- */
+  const ta = (name, v, rows) => `<textarea class="nap-ed-f" data-f="${esc(name)}" rows="${rows || 2}">${esc(v == null ? "" : v)}</textarea>`;
+  const inp = (name, v) => `<input type="text" class="nap-ed-f" data-f="${esc(name)}" value="${esc(v == null ? "" : v)}">`;
+  function editorHtml(it) {
+    const k = it.ko || {};
+    const opts = Array.isArray(it.options) && it.type !== "hotspot"
+      ? `<h4>${esc(L("Choices", "보기"))}</h4>${it.options.map((o) => `<label class="nap-ed-row"><b>${esc(o.id)}</b>${inp("opt:" + o.id, o.text)}</label>`).join("")}` : "";
+    const ans = it.type === "short" ? `<h4>${esc(L("Accepted answers (one per line)", "정답으로 받을 답 (한 줄에 하나)"))}</h4>${ta("accept", it.answer.accept.join("\n"), 3)}`
+      : `<h4>${esc(L("Answer", "정답"))}</h4>${inp("answer", JSON.stringify(it.answer))}<p class="nap-adm-hint">${esc(L('Choice id(s) as JSON: "b", ["a","c"]; order for drag.', '보기 id(JSON): "b", ["a","c"], 순서 맞추기는 순서대로.'))}</p>`;
+    const why = Object.keys(it.distractorAnalysis || {}).map((key) => `<label class="nap-ed-row"><b>${esc(key)}</b>${ta("why:" + key, it.distractorAnalysis[key])}</label>`).join("");
+    const steps = it.explain.steps.map((st, i) => `<label class="nap-ed-row"><b>${esc(st.phase)}</b>${ta("step:" + i, st.text, 3)}</label>`).join("");
+    const koPart = it.ko ? `<details class="nap-adm-ko" open><summary>한국어판</summary>
+        <h4>힌트 (한 줄에 하나)</h4>${ta("ko:hints", (k.hints || []).join("\n"), 3)}
+        <h4>해설</h4>${(k.steps || []).map((t, i) => `<label class="nap-ed-row"><b>${i + 1}</b>${ta("ko:step:" + i, t, 3)}</label>`).join("")}
+        <h4>실수 설명</h4>${Object.keys(k.why || {}).map((key) => `<label class="nap-ed-row"><b>${esc(key)}</b>${ta("ko:why:" + key, k.why[key])}</label>`).join("")}
+        <h4>한국 학생 팁 (비우면 없음)</h4>${ta("ko:tip", k.tip || "", 2)}</details>` : "";
+    return `<div class="nap-ed">
+      <p class="nap-adm-hint">${esc(L("Saving makes a new version. Students keep seeing the old version only if it was approved — the new one needs your approval again.", "저장하면 새 버전이 돼요. 새 버전은 다시 승인해야 학생에게 보여요."))}</p>
+      ${it.passage ? `<h4>${esc(L("Reading text", "읽기 지문"))}</h4>${inp("ptitle", it.passage.title)}${ta("ptext", it.passage.text, 10)}<p class="nap-adm-hint">${esc(L("The same text is used by other questions: edit them too so they match.", "같은 지문을 쓰는 다른 문제도 똑같이 고쳐야 해요."))}</p>` : ""}
+      <h4>${esc(L("Question", "문제"))}</h4>${ta("stem", it.stem, 3)}
+      <h4>${esc(L("Level", "난이도"))}</h4><select class="nap-ed-f" data-f="level">${["foundation", "yearlevel", "advanced"].map((l) => `<option${l === it.level ? " selected" : ""}>${l}</option>`).join("")}</select>
+      ${opts}${ans}
+      <h4>${esc(L("Mistake notes", "실수 설명"))}</h4>${why}
+      <h4>${esc(L("Hints (one per line)", "힌트 (한 줄에 하나)"))}</h4>${ta("hints", it.hints.join("\n"), 3)}
+      <h4>${esc(L("Explanation", "해설"))}</h4>${steps}
+      <h4>${esc(L("Learning objective", "학습 목표"))}</h4>${inp("obj", it.learningObjective)}
+      ${koPart}
+      <h4>${esc(L("What did you change? (for the history)", "무엇을 고쳤나요? (기록용)"))}</h4>${inp("note", "")}
+      <p class="nap-adm-problems" hidden></p>
+      <div class="nap-adm-actions"><button type="button" class="adm-sq-btn adm-sq-go" data-act="edsave">${esc(L("Save as new version", "새 버전으로 저장"))}</button><button type="button" class="adm-manage-btn" data-act="edcancel">${esc(L("Cancel", "취소"))}</button></div></div>`;
+  }
+  function editorFields(card, it) {
+    const v = (name) => { const el = card.querySelector(`.nap-ed-f[data-f="${name}"]`); return el ? el.value : null; };
+    const lines = (t) => String(t || "").split("\n").map((x) => x.trim()).filter(Boolean);
+    const f = {};
+    f.stem = v("stem"); f.level = v("level"); f.learningObjective = v("obj");
+    if (Array.isArray(it.options) && it.type !== "hotspot") f.options = it.options.map((o) => ({ id: o.id, text: v("opt:" + o.id) }));
+    if (it.type === "short") f.answer = Object.assign({}, it.answer, { accept: lines(v("accept")) });
+    else { try { f.answer = JSON.parse(v("answer")); } catch (e) { throw new Error(L("The answer is not valid JSON.", "정답 칸이 JSON 형식이 아니에요.")); } }
+    f.distractorAnalysis = Object.fromEntries(Object.keys(it.distractorAnalysis || {}).map((k) => [k, v("why:" + k)]));
+    f.hints = lines(v("hints"));
+    f.explain = Object.assign({}, it.explain, { steps: it.explain.steps.map((st, i) => Object.assign({}, st, { text: v("step:" + i) })) });
+    if (it.passage) f.passage = Object.assign({}, it.passage, { title: v("ptitle"), text: v("ptext") });
+    if (it.ko) {
+      const ko = Object.assign({}, it.ko, { hints: lines(v("ko:hints")), steps: it.ko.steps.map((_, i) => v("ko:step:" + i)), why: Object.fromEntries(Object.keys(it.ko.why || {}).map((k) => [k, v("ko:why:" + k)])) });
+      const tip = (v("ko:tip") || "").trim(); if (tip) ko.tip = tip; else delete ko.tip;
+      f.ko = ko;
+    }
+    return { fields: f, note: v("note") };
+  }
+  async function showEdits(card, id) {
+    const box = card.querySelector(".nap-adm-edits");
+    if (!box.hidden) { box.hidden = true; return; }
+    try {
+      const r = await api("/admin/naplan/edits?itemId=" + encodeURIComponent(id));
+      box.innerHTML = (r.edits.length ? `<ul class="nap-adm-log">${r.edits.map((x) => `<li>${esc(new Date(x.at).toLocaleString())} · v${esc(x.version)} · ${esc(x.toFile ? L("back to the file text", "파일 원문으로 되돌림") : x.note || "")}${x.toFile ? "" : ` <button type="button" class="adm-manage-btn" data-act="edrevert" data-edit="${esc(x.id)}">${esc(L("Use this text again", "이 글로 되돌리기"))}</button>`}</li>`).join("")}</ul>` : `<p class="nap-adm-hint">${esc(L("Not edited yet — this is the file text.", "아직 고친 적 없어요 (파일 원문)."))}</p>`)
+        + (r.edits.length ? `<button type="button" class="adm-manage-btn" data-act="edrevert" data-edit="file">${esc(L("Back to the original file text", "파일 원문으로 되돌리기"))}</button>` : "");
+      box.hidden = false;
+    } catch (err) { alert(L("Could not load the history.", "기록을 불러오지 못했어요.")); }
   }
 
   let approveAsked = false;
@@ -233,6 +297,30 @@
         ul.innerHTML = r.rows.length ? r.rows.map((x) => `<li>${esc(new Date(x.at).toLocaleString())} · v${esc(x.version)} · ${esc(K[x.kind] || x.kind)}${x.reason ? " — " + esc(x.reason) : ""}</li>`).join("") : `<li>${esc(L("No changes yet.", "아직 변경 기록이 없어요."))}</li>`;
         ul.hidden = false;
       } catch (err) { alert(L("Could not load the log.", "기록을 불러오지 못했어요.")); }
+      return;
+    }
+    if (act === "edit" || act === "edcancel") {
+      const ed = card.querySelector(".nap-adm-editor"), it = items.find((x) => x.id === id);
+      if (act === "edcancel" || !ed.hidden) { ed.hidden = true; ed.innerHTML = ""; return; }
+      ed.innerHTML = editorHtml(it); ed.hidden = false; return;
+    }
+    if (act === "edits") return showEdits(card, id);
+    if (act === "edsave" || act === "edrevert") {
+      const it = items.find((x) => x.id === id), probs = card.querySelector(".nap-adm-problems");
+      let payload;
+      try { payload = act === "edsave" ? Object.assign({ itemId: id }, editorFields(card, it)) : { itemId: id, revertTo: b.dataset.edit }; }
+      catch (err) { alert(err.message); return; }
+      if (act === "edrevert" && !confirm(L("Go back to this text? It becomes a new version that needs approval.", "이 글로 되돌릴까요? 새 버전이 되어 다시 승인해야 해요."))) return;
+      b.disabled = true;
+      try {
+        const r = await api("/admin/naplan/edit", { method: "POST", body: JSON.stringify(payload) });
+        alert(L(`Saved as v${r.version}. Approve it to show it to students.`, `v${r.version}(으)로 저장했어요. 승인해야 학생에게 보여요.`));
+        await load();
+      } catch (err) {
+        const pr = err.data && err.data.problems;
+        if (probs && pr) { probs.textContent = pr.join(" · "); probs.hidden = false; } else alert(L("Could not save that. Please try again.", "저장하지 못했어요. 다시 시도해 주세요."));
+        b.disabled = false;
+      }
       return;
     }
     const reason = card.querySelector(".nap-adm-why") ? card.querySelector(".nap-adm-why").value.trim() : "";
