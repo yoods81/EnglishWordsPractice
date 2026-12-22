@@ -286,7 +286,7 @@
   },
   {
     "id": "rd-y9-detail-014",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "reading",
@@ -305,7 +305,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Dark roads and roofs release stored heat slowly after sunset."
+        "text": "Hospitals admit more patients during heatwaves."
       },
       {
         "id": "b",
@@ -321,12 +321,12 @@
       },
       {
         "id": "e",
-        "text": "Hospitals admit more patients during heatwaves."
+        "text": "Dark roads and roofs release stored heat slowly after sunset."
       }
     ],
     "answer": [
-      "a",
-      "c"
+      "c",
+      "e"
     ],
     "hints": [
       "Causes are in paragraphs 2 and 3.",
@@ -354,7 +354,7 @@
     "distractorAnalysis": {
       "b": "Reflecting sunlight is a solution from paragraph 5 — it keeps surfaces cooler.",
       "d": "Transpiration cools the air; the problem is that trees have been removed.",
-      "e": "More hospital admissions are a result of hot nights, not a cause of them."
+      "a": "More hospital admissions are a result of hot nights, not a cause of them."
     },
     "accessibility": {
       "figureAlt": null,
@@ -366,8 +366,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -382,7 +382,7 @@
       "why": {
         "b": "햇빛 반사는 5문단에 나오는 해결책이에요. 표면을 더 시원하게 유지해 줘요.",
         "d": "증산 작용은 공기를 시원하게 해요. 문제는 나무가 베어져 사라졌다는 거예요.",
-        "e": "병원 입원이 늘어나는 건 더운 밤의 결과이지 원인이 아니에요."
+        "a": "병원 입원이 늘어나는 건 더운 밤의 결과이지 원인이 아니에요."
       }
     }
   },
@@ -2148,7 +2148,7 @@
   },
   {
     "id": "rd-y9-detail-053",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "reading",
@@ -2175,7 +2175,7 @@
       },
       {
         "id": "c",
-        "text": "The carbon that moved between trees was often tiny, and its benefit unclear."
+        "text": "Several native orchids cannot germinate without fungi."
       },
       {
         "id": "d",
@@ -2183,12 +2183,12 @@
       },
       {
         "id": "e",
-        "text": "Several native orchids cannot germinate without fungi."
+        "text": "The carbon that moved between trees was often tiny, and its benefit unclear."
       }
     ],
     "answer": [
       "a",
-      "c"
+      "e"
     ],
     "hints": [
       "The reasons for doubt are in paragraph 4, after 'However'.",
@@ -2216,7 +2216,7 @@
     "distractorAnalysis": {
       "b": "Paragraph 3 says the opposite: it is 'clear that a single fungus can connect to the roots of more than one plant'.",
       "d": "The writer says the story spread through these media, but never claims they 'always' exaggerate — that is an over-generalisation.",
-      "e": "This is true, but it supports the basic partnership the writer accepts; it is not a reason for doubt."
+      "c": "This is true, but it supports the basic partnership the writer accepts; it is not a reason for doubt."
     },
     "accessibility": {
       "figureAlt": null,
@@ -2228,8 +2228,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -2244,7 +2244,7 @@
       "why": {
         "b": "3문단은 반대로 말해요: 'clear that a single fungus can connect to the roots of more than one plant'.",
         "d": "글쓴이는 이야기가 이런 매체를 통해 퍼졌다고 말하지만, 'always' 과장한다고는 하지 않아요. 그건 지나친 일반화예요.",
-        "e": "맞는 내용이지만, 글쓴이가 받아들이는 기본 공생 관계를 뒷받침하는 것이지 의심하는 이유가 아니에요."
+        "c": "맞는 내용이지만, 글쓴이가 받아들이는 기본 공생 관계를 뒷받침하는 것이지 의심하는 이유가 아니에요."
       }
     }
   },
@@ -2630,7 +2630,7 @@
   },
   {
     "id": "rd-y9-detail-063",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "reading",
@@ -2653,11 +2653,11 @@
       },
       {
         "id": "b",
-        "text": "He reads the squad list on the noticeboard."
+        "text": "He catches the bus home with Dev."
       },
       {
         "id": "c",
-        "text": "He quits the early-morning training he used to do with Dev."
+        "text": "He reads the squad list on the noticeboard."
       },
       {
         "id": "d",
@@ -2665,12 +2665,12 @@
       },
       {
         "id": "e",
-        "text": "He catches the bus home with Dev."
+        "text": "He quits the early-morning training he used to do with Dev."
       }
     ],
     "answer": [
       "a",
-      "c"
+      "e"
     ],
     "hints": [
       "Some of the narrator's actions are just ordinary things anyone would do.",
@@ -2696,9 +2696,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "Anyone would read the list after the trials. Reading it does not show how he feels — it is what he does next that matters.",
+      "c": "Anyone would read the list after the trials. Reading it does not show how he feels — it is what he does next that matters.",
       "d": "This happened years earlier, before the trials. It shows they were once close friends, not that he is unhappy now.",
-      "e": "Riding the bus together is normal for friends. On the bus he listens and even laughs, so this action does not undercut his claim."
+      "b": "Riding the bus together is normal for friends. On the bus he listens and even laughs, so this action does not undercut his claim."
     },
     "accessibility": {
       "figureAlt": null,
@@ -2710,8 +2710,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -2724,9 +2724,9 @@
         "'only because I was busy', 'better use of my time' 같은 그의 설명은 바로 믿을 수 없는 서술자가 댈 법한 핑계예요. ✓"
       ],
       "why": {
-        "b": "선발전 뒤에 명단을 읽는 건 누구나 하는 일이에요. 읽는 것만으로는 그의 감정을 알 수 없어요. 중요한 건 그다음 행동이에요.",
+        "c": "선발전 뒤에 명단을 읽는 건 누구나 하는 일이에요. 읽는 것만으로는 그의 감정을 알 수 없어요. 중요한 건 그다음 행동이에요.",
         "d": "이건 선발전보다 몇 년 전 일이에요. 둘이 한때 친한 친구였다는 걸 보여 줄 뿐, 지금 불행하다는 뜻은 아니에요.",
-        "e": "친구끼리 버스를 같이 타는 건 평범한 일이에요. 버스에서 그는 이야기를 듣고 웃기도 하니, 이 행동은 그의 주장과 어긋나지 않아요."
+        "b": "친구끼리 버스를 같이 타는 건 평범한 일이에요. 버스에서 그는 이야기를 듣고 웃기도 하니, 이 행동은 그의 주장과 어긋나지 않아요."
       }
     }
   },
@@ -4554,7 +4554,7 @@
   },
   {
     "id": "rd-y9-detail-223",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "reading",
@@ -4573,28 +4573,28 @@
     "options": [
       {
         "id": "a",
-        "text": "There is plenty of light."
-      },
-      {
-        "id": "b",
-        "text": "There is little competition from other plants."
-      },
-      {
-        "id": "c",
-        "text": "The soil stays cooler after a fire."
-      },
-      {
-        "id": "d",
         "text": "Smoke water covers the ground."
       },
       {
-        "id": "e",
+        "id": "b",
         "text": "Animals have left the area."
+      },
+      {
+        "id": "c",
+        "text": "There is plenty of light."
+      },
+      {
+        "id": "d",
+        "text": "There is little competition from other plants."
+      },
+      {
+        "id": "e",
+        "text": "The soil stays cooler after a fire."
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "d"
     ],
     "hints": [
       "Find the end of paragraph 4.",
@@ -4620,9 +4620,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "The text never says the soil is cooler.",
-      "d": "Smoke water is made by people in nurseries (paragraph 5); it does not cover burnt ground.",
-      "e": "Animals are mentioned in paragraph 7, about shelter, not as a reason the ground suits seeds."
+      "e": "The text never says the soil is cooler.",
+      "a": "Smoke water is made by people in nurseries (paragraph 5); it does not cover burnt ground.",
+      "b": "Animals are mentioned in paragraph 7, about shelter, not as a reason the ground suits seeds."
     },
     "accessibility": {
       "figureAlt": null,
@@ -4634,8 +4634,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -4648,9 +4648,9 @@
         "다른 보기는 4문단에 나오지 않아요. ✓"
       ],
       "why": {
-        "c": "흙이 더 시원하다는 말은 글 어디에도 없어요.",
-        "d": "연기 물은 묘목장에서 사람이 만드는 것이에요(5문단). 탄 땅을 덮지 않아요.",
-        "e": "동물은 7문단에서 쉼터와 관련해 나오지, 땅이 씨앗에 알맞은 이유로 나오지 않아요."
+        "e": "흙이 더 시원하다는 말은 글 어디에도 없어요.",
+        "a": "연기 물은 묘목장에서 사람이 만드는 것이에요(5문단). 탄 땅을 덮지 않아요.",
+        "b": "동물은 7문단에서 쉼터와 관련해 나오지, 땅이 씨앗에 알맞은 이유로 나오지 않아요."
       }
     }
   },
@@ -5531,7 +5531,7 @@
   },
   {
     "id": "rd-y9-detail-243",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "reading",
@@ -5550,11 +5550,11 @@
     "options": [
       {
         "id": "a",
-        "text": "drafting and redrafting work"
+        "text": "asking for feedback"
       },
       {
         "id": "b",
-        "text": "asking for feedback"
+        "text": "drafting and redrafting work"
       },
       {
         "id": "c",
@@ -5562,11 +5562,11 @@
       },
       {
         "id": "d",
-        "text": "working alone in silence"
+        "text": "cramming the night before"
       },
       {
         "id": "e",
-        "text": "cramming the night before"
+        "text": "working alone in silence"
       }
     ],
     "answer": [
@@ -5598,8 +5598,8 @@
     },
     "distractorAnalysis": {
       "c": "The speaker says very few people outside school have to do this — it describes exams.",
-      "d": "Sitting alone in silence is also how the speaker describes exams.",
-      "e": "The speaker says exams, not portfolios, reward cramming."
+      "e": "Sitting alone in silence is also how the speaker describes exams.",
+      "d": "The speaker says exams, not portfolios, reward cramming."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5611,8 +5611,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -5626,8 +5626,8 @@
       ],
       "why": {
         "c": "연사는 학교 밖에서 이런 일을 해야 하는 사람은 거의 없다고 말해요. 이건 시험을 묘사한 거예요.",
-        "d": "조용히 혼자 앉아 있는 것도 연사가 시험을 묘사하는 방식이에요.",
-        "e": "연사는 벼락치기를 보상하는 건 포트폴리오가 아니라 시험이라고 말해요."
+        "e": "조용히 혼자 앉아 있는 것도 연사가 시험을 묘사하는 방식이에요.",
+        "d": "연사는 벼락치기를 보상하는 건 포트폴리오가 아니라 시험이라고 말해요."
       }
     }
   },
@@ -7093,7 +7093,7 @@
   },
   {
     "id": "rd-y9-inference-274",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "reading",
@@ -7112,15 +7112,15 @@
     "options": [
       {
         "id": "a",
-        "text": "The narrator keeps the program from 1987 in a desk drawer."
+        "text": "The narrator tells Mr Ferris that the numbers didn't work."
       },
       {
         "id": "b",
-        "text": "The narrator describes the heating as noisy."
+        "text": "The narrator keeps the program from 1987 in a desk drawer."
       },
       {
         "id": "c",
-        "text": "The narrator sweeps the aisles one last time, though there was no reason to."
+        "text": "The narrator describes the heating as noisy."
       },
       {
         "id": "d",
@@ -7128,12 +7128,12 @@
       },
       {
         "id": "e",
-        "text": "The narrator tells Mr Ferris that the numbers didn't work."
+        "text": "The narrator sweeps the aisles one last time, though there was no reason to."
       }
     ],
     "answer": [
-      "a",
-      "c"
+      "b",
+      "e"
     ],
     "hints": [
       "Look for actions the narrator does not need to do.",
@@ -7159,9 +7159,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The noisy heating is one of the narrator's reasons the cinema could not survive.",
+      "c": "The noisy heating is one of the narrator's reasons the cinema could not survive.",
       "d": "Selling a choc-top is simply the narrator's job.",
-      "e": "This supports the narrator's 'arithmetic' view, not hidden feelings."
+      "a": "This supports the narrator's 'arithmetic' view, not hidden feelings."
     },
     "accessibility": {
       "figureAlt": null,
@@ -7173,8 +7173,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -7187,9 +7187,9 @@
         "다른 보기는 일의 일부이거나, 서술자의 현실적인 주장을 뒷받침해요. ✓"
       ],
       "why": {
-        "b": "시끄러운 난방기는 극장이 살아남을 수 없었던 이유로 서술자가 드는 것 중 하나예요.",
+        "c": "시끄러운 난방기는 극장이 살아남을 수 없었던 이유로 서술자가 드는 것 중 하나예요.",
         "d": "초코 아이스크림(choc-top)을 파는 건 그냥 서술자의 일이에요.",
-        "e": "이건 숨은 감정이 아니라 서술자의 'arithmetic' 관점을 뒷받침해요."
+        "a": "이건 숨은 감정이 아니라 서술자의 'arithmetic' 관점을 뒷받침해요."
       }
     }
   },

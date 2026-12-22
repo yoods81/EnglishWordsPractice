@@ -862,7 +862,7 @@
   },
   {
     "id": "rd-y5-detail-025",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 5,
     "domain": "reading",
@@ -881,15 +881,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Some kinds stop most salt from getting into their roots."
+        "text": "Some kinds slow down the waves so salt cannot reach them."
       },
       {
         "id": "b",
-        "text": "Some kinds store the salt in their pencil-like roots."
+        "text": "Some kinds stop most salt from getting into their roots."
       },
       {
         "id": "c",
-        "text": "Some kinds push extra salt out through their leaves."
+        "text": "Some kinds store the salt in their pencil-like roots."
       },
       {
         "id": "d",
@@ -897,12 +897,12 @@
       },
       {
         "id": "e",
-        "text": "Some kinds slow down the waves so salt cannot reach them."
+        "text": "Some kinds push extra salt out through their leaves."
       }
     ],
     "answer": [
-      "a",
-      "c"
+      "b",
+      "e"
     ],
     "hints": [
       "Read only the section 'Dealing with salt'.",
@@ -928,9 +928,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "Mixed up two sections. The pencil-like roots take in air; they do not store salt.",
+      "c": "Mixed up two sections. The pencil-like roots take in air; they do not store salt.",
       "d": "The text says mangroves grow in salty water.",
-      "e": "Slowing waves is how mangroves protect the land, in 'Guarding the coast'."
+      "a": "Slowing waves is how mangroves protect the land, in 'Guarding the coast'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -942,8 +942,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -956,9 +956,9 @@
         "잎에 보이는 소금 결정은 두 번째 방법과 맞아요. 다른 보기는 다른 부분에 나오거나 글에 없는 내용이에요. ✓"
       ],
       "why": {
-        "b": "두 부분을 헷갈렸어요. 연필 같은 뿌리는 공기를 들이마시지, 소금을 저장하지 않아요.",
+        "c": "두 부분을 헷갈렸어요. 연필 같은 뿌리는 공기를 들이마시지, 소금을 저장하지 않아요.",
         "d": "글에는 맹그로브가 짠물에서 자란다고 나와요.",
-        "e": "파도를 느리게 하는 건 'Guarding the coast'에 나오는, 땅을 지키는 방법이에요."
+        "a": "파도를 느리게 하는 건 'Guarding the coast'에 나오는, 땅을 지키는 방법이에요."
       }
     }
   },
@@ -1758,7 +1758,7 @@
   },
   {
     "id": "rd-y5-inference-044",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 5,
     "domain": "reading",
@@ -1785,20 +1785,20 @@
       },
       {
         "id": "c",
-        "text": "Ruthie used it as a bookmark and returned the book."
-      },
-      {
-        "id": "d",
         "text": "It showed a red-and-white lighthouse."
       },
       {
-        "id": "e",
+        "id": "d",
         "text": "It was written in neat, curly writing."
+      },
+      {
+        "id": "e",
+        "text": "Ruthie used it as a bookmark and returned the book."
       }
     ],
     "answer": [
       "a",
-      "c"
+      "e"
     ],
     "hints": [
       "What does a postcard need before it can be posted?",
@@ -1825,8 +1825,8 @@
     },
     "distractorAnalysis": {
       "b": "An old date shows the card is old, not that it was never posted.",
-      "d": "The picture on the front tells us nothing about whether it was posted.",
-      "e": "The handwriting tells us about the writer, not about posting."
+      "c": "The picture on the front tells us nothing about whether it was posted.",
+      "d": "The handwriting tells us about the writer, not about posting."
     },
     "accessibility": {
       "figureAlt": null,
@@ -1838,8 +1838,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -1853,8 +1853,8 @@
       ],
       "why": {
         "b": "오래된 날짜는 엽서가 오래되었다는 걸 보여 줄 뿐, 부치지 않았다는 증거는 아니에요.",
-        "d": "앞면 그림으로는 엽서를 부쳤는지 알 수 없어요.",
-        "e": "글씨체는 쓴 사람에 대해 알려 줄 뿐, 부쳤는지는 알려 주지 않아요."
+        "c": "앞면 그림으로는 엽서를 부쳤는지 알 수 없어요.",
+        "d": "글씨체는 쓴 사람에 대해 알려 줄 뿐, 부쳤는지는 알려 주지 않아요."
       }
     }
   },
@@ -5655,7 +5655,7 @@
   },
   {
     "id": "rd-y5-detail-244",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 5,
     "domain": "reading",
@@ -5674,28 +5674,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The grass is taller than your head."
-      },
-      {
-        "id": "b",
-        "text": "The waterholes are full of birds."
-      },
-      {
-        "id": "c",
-        "text": "The paddocks are brown and dusty."
-      },
-      {
-        "id": "d",
         "text": "The mail plane stops coming."
       },
       {
-        "id": "e",
+        "id": "b",
+        "text": "The paddocks are brown and dusty."
+      },
+      {
+        "id": "c",
+        "text": "The waterholes are full of birds."
+      },
+      {
+        "id": "d",
         "text": "The frogs go quiet at night."
+      },
+      {
+        "id": "e",
+        "text": "The grass is taller than your head."
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "e"
     ],
     "hints": [
       "Read paragraph 4, which begins 'The best part…'.",
@@ -5721,9 +5721,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Brown and dusty paddocks are how things look in the dry season.",
-      "d": "She says they can ask the mail plane for things, so it still comes.",
-      "e": "The frogs start 'a chorus that goes on all night' — they are noisy, not quiet."
+      "b": "Brown and dusty paddocks are how things look in the dry season.",
+      "a": "She says they can ask the mail plane for things, so it still comes.",
+      "d": "The frogs start 'a chorus that goes on all night' — they are noisy, not quiet."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5735,8 +5735,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -5749,9 +5749,9 @@
         "오리와 브롤가(brolga)는 새니까, 두 보기 모두 편지 내용과 맞아요. ✓"
       ],
       "why": {
-        "c": "갈색 먼지투성이 목장은 건기 때의 모습이에요.",
-        "d": "우편 비행기에 물건을 부탁할 수 있다고 했으니, 비행기는 여전히 와요.",
-        "e": "개구리들은 'a chorus that goes on all night'을 시작해요. 조용한 게 아니라 시끄러워요."
+        "b": "갈색 먼지투성이 목장은 건기 때의 모습이에요.",
+        "a": "우편 비행기에 물건을 부탁할 수 있다고 했으니, 비행기는 여전히 와요.",
+        "d": "개구리들은 'a chorus that goes on all night'을 시작해요. 조용한 게 아니라 시끄러워요."
       }
     }
   },
@@ -6422,7 +6422,7 @@
   },
   {
     "id": "rd-y5-detail-262",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 5,
     "domain": "reading",
@@ -6441,7 +6441,7 @@
     "options": [
       {
         "id": "a",
-        "text": "warm water"
+        "text": "strong winds"
       },
       {
         "id": "b",
@@ -6449,20 +6449,20 @@
       },
       {
         "id": "c",
-        "text": "strong winds"
+        "text": "high tides"
       },
       {
         "id": "d",
-        "text": "the sound of fish"
+        "text": "warm water"
       },
       {
         "id": "e",
-        "text": "high tides"
+        "text": "the sound of fish"
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "b",
+      "d"
     ],
     "hints": [
       "Read the section 'What sets it off?'.",
@@ -6488,9 +6488,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Wind is not one of the signals in the text.",
-      "d": "Fish are mentioned later, eating the bundles, not as a signal.",
-      "e": "Tides are not mentioned in the text."
+      "a": "Wind is not one of the signals in the text.",
+      "e": "Fish are mentioned later, eating the bundles, not as a signal.",
+      "c": "Tides are not mentioned in the text."
     },
     "accessibility": {
       "figureAlt": null,
@@ -6502,8 +6502,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y5 review: 15 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -6516,9 +6516,9 @@
         "두 답 모두 신호 목록에서 나와요. ✓"
       ],
       "why": {
-        "c": "바람은 글에 나오는 신호가 아니에요.",
-        "d": "물고기는 나중에 알 뭉치를 먹을 때 나오지, 신호로 나오지 않아요.",
-        "e": "밀물은 글에 나오지 않아요."
+        "a": "바람은 글에 나오는 신호가 아니에요.",
+        "e": "물고기는 나중에 알 뭉치를 먹을 때 나오지, 신호로 나오지 않아요.",
+        "c": "밀물은 글에 나오지 않아요."
       }
     }
   },

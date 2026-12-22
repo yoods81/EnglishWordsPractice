@@ -6804,7 +6804,7 @@
   },
   {
     "id": "col-y7-punctuation-010",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "conventions",
@@ -6821,24 +6821,24 @@
       },
       {
         "id": "b",
-        "text": "We're going to the beach on Sunday's."
-      },
-      {
-        "id": "c",
-        "text": "The school's canteen opens at recess."
-      },
-      {
-        "id": "d",
         "text": "The kookaburra flapped it's wings."
       },
       {
-        "id": "e",
+        "id": "c",
+        "text": "We're going to the beach on Sunday's."
+      },
+      {
+        "id": "d",
         "text": "Our neighbour's are moving to Broome."
+      },
+      {
+        "id": "e",
+        "text": "The school's canteen opens at recess."
       }
     ],
     "answer": [
       "a",
-      "c"
+      "e"
     ],
     "hints": [
       "For each apostrophe, ask: does it show belonging or a missing letter?",
@@ -6864,9 +6864,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "'Sundays' is a plural, not an owner, so it needs no apostrophe.",
-      "d": "'it's' means 'it is'. The wings belong to the bird: its wings.",
-      "e": "'neighbours' is a plural here. Nothing belongs to them, so there is no apostrophe."
+      "c": "'Sundays' is a plural, not an owner, so it needs no apostrophe.",
+      "b": "'it's' means 'it is'. The wings belong to the bird: its wings.",
+      "d": "'neighbours' is a plural here. Nothing belongs to them, so there is no apostrophe."
     },
     "accessibility": {
       "figureAlt": null,
@@ -6878,8 +6878,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -6892,9 +6892,9 @@
         "아포스트로피를 바르게 쓴 문장은 두 개예요. ✓"
       ],
       "why": {
-        "b": "'Sundays'는 주인이 아니라 복수형이니까 아포스트로피가 필요 없어요.",
-        "d": "'it's'는 'it is'라는 뜻이에요. 날개는 새의 것이니까 its wings예요.",
-        "e": "여기서 'neighbours'는 복수형이에요. 가진 것이 없으니까 아포스트로피를 쓰지 않아요."
+        "c": "'Sundays'는 주인이 아니라 복수형이니까 아포스트로피가 필요 없어요.",
+        "b": "'it's'는 'it is'라는 뜻이에요. 날개는 새의 것이니까 its wings예요.",
+        "d": "여기서 'neighbours'는 복수형이에요. 가진 것이 없으니까 아포스트로피를 쓰지 않아요."
       },
       "tip": "복수의 -s와 소유의 's를 헷갈리기 쉬워요. 여럿일 뿐이면 아포스트로피 없이 -s, 누구의 것이면 's예요."
     }
@@ -9283,7 +9283,7 @@
   },
   {
     "id": "col-y7-grammar-012",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "conventions",
@@ -9296,11 +9296,11 @@
     "options": [
       {
         "id": "a",
-        "text": "The new library was opened by the mayor."
+        "text": "The flood closed several roads."
       },
       {
         "id": "b",
-        "text": "The mayor opened the new library."
+        "text": "The new library was opened by the mayor."
       },
       {
         "id": "c",
@@ -9308,7 +9308,7 @@
       },
       {
         "id": "d",
-        "text": "The flood closed several roads."
+        "text": "The mayor opened the new library."
       },
       {
         "id": "e",
@@ -9316,7 +9316,7 @@
       }
     ],
     "answer": [
-      "a",
+      "b",
       "c"
     ],
     "hints": [
@@ -9343,8 +9343,8 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The subject (the mayor) does the action. This is active.",
-      "d": "The subject (the flood) does the action. This is active.",
+      "d": "The subject (the mayor) does the action. This is active.",
+      "a": "The subject (the flood) does the action. This is active.",
       "e": "'are opening' is the present continuous, and the students do the action. This is active."
     },
     "accessibility": {
@@ -9357,8 +9357,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -9371,8 +9371,8 @@
         "수동태는 누가 했는지 꼭 말하지 않아도 돼요: 'The roads were closed'에는 동작을 한 사람이 나오지 않아요. ✓"
       ],
       "why": {
-        "b": "주어(the mayor)가 동작을 해요. 능동태예요.",
-        "d": "주어(the flood)가 동작을 해요. 능동태예요.",
+        "d": "주어(the mayor)가 동작을 해요. 능동태예요.",
+        "a": "주어(the flood)가 동작을 해요. 능동태예요.",
         "e": "'are opening'은 현재진행형이고, 학생들이 동작을 해요. 능동태예요."
       }
     }
@@ -13581,7 +13581,7 @@
   },
   {
     "id": "col-y7-sentence-009",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "conventions",
@@ -13594,19 +13594,19 @@
     "options": [
       {
         "id": "a",
-        "text": "After the long drive to Kalbarri."
-      },
-      {
-        "id": "b",
-        "text": "We set up the tent before dark."
-      },
-      {
-        "id": "c",
         "text": "Although the wind was cold."
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "The stars were bright that night."
+      },
+      {
+        "id": "c",
+        "text": "After the long drive to Kalbarri."
+      },
+      {
+        "id": "d",
+        "text": "We set up the tent before dark."
       },
       {
         "id": "e",
@@ -13641,8 +13641,8 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "This has a subject (We) and a verb (set up) and makes sense alone.",
-      "d": "This has a subject (The stars) and a verb (were) and makes sense alone.",
+      "d": "This has a subject (We) and a verb (set up) and makes sense alone.",
+      "b": "This has a subject (The stars) and a verb (were) and makes sense alone.",
       "e": "This has a subject (Dad) and a verb (cooked) and makes sense alone."
     },
     "accessibility": {
@@ -13655,8 +13655,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -13669,8 +13669,8 @@
         "둘 다 말을 더해야 완전해져요: 'Although the wind was cold, we stayed warm.' ✓"
       ],
       "why": {
-        "b": "주어(We)와 동사(set up)가 있고, 혼자서도 뜻이 통해요.",
-        "d": "주어(The stars)와 동사(were)가 있고, 혼자서도 뜻이 통해요.",
+        "d": "주어(We)와 동사(set up)가 있고, 혼자서도 뜻이 통해요.",
+        "b": "주어(The stars)와 동사(were)가 있고, 혼자서도 뜻이 통해요.",
         "e": "주어(Dad)와 동사(cooked)가 있고, 혼자서도 뜻이 통해요."
       }
     }

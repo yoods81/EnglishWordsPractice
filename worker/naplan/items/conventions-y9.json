@@ -6689,7 +6689,7 @@
   },
   {
     "id": "col-y9-punctuation-010",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "conventions",
@@ -6702,15 +6702,15 @@
     "options": [
       {
         "id": "a",
-        "text": "The boys' change rooms are being painted."
+        "text": "Each player's boots must be cleaned."
       },
       {
         "id": "b",
-        "text": "The Smith's car is parked in our driveway."
+        "text": "Ten dollar's worth of stamps is enough."
       },
       {
         "id": "c",
-        "text": "Each player's boots must be cleaned."
+        "text": "The boys' change rooms are being painted."
       },
       {
         "id": "d",
@@ -6718,7 +6718,7 @@
       },
       {
         "id": "e",
-        "text": "Ten dollar's worth of stamps is enough."
+        "text": "The Smith's car is parked in our driveway."
       }
     ],
     "answer": [
@@ -6749,9 +6749,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The car belongs to the Smith family (more than one Smith), so it is 'the Smiths' car'.",
+      "e": "The car belongs to the Smith family (more than one Smith), so it is 'the Smiths' car'.",
       "d": "'it's' means 'it is'. The possessive is 'its'.",
-      "e": "'dollars' is a plural here, so it needs the apostrophe after the s: ten dollars' worth."
+      "b": "'dollars' is a plural here, so it needs the apostrophe after the s: ten dollars' worth."
     },
     "accessibility": {
       "figureAlt": null,
@@ -6763,8 +6763,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -6777,9 +6777,9 @@
         "나머지 세 문장은 Smiths', its, dollars'로 고쳐야 해요. ✓"
       ],
       "why": {
-        "b": "차는 Smith 가족(Smith가 여러 명)의 것이니까 'the Smiths' car'예요.",
+        "e": "차는 Smith 가족(Smith가 여러 명)의 것이니까 'the Smiths' car'예요.",
         "d": "'it's'는 'it is'라는 뜻이에요. 소유를 나타내는 말은 'its'예요.",
-        "e": "여기서 'dollars'는 복수형이니까 아포스트로피가 s 뒤에 와요: ten dollars' worth."
+        "b": "여기서 'dollars'는 복수형이니까 아포스트로피가 s 뒤에 와요: ten dollars' worth."
       }
     }
   },
@@ -7581,7 +7581,7 @@
   },
   {
     "id": "col-y9-punctuation-105",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "conventions",
@@ -7594,19 +7594,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Perth, which is my home town, is very sunny in summer."
-      },
-      {
-        "id": "b",
-        "text": "The students who finished early, could read quietly."
-      },
-      {
-        "id": "c",
         "text": "Our dog, a kelpie named Roo, loves the beach."
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "Perth, which is my home town, is very sunny in summer."
+      },
+      {
+        "id": "c",
         "text": "My uncle, lives in Alice Springs."
+      },
+      {
+        "id": "d",
+        "text": "The students who finished early, could read quietly."
       },
       {
         "id": "e",
@@ -7615,7 +7615,7 @@
     ],
     "answer": [
       "a",
-      "c"
+      "b"
     ],
     "hints": [
       "Look for extra information that could be taken out.",
@@ -7641,8 +7641,8 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "'who finished early' tells us which students, so it is essential and needs no commas. The comma also splits the subject from its verb.",
-      "d": "A comma should not separate the subject 'My uncle' from its verb 'lives'.",
+      "d": "'who finished early' tells us which students, so it is essential and needs no commas. The comma also splits the subject from its verb.",
+      "c": "A comma should not separate the subject 'My uncle' from its verb 'lives'.",
       "e": "The comma is in the wrong place. It splits 'which we saw'."
     },
     "accessibility": {
@@ -7655,8 +7655,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -7669,8 +7669,8 @@
         "빼 봐요: 'Perth is very sunny in summer.' 'Our dog loves the beach.' ✓"
       ],
       "why": {
-        "b": "'who finished early'는 어느 학생들인지 알려 주는 꼭 필요한 정보라서 쉼표가 필요 없어요. 게다가 쉼표가 주어와 동사를 갈라놓았어요.",
-        "d": "쉼표로 주어 'My uncle'과 동사 'lives'를 갈라놓으면 안 돼요.",
+        "d": "'who finished early'는 어느 학생들인지 알려 주는 꼭 필요한 정보라서 쉼표가 필요 없어요. 게다가 쉼표가 주어와 동사를 갈라놓았어요.",
+        "c": "쉼표로 주어 'My uncle'과 동사 'lives'를 갈라놓으면 안 돼요.",
         "e": "쉼표의 자리가 틀렸어요. 'which we saw'를 갈라놓았어요."
       }
     }
@@ -9118,7 +9118,7 @@
   },
   {
     "id": "col-y9-grammar-012",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "conventions",
@@ -9135,24 +9135,24 @@
       },
       {
         "id": "b",
-        "text": "Every one of the puppies need a home."
+        "text": "Each of the girls have a locker."
       },
       {
         "id": "c",
-        "text": "Mathematics is my favourite subject."
-      },
-      {
-        "id": "d",
         "text": "There is three reasons for the change."
       },
       {
+        "id": "d",
+        "text": "Every one of the puppies need a home."
+      },
+      {
         "id": "e",
-        "text": "Each of the girls have a locker."
+        "text": "Mathematics is my favourite subject."
       }
     ],
     "answer": [
       "a",
-      "c"
+      "e"
     ],
     "hints": [
       "Find the real subject of each sentence.",
@@ -9178,9 +9178,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The subject is 'Every one' (singular), so it should be 'needs'.",
-      "d": "'three reasons' is plural, so it should be 'There are'.",
-      "e": "The subject is 'Each' (singular), so it should be 'has'."
+      "d": "The subject is 'Every one' (singular), so it should be 'needs'.",
+      "c": "'three reasons' is plural, so it should be 'There are'.",
+      "b": "The subject is 'Each' (singular), so it should be 'has'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -9192,8 +9192,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -9206,9 +9206,9 @@
         "나머지는 needs, are, has로 고쳐야 해요. ✓"
       ],
       "why": {
-        "b": "주어는 'Every one'(단수)이니까 'needs'여야 해요.",
-        "d": "'three reasons'는 복수니까 'There are'여야 해요.",
-        "e": "주어는 'Each'(단수)이니까 'has'여야 해요."
+        "d": "주어는 'Every one'(단수)이니까 'needs'여야 해요.",
+        "c": "'three reasons'는 복수니까 'There are'여야 해요.",
+        "b": "주어는 'Each'(단수)이니까 'has'여야 해요."
       }
     }
   },
@@ -11536,7 +11536,7 @@
   },
   {
     "id": "col-y9-wordclass-013",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "conventions",
@@ -11549,28 +11549,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Whom did you invite to the party?"
+        "text": "Whom's bag is this?"
       },
       {
         "id": "b",
-        "text": "Whom is coming to dinner tonight?"
-      },
-      {
-        "id": "c",
         "text": "The ranger whom we met showed us a platypus."
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "The girl whom won the race is my cousin."
       },
       {
+        "id": "d",
+        "text": "Whom is coming to dinner tonight?"
+      },
+      {
         "id": "e",
-        "text": "Whom's bag is this?"
+        "text": "Whom did you invite to the party?"
       }
     ],
     "answer": [
-      "a",
-      "c"
+      "b",
+      "e"
     ],
     "hints": [
       "Use 'who' for the subject (like he) and 'whom' for the object (like him).",
@@ -11596,9 +11596,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The gap is the subject of 'is coming', so it needs 'who'.",
-      "d": "The gap is the subject of 'won', so it needs 'who'.",
-      "e": "Ownership needs 'whose'. There is no word 'whom's'."
+      "d": "The gap is the subject of 'is coming', so it needs 'who'.",
+      "c": "The gap is the subject of 'won', so it needs 'who'.",
+      "a": "Ownership needs 'whose'. There is no word 'whom's'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -11610,8 +11610,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -11624,9 +11624,9 @@
         "He is coming → Who. He won → who. 소유 → whose. ✓"
       ],
       "why": {
-        "b": "빈칸은 'is coming'의 주어니까 'who'가 필요해요.",
-        "d": "빈칸은 'won'의 주어니까 'who'가 필요해요.",
-        "e": "소유에는 'whose'를 써요. 'whom's'라는 낱말은 없어요."
+        "d": "빈칸은 'is coming'의 주어니까 'who'가 필요해요.",
+        "c": "빈칸은 'won'의 주어니까 'who'가 필요해요.",
+        "a": "소유에는 'whose'를 써요. 'whom's'라는 낱말은 없어요."
       }
     }
   },
@@ -13403,7 +13403,7 @@
   },
   {
     "id": "col-y9-sentence-010",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "conventions",
@@ -13420,24 +13420,24 @@
       },
       {
         "id": "b",
-        "text": "She likes reading, to paint and going for walks."
-      },
-      {
-        "id": "c",
         "text": "The trip was long, tiring and expensive."
       },
       {
+        "id": "c",
+        "text": "We need someone who is reliable, friendly and can work weekends."
+      },
+      {
         "id": "d",
-        "text": "He was asked to tidy his room and that he should feed the dog."
+        "text": "She likes reading, to paint and going for walks."
       },
       {
         "id": "e",
-        "text": "We need someone who is reliable, friendly and can work weekends."
+        "text": "He was asked to tidy his room and that he should feed the dog."
       }
     ],
     "answer": [
       "a",
-      "c"
+      "b"
     ],
     "hints": [
       "In a parallel sentence, every item in the list has the same form.",
@@ -13463,9 +13463,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "The list mixes -ing forms with 'to paint'.",
-      "d": "It mixes 'to tidy' with a clause 'that he should feed'.",
-      "e": "'reliable' and 'friendly' are adjectives, but 'can work weekends' is a verb phrase."
+      "d": "The list mixes -ing forms with 'to paint'.",
+      "e": "It mixes 'to tidy' with a clause 'that he should feed'.",
+      "c": "'reliable' and 'friendly' are adjectives, but 'can work weekends' is a verb phrase."
     },
     "accessibility": {
       "figureAlt": null,
@@ -13477,8 +13477,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -13491,9 +13491,9 @@
         "나머지 문장은 서로 다른 형태가 섞여 있어요. ✓"
       ],
       "why": {
-        "b": "목록에 -ing 형태와 'to paint'가 섞여 있어요.",
-        "d": "'to tidy'와 절 'that he should feed'가 섞여 있어요.",
-        "e": "'reliable'과 'friendly'는 형용사인데, 'can work weekends'는 동사구예요."
+        "d": "목록에 -ing 형태와 'to paint'가 섞여 있어요.",
+        "e": "'to tidy'와 절 'that he should feed'가 섞여 있어요.",
+        "c": "'reliable'과 'friendly'는 형용사인데, 'can work weekends'는 동사구예요."
       }
     }
   },
@@ -14398,7 +14398,7 @@
   },
   {
     "id": "col-y9-sentence-106",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "conventions",
@@ -14411,19 +14411,19 @@
     "options": [
       {
         "id": "a",
-        "text": "The kite that I made flew higher than all the others."
+        "text": "After the game, we had a sausage sizzle."
       },
       {
         "id": "b",
-        "text": "We went to the beach and built a sandcastle."
-      },
-      {
-        "id": "c",
         "text": "My aunt, who is a vet, looked after our dog."
       },
       {
+        "id": "c",
+        "text": "The kite that I made flew higher than all the others."
+      },
+      {
         "id": "d",
-        "text": "After the game, we had a sausage sizzle."
+        "text": "We went to the beach and built a sandcastle."
       },
       {
         "id": "e",
@@ -14431,7 +14431,7 @@
       }
     ],
     "answer": [
-      "a",
+      "b",
       "c"
     ],
     "hints": [
@@ -14458,8 +14458,8 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "This is a compound sentence: two actions joined by 'and'. There is no relative clause.",
-      "d": "'After the game' is an adverbial phrase, not a clause.",
+      "d": "This is a compound sentence: two actions joined by 'and'. There is no relative clause.",
+      "a": "'After the game' is an adverbial phrase, not a clause.",
       "e": "This is a compound sentence joined by 'so'."
     },
     "accessibility": {
@@ -14472,8 +14472,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -14486,8 +14486,8 @@
         "빼 봐요: 'The kite flew higher …' 'My aunt looked after our dog.' ✓"
       ],
       "why": {
-        "b": "이건 중문이에요. 'and'로 두 행동을 이었어요. 관계절이 없어요.",
-        "d": "'After the game'은 절이 아니라 부사구예요.",
+        "d": "이건 중문이에요. 'and'로 두 행동을 이었어요. 관계절이 없어요.",
+        "a": "'After the game'은 절이 아니라 부사구예요.",
         "e": "이건 'so'로 이은 중문이에요."
       }
     }

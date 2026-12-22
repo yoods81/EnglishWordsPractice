@@ -16144,7 +16144,7 @@
   },
   {
     "id": "num-y5-multiplication-202",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
@@ -16161,11 +16161,11 @@
       },
       {
         "id": "b",
-        "text": "32"
+        "text": "18"
       },
       {
         "id": "c",
-        "text": "18"
+        "text": "44"
       },
       {
         "id": "d",
@@ -16173,12 +16173,12 @@
       },
       {
         "id": "e",
-        "text": "44"
+        "text": "32"
       }
     ],
     "answer": [
-      "b",
-      "d"
+      "d",
+      "e"
     ],
     "hints": [
       "Count by 8s: 8, 16, 24, …",
@@ -16231,8 +16231,8 @@
     },
     "distractorAnalysis": {
       "a": "28 is a multiple of 4 and 7, but 8 × 3 = 24 and 8 × 4 = 32.",
-      "c": "18 ends in 8, but it is not in the 8 times table.",
-      "e": "44 is a multiple of 4, but 8 × 5 = 40 and 8 × 6 = 48."
+      "b": "18 ends in 8, but it is not in the 8 times table.",
+      "c": "44 is a multiple of 4, but 8 × 5 = 40 and 8 × 6 = 48."
     },
     "accessibility": {
       "figureAlt": null,
@@ -16248,8 +16248,8 @@
       "equals": "0"
     },
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     }
   },
   {
@@ -17888,7 +17888,7 @@
   },
   {
     "id": "num-y5-shape-202",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 5,
     "domain": "numeracy",
@@ -17901,7 +17901,7 @@
     "options": [
       {
         "id": "a",
-        "text": "square-based pyramid"
+        "text": "cylinder"
       },
       {
         "id": "b",
@@ -17909,7 +17909,7 @@
       },
       {
         "id": "c",
-        "text": "cylinder"
+        "text": "triangular prism"
       },
       {
         "id": "d",
@@ -17917,7 +17917,7 @@
       },
       {
         "id": "e",
-        "text": "triangular prism"
+        "text": "square-based pyramid"
       }
     ],
     "answer": [
@@ -17969,9 +17969,9 @@
       ]
     },
     "distractorAnalysis": {
-      "a": "A square-based pyramid has 5 faces: 1 square and 4 triangles.",
-      "c": "A cylinder has 2 flat circle faces and 1 curved surface.",
-      "e": "A triangular prism has 5 faces: 2 triangles and 3 rectangles."
+      "e": "A square-based pyramid has 5 faces: 1 square and 4 triangles.",
+      "a": "A cylinder has 2 flat circle faces and 1 curved surface.",
+      "c": "A triangular prism has 5 faces: 2 triangles and 3 rectangles."
     },
     "accessibility": {
       "figureAlt": null,
@@ -17983,8 +17983,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     }
   },
   {

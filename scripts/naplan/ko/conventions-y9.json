@@ -189,7 +189,7 @@
   }
  },
  "col-y9-grammar-012": {
-  "src": "8e25f1459e",
+  "src": "a6bafe8b57",
   "hints": [
    "문장마다 진짜 주어를 찾아봐요.",
    "'each', 'every one' 같은 낱말은 단수예요. 'There is/are' 문장에서는 주어가 동사 뒤에 와요."
@@ -200,9 +200,9 @@
    "나머지는 needs, are, has로 고쳐야 해요. ✓"
   ],
   "why": {
-   "b": "주어는 'Every one'(단수)이니까 'needs'여야 해요.",
-   "d": "'three reasons'는 복수니까 'There are'여야 해요.",
-   "e": "주어는 'Each'(단수)이니까 'has'여야 해요."
+   "d": "주어는 'Every one'(단수)이니까 'needs'여야 해요.",
+   "c": "'three reasons'는 복수니까 'There are'여야 해요.",
+   "b": "주어는 'Each'(단수)이니까 'has'여야 해요."
   }
  },
  "col-y9-grammar-013": {
@@ -497,7 +497,7 @@
   "tip": "한글에는 대문자와 소문자가 없어서 제목의 대문자 규칙을 놓치기 쉬워요. 첫 낱말과 중요한 낱말의 첫 글자를 꼭 확인해요."
  },
  "col-y9-punctuation-010": {
-  "src": "623cefafa1",
+  "src": "edf3057005",
   "hints": [
    "문장마다 물어봐요: 누가 무엇을 가지고 있나요? 가진 사람은 몇 명인가요?",
    "'its' 같은 소유를 나타내는 대명사에는 아포스트로피를 절대 쓰지 않아요."
@@ -508,9 +508,9 @@
    "나머지 세 문장은 Smiths', its, dollars'로 고쳐야 해요. ✓"
   ],
   "why": {
-   "b": "차는 Smith 가족(Smith가 여러 명)의 것이니까 'the Smiths' car'예요.",
+   "e": "차는 Smith 가족(Smith가 여러 명)의 것이니까 'the Smiths' car'예요.",
    "d": "'it's'는 'it is'라는 뜻이에요. 소유를 나타내는 말은 'its'예요.",
-   "e": "여기서 'dollars'는 복수형이니까 아포스트로피가 s 뒤에 와요: ten dollars' worth."
+   "b": "여기서 'dollars'는 복수형이니까 아포스트로피가 s 뒤에 와요: ten dollars' worth."
   }
  },
  "col-y9-punctuation-011": {
@@ -650,7 +650,7 @@
   }
  },
  "col-y9-punctuation-105": {
-  "src": "e01d1b5f96",
+  "src": "526c28fb5e",
   "hints": [
    "빼도 되는 덧붙인 정보를 찾아봐요.",
    "덧붙인 정보는 양쪽에 쉼표가 필요해요."
@@ -661,8 +661,8 @@
    "빼 봐요: 'Perth is very sunny in summer.' 'Our dog loves the beach.' ✓"
   ],
   "why": {
-   "b": "'who finished early'는 어느 학생들인지 알려 주는 꼭 필요한 정보라서 쉼표가 필요 없어요. 게다가 쉼표가 주어와 동사를 갈라놓았어요.",
-   "d": "쉼표로 주어 'My uncle'과 동사 'lives'를 갈라놓으면 안 돼요.",
+   "d": "'who finished early'는 어느 학생들인지 알려 주는 꼭 필요한 정보라서 쉼표가 필요 없어요. 게다가 쉼표가 주어와 동사를 갈라놓았어요.",
+   "c": "쉼표로 주어 'My uncle'과 동사 'lives'를 갈라놓으면 안 돼요.",
    "e": "쉼표의 자리가 틀렸어요. 'which we saw'를 갈라놓았어요."
   }
  },
@@ -852,7 +852,7 @@
   }
  },
  "col-y9-sentence-010": {
-  "src": "2baac04d90",
+  "src": "ae92a56ea1",
   "hints": [
    "병렬 구조 문장에서는 목록의 항목이 모두 같은 형태예요.",
    "항목마다 형태를 봐요: to + 동사, -ing, 형용사 …"
@@ -863,9 +863,9 @@
    "나머지 문장은 서로 다른 형태가 섞여 있어요. ✓"
   ],
   "why": {
-   "b": "목록에 -ing 형태와 'to paint'가 섞여 있어요.",
-   "d": "'to tidy'와 절 'that he should feed'가 섞여 있어요.",
-   "e": "'reliable'과 'friendly'는 형용사인데, 'can work weekends'는 동사구예요."
+   "d": "목록에 -ing 형태와 'to paint'가 섞여 있어요.",
+   "e": "'to tidy'와 절 'that he should feed'가 섞여 있어요.",
+   "c": "'reliable'과 'friendly'는 형용사인데, 'can work weekends'는 동사구예요."
   }
  },
  "col-y9-sentence-011": {
@@ -1020,7 +1020,7 @@
   }
  },
  "col-y9-sentence-106": {
-  "src": "145c4d5fd2",
+  "src": "c13c828e4d",
   "hints": [
    "관계절은 흔히 who, which, that으로 시작해요.",
    "내포절은 주절 안, 꾸밈을 받는 명사 바로 뒤에 들어가요."
@@ -1031,8 +1031,8 @@
    "빼 봐요: 'The kite flew higher …' 'My aunt looked after our dog.' ✓"
   ],
   "why": {
-   "b": "이건 중문이에요. 'and'로 두 행동을 이었어요. 관계절이 없어요.",
-   "d": "'After the game'은 절이 아니라 부사구예요.",
+   "d": "이건 중문이에요. 'and'로 두 행동을 이었어요. 관계절이 없어요.",
+   "a": "'After the game'은 절이 아니라 부사구예요.",
    "e": "이건 'so'로 이은 중문이에요."
   }
  },
@@ -2061,7 +2061,7 @@
   }
  },
  "col-y9-wordclass-013": {
-  "src": "77457793ed",
+  "src": "294a8a3e62",
   "hints": [
    "주어에는 'who'(he와 같음), 목적어에는 'whom'(him과 같음)을 써요.",
    "질문마다 he나 him으로 답해 봐요."
@@ -2072,9 +2072,9 @@
    "He is coming → Who. He won → who. 소유 → whose. ✓"
   ],
   "why": {
-   "b": "빈칸은 'is coming'의 주어니까 'who'가 필요해요.",
-   "d": "빈칸은 'won'의 주어니까 'who'가 필요해요.",
-   "e": "소유에는 'whose'를 써요. 'whom's'라는 낱말은 없어요."
+   "d": "빈칸은 'is coming'의 주어니까 'who'가 필요해요.",
+   "c": "빈칸은 'won'의 주어니까 'who'가 필요해요.",
+   "a": "소유에는 'whose'를 써요. 'whom's'라는 낱말은 없어요."
   }
  },
  "col-y9-wordclass-014": {

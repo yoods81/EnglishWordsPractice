@@ -1211,7 +1211,7 @@
   },
   {
     "id": "num-y9-integers-013",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
@@ -1224,7 +1224,7 @@
     "options": [
       {
         "id": "a",
-        "text": "4³"
+        "text": "2³ × 2²"
       },
       {
         "id": "b",
@@ -1232,7 +1232,7 @@
       },
       {
         "id": "c",
-        "text": "2³ × 2²"
+        "text": "4³"
       },
       {
         "id": "d",
@@ -1244,8 +1244,8 @@
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "b",
+      "c"
     ],
     "hints": [
       "Work out 2⁶ first.",
@@ -1271,7 +1271,7 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "2³ × 2² = 2⁵ = 32. Add the indices: 3 + 2 = 5, not 6.",
+      "a": "2³ × 2² = 2⁵ = 32. Add the indices: 3 + 2 = 5, not 6.",
       "d": "Swapped the base and the index. 6² = 36.",
       "e": "Multiplied the base by the index. 2 × 6 = 12."
     },
@@ -1289,8 +1289,8 @@
       "equals": "64"
     },
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -1303,7 +1303,7 @@
         "4 = 2²이고 8 = 2³이니까 4³ = 2⁶, 8² = 2⁶이에요. ✓"
       ],
       "why": {
-        "c": "2³ × 2² = 2⁵ = 32예요. 지수를 더하면 3 + 2 = 5이지 6이 아니에요.",
+        "a": "2³ × 2² = 2⁵ = 32예요. 지수를 더하면 3 + 2 = 5이지 6이 아니에요.",
         "d": "밑과 지수를 바꿨어요. 6² = 36이에요.",
         "e": "밑에 지수를 곱했어요. 2 × 6 = 12예요."
       }
@@ -3006,7 +3006,7 @@
   },
   {
     "id": "num-y9-percentages-010",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
@@ -3023,7 +3023,7 @@
       },
       {
         "id": "b",
-        "text": "3/5"
+        "text": "1/6"
       },
       {
         "id": "c",
@@ -3031,7 +3031,7 @@
       },
       {
         "id": "d",
-        "text": "1/6"
+        "text": "3/5"
       },
       {
         "id": "e",
@@ -3040,7 +3040,7 @@
     ],
     "answer": [
       "a",
-      "b"
+      "d"
     ],
     "hints": [
       "0.6 = 6 tenths.",
@@ -3067,7 +3067,7 @@
     },
     "distractorAnalysis": {
       "c": "6% = 0.06, which is ten times smaller than 0.6.",
-      "d": "1/6 = 0.166…, not 0.6. The 6 is in the wrong place.",
+      "b": "1/6 = 0.166…, not 0.6. The 6 is in the wrong place.",
       "e": "0.06 is six hundredths. 0.6 is six tenths."
     },
     "accessibility": {
@@ -3084,8 +3084,8 @@
       "equals": "0.6"
     },
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -3099,7 +3099,7 @@
       ],
       "why": {
         "c": "6% = 0.06으로, 0.6보다 10배 작아요.",
-        "d": "1/6 = 0.166…이지 0.6이 아니에요. 6이 엉뚱한 자리에 있어요.",
+        "b": "1/6 = 0.166…이지 0.6이 아니에요. 6이 엉뚱한 자리에 있어요.",
         "e": "0.06은 100분의 6이에요. 0.6은 10분의 6이에요."
       }
     }
@@ -5492,7 +5492,7 @@
   },
   {
     "id": "num-y9-algebra-014",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
@@ -5505,28 +5505,28 @@
     "options": [
       {
         "id": "a",
-        "text": "(0, −2)"
-      },
-      {
-        "id": "b",
-        "text": "(2, 4)"
-      },
-      {
-        "id": "c",
         "text": "(1, 3)"
       },
       {
+        "id": "b",
+        "text": "(3, 9)"
+      },
+      {
+        "id": "c",
+        "text": "(2, 4)"
+      },
+      {
         "id": "d",
-        "text": "(−1, −1)"
+        "text": "(0, −2)"
       },
       {
         "id": "e",
-        "text": "(3, 9)"
+        "text": "(−1, −1)"
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "d"
     ],
     "hints": [
       "Put each x value into 3x − 2.",
@@ -5588,9 +5588,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Used y = 3x and forgot the − 2. When x = 1, y = 1.",
-      "d": "Used y = 3x + 2. With − 2, when x = −1, y = −3 − 2 = −5, not −1.",
-      "e": "Used y = 3x and forgot the − 2. When x = 3, y = 7."
+      "a": "Used y = 3x and forgot the − 2. When x = 1, y = 1.",
+      "e": "Used y = 3x + 2. With − 2, when x = −1, y = −3 − 2 = −5, not −1.",
+      "b": "Used y = 3x and forgot the − 2. When x = 3, y = 7."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5606,8 +5606,8 @@
       "equals": "4"
     },
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -5620,9 +5620,9 @@
         "(0, −2)와 (2, 4) 두 점이 맞아요. ✓"
       ],
       "why": {
-        "c": "y = 3x를 쓰고 − 2를 잊었어요. x = 1이면 y = 1이에요.",
-        "d": "y = 3x + 2를 썼어요. − 2를 쓰면 x = −1일 때 y = −3 − 2 = −5이지 −1이 아니에요.",
-        "e": "y = 3x를 쓰고 − 2를 잊었어요. x = 3이면 y = 7이에요."
+        "a": "y = 3x를 쓰고 − 2를 잊었어요. x = 1이면 y = 1이에요.",
+        "e": "y = 3x + 2를 썼어요. − 2를 쓰면 x = −1일 때 y = −3 − 2 = −5이지 −1이 아니에요.",
+        "b": "y = 3x를 쓰고 − 2를 잊었어요. x = 3이면 y = 7이에요."
       }
     }
   },
@@ -7878,7 +7878,7 @@
   },
   {
     "id": "num-y9-measurement-015",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
@@ -7895,24 +7895,24 @@
       },
       {
         "id": "b",
-        "text": "Cube with edges of 5 cm"
-      },
-      {
-        "id": "c",
-        "text": "Triangular prism: triangle area 12 cm², length 10 cm"
-      },
-      {
-        "id": "d",
         "text": "Triangular prism: triangle with base 4 cm and height 3 cm, length 10 cm"
       },
       {
-        "id": "e",
+        "id": "c",
+        "text": "Cube with edges of 5 cm"
+      },
+      {
+        "id": "d",
         "text": "Rectangular prism 10 cm × 6 cm × 4 cm"
+      },
+      {
+        "id": "e",
+        "text": "Triangular prism: triangle area 12 cm², length 10 cm"
       }
     ],
     "answer": [
       "a",
-      "c"
+      "e"
     ],
     "hints": [
       "Prism: area of cross-section × length.",
@@ -7938,9 +7938,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "5 × 5 × 5 = 125 cm³, not 120 cm³.",
-      "d": "Forgot the ½ in the triangle's area. ½ × 4 × 3 = 6 cm², so the volume is 6 × 10 = 60 cm³.",
-      "e": "10 × 6 × 4 = 240 cm³."
+      "c": "5 × 5 × 5 = 125 cm³, not 120 cm³.",
+      "b": "Forgot the ½ in the triangle's area. ½ × 4 × 3 = 6 cm², so the volume is 6 × 10 = 60 cm³.",
+      "d": "10 × 6 × 4 = 240 cm³."
     },
     "accessibility": {
       "figureAlt": null,
@@ -7956,8 +7956,8 @@
       "equals": "120"
     },
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -7970,9 +7970,9 @@
         "정확히 두 개가 120 cm³예요. ✓"
       ],
       "why": {
-        "b": "5 × 5 × 5 = 125 cm³이지 120 cm³가 아니에요.",
-        "d": "삼각형 넓이에서 ½을 잊었어요. ½ × 4 × 3 = 6 cm²이니까 부피는 6 × 10 = 60 cm³예요.",
-        "e": "10 × 6 × 4 = 240 cm³예요."
+        "c": "5 × 5 × 5 = 125 cm³이지 120 cm³가 아니에요.",
+        "b": "삼각형 넓이에서 ½을 잊었어요. ½ × 4 × 3 = 6 cm²이니까 부피는 6 × 10 = 60 cm³예요.",
+        "d": "10 × 6 × 4 = 240 cm³예요."
       }
     }
   },
@@ -9009,7 +9009,7 @@
   },
   {
     "id": "num-y9-shape-006",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
@@ -9022,28 +9022,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Alternate angles"
-      },
-      {
-        "id": "b",
-        "text": "Corresponding angles"
-      },
-      {
-        "id": "c",
-        "text": "Co-interior angles"
-      },
-      {
-        "id": "d",
         "text": "Adjacent angles on a straight line"
       },
       {
-        "id": "e",
+        "id": "b",
         "text": "Angles at a point"
+      },
+      {
+        "id": "c",
+        "text": "Alternate angles"
+      },
+      {
+        "id": "d",
+        "text": "Corresponding angles"
+      },
+      {
+        "id": "e",
+        "text": "Co-interior angles"
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "d"
     ],
     "hints": [
       "Think of the Z shape and the F shape.",
@@ -9069,9 +9069,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "Co-interior angles add to 180°. They are equal only when both are 90°.",
-      "d": "Adjacent angles on a straight line add to 180°. They are equal only when both are 90°.",
-      "e": "Angles at a point add to 360°. They are not always equal."
+      "e": "Co-interior angles add to 180°. They are equal only when both are 90°.",
+      "a": "Adjacent angles on a straight line add to 180°. They are equal only when both are 90°.",
+      "b": "Angles at a point add to 360°. They are not always equal."
     },
     "accessibility": {
       "figureAlt": null,
@@ -9083,8 +9083,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -9097,9 +9097,9 @@
         "각이 70°일 때: 엇각 70°, 동위각 70°, 동측내각 110°. ✓"
       ],
       "why": {
-        "c": "동측내각은 더하면 180°예요. 둘 다 90°일 때만 크기가 같아요.",
-        "d": "직선 위에서 이웃한 두 각은 더하면 180°예요. 둘 다 90°일 때만 크기가 같아요.",
-        "e": "한 점에 모인 각들은 더하면 360°예요. 언제나 크기가 같지는 않아요."
+        "e": "동측내각은 더하면 180°예요. 둘 다 90°일 때만 크기가 같아요.",
+        "a": "직선 위에서 이웃한 두 각은 더하면 180°예요. 둘 다 90°일 때만 크기가 같아요.",
+        "b": "한 점에 모인 각들은 더하면 360°예요. 언제나 크기가 같지는 않아요."
       }
     }
   },
@@ -12211,7 +12211,7 @@
   },
   {
     "id": "num-y9-data-010",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 9,
     "domain": "numeracy",
@@ -12224,11 +12224,11 @@
     "options": [
       {
         "id": "a",
-        "text": "The mode is 5."
+        "text": "The median is 6."
       },
       {
         "id": "b",
-        "text": "The median is 6."
+        "text": "The mode is 5."
       },
       {
         "id": "c",
@@ -12236,11 +12236,11 @@
       },
       {
         "id": "d",
-        "text": "The range is 20."
+        "text": "The value 20 makes the mean smaller."
       },
       {
         "id": "e",
-        "text": "The value 20 makes the mean smaller."
+        "text": "The range is 20."
       }
     ],
     "answer": [
@@ -12272,8 +12272,8 @@
     },
     "distractorAnalysis": {
       "c": "The mean is 56 ÷ 7 = 8. 5 is the mode.",
-      "d": "The range is 20 − 3 = 17. 20 is the largest value.",
-      "e": "20 is far above the other values, so it pulls the mean up, not down."
+      "e": "The range is 20 − 3 = 17. 20 is the largest value.",
+      "d": "20 is far above the other values, so it pulls the mean up, not down."
     },
     "accessibility": {
       "figureAlt": null,
@@ -12289,8 +12289,8 @@
       "equals": "8"
     },
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · numeracy Y9 review: 21 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -12304,8 +12304,8 @@
       ],
       "why": {
         "c": "평균은 56 ÷ 7 = 8이에요. 5는 최빈값이에요.",
-        "d": "범위는 20 − 3 = 17이에요. 20은 가장 큰 값이에요.",
-        "e": "20은 다른 값들보다 훨씬 커서 평균을 내리는 게 아니라 끌어올려요."
+        "e": "범위는 20 − 3 = 17이에요. 20은 가장 큰 값이에요.",
+        "d": "20은 다른 값들보다 훨씬 커서 평균을 내리는 게 아니라 끌어올려요."
       }
     }
   },

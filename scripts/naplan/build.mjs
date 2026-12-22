@@ -116,6 +116,18 @@ function expand(domain, year, strand, x, plan) {
       hotWhy["w" + (j + 1)] = v;
     }
   }
+  // multi: shown in a fixed shuffled order (written order usually puts the answers first); ids follow the shown
+  // position, so answer letters and why keys are remapped to match
+  let multiOpts = null, multiAns = null, multiWhy = null;
+  if (x.multi) {
+    const n = x.multi.length, rnd = seeded(id + "#multi");
+    const perm = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+    const newId = (letter) => "abcdef"[perm.indexOf("abcdef".indexOf(letter))];
+    multiOpts = perm.map((k, pos) => ({ id: "abcdef"[pos], text: String(x.multi[k]) }));
+    multiAns = x.ans.map(newId).sort();
+    multiWhy = Object.fromEntries(Object.entries(x.why || {}).map(([k, v]) => [/^[a-f]$/.test(k) ? newId(k) : k, v]));
+  }
   const type = x.mc ? "mc" : x.multi ? "multi" : x.order ? "drag" : x.hot ? "hotspot" : "short";
   const steps = [["understand", x.u, x.uf], ["solve", x.s, x.sf], ["check", x.c, x.cf]]
     .concat(x.more || [])
@@ -125,9 +137,9 @@ function expand(domain, year, strand, x, plan) {
     id, version: 1, status: "draft", year, domain, strand,
     learningObjective: x.obj, level: LV[x.lv], type, stem: x.stem, figure: x.fig || null,
     ...(x.passage ? { passage: { id: x.passage.id, title: x.passage.title || "", text: x.passage.text, kind: x.passage.kind || null } } : {}),
-    options: x.mc ? x.mc.map((t, i) => ({ id: "abcde"[i], text: String(t) })) : x.multi ? x.multi.map((t, i) => ({ id: "abcdef"[i], text: String(t) })) : dragOpts || hotOpts || null,
-    answer: x.mc ? x.ans : x.multi ? [...x.ans].sort() : dragAns ? dragAns : hotAns ? hotAns : { accept: x.short.map(String), caseSensitive: !!x.cs },
-    hints: x.hints, explain: { steps }, distractorAnalysis: hotWhy || x.why,
+    options: x.mc ? x.mc.map((t, i) => ({ id: "abcde"[i], text: String(t) })) : x.multi ? multiOpts : dragOpts || hotOpts || null,
+    answer: x.mc ? x.ans : x.multi ? multiAns : dragAns ? dragAns : hotAns ? hotAns : { accept: x.short.map(String), caseSensitive: !!x.cs },
+    hints: x.hints, explain: { steps }, distractorAnalysis: hotWhy || multiWhy || x.why,
     accessibility: { figureAlt: x.alt || null, audio: !!x.audio, ...(x.audio ? { audioText: x.audio, audioFile: audioFile(x.audio) } : {}) },
     testEligibility: x.form ? `form:y${year}-${domain}-${x.form}` : "practice",
     calculator: year >= 7 && domain === "numeracy" ? !!x.calc : null,

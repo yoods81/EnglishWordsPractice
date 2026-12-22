@@ -1148,7 +1148,7 @@
   },
   {
     "id": "rd-y7-detail-033",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "reading",
@@ -1171,24 +1171,24 @@
       },
       {
         "id": "b",
-        "text": "She invites Jasper to come and meet Pepper."
-      },
-      {
-        "id": "c",
-        "text": "She keeps the footy in her yard for ten minutes."
-      },
-      {
-        "id": "d",
         "text": "She covers Pepper's cage with a towel."
       },
       {
-        "id": "e",
+        "id": "c",
         "text": "She tells Jasper's mum about the noisy kicking."
+      },
+      {
+        "id": "d",
+        "text": "She keeps the footy in her yard for ten minutes."
+      },
+      {
+        "id": "e",
+        "text": "She invites Jasper to come and meet Pepper."
       }
     ],
     "answer": [
       "a",
-      "b"
+      "e"
     ],
     "hints": [
       "Read the paragraph that begins 'Then I wrote the note.'",
@@ -1214,9 +1214,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "She kept the ball because she was calming Pepper, not as a friendly act — and she 'hadn't meant to'.",
-      "d": "Jasper describes the towel on moving day. It is about the bird, not about Jasper.",
-      "e": "Priya never speaks to Jasper's mum in the story."
+      "d": "She kept the ball because she was calming Pepper, not as a friendly act — and she 'hadn't meant to'.",
+      "b": "Jasper describes the towel on moving day. It is about the bird, not about Jasper.",
+      "c": "Priya never speaks to Jasper's mum in the story."
     },
     "accessibility": {
       "figureAlt": null,
@@ -1228,8 +1228,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y7 review: 8 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -1242,9 +1242,9 @@
         "두 세부 내용 모두 Priya의 부분에 나오고 Jasper를 향한 거예요. ✓"
       ],
       "why": {
-        "c": "Priya는 Pepper를 달래느라 공을 가지고 있었을 뿐, 친절하려고 한 게 아니에요. 게다가 'hadn't meant to' 했어요.",
-        "d": "수건은 이사하는 날 Jasper가 묘사해요. Jasper가 아니라 새에 대한 일이에요.",
-        "e": "이야기에서 Priya는 Jasper의 엄마와 말하지 않아요."
+        "d": "Priya는 Pepper를 달래느라 공을 가지고 있었을 뿐, 친절하려고 한 게 아니에요. 게다가 'hadn't meant to' 했어요.",
+        "b": "수건은 이사하는 날 Jasper가 묘사해요. Jasper가 아니라 새에 대한 일이에요.",
+        "c": "이야기에서 Priya는 Jasper의 엄마와 말하지 않아요."
       }
     }
   },
@@ -1820,7 +1820,7 @@
   },
   {
     "id": "rd-y7-purpose-045",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "reading",
@@ -1839,27 +1839,27 @@
     "options": [
       {
         "id": "a",
-        "text": "We need to set aside one place where our children can lie on the grass, look up and see what their great-grandparents saw."
-      },
-      {
-        "id": "b",
-        "text": "Shielded lights that point downwards cost about the same as the ones we have now."
-      },
-      {
-        "id": "c",
-        "text": "Giving these animals one patch of genuine darkness is the least we can do."
-      },
-      {
-        "id": "d",
         "text": "Towns that have created these parks report a steady stream of stargazers."
       },
       {
-        "id": "e",
+        "id": "b",
+        "text": "Giving these animals one patch of genuine darkness is the least we can do."
+      },
+      {
+        "id": "c",
+        "text": "We need to set aside one place where our children can lie on the grass, look up and see what their great-grandparents saw."
+      },
+      {
+        "id": "d",
         "text": "Bright glare can actually make it harder to see, because it creates deep shadows."
+      },
+      {
+        "id": "e",
+        "text": "Shielded lights that point downwards cost about the same as the ones we have now."
       }
     ],
     "answer": [
-      "a",
+      "b",
       "c"
     ],
     "hints": [
@@ -1886,9 +1886,9 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "This is a claim about cost that could be checked. It is evidence, not an emotional appeal.",
-      "d": "This reports what happened in other towns — it is evidence, even though it supports the writer's side.",
-      "e": "This explains a cause and effect about glare. It gives a reason, not a feeling."
+      "e": "This is a claim about cost that could be checked. It is evidence, not an emotional appeal.",
+      "a": "This reports what happened in other towns — it is evidence, even though it supports the writer's side.",
+      "d": "This explains a cause and effect about glare. It gives a reason, not a feeling."
     },
     "accessibility": {
       "figureAlt": null,
@@ -1900,8 +1900,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y7 review: 8 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -1914,9 +1914,9 @@
         "나머지 세 문장은 비용, 다른 마을의 방문객, 눈부심이 시야에 미치는 영향처럼 확인할 수 있는 주장을 해요. ✓"
       ],
       "why": {
-        "b": "확인할 수 있는 비용에 대한 주장이에요. 감정에 호소하는 게 아니라 근거예요.",
-        "d": "다른 마을에서 있었던 일을 전해요. 글쓴이 편을 들긴 하지만 근거예요.",
-        "e": "눈부심에 대한 원인과 결과를 설명해요. 감정이 아니라 이유를 줘요."
+        "e": "확인할 수 있는 비용에 대한 주장이에요. 감정에 호소하는 게 아니라 근거예요.",
+        "a": "다른 마을에서 있었던 일을 전해요. 글쓴이 편을 들긴 하지만 근거예요.",
+        "d": "눈부심에 대한 원인과 결과를 설명해요. 감정이 아니라 이유를 줘요."
       }
     }
   },
@@ -2510,7 +2510,7 @@
   },
   {
     "id": "rd-y7-detail-062",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "reading",
@@ -2529,28 +2529,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Some animals pace in repetitive patterns, which may be a sign of stress."
-      },
-      {
-        "id": "b",
-        "text": "Many zoo animals belong to species that are not endangered."
-      },
-      {
-        "id": "c",
-        "text": "Some animals have been returned to the wild thanks to breeding programs."
-      },
-      {
-        "id": "d",
         "text": "People who feel connected to an animal care more about its habitat."
       },
       {
-        "id": "e",
+        "id": "b",
+        "text": "Some animals have been returned to the wild thanks to breeding programs."
+      },
+      {
+        "id": "c",
+        "text": "Some animals pace in repetitive patterns, which may be a sign of stress."
+      },
+      {
+        "id": "d",
         "text": "Ticket sales help pay for research and field projects."
+      },
+      {
+        "id": "e",
+        "text": "Many zoo animals belong to species that are not endangered."
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "e"
     ],
     "hints": [
       "Use the headings to find the section with arguments against.",
@@ -2576,9 +2576,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "This comes from 'The case for zoos' — it supports zoos.",
-      "d": "This is the supporters' education argument.",
-      "e": "This is near the word 'critics', but it is the supporters' point: the ticket sales critics dislike actually fund conservation."
+      "b": "This comes from 'The case for zoos' — it supports zoos.",
+      "a": "This is the supporters' education argument.",
+      "d": "This is near the word 'critics', but it is the supporters' point: the ticket sales critics dislike actually fund conservation."
     },
     "accessibility": {
       "figureAlt": null,
@@ -2590,8 +2590,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y7 review: 8 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -2604,9 +2604,9 @@
         "나머지 세 개는 'The case for zoos' 아래에 나와요. ✓"
       ],
       "why": {
-        "c": "이건 'The case for zoos'에 나와요. 동물원을 지지하는 근거예요.",
-        "d": "이건 지지하는 쪽의 교육 근거예요.",
-        "e": "'critics'라는 낱말 근처에 있지만 지지하는 쪽의 주장이에요. 비판하는 사람들이 싫어하는 입장권 판매가 실제로 보전 활동에 돈을 대 준다는 거예요."
+        "b": "이건 'The case for zoos'에 나와요. 동물원을 지지하는 근거예요.",
+        "a": "이건 지지하는 쪽의 교육 근거예요.",
+        "d": "'critics'라는 낱말 근처에 있지만 지지하는 쪽의 주장이에요. 비판하는 사람들이 싫어하는 입장권 판매가 실제로 보전 활동에 돈을 대 준다는 거예요."
       }
     }
   },
@@ -4642,7 +4642,7 @@
   },
   {
     "id": "rd-y7-detail-224",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "reading",
@@ -4661,11 +4661,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Most of the calls are too high for people to hear."
+        "text": "The calls get faster as a bat closes in on an insect."
       },
       {
         "id": "b",
-        "text": "The calls get faster as a bat closes in on an insect."
+        "text": "Most of the calls are too high for people to hear."
       },
       {
         "id": "c",
@@ -4673,11 +4673,11 @@
       },
       {
         "id": "d",
-        "text": "The calls can be heard from many kilometres away."
+        "text": "Bats stop calling once they detect an insect."
       },
       {
         "id": "e",
-        "text": "Bats stop calling once they detect an insect."
+        "text": "The calls can be heard from many kilometres away."
       }
     ],
     "answer": [
@@ -4709,8 +4709,8 @@
     },
     "distractorAnalysis": {
       "c": "The text does not talk about calls while bats rest; it describes calls during flight.",
-      "d": "Distance is never mentioned, and people cannot hear most calls at all.",
-      "e": "The opposite is true: once it detects an insect it 'calls faster and faster'."
+      "e": "Distance is never mentioned, and people cannot hear most calls at all.",
+      "d": "The opposite is true: once it detects an insect it 'calls faster and faster'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -4722,8 +4722,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y7 review: 8 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -4737,8 +4737,8 @@
       ],
       "why": {
         "c": "글에는 박쥐가 쉴 때의 소리 이야기가 없어요. 날아다닐 때의 소리를 설명해요.",
-        "d": "거리는 나오지 않고, 사람은 대부분의 소리를 아예 들을 수 없어요.",
-        "e": "그 반대예요. 곤충을 알아채면 'calls faster and faster' 해요."
+        "e": "거리는 나오지 않고, 사람은 대부분의 소리를 아예 들을 수 없어요.",
+        "d": "그 반대예요. 곤충을 알아채면 'calls faster and faster' 해요."
       }
     }
   },
@@ -5910,7 +5910,7 @@
   },
   {
     "id": "rd-y7-detail-252",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "reading",
@@ -5929,28 +5929,28 @@
     "options": [
       {
         "id": "a",
-        "text": "Parents can feel less worried if they hear from their child."
-      },
-      {
-        "id": "b",
-        "text": "Students can use phones as tools, such as for photos or maps."
-      },
-      {
-        "id": "c",
-        "text": "Students talk more to classmates they don't usually sit with."
-      },
-      {
-        "id": "d",
         "text": "Campsites often have weak reception."
       },
       {
-        "id": "e",
+        "id": "b",
         "text": "Teachers post daily photos online."
+      },
+      {
+        "id": "c",
+        "text": "Parents can feel less worried if they hear from their child."
+      },
+      {
+        "id": "d",
+        "text": "Students can use phones as tools, such as for photos or maps."
+      },
+      {
+        "id": "e",
+        "text": "Students talk more to classmates they don't usually sit with."
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "d"
     ],
     "hints": [
       "Look only under the heading 'The case for phones'.",
@@ -5976,9 +5976,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "This is an argument against phones: it happens 'without screens'.",
-      "d": "Weak reception is listed as a practical problem with phones.",
-      "e": "Daily photos are part of the middle path, which replaces students' own phones."
+      "e": "This is an argument against phones: it happens 'without screens'.",
+      "a": "Weak reception is listed as a practical problem with phones.",
+      "b": "Daily photos are part of the middle path, which replaces students' own phones."
     },
     "accessibility": {
       "figureAlt": null,
@@ -5990,8 +5990,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y7 review: 8 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -6004,9 +6004,9 @@
         "두 보기 모두 찬성 부분에서 나오고, 나머지는 반대 부분이나 'middle path' 부분에서 나와요. ✓"
       ],
       "why": {
-        "c": "이건 휴대폰에 반대하는 근거예요. 'without screens'일 때 일어나는 일이에요.",
-        "d": "약한 수신 상태는 휴대폰의 현실적인 문제로 나와요.",
-        "e": "날마다 사진을 올리는 건 학생들의 휴대폰을 대신하는 'middle path'의 일부예요."
+        "e": "이건 휴대폰에 반대하는 근거예요. 'without screens'일 때 일어나는 일이에요.",
+        "a": "약한 수신 상태는 휴대폰의 현실적인 문제로 나와요.",
+        "b": "날마다 사진을 올리는 건 학생들의 휴대폰을 대신하는 'middle path'의 일부예요."
       }
     }
   },
@@ -6974,7 +6974,7 @@
   },
   {
     "id": "rd-y7-detail-273",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 7,
     "domain": "reading",
@@ -6993,28 +6993,28 @@
     "options": [
       {
         "id": "a",
-        "text": "The ending is solved too quickly."
+        "text": "The mechanic's scenes are boring."
       },
       {
         "id": "b",
-        "text": "The middle of the book is slow and repetitive."
-      },
-      {
-        "id": "c",
-        "text": "Odette is too perfect to be believable."
-      },
-      {
-        "id": "d",
         "text": "The setting is hard to imagine."
       },
       {
+        "id": "c",
+        "text": "The middle of the book is slow and repetitive."
+      },
+      {
+        "id": "d",
+        "text": "Odette is too perfect to be believable."
+      },
+      {
         "id": "e",
-        "text": "The mechanic's scenes are boring."
+        "text": "The ending is solved too quickly."
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "c",
+      "e"
     ],
     "hints": [
       "Find the paragraph that begins 'That is not to say…'.",
@@ -7040,9 +7040,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "The reviewer says the opposite: Odette is 'sometimes plain wrong', which makes her 'far more believable'.",
-      "d": "The setting is praised as Lune's 'greatest strength'.",
-      "e": "Those conversations are called 'the highlight of the book'."
+      "d": "The reviewer says the opposite: Odette is 'sometimes plain wrong', which makes her 'far more believable'.",
+      "b": "The setting is praised as Lune's 'greatest strength'.",
+      "a": "Those conversations are called 'the highlight of the book'."
     },
     "accessibility": {
       "figureAlt": null,
@@ -7054,8 +7054,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · reading Y7 review: 8 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · multi choices shuffled (order only)"
     },
     "ko": {
       "hints": [
@@ -7068,9 +7068,9 @@
         "나머지 세 보기는 비평가가 칭찬한 것을 뒤집어 놓았어요. ✓"
       ],
       "why": {
-        "c": "비평가는 그 반대로 말해요. Odette는 'sometimes plain wrong'이라서 'far more believable'이라고요.",
-        "d": "배경은 Lune의 'greatest strength'라고 칭찬받아요.",
-        "e": "그 대화들은 'the highlight of the book'이라고 해요."
+        "d": "비평가는 그 반대로 말해요. Odette는 'sometimes plain wrong'이라서 'far more believable'이라고요.",
+        "b": "배경은 Lune의 'greatest strength'라고 칭찬받아요.",
+        "a": "그 대화들은 'the highlight of the book'이라고 해요."
       }
     }
   },
