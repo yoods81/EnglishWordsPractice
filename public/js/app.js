@@ -12975,11 +12975,18 @@ function updateSelectAllCheckboxState(checkbox, grid) {
 // can be refreshed from a single checkbox toggle without redoing the whole
 // filter/search pass just to know the total again.
 let wordlistLastTotal = 0;
+// The word list draws WORDLIST_PAGE rows at a time ("Load More" adds the next ones) so the page stays light;
+// filters, search, the count and "select all" still work on the whole filtered list (wordlistAllWords).
+const WORDLIST_PAGE = 100;
+let wordlistShown = WORDLIST_PAGE;
+let wordlistAllWords = [];
+let wordlistViewKey = "";
 
 // The total sits on the select-all line; how many are ticked lives in the chip
 // beside it (hidden at zero) and, on phones, in the bottom action bar.
 function updateWordlistCountLabel() {
-  wordlistCountEl.textContent = t("customWordsCount", wordlistLastTotal);
+  const shownNow = Math.min(wordlistShown, wordlistLastTotal);
+  wordlistCountEl.textContent = shownNow < wordlistLastTotal ? t("customWordsShowing", shownNow, wordlistLastTotal) : t("customWordsCount", wordlistLastTotal);
   const picked = selectedWordlistWords.size;
   wordlistSelectedChip.hidden = picked === 0;
   wordlistSelectedChip.textContent = picked > 0 ? t("wordlistSelectedChip", picked) : "";
@@ -13051,8 +13058,13 @@ wordlistChipsWrap.querySelectorAll("[data-wlnav]").forEach((b) => {
 function updateWordlistSelectionButtons() {
   const none = selectedWordlistWords.size === 0;
   wordlistAddDeckBtn.disabled = none;
-  updateSelectAllCheckboxState(wordlistSelectAllCheckbox, wordlistGrid);
+  updateWordlistSelectAllState();
   updateWordlistCountLabel();
+}
+
+// "Select all" is ticked when every word of the whole filtered list is picked, drawn yet or not.
+function updateWordlistSelectAllState() {
+  wordlistSelectAllCheckbox.checked = wordlistAllWords.length > 0 && wordlistAllWords.every((w) => selectedWordlistWords.has(w.word));
 }
 
 // tone drives the tag colour on the word list (see .wl-tag--* in style.css):
@@ -13247,6 +13259,10 @@ function renderWordList() {
     words = words.filter((w) => masteryLabel(w.word).tone === toneFor);
   }
 
+  // A new search / filter / level starts again from the first page; a re-render after adding or removing keeps it.
+  const viewKey = [query, wordlistLevelSelect.value, wordlistMasteryFilter, currentLang].join("|");
+  if (viewKey !== wordlistViewKey) { wordlistViewKey = viewKey; wordlistShown = WORDLIST_PAGE; }
+  wordlistAllWords = words;
   wordlistLastTotal = words.length;
   updateWordlistCountLabel();
   requestAnimationFrame(updateWordlistChipArrows);
@@ -13256,12 +13272,13 @@ function renderWordList() {
     p.className = "muted";
     p.textContent = t(wordlistMasteryFilter === "all" ? "wordlistEmpty" : wordlistMasteryFilter === "mine" && !query ? "wlMineEmpty" : "wlFilterEmpty");
     wordlistGrid.appendChild(p);
-    updateSelectAllCheckboxState(wordlistSelectAllCheckbox, wordlistGrid);
+    updateWordlistSelectAllState();
+    syncWordlistLoadMore();
     requestAnimationFrame(syncWordlistScrollbarGap);
     return;
   }
-  words.forEach((w) => wordlistGrid.appendChild(buildWordRow(w)));
-  updateSelectAllCheckboxState(wordlistSelectAllCheckbox, wordlistGrid);
+  appendWordlistRows(0, wordlistShown);
+  updateWordlistSelectAllState();
   requestAnimationFrame(syncWordlistScrollbarGap);
 }
 
@@ -13315,9 +13332,34 @@ wordlistAddDeckBtn.addEventListener("click", addWordlistSelectionToDeck);
 wordlistBarAddBtn.addEventListener("click", addWordlistSelectionToDeck);
 window.addEventListener("resize", updateWordlistActionBar);
 
+function appendWordlistRows(from, to) {
+  const frag = document.createDocumentFragment();
+  wordlistAllWords.slice(from, to).forEach((w) => frag.appendChild(buildWordRow(w)));
+  wordlistGrid.appendChild(frag);
+  syncWordlistLoadMore();
+}
+function syncWordlistLoadMore() {
+  // looked up here, not in a top-level const: renderWordList() can run before this part of the file
+  const btn = document.getElementById("wordlist-load-more-btn"), label = document.getElementById("wordlist-load-more-label");
+  if (!btn) return;
+  const remaining = wordlistAllWords.length - Math.min(wordlistShown, wordlistAllWords.length);
+  btn.hidden = remaining <= 0;
+  if (remaining > 0 && label) label.textContent = t("loadMoreWords", Math.min(WORDLIST_PAGE, remaining));
+}
+// Adds the next rows under the ones already drawn (no re-render, so the page does not jump).
+document.getElementById("wordlist-load-more-btn").addEventListener("click", () => {
+  const from = Math.min(wordlistShown, wordlistAllWords.length);
+  wordlistShown = from + WORDLIST_PAGE;
+  appendWordlistRows(from, wordlistShown);
+  updateWordlistCountLabel();
+});
+
 wordlistSelectAllCheckbox.addEventListener("change", () => {
   if (wordlistSelectAllCheckbox.checked) {
-    selectAllInGrid(wordlistGrid, updateWordlistSelectionButtons);
+    // every word of the filtered list, also the ones below "Load More"
+    wordlistAllWords.forEach((w) => selectedWordlistWords.set(w.word, w));
+    wordlistGrid.querySelectorAll(".cw-select").forEach((cb) => { cb.checked = true; });
+    updateWordlistSelectionButtons();
   } else {
     selectedWordlistWords.clear();
     renderWordList();

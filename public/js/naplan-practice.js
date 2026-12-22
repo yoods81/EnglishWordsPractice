@@ -187,7 +187,7 @@
       S.busy = false;
       if (!r.items || !r.items.length) {
         if (r.reason === "limit") return renderStart(limitMsg(r.limit), true);
-        renderStart(r.reason === "done_today" ? L("You've done every question here today. Try another level or topic, or come back tomorrow!", "오늘 여기 문제를 모두 풀었어요. 다른 난이도나 주제를 고르거나 내일 다시 와요!") : L("No questions here yet.", "아직 문제가 없어요."));
+        renderStart(r.reason === "done_today" ? (S.domain === "reading" ? L("You've done every question here today. Try another level, or come back tomorrow!", "오늘 여기 문제를 모두 풀었어요. 다른 난이도를 고르거나 내일 다시 와요!") : L("You've done every question here today. Try another level or topic, or come back tomorrow!", "오늘 여기 문제를 모두 풀었어요. 다른 난이도나 주제를 고르거나 내일 다시 와요!")) : L("No questions here yet.", "아직 문제가 없어요."));
         return;
       }
       Object.assign(S, { items: r.items, attemptId: r.attemptId, i: 0, res: [], exShown: false, adaptive: r.adaptive ? { stage: 1, path: ["yearlevel"] } : null });

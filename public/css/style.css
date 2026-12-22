@@ -3146,7 +3146,7 @@ button.speak-btn-hero.speak-btn-active {
    wash of the accent color rather than a solid fill, darkening slightly on
    hover/press so it still reads as clickable without looking like a heavy
    boxed button sitting under the list. */
-#custom-words-load-more-btn {
+#custom-words-load-more-btn, #wordlist-load-more-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3170,13 +3170,13 @@ button.speak-btn-hero.speak-btn-active {
    source order — without this the bar showed up (empty, with just its
    chevron) on every word list, including the empty-state one, instead of
    only when there's actually a next page to load. */
-#custom-words-load-more-btn[hidden] {
+#custom-words-load-more-btn[hidden], #wordlist-load-more-btn[hidden] {
   display: none;
 }
-#custom-words-load-more-btn:hover {
+#custom-words-load-more-btn:hover, #wordlist-load-more-btn:hover {
   background: rgba(14, 156, 125, 0.2);
 }
-#custom-words-load-more-btn:active {
+#custom-words-load-more-btn:active, #wordlist-load-more-btn:active {
   transform: translateY(1px);
   background: rgba(14, 156, 125, 0.26);
 }
@@ -14896,7 +14896,7 @@ html:root:root:root body :is(.pos-tag, .wl-tag, .pa-lbl b) { font-size: max(var(
 html:root:root:root body :is(
   #app-footer-text, #app-footer .footer-link,
   .pa-lbl span, #promo-btn, #view-landing .mission-go, .mission-text small, .nap-home-desc, .nap-home-go, .home-about-feats span, .nap-hero-num small,
-  .ocr-dropzone-caption-sub, #addword-extract-card .info-icon, .add-mode-toggle .pill, #custom-filter-toggle-btn, #manual-add-form label,
+  .ocr-dropzone-caption-sub, #addword-extract-card .info-icon, .info-icon .info-tooltip, .add-mode-toggle .pill, #custom-filter-toggle-btn, #manual-add-form label,
   #view-myaccount .auth-hint, #view-myaccount .stat-box .lbl, #children-add-btn, #my-account-support-new-btn, #my-account-password-rules li, .acct-level-choice span, .child-now, #my-account-password-form label,
   .dash-sum span:last-child, .dash-day-name, .stat-card-nums .sub, .stat-card-nums .lbl, .dash-goal-desc, .dash-sublabel, .chart-legend span, .insights-hint span, .stats-tab span, .hbar-name, .hbar-pct, #stats-grid .lbl, #reset-progress,
   .fs-settings-now, .fs-settings-now span, .qz-pick .qz-seg-btn, .fs-seg-txt, .sp-why-title, .tt-chip, .tt-range-quick button, .ttg-tile-desc, .town-name, .town-more, .town-count, .qz-pick-title,
@@ -14908,4 +14908,7 @@ html:root:root:root body :is(
 html body .wl-speak--example:not(#_)::after { inset: -12px; }   /* 24x24 icon -> 48x48 (:not(#_) outranks the :is(#view-timestable …) rule above) */
 html body #theme-toggle::before { inset: -10px -9px; }                       /* 26 wide -> 44 */
 html body :is(#children-add-btn, [data-start-review]) { position: relative; }
-html body :is(#children-add-btn, [data-start-review])::before { content: ""; position: absolute; inset: -9px -4px; border-radius: inherit; }
+/* ::after, not ::before: Review's ::before is its tick icon (.ico-review) */
+html body :is(#children-add-btn, [data-start-review])::after { content: ""; position: absolute; inset: -9px -4px; border-radius: inherit; }
+/* Phone bottom menu names (2026-12-22, option A): 11px, full names; 6 tabs still fit one line at 360px */
+html body .bottom-tab-btn { font-size: max(var(--fs-badge), .62rem); letter-spacing: -.01em; padding-left: 1px; padding-right: 1px; }
