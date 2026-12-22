@@ -23,7 +23,7 @@ const INK = "#103a30";
 
 // ---------- one cut of a recorded clip ----------
 // from: source second the cut starts at · rate: playback speed · dur: frames · cam: zoom keyframes in source seconds.
-const Cut: React.FC<{ clip: string; data?: Clip; from: number; rate?: number; dur: number; cam?: Cam[]; taps?: "all" | "drag" | "none"; tapFilter?: (t: Tap) => boolean }> = ({
+export const Cut: React.FC<{ clip: string; data?: Clip; from: number; rate?: number; dur: number; cam?: Cam[]; taps?: "all" | "drag" | "none"; tapFilter?: (t: Tap) => boolean }> = ({
   clip, data, from, rate = 1, dur, cam, taps = "all", tapFilter,
 }) => {
   const f = useCurrentFrame();
@@ -75,7 +75,7 @@ const TapMark: React.FC<{ tap: Tap; at: number; rate: number }> = ({ tap, at, ra
 };
 
 // ---------- captions (big, word groups, inside the safe area) ----------
-const Caption: React.FC<{ text: string; y?: number; delay?: number; size?: number }> = ({ text, y = 1420, delay = 0, size = 52 }) => {
+export const Caption: React.FC<{ text: string; y?: number; delay?: number; size?: number }> = ({ text, y = 1420, delay = 0, size = 52 }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const s = spring({ frame: f - delay, fps, config: { damping: 13, mass: 0.6 } });
   const parts = text.split(/(\*[^*]+\*)/);
@@ -89,7 +89,7 @@ const Caption: React.FC<{ text: string; y?: number; delay?: number; size?: numbe
 };
 
 // ---------- coin counter for the quiz result (never cut short) ----------
-const CoinCounter: React.FC<{ to: number }> = ({ to }) => {
+export const CoinCounter: React.FC<{ to: number }> = ({ to }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const v = Math.round(interpolate(f, [6, 40], [0, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }));
   const s = spring({ frame: f, fps, config: { damping: 10, mass: 0.6 } });
@@ -101,10 +101,10 @@ const CoinCounter: React.FC<{ to: number }> = ({ to }) => {
     </div>
   );
 };
-const CoinDot: React.FC<{ size: number }> = ({ size }) => (
+export const CoinDot: React.FC<{ size: number }> = ({ size }) => (
   <div style={{ width: size, height: size, borderRadius: size / 2, background: "radial-gradient(circle at 35% 30%, #fff3b0 0%, #ffd23f 40%, #e2a000 100%)", border: `${size / 13}px solid #c98a00`, boxSizing: "border-box", boxShadow: `0 ${size / 16}px 0 #a06d00` }} />
 );
-const CoinRain: React.FC<{ n?: number }> = ({ n = 16 }) => {
+export const CoinRain: React.FC<{ n?: number }> = ({ n = 16 }) => {
   const f = useCurrentFrame();
   return (
     <>
@@ -177,17 +177,17 @@ const EndCard: React.FC = () => (
 // Mint-band layout: the app screen sits at 88% under a top mint band that holds the captions,
 // so captions never cover the app and can appear with the narration.
 const BAND = 215, SC = 0.88;
-const Screen: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Screen: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eaf7f2 55%, #d4f1e6 100%)" }}>
     <div style={{ position: "absolute", left: (1080 - 1080 * SC) / 2, top: BAND, width: 1080 * SC, height: 1920 * SC, borderRadius: 30, overflow: "hidden", boxShadow: "0 10px 30px rgba(11,107,87,0.25)" }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${SC})`, transformOrigin: "0 0" }}>{children}</div>
     </div>
   </AbsoluteFill>
 );
-const CAP_Y = 62;
+export const CAP_Y = 62;
 
 // source-second → frame inside a cut
-const at = (src: number, from: number, rate = 1) => Math.round(((src - from) / rate) * FPS);
+export const at = (src: number, from: number, rate = 1) => Math.round(((src - from) / rate) * FPS);
 
 export const Script30: React.FC = () => {
   // Scene starts (frames): 1 hook 0 · 2 extract 120 · 3 cards 270 · 4 quiz 420 · 5 room 630 · 6 end 780
