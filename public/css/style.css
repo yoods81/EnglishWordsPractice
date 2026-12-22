@@ -8977,10 +8977,8 @@ html[data-theme="dark"] .wl-chips-nav { background: var(--card, #1f2a28); color:
   .wl-action-bar { animation: none !important; }
 }
 
-@media (max-width: 640px) {
-  /* One scroll (the page) instead of a scroller nested inside it. */
-  #wordlist-grid { max-height: none; overflow: visible; }
-}
+/* One scroll (the page) instead of a scroller nested inside it — every width (2026-12-22: desktop too). */
+#wordlist-grid { max-height: none; overflow: visible; }
 
 /* --- Rows: roomier for touch ---------------------------------------------- */
 #wordlist-grid { gap: 12px; }
@@ -14887,3 +14885,27 @@ html body #flash-practice .flashcard.has-pic .flashcard-back { padding-top: 12px
 html body #flash-practice .flashcard.has-pic .flashcard-back .definition { font-size: 1.2rem; }
 html body #flash-practice .flashcard.has-pic .flash-back-row:first-of-type { margin-bottom: 10px; }
 html body #flash-practice .flashcard.has-pic .flash-back-row--ex { padding-top: 10px; }
+
+/* ---- Readable text floor (2026-12-22 site check) --------------------------------------------------------------
+   Text a child reads is at least --fs-min, badges and tags at least --fs-badge. max() keeps anything that is
+   already bigger (desktop's larger root) as it was. Not here on purpose: the version mark beside the title (v328)
+   and text drawn inside SVG pictures (it scales with the picture). */
+:root { --fs-min: 12px; --fs-badge: 11px; }
+html:root:root:root body .scope-seg .qz-seg-btn small { font-size: max(var(--fs-badge), .74em); }
+html:root:root:root body :is(.pos-tag, .wl-tag, .pa-lbl b) { font-size: max(var(--fs-badge), .78rem); }
+html:root:root:root body :is(
+  #app-footer-text, #app-footer .footer-link,
+  .pa-lbl span, #promo-btn, #view-landing .mission-go, .mission-text small, .nap-home-desc, .nap-home-go, .home-about-feats span, .nap-hero-num small,
+  .ocr-dropzone-caption-sub, #addword-extract-card .info-icon, .add-mode-toggle .pill, #custom-filter-toggle-btn, #manual-add-form label,
+  #view-myaccount .auth-hint, #view-myaccount .stat-box .lbl, #children-add-btn, #my-account-support-new-btn, #my-account-password-rules li, .acct-level-choice span, .child-now, #my-account-password-form label,
+  .dash-sum span:last-child, .dash-day-name, .stat-card-nums .sub, .stat-card-nums .lbl, .dash-goal-desc, .dash-sublabel, .chart-legend span, .insights-hint span, .stats-tab span, .hbar-name, .hbar-pct, #stats-grid .lbl, #reset-progress,
+  .fs-settings-now, .fs-settings-now span, .qz-pick .qz-seg-btn, .fs-seg-txt, .sp-why-title, .tt-chip, .tt-range-quick button, .ttg-tile-desc, .town-name, .town-more, .town-count, .qz-pick-title,
+  .wl-chip, #wordlist-count, #wordlist-grid .wordlist-item .d, .wl-example-text, .wl-example-tail
+) { font-size: max(var(--fs-min), .8rem); }
+
+/* ---- Bigger tap areas (2026-12-22 site check): at least 40x40 to press, same look -------------------------------
+   An invisible ::before/::after reaches past the visible button. */
+html body .wl-speak--example:not(#_)::after { inset: -12px; }   /* 24x24 icon -> 48x48 (:not(#_) outranks the :is(#view-timestable …) rule above) */
+html body #theme-toggle::before { inset: -10px -9px; }                       /* 26 wide -> 44 */
+html body :is(#children-add-btn, [data-start-review]) { position: relative; }
+html body :is(#children-add-btn, [data-start-review])::before { content: ""; position: absolute; inset: -9px -4px; border-radius: inherit; }

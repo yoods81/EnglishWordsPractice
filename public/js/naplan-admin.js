@@ -243,7 +243,7 @@
         <h4>실수 설명</h4>${Object.keys(k.why || {}).map((key) => `<label class="nap-ed-row"><b>${esc(key)}</b>${ta("ko:why:" + key, k.why[key])}</label>`).join("")}
         <h4>한국 학생 팁 (비우면 없음)</h4>${ta("ko:tip", k.tip || "", 2)}</details>` : "";
     return `<div class="nap-ed">
-      <p class="nap-adm-hint">${esc(L("Saving makes a new version. Students keep seeing the old version only if it was approved — the new one needs your approval again.", "저장하면 새 버전이 돼요. 새 버전은 다시 승인해야 학생에게 보여요."))}</p>
+      <p class="nap-adm-hint">${esc(L("Saving makes a new version. Students stop seeing this question (and, for a test question, that whole test) until you approve the new version.", "저장하면 새 버전이 돼요. 새 버전을 승인할 때까지 이 문제는 학생에게 보이지 않아요(시험지 문제면 그 시험지 전체가 안 보여요)."))}</p>
       ${it.passage ? `<h4>${esc(L("Reading text", "읽기 지문"))}</h4>${inp("ptitle", it.passage.title)}${ta("ptext", it.passage.text, 10)}<p class="nap-adm-hint">${esc(L("The same text is used by other questions: edit them too so they match.", "같은 지문을 쓰는 다른 문제도 똑같이 고쳐야 해요."))}</p>` : ""}
       <h4>${esc(L("Question", "문제"))}</h4>${ta("stem", it.stem, 3)}
       <h4>${esc(L("Level", "난이도"))}</h4><select class="nap-ed-f" data-f="level">${["foundation", "yearlevel", "advanced"].map((l) => `<option${l === it.level ? " selected" : ""}>${l}</option>`).join("")}</select>

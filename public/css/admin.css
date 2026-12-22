@@ -1301,6 +1301,15 @@ html:root body .child-now { flex: none; font-size: .78rem; font-weight: 800; col
 html:root body .child-switch { flex: none; min-height: 38px; padding: 0 16px; }
 html:root body .child-del { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0 !important; box-shadow: none !important; background: transparent; color: #b86a6a; font-size: 1rem; cursor: pointer; }
 html:root body .child-del:hover { background: #fde4e4; }
+/* the name box is an <input>: without width:0 it keeps its built-in ~20-character width and pushes Switch/✕ off a phone screen */
+html:root body .child-name { flex: 1 1 0; width: 0; }
+/* phones: picture + name on the first line, Switch (or "Learning now") and ✕ on a second line at the right */
+@media (max-width: 480px) {
+  html:root body .child-row { flex-wrap: wrap; row-gap: 8px; }
+  html:root body .child-name { flex-basis: calc(100% - 56px); }
+  html:root body .child-row > :is(.child-switch, .child-now) { margin-left: auto; }
+  html:root body .child-del { width: 40px; height: 40px; }
+}
 html:root body .children-locked { padding: 10px 12px; border-radius: 14px; background: #fff7e0; color: #7a5200; font-weight: 700; line-height: 1.45; }
 html:root body .children-locked p { margin: 0 0 8px; }
 html:root body .progress-child { margin: 4px 0 0; font-family: var(--font-heading); font-weight: 800; font-size: .9rem; color: #0b6b57; }
