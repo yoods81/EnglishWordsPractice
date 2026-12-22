@@ -2641,76 +2641,91 @@ function saveMyDeck() {
   }
 }
 
-// Returns how many were actually added, skipping words already in the deck.
-// Word List "My words": { word, definition, example, level, lang } per entry, one list for both language tracks.
-function loadWordlistMine() {
-  try { const v = JSON.parse(localStorage.getItem(WL_MINE_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
-}
-function saveWordlistMine() {
-  try { localStorage.setItem(WL_MINE_KEY, JSON.stringify(wordlistMine)); } catch (e) { console.warn("Could not save My words", e); }
-}
-// The saved words for the language track on screen.
-function loadWordlistMineHidden() {
-  try { const v = JSON.parse(localStorage.getItem(WL_MINE_HIDDEN_KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
-}
-function saveWordlistMineHidden() {
-  try { localStorage.setItem(WL_MINE_HIDDEN_KEY, JSON.stringify(wordlistMineHidden)); } catch (e) { console.warn("Could not save My words", e); }
+// Word List "My words" (words saved with "Add to My words", plus typed-in words taken off the list) lives in
+// progress.wlMine (js/wordlist-mine.js), so it syncs between devices with the rest of the progress (premium/admin)
+// and is kept per child. The old device-only lists (WL_MINE_KEY / WL_MINE_HIDDEN_KEY) are moved in once.
+function importLegacyWordlistMine() {
+  let oldList = null, oldHidden = null;
+  try { oldList = JSON.parse(localStorage.getItem(WL_MINE_KEY) || "null"); } catch (e) { /* ignore */ }
+  try { oldHidden = JSON.parse(localStorage.getItem(WL_MINE_HIDDEN_KEY) || "null"); } catch (e) { /* ignore */ }
+  if (!oldList && !oldHidden) return;
+  const n = WordlistMine.importLegacy(progress, oldList, oldHidden, Date.now());
+  // Straight to storage (no updatedAt bump): the sign-in sync merges these into the server copy either way.
+  try {
+    if (n) localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    localStorage.removeItem(WL_MINE_KEY);
+    localStorage.removeItem(WL_MINE_HIDDEN_KEY);
+  } catch (e) { /* ignore */ }
 }
 function hiddenMineHere() {
-  return new Set((wordlistMineHidden[currentLang] || []).map((w) => String(w).toLowerCase()));
+  return WordlistMine.hidden(progress, currentLang);
 }
+// The saved words for the language track on screen.
 function wordlistMineHere() {
-  return wordlistMine.filter((w) => (w.lang || "en") === currentLang);
+  return WordlistMine.list(progress, currentLang);
 }
 // Returns how many were actually added (words already in My words — saved here or added by the account — are skipped).
 function addToWordlistMine(entries) {
-  const have = new Set(wordlistMineHere().map((w) => w.word.toLowerCase()));
+  const now = Date.now();
   const hidden = hiddenMineHere();
   const own = new Set(myOwnWords().map((w) => w.word.toLowerCase()));
-  own.forEach((w) => { if (!hidden.has(w)) have.add(w); });
-  let added = 0;
-  let unhid = false;
+  let unhid = 0;
+  const fresh = [];
+  const seen = new Set();
   entries.forEach((e) => {
     const word = (e.word || "").trim();
-    if (!word || have.has(word.toLowerCase())) return;
-    // A typed-in word that was taken off the list: just put it back on.
-    if (own.has(word.toLowerCase())) {
-      hidden.delete(word.toLowerCase());
-      have.add(word.toLowerCase());
-      unhid = true;
-      added++;
+    const low = word.toLowerCase();
+    if (!word || seen.has(low)) return;
+    seen.add(low);
+    if (own.has(low)) {
+      // A typed-in word is on the list already — unless it was taken off: then just put it back on.
+      if (hidden.has(low) && WordlistMine.setHidden(progress, currentLang, word, false, now)) unhid++;
       return;
     }
-    have.add(word.toLowerCase());
-    wordlistMine.push({ word, definition: (e.definition || "").trim(), example: (e.example || "").trim(), level: e.level || currentLevel, lang: currentLang, addedAt: Date.now() });
-    added++;
+    fresh.push({ word, definition: e.definition, example: e.example, level: e.level || currentLevel });
   });
-  if (unhid) { wordlistMineHidden[currentLang] = Array.from(hidden); saveWordlistMineHidden(); }
-  if (added) saveWordlistMine();
+  const added = WordlistMine.add(progress, currentLang, fresh, now) + unhid;
+  if (added) saveProgress();
   return added;
 }
 // Takes words off the "My words" list: saved ones are dropped; typed-in ones only leave the list
 // (the word itself stays on ➕ Add Word). Returns how many words left the list.
 function removeFromWordlistMine(words) {
-  const drop = new Set(words.map((w) => w.toLowerCase()));
-  const gone = new Set();
-  const before = wordlistMine.length;
-  wordlistMine = wordlistMine.filter((w) => {
-    if ((w.lang || "en") !== currentLang || !drop.has(w.word.toLowerCase())) return true;
-    gone.add(w.word.toLowerCase());
-    return false;
-  });
-  if (wordlistMine.length !== before) saveWordlistMine();
+  const now = Date.now();
+  const gone = WordlistMine.remove(progress, currentLang, words, now);
   const own = new Set(myOwnWords().map((w) => w.word.toLowerCase()));
-  const hidden = hiddenMineHere();
-  let hid = false;
-  drop.forEach((w) => {
-    if (!own.has(w)) return;
-    if (!hidden.has(w)) { hidden.add(w); hid = true; }
-    gone.add(w);
+  words.forEach((w) => {
+    const low = String(w).trim().toLowerCase();
+    if (!own.has(low)) return;
+    WordlistMine.setHidden(progress, currentLang, w, true, now);
+    gone.add(low);
   });
-  if (hid) { wordlistMineHidden[currentLang] = Array.from(hidden); saveWordlistMineHidden(); }
+  if (gone.size) saveProgress();
   return gone.size;
+}
+// Pulls just the server's "My words" into this page (e.g. the tab comes back into view after words were
+// added on a phone) — merged key by key, nothing else in progress is touched.
+let wlMinePullAt = 0;
+async function pullWordlistMine() {
+  if (!progressPulled || !canWriteServerWords() || !currentUser) return;
+  if (Date.now() - wlMinePullAt < 20000) return;
+  wlMinePullAt = Date.now();
+  try {
+    const { progress: server } = await api("/progress");
+    if (server && mergeWordlistMineFrom(server.wlMine)) {
+      saveProgress();
+      renderWordList();
+      try { renderScopeSegs(); } catch (e) { /* settings not built yet */ }
+    }
+  } catch (e) { /* offline: try again next time */ }
+}
+// Merges another copy of wlMine into progress; true when something changed.
+function mergeWordlistMineFrom(other) {
+  if (!other) return false;
+  const merged = WordlistMine.merge(progress.wlMine, other, Date.now());
+  if (WordlistMine.same(merged, progress.wlMine)) return false;
+  progress.wlMine = merged;
+  return true;
 }
 
 function addToMyDeck(entries) {
@@ -2809,8 +2824,7 @@ let customWords = normCustomWordLevels(migrateCustomWords(loadCustomWords()).con
   loadSharedWordsCache().filter((w) => !w.ownerId).map((w) => ({ ...w, remote: true }))
 ));
 let myDeck = loadMyDeck();
-let wordlistMine = loadWordlistMine();
-let wordlistMineHidden = loadWordlistMineHidden();
+importLegacyWordlistMine();
 let goals = loadGoals();
 let savedLevels = loadLevels();
 let currentLang = loadLang() || "en";
@@ -3119,6 +3133,13 @@ function usageFlush(beacon) {
 }
 window.addEventListener("pagehide", () => usageFlush(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") usageFlush(true); });
+// Phone → tablet/desktop: a change waiting on the sync timer is sent as the page goes to the background, and a
+// page coming back into view picks up "My words" saved on another device meanwhile.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    if (progressSyncTimer) { clearTimeout(progressSyncTimer); progressSyncTimer = null; pushProgressToServer(); }
+  } else pullWordlistMine();
+});
 
 function dailyQuotaCap(mode) {
   const tier = dailyQuotaTier();
@@ -4449,10 +4470,12 @@ async function pushProgressToServer(retry) {
     if (e && e.status === 409 && e.data && e.data.error === "stale") {
       progressRev = typeof e.data.rev === "number" ? e.data.rev : progressRev;
       const server = e.data.progress;
-      if (server && server.koala && KoalaCore.mergeRewards(progress, server)) {
+      const wlChanged = !!(server && mergeWordlistMineFrom(server.wlMine));
+      if ((server && server.koala && KoalaCore.mergeRewards(progress, server)) || wlChanged) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
         if (typeof renderStreakChip === "function") renderStreakChip();
       }
+      if (wlChanged) { try { renderWordList(); } catch (err) { /* not built yet */ } }
       if ((retry || 0) < 2) return pushProgressToServer((retry || 0) + 1);
       return;
     }
@@ -4633,7 +4656,9 @@ async function syncProgressOnLogin() {
     if (serverProgress && typeof updatedAt === "number" && updatedAt > localAt) {
       // the server copy is newer, but this device's Koala wallet is merged in, never dropped (a child 1-3's wallet lives only here)
       const localWallet = { koala: progress.koala, streak: progress.streak, badges: progress.badges };
+      const localWlMine = progress.wlMine; // words saved on this device stay saved on both
       progress = serverProgress;
+      progress.wlMine = WordlistMine.merge(localWlMine, serverProgress.wlMine, Date.now());
       if (localWallet.koala) KoalaCore.mergeRewards(progress, localWallet);
       progress.doneToday = unionDoneToday(localDone, serverProgress.doneToday);
       progress.missionLog = KoalaCore.unionMissionLog(localMissionLog, serverProgress.missionLog);
@@ -4648,6 +4673,7 @@ async function syncProgressOnLogin() {
       if (serverProgress) {
         progress.doneToday = unionDoneToday(progress.doneToday, serverProgress.doneToday);
         progress.missionLog = KoalaCore.unionMissionLog(progress.missionLog, serverProgress.missionLog);
+        mergeWordlistMineFrom(serverProgress.wlMine);
         // this device looks newer (a fresh device saves at once), but the server's Koala wallet is merged in first —
         // otherwise opening a child on a new device would send an empty wallet over theirs (child 1-3 wallets live only here)
         if (serverProgress.koala && KoalaCore.mergeRewards(progress, serverProgress)) {
