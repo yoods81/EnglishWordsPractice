@@ -1,6 +1,6 @@
 // Reading Y3 — passage 8 (narrative, advanced). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P8 = {
-  id: "y3-ollies-poem", title: "Ollie's Turn", kind: "narrative",
+  id: "y3-ollies-poem", title: "Ollie's Turn", kind: "narrative", level: "a",
   text: `Ollie's hands were damp as he waited at the side of the stage. In two minutes, he had to stand in front of the whole school and read his poem about the ocean.
 
 He had practised it forty times. He had read it to Mum, to his little sister and even to the cat. But now the hall seemed enormous, and the rows of faces seemed to go on forever.

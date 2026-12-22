@@ -1,6 +1,6 @@
 // Reading Y9 — passage 2 (literary narrative). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P2 = {
-  id: "y9-last-loaf", title: "The Last Loaf", kind: "narrative",
+  id: "y9-last-loaf", title: "The Last Loaf", kind: "narrative", level: "y",
   text: `The bell above the door of Doukas Bakery had a crack in it, so instead of ringing it made a small, apologetic clunk. Mira had heard that clunk every Saturday morning for two years, ever since she had started working the front counter at fourteen. Today she would hear it for the last time.
 
 The sign in the window had gone up a month earlier, written in Mr Doukas's careful capitals: CLOSING 30 NOVEMBER. THANK YOU FOR FORTY-ONE YEARS. Underneath, someone had stuck a note that said WHY?? in purple pen. Mira knew why. Everyone did. The new supermarket on the highway sold bread for a third of the price, and it was open until midnight.

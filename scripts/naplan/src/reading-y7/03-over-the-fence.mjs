@@ -1,6 +1,6 @@
 // Reading Y7 — passage 3 (narrative, two viewpoints). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P3 = {
-  id: "y7-over-the-fence", title: "Over the Fence", kind: "narrative",
+  id: "y7-over-the-fence", title: "Over the Fence", kind: "narrative", level: "f",
   text: `JASPER
 The new family moved in on the hottest day of January. From my bedroom window I watched a girl about my age carry a cage covered with a towel up the driveway, holding it as carefully as if it were full of eggs. I decided straight away that she was stuck-up. Who brings home a pet and won't even let anyone see it?
 

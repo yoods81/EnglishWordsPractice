@@ -1,7 +1,7 @@
 // Reading Y9 — passage 8 (satirical news piece). Written for Koala Study Mate; not from any NAPLAN or published text.
 // The school and all people are invented.
 const P8 = {
-  id: "y9-wellbeing-binder", title: "School Solves Stress With More Paperwork", kind: "recount",
+  id: "y9-wellbeing-binder", title: "School Solves Stress With More Paperwork", kind: "recount", level: "a",
   text: `BANKSIA RIDGE — In a move described by the principal as "bold, visionary and fully compliant", Banksia Ridge Secondary College has announced that student stress will be eliminated by the end of Term 2.
 
 The plan follows a survey last year which found that 78 per cent of students felt "overwhelmed by workload". The school's Wellbeing Taskforce, which met eleven times over the holidays, responded swiftly. From next week, every student will complete a forty-page Weekly Wellbeing Questionnaire, due each Friday at 8 am sharp. Late submissions will lose marks.

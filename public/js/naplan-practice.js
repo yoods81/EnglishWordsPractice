@@ -124,7 +124,15 @@
     const m = NaplanHub.meta;
     return (m && m.strands && m.strands[year + ":" + domain]) || {};
   }
+  // Reading: texts per level ({ texts, questions }) — a text is served whole at its own level
+  function textsFor(year, level) {
+    const m = NaplanHub.meta, p = m && m.passages && m.passages[year + ":reading"];
+    return (p && p[level]) || { texts: 0, questions: 0 };
+  }
+  // a Reading question shows its text's level (the level the round was picked by)
+  const lvOf = (it) => (it.passage && it.passage.level) || it.level;
   function countFor(year, domain, level, strand) {
+    if (domain === "reading") return textsFor(year, level).questions;
     const st = strandsFor(year, domain);
     return Object.keys(st).filter((k) => !strand || k === strand).reduce((a, k) => a + (st[k][level] || 0), 0);
   }
@@ -132,16 +140,18 @@
   const autoOk = () => !!(NaplanHub.meta && NaplanHub.meta.adaptive) && S && S.domain !== "reading";
   function openStart(req) {
     const p = prefs();
-    S = { year: req.year, domain: req.domain, strand: req.strand || null, level: req.level || p.level || "yearlevel", items: [], i: 0, res: [], examples: {}, heard: {}, screen: "start" };
+    S = { year: req.year, domain: req.domain, strand: req.domain === "reading" ? null : req.strand || null, level: req.level || p.level || "yearlevel", items: [], i: 0, res: [], examples: {}, heard: {}, screen: "start" };
     if (S.level === "auto" && !autoOk()) S.level = "yearlevel";
     if (S.level !== "auto" && !countFor(S.year, S.domain, S.level, S.strand)) { const l = LEVELS.find((x) => countFor(S.year, S.domain, x[0], S.strand)); if (l) S.level = l[0]; }
     show(true); setScreen("start"); renderStart();
   }
   function renderStart(msg, limited) {
+    const reading = S.domain === "reading";
     const strands = Object.keys(strandsFor(S.year, S.domain));
     const segs = LEVELS.map(([k]) => {
-      const n = countFor(S.year, S.domain, k, S.strand);
-      return `<button type="button" class="np-seg-btn${k === S.level ? " on" : ""}" role="radio" aria-checked="${k === S.level}" data-np-level="${k}"${n ? "" : " disabled"}>${esc(levelName(k))}<small>${n ? esc(L(n === 1 ? "1 question" : `${n} questions`, `${n}문제`)) : esc(L("none yet", "준비 중"))}</small></button>`;
+      const n = countFor(S.year, S.domain, k, S.strand), t = reading ? textsFor(S.year, k).texts : 0;
+      const sub = !n ? L("none yet", "준비 중") : reading ? L(t === 1 ? "1 text" : `${t} texts`, `지문 ${t}개`) : L(n === 1 ? "1 question" : `${n} questions`, `${n}문제`);
+      return `<button type="button" class="np-seg-btn${k === S.level ? " on" : ""}" role="radio" aria-checked="${k === S.level}" data-np-level="${k}"${n ? "" : " disabled"}>${esc(levelName(k))}<small>${esc(sub)}</small></button>`;
     }).join("") + (autoOk() ? `<button type="button" class="np-seg-btn${S.level === "auto" ? " on" : ""}" role="radio" aria-checked="${S.level === "auto"}" data-np-level="auto">${esc(L("Auto", "자동"))}<small>${esc(L("adjusts to you", "실력에 맞춤"))}</small></button>` : "");
     const cats = [`<button type="button" class="np-cat${!S.strand ? " on" : ""}" data-np-strand="">${esc(L("All topics", "전체 주제"))}</button>`]
       .concat(strands.map((k) => `<button type="button" class="np-cat${S.strand === k ? " on" : ""}" data-np-strand="${esc(k)}">${esc(strandName(k))}</button>`)).join("");
@@ -150,12 +160,12 @@
       <button type="button" class="np-back" data-np-hub>← ${esc(L("NAPLAN Prep", "NAPLAN 준비"))}</button>
       <div class="np-start">
         <h2 class="np-start-title">✏️ ${esc(L(DOMAIN[S.domain][0] + " Practice", DOMAIN[S.domain][1] + " 연습"))}</h2>
-        <p class="np-start-sub">${esc(L(`Year ${S.year} · 10 questions · hints and picture answers`, `${S.year}학년 · 10문제 · 힌트와 그림 해설`))}</p>
+        <p class="np-start-sub">${esc(reading ? L(`Year ${S.year} · 2 texts · 5 questions on each`, `${S.year}학년 · 지문 2개 · 지문마다 5문제`) : L(`Year ${S.year} · 10 questions · hints and picture answers`, `${S.year}학년 · 10문제 · 힌트와 그림 해설`))}</p>
         ${S.level === "auto" ? `<p class="np-auto-note">${esc(L("Auto: 5 year-level questions first, then 5 more that are easier or harder depending on how you went. This is Koala Study Mate's own rule, not the real NAPLAN test's.", "자동: 먼저 학년 수준 5문제를 풀고, 결과에 따라 더 쉬운 문제나 더 어려운 문제 5개가 나와요. 코알라 스터디 메이트가 정한 규칙이고, 실제 NAPLAN 방식과는 달라요."))}</p>` : ""}
         <p class="np-lbl" id="np-lv-l">${esc(L("Level", "난이도"))}</p>
         <div class="np-seg" role="radiogroup" aria-labelledby="np-lv-l">${segs}</div>
-        <p class="np-lbl" id="np-tp-l">${esc(L("Topic", "주제"))}</p>
-        <div class="np-cats" role="group" aria-labelledby="np-tp-l"><button type="button" class="np-arr" data-np-scroll="-1" aria-label="${esc(L("Previous topics", "이전 주제"))}">‹</button><div class="np-cat-row" id="np-cat-row">${cats}</div><button type="button" class="np-arr" data-np-scroll="1" aria-label="${esc(L("More topics", "다음 주제"))}">›</button></div>
+        ${reading ? "" : `<p class="np-lbl" id="np-tp-l">${esc(L("Topic", "주제"))}</p>
+        <div class="np-cats" role="group" aria-labelledby="np-tp-l"><button type="button" class="np-arr" data-np-scroll="-1" aria-label="${esc(L("Previous topics", "이전 주제"))}">‹</button><div class="np-cat-row" id="np-cat-row">${cats}</div><button type="button" class="np-arr" data-np-scroll="1" aria-label="${esc(L("More topics", "다음 주제"))}">›</button></div>`}
         ${msg ? `<p class="np-msg" role="status">${esc(msg)}</p>` : ""}
         <button type="button" class="np-go" data-np-go${total && !limited ? "" : " disabled"}>${esc(L("Start practice", "연습 시작"))} <span aria-hidden="true">→</span></button>
         <p class="np-note">${esc(L("Needs the internet · questions you did today won't come back", "인터넷이 필요해요 · 오늘 푼 문제는 다시 나오지 않아요"))}</p>
@@ -272,7 +282,7 @@
     const hintBtn = left > 0 ? `<button type="button" class="np-hintbtn" data-np-hint>💡 ${esc(S.hints.length ? L(`Show another hint (${S.hints.length} of ${it.hintCount} used)`, `힌트 더 보기 (${it.hintCount}개 중 ${S.hints.length}개 봄)`) : L("Need a hint?", "힌트가 필요해요?"))}</button>` : `<span></span>`;
     const exLink = S.examples[it.strand] ? `<button type="button" class="np-exlink" data-np-exagain>📘 ${esc(L("See the example again", "예제 다시 보기"))}</button>` : "";
     paint(`<div class="np">${topBar()}
-      <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(it.level))}</p>
+      <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(lvOf(it)))}</p>
       ${rdWrap(it, `<div class="np-card">
         <div class="np-stem-row"><p class="np-stem" id="np-stem">${md(it.stem)}</p>${sayBtn(it)}</div>
         ${audioOf(it) ? `<button type="button" class="np-playword" data-np-audio>🔊 ${esc(L("Hear the word", "단어 듣기"))}</button><p class="np-err" id="np-audio-err" role="alert" hidden></p>` : ""}
@@ -385,7 +395,7 @@
     setScreen("answered");
     const it = S.items[S.i], a = S.answered, last = S.i >= S.items.length - 1;
     paint(`<div class="np">${topBar()}
-      <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(it.level))}</p>
+      <p class="np-meta">${esc(L(DOMAIN[it.domain][0], DOMAIN[it.domain][1]))} · ${esc(strandName(it.strand))} · ${esc(levelName(lvOf(it)))}</p>
       ${rdWrap(it, `<div class="np-card">
         <p class="np-stem">${md(it.stem)}</p>${fig(it.figure, "", altOf(it))}
         ${optionsHtml(it, a)}
@@ -470,7 +480,7 @@
     paint(`<div class="np">
       <button type="button" class="np-back" data-np-results>← ${esc(L("Back to my results", "결과로 돌아가기"))}</button>
       ${r.item.passage && window.NaplanInputs ? NaplanInputs.passage(r.item, false) : ""}
-      <div class="np-card"><p class="np-meta">${esc(strandName(r.item.strand))} · ${esc(levelName(r.item.level))}</p><p class="np-stem">${md(r.item.stem)}</p>${fig(r.item.figure, "", altOf(r.item))}${optionsHtml(r.item, a)}</div>
+      <div class="np-card"><p class="np-meta">${esc(strandName(r.item.strand))} · ${esc(levelName(lvOf(r.item)))}</p><p class="np-stem">${md(r.item.stem)}</p>${fig(r.item.figure, "", altOf(r.item))}${optionsHtml(r.item, a)}</div>
       <div class="np-card np-explain">${resultBlock(r.item, a)}<button type="button" class="np-btn wide ghost" data-np-results>${esc(L("Back to my results", "결과로 돌아가기"))}</button></div></div>`);
     focusFirst("[data-np-results]");
   }

@@ -1,6 +1,6 @@
 // Reading Y9 — passage 6 (literary narrative, unreliable first-person narrator). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P6 = {
-  id: "y9-happy-for-him", title: "Happy for Him", kind: "narrative",
+  id: "y9-happy-for-him", title: "Happy for Him", kind: "narrative", level: "a",
   text: `Let me be clear from the start: I am genuinely happy for Dev. Anyone who says otherwise doesn't know me.
 
 When the regional squad list went up on the noticeboard outside the pool office, I saw his name before he did. Dev Sharma, 200 metres freestyle. My name wasn't there, which was fine, because I'd mostly entered the trials to keep him company. I'd had a cold that week anyway. Probably. I was the first person to congratulate him, too — I definitely said "Nice one" before anyone else, even if Coach Ellis says I said it to the noticeboard.

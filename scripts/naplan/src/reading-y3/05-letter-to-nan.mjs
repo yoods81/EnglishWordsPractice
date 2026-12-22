@@ -1,6 +1,6 @@
 // Reading Y3 — passage 5 (letter, year level). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P5 = {
-  id: "y3-letter-to-nan", title: "A Letter to Nan", kind: "letter",
+  id: "y3-letter-to-nan", title: "A Letter to Nan", kind: "letter", level: "y",
   text: `Dear Nan,
 
 Guess what? Last Friday our class went on an excursion to the museum in the city. We caught the train, and I sat next to my best friend, Ava.

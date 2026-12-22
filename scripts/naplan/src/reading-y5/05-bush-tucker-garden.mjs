@@ -1,6 +1,6 @@
 // Reading Y5 — passage 5 (persuasive). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P5 = {
-  id: "y5-bush-tucker-garden", title: "Why Our School Needs a Bush Tucker Garden", kind: "persuasive",
+  id: "y5-bush-tucker-garden", title: "Why Our School Needs a Bush Tucker Garden", kind: "persuasive", level: "y",
   text: `by Ana, Year 5 Student Representative
 
 The empty patch of ground behind the canteen is the most boring place at our school. It is dusty in summer, muddy in winter and full of weeds all year round. I believe we should turn it into a bush tucker garden, and here is why.

@@ -1,6 +1,6 @@
 // Reading Y3 — passage 7 (informative, advanced). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P7 = {
-  id: "y3-microbats", title: "Tiny Bats, Big Ears", kind: "informative",
+  id: "y3-microbats", title: "Tiny Bats, Big Ears", kind: "informative", level: "a",
   text: `When the sun goes down, some of Australia's smallest animals wake up. Microbats are bats that can be lighter than a twenty-cent coin. During the day they hide in tree hollows, in caves and even under the roofs of houses.
 
 Microbats hunt insects in the dark. To find them, they use sound instead of their eyes. As a microbat flies, it makes short, high squeaks. The sound bounces off anything in front of it, such as a moth or a branch, and comes back as an echo. The bat's large ears catch the echo. From it, the bat can tell where the moth is, how big it is and even which way it is flying. This is called echolocation.

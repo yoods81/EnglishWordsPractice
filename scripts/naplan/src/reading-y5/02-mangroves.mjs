@@ -1,6 +1,6 @@
 // Reading Y5 — passage 2 (informative). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P2 = {
-  id: "y5-mangroves", title: "Forests Between the Tides", kind: "informative",
+  id: "y5-mangroves", title: "Forests Between the Tides", kind: "informative", level: "f",
   text: `Most trees would die if their roots sat in salty water. Mangroves are different. These tough trees grow along muddy coasts and river mouths in the warmer parts of the world, including much of northern and eastern Australia. In most of these places the tide rises around them twice a day, and twice a day it drains away again.
 
 Living in the mud

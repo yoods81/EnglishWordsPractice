@@ -1,6 +1,6 @@
 // Reading Y7 — passage 2 (informative / explanatory, science). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P2 = {
-  id: "y7-sand-dunes", title: "Built by the Wind: How Sand Dunes Form", kind: "informative",
+  id: "y7-sand-dunes", title: "Built by the Wind: How Sand Dunes Form", kind: "informative", level: "f",
   text: `Stand on almost any surf beach in Australia and turn your back to the sea. Behind the sand you will probably see dunes — soft hills that look as if they have always been there. In fact, dunes are constantly on the move, and they exist only because wind, sand and plants work together.
 
 How a dune begins

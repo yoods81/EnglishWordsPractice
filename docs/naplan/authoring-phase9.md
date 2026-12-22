@@ -38,7 +38,7 @@ Koala Study Mate의 NAPLAN 스타일 연습 문제를 **짧은 형식(.mjs)**으
 
 ## 읽기(Reading) — 지문 공유
 ```js
-const P1 = { id: "y3-bush-bandicoot", title: "The Bandicoot Next Door", kind: "narrative", text: `문단1\n\n문단2 ...` };
+const P1 = { id: "y3-bush-bandicoot", title: "The Bandicoot Next Door", kind: "narrative", level: "f", text: `문단1\n\n문단2 ...` };
 export default [
   { n: 11, strand: "detail", lv: "f", passage: P1, obj: "...", stem: "...", mc: [...], ans: "b", why: {...}, hints: [...], u, s, c },
   ...
@@ -48,6 +48,7 @@ export default [
 - 주제(strand): `main-idea`, `detail`, `inference`, `purpose`, `vocab`, `structure`. 지문마다 4~6문제, 여러 주제를 섞는다.
 - 지문 종류(kind): narrative(이야기), informative(설명문), persuasive(주장글), procedure(방법), recount(겪은 일), poem(직접 쓴 짧은 시), letter/email, ad/poster. 학년별 길이: Y3 120~220 낱말, Y5 200~350, Y7 300~500, Y9 400~650. 학년이 오를수록 어휘·문장·추론이 어렵게.
 - 지문의 레벨: 지문 하나 안의 문제는 lv를 섞어도 되지만, 쉬운 지문은 f·y 중심, 어려운 지문은 y·a 중심.
+- **연습 지문은 `level`(f/y/a) 필수 (2026-12-22):** 읽기 연습은 지문 단위로 난이도를 고르고, 한 판 = 지문 2개 × 앞에서부터 5문제(쓴 순서). 그래서 연습 지문은 **5문제**로 쓰고(더 쓰면 6번째부터는 같은 날 다음 판으로 밀림), 지문 `level`은 문제 lv 중 가장 많은 것으로 정한다. `level`은 내용 해시에서 빠져서 바꿔도 승인이 유지된다. 시험지 지문은 level이 필요 없다(검사 N: validate.js).
 - 해설은 **지문의 어느 문장이 근거인지**를 꼭 짚는다("Paragraph 2 says …").
 - 시험지 지문은 그 파일의 모든 문제에 `form: "A"`.
 

@@ -536,16 +536,26 @@
     },
     // Box plots on one scale: { from, to, tick, rows: [{ label, min, q1, med, q3, max }] }
     boxplot(p) {
+      // Row names sit above each box so the scale can use the full width: tick numbers stay readable on a 360px phone
+      // (font 20 in a 500-wide drawing ≈ 12px there). If numbers would still touch, every 2nd (3rd…) one is written.
       const from = Number(p.from), to = Number(p.to), tick = Number(p.tick || 1), rows = p.rows || [];
-      const L0 = 90, R = 470, rowH = 56, W = 500, H = rows.length * rowH + 48;
+      const L0 = 26, R = 474, rowH = 74, W = 500, H = rows.length * rowH + 52, FS = 20;
       const s = svg(W, H, p.label || "Box plot");
       const X = (v) => L0 + (v - from) / (to - from) * (R - L0);
-      const axisY = rows.length * rowH + 14;
+      const axisY = rows.length * rowH + 12;
       el(s, "line", { x1: L0, y1: axisY, x2: R, y2: axisY, class: "nf-axis", "stroke-width": 2 });
-      for (let v = from; v <= to + 1e-9; v += tick) { el(s, "line", { x1: X(v), y1: axisY, x2: X(v), y2: axisY + 6, class: "nf-axis", "stroke-width": 1.5 }); el(s, "text", { x: X(v), y: axisY + 22, "text-anchor": "middle", "font-size": 12, class: "nf-t" }, String(+v.toFixed(4))); }
+      const ticks = []; for (let v = from; v <= to + 1e-9; v += tick) ticks.push(+v.toFixed(4));
+      const gap = ticks.length > 1 ? (R - L0) / (ticks.length - 1) : R - L0;
+      const wide = Math.max(...ticks.map((v) => String(v).length)) * FS * 0.56 + 4;
+      const every = Math.max(1, Math.ceil(wide / gap));
+      ticks.forEach((v, k) => {
+        const big = k % every === 0;
+        el(s, "line", { x1: X(v), y1: axisY, x2: X(v), y2: axisY + (big ? 8 : 5), class: "nf-axis", "stroke-width": 1.5 });
+        if (big) el(s, "text", { x: X(v), y: axisY + 30, "text-anchor": "middle", "font-size": FS, class: "nf-t" }, String(v));
+      });
       rows.forEach((r, i) => {
-        const cy = i * rowH + 30;
-        el(s, "text", { x: L0 - 10, y: cy + 5, "text-anchor": "end", "font-size": 14, "font-weight": 700, class: "nf-t" }, r.label || "");
+        const cy = i * rowH + 50;
+        if (r.label) el(s, "text", { x: L0, y: cy - 22, "text-anchor": "start", "font-size": 20, "font-weight": 700, class: "nf-t" }, r.label);
         el(s, "line", { x1: X(r.min), y1: cy, x2: X(r.q1), y2: cy, class: "nf-axis", "stroke-width": 2 });
         el(s, "line", { x1: X(r.q3), y1: cy, x2: X(r.max), y2: cy, class: "nf-axis", "stroke-width": 2 });
         [r.min, r.max].forEach((v) => el(s, "line", { x1: X(v), y1: cy - 9, x2: X(v), y2: cy + 9, class: "nf-axis", "stroke-width": 2 }));

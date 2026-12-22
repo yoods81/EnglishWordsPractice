@@ -107,8 +107,10 @@ async function practiceStart(env, h, session, body, now, request) {
   const slot = clampSlot(body.slot, session);
   const { items } = getBank();
   const states = await itemStates(env);
+  // Reading: a whole text is one level (passage.level) and its questions come together, so the topic row does not apply
+  const reading = domain === "reading", plv = reading ? passageLevels() : null;
   const pool = items.filter((it) => it.year === year && it.domain === domain && it.testEligibility === "practice"
-    && (!level || it.level === level) && (!strand || it.strand === strand) && isVisible(it, stateOf(states, it)));
+    && (!level || (reading ? passageLevelOf(it, plv) : it.level) === level) && (reading || !strand || it.strand === strand) && isVisible(it, stateOf(states, it)));
   let seen;
   if (session) {
     const { results } = await env.DB.prepare(
@@ -121,13 +123,14 @@ async function practiceStart(env, h, session, body, now, request) {
   const fresh = pool.filter((it) => !seen.has(it.id));
   if (!fresh.length) return json({ attemptId: null, items: [], reason: pool.length ? "done_today" : "none", limit });
   if (auto) n = Math.min(n, ADAPT_STAGE);
-  const pick = domain === "reading" ? pickByPassage(fresh, n) : auto ? pickAuto(fresh, n, "yearlevel") : shuffle(fresh.slice()).slice(0, n);
+  if (reading) n = Math.min(n, READING_PASSAGES * READING_PER_PASSAGE);
+  const pick = reading ? pickByPassage(fresh, n) : auto ? pickAuto(fresh, n, "yearlevel") : shuffle(fresh.slice()).slice(0, n);
   let attemptId = null;
   if (session) {
     attemptId = crypto.randomUUID();
     await env.DB.prepare(
       "INSERT INTO naplan_attempts (id, user_id, slot, mode, year, domain, level, strand, status, item_ids, started_at, total, score, updated_at) VALUES (?, ?, ?, 'practice', ?, ?, ?, ?, 'active', ?, ?, ?, 0, ?)"
-    ).bind(attemptId, session.id, slot, year, domain, auto ? "auto" : level, strand, JSON.stringify(pick.map((i) => i.id)), now, pick.length, now).run();
+    ).bind(attemptId, session.id, slot, year, domain, auto ? "auto" : level, reading ? null : strand, JSON.stringify(pick.map((i) => i.id)), now, pick.length, now).run();
   }
   return json({ attemptId, items: pick.map(publicItem), limit, ...(auto ? { adaptive: { stage: 1, rule: ADAPT_RULE } } : {}) });
 }
@@ -191,16 +194,32 @@ async function practiceNext(env, h, session, body, now, request) {
 
 // Reading (Phase 9): a round is whole texts — random texts, each with its questions in the order they were written,
 // until the round is full (the last text may be cut short so the daily allowance is never passed).
+// Reading Practice: a round is READING_PASSAGES texts with up to READING_PER_PASSAGE questions each, in the order
+// they were written (questions done today are left out). Texts are chosen at random. Only when today's allowance
+// is smaller than one text does a round stop part-way through a text.
+const READING_PASSAGES = 2, READING_PER_PASSAGE = 5;
+const itemNo = (it) => Number((String(it.id).match(/(\d+)$/) || [])[1]) || 0;
 function pickByPassage(fresh, n) {
   const groups = new Map();
   for (const it of fresh) { const k = (it.passage && it.passage.id) || it.id; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); }
+  const sets = [...groups.values()].map((g) => g.sort((a, b) => itemNo(a) - itemNo(b)).slice(0, READING_PER_PASSAGE));
   const out = [];
-  for (const g of shuffle([...groups.values()])) {
-    if (out.length >= n) break;
-    out.push(...g.slice(0, n - out.length));
+  let texts = 0;
+  for (const g of shuffle(sets)) {
+    if (texts >= READING_PASSAGES) break;
+    if (out.length + g.length > n) continue;
+    out.push(...g); texts++;
   }
+  if (!out.length && sets.length && n > 0) out.push(...shuffle(sets)[0].slice(0, n));
   return out;
 }
+// passage id -> level, read from the bank (an admin edit of one item's passage may drop the field)
+function passageLevels() {
+  const m = new Map();
+  for (const it of getBank().items) if (it.passage && it.passage.level && !m.has(it.passage.id)) m.set(it.passage.id, it.passage.level);
+  return m;
+}
+const passageLevelOf = (it, m) => (it.passage && (it.passage.level || m.get(it.passage.id))) || it.level;
 
 // The item a Practice call is about: must be a visible Practice item, and part of the attempt when there is one.
 async function practiceItem(env, h, session, body) {
@@ -613,7 +632,7 @@ export async function handleNaplan(route, request, env, url, h) {
   if (route === "/naplan/meta" && request.method === "GET") {
     const { items } = getBank();
     const states = await itemStates(env);
-    const counts = {}, strands = {};
+    const counts = {}, strands = {}, passages = {}, readingQ = {}, plv = passageLevels();
     for (const it of items) {
       if (it.testEligibility !== "practice" || !isVisible(it, stateOf(states, it))) continue;
       const k = it.year + ":" + it.domain;
@@ -623,7 +642,17 @@ export async function handleNaplan(route, request, env, url, h) {
       strands[k] = strands[k] || {};
       strands[k][it.strand] = strands[k][it.strand] || { foundation: 0, yearlevel: 0, advanced: 0 };
       strands[k][it.strand][it.level]++;
+      // Reading: texts per level (a text is served whole at its own level)
+      if (it.domain === "reading" && it.passage) {
+        passages[k] = passages[k] || { foundation: new Set(), yearlevel: new Set(), advanced: new Set() };
+        const lv = passageLevelOf(it, plv);
+        if (passages[k][lv]) passages[k][lv].add(it.passage.id);
+        readingQ[k] = readingQ[k] || { foundation: 0, yearlevel: 0, advanced: 0 };
+        if (readingQ[k][lv] != null) readingQ[k][lv]++;
+      }
     }
+    const passageCounts = {};
+    for (const k of Object.keys(passages)) passageCounts[k] = Object.fromEntries(Object.entries(passages[k]).map(([lv, set]) => [lv, { texts: set.size, questions: readingQ[k][lv] }]));
     // Test lengths for the hub's Full Test tiles (all four years, so "coming soon" years can show them too).
     const minutes = {};
     for (const y of [3, 5, 7, 9]) for (const d of DOMAINS) { const t = testRules(y, d); if (t && t.minutes) minutes[y + ":" + d] = t.minutes; }
@@ -639,7 +668,7 @@ export async function handleNaplan(route, request, env, url, h) {
     for (const y of YEARS) liveDomains[y] = DOMAINS.filter((d) => counts[y + ":" + d] || tests[y + ":" + d]);
     const nap = await readNapSettings(env);
     const adaptive = nap.settings.adaptive === 1 || !!(session && session.role === "admin");
-    return h.json({ open, adaptive, years: liveYears, liveDomains, domains: DOMAINS, levels: LEVELS, counts, strands, minutes, tests, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
+    return h.json({ open, adaptive, years: liveYears, liveDomains, domains: DOMAINS, levels: LEVELS, counts, strands, passages: passageCounts, minutes, tests, nextWindow: rules.nextWindow ? { from: rules.nextWindow.from, to: rules.nextWindow.to } : null, rulesVersion: rules.version || null });
   }
 
   // Worked example for a strand (shown before its first question): same level if there is one, else the nearest.

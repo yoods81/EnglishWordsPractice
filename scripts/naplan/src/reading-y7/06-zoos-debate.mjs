@@ -1,6 +1,6 @@
 // Reading Y7 — passage 6 (discussion: two sides of an issue). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P6 = {
-  id: "y7-zoos-debate", title: "Should Zoos Still Exist?", kind: "discussion",
+  id: "y7-zoos-debate", title: "Should Zoos Still Exist?", kind: "discussion", level: "a",
   text: `Few places spark arguments quite like the zoo. For some people, a zoo is a place of wonder where children meet animals they would otherwise only see on a screen. For others, it is an outdated idea that should have been retired long ago. Both sides care deeply about animals, which is exactly why the debate is so difficult to settle.
 
 The case for zoos

@@ -1,6 +1,6 @@
 // Reading Y5 — passage 7 (explanation). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P7 = {
-  id: "y5-godwit-flight", title: "The Godwit's Great Flight", kind: "informative",
+  id: "y5-godwit-flight", title: "The Godwit's Great Flight", kind: "informative", level: "a",
   text: `Every year, near the end of summer, a small brown shorebird called the bar-tailed godwit does something astonishing. It leaves the mudflats of New Zealand and eastern Australia and flies north to Alaska, usually stopping once on the coasts of Asia to rest and feed. A few months later it makes the return journey across the Pacific Ocean, and many godwits complete this flight without stopping at all. Scientists have tracked birds flying more than 11 000 kilometres in just over a week, without once landing for food, water or rest.
 
 Why would a bird weighing less than half a kilogram take on such a challenge?

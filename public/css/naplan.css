@@ -612,7 +612,9 @@ html[data-theme="dark"] .nap-hero-num { text-shadow: 0 3px 0 #6b4510; }
 @media (min-width: 900px) {
   .np:has(.ni-rd) { max-width: 980px; }
   .ni-rd { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-  .ni-rd > .ni-passage { position: sticky; top: 12px; max-height: calc(100vh - 40px); overflow: auto; margin: 0; }
+  /* no inner scrollbar: a long text makes the page longer; a text shorter than the window stays in view (.ni-stick, set in naplan-inputs.js) */
+  .ni-rd > .ni-passage { margin: 0; }
+  .ni-rd > .ni-stick { position: sticky; top: 12px; }
   .ni-rd > .ni-passage > summary { pointer-events: none; }
   .ni-rd > .ni-passage > summary small { display: none; }
 }
@@ -625,6 +627,10 @@ html[data-theme="dark"] .nap-hero-num { text-shadow: 0 3px 0 #6b4510; }
 .ni-calc-k button { min-height: 44px; border: 0; border-radius: 10px; background: #eef6f3; font: inherit; font-size: 1.1rem; cursor: pointer; box-shadow: 0 2px 0 #d5e9e1; color: var(--text); }
 .ni-calc-k button.op { background: #e3f7f0; color: #0b6b57; }
 .ni-calc-k button.eq { background: var(--accent); color: var(--on-mint, #073d31); }
+.ni-calc-put { display: block; width: 100%; margin-top: 8px; min-height: 44px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-mint, #073d31); font: inherit; font-weight: 800; box-shadow: 0 3px 0 var(--accent-dark); cursor: pointer; }
+.ni-calc-put:disabled { background: #e3ebe8; color: #6f7c78; box-shadow: none; cursor: default; }
+@keyframes ni-put { from { background: #c9f2e5; } to { background: var(--card-bg); } }
+.ni-put { animation: ni-put .9s ease-out; }
 html[data-theme="dark"] .ni-passage { background: #2a2717; box-shadow: none; }
 html[data-theme="dark"] .ni-slot { background: #1c2b26; border-color: #2e4a40; }
 html[data-theme="dark"] .ni-word:hover, html[data-theme="dark"] .ni-word.pick { background: #1f3d34; }

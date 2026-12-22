@@ -1,6 +1,6 @@
 // Reading Y5 — passage 1 (narrative). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P1 = {
-  id: "y5-relay-anchor", title: "The Black Line", kind: "narrative",
+  id: "y5-relay-anchor", title: "The Black Line", kind: "narrative", level: "f",
   text: `Priya had never liked the deep end of the pool. At swimming lessons she always chose the lane closest to the wall, where she could grab the edge if she needed a rest.
 
 So when Ms Haddad read out the names for the Year 5 relay team, Priya nearly dropped her drink bottle. Her name was third on the list.

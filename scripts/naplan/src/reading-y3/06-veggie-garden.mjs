@@ -1,6 +1,6 @@
 // Reading Y3 — passage 6 (persuasive, year level). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P6 = {
-  id: "y3-veggie-garden", title: "Our School Needs a Veggie Garden", kind: "persuasive",
+  id: "y3-veggie-garden", title: "Our School Needs a Veggie Garden", kind: "persuasive", level: "y",
   text: `Our school should have a vegetable garden, and here is why.
 
 First, a garden helps us learn. When we plant seeds, we can measure how tall the plants grow and count how many beans we pick. That is maths and science outside the classroom!

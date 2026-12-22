@@ -1,6 +1,6 @@
 // Reading Y5 — passage 6 (biography of an invented person). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P6 = {
-  id: "y5-weather-watcher", title: "Marlee Quinn: The Weather Watcher", kind: "recount",
+  id: "y5-weather-watcher", title: "Marlee Quinn: The Weather Watcher", kind: "recount", level: "y",
   text: `When Marlee Quinn was eight years old, her family's sheep station went eighteen months without proper rain. Every afternoon she watched her father stand at the gate, staring at the sky as if he could pull the clouds closer just by looking hard enough. Marlee decided that if she could not make it rain, she could at least find out why it didn't.
 
 She began with an old jam jar, a ruler and a notebook. Each morning before school she emptied the jar, measured what was inside and wrote down the number, even when that number was zero. By the time she was twelve, she had filled six notebooks. Her teacher, amazed at how carefully the records had been kept, sent copies to the weather bureau in Adelaide.

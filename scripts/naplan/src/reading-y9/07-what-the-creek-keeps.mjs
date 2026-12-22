@@ -1,6 +1,6 @@
 // Reading Y9 — passage 7 (poem, original). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P7 = {
-  id: "y9-what-the-creek-keeps", title: "What the Creek Keeps", kind: "poem",
+  id: "y9-what-the-creek-keeps", title: "What the Creek Keeps", kind: "poem", level: "a",
   text: `I.
 When I was nine, the creek was a talker.
 It chattered over stones all summer,

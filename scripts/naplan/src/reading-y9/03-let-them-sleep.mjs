@@ -1,6 +1,6 @@
 // Reading Y9 — passage 3 (opinion / editorial). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P3 = {
-  id: "y9-let-them-sleep", title: "Editorial: Let Them Sleep", kind: "persuasive",
+  id: "y9-let-them-sleep", title: "Editorial: Let Them Sleep", kind: "persuasive", level: "f",
   text: `Every weekday morning, in kitchens across Australia, the same battle is fought. Alarms ring, parents call down the hallway, and teenagers who seem to have been bolted to their mattresses finally stagger out, grab a piece of toast and stumble to the bus stop. It is easy to blame laziness, late-night screens or poor habits. But the science tells a different story — and it is time our schools listened.
 
 During adolescence, the body's internal clock shifts. Sleep researchers have found that the hormone that makes us drowsy is released around two hours later in teenagers than in younger children or adults. A fifteen-year-old who cannot fall asleep before eleven o'clock is not being difficult; they are being biologically normal. Yet most secondary schools still expect students to be seated and alert by half past eight, which means many teenagers are waking up in what is, for their bodies, the middle of the night.

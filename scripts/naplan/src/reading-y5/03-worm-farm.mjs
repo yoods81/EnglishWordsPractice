@@ -1,6 +1,6 @@
 // Reading Y5 — passage 3 (procedure). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P3 = {
-  id: "y5-worm-farm", title: "How to Set Up a Worm Farm", kind: "procedure",
+  id: "y5-worm-farm", title: "How to Set Up a Worm Farm", kind: "procedure", level: "f",
   text: `A worm farm turns kitchen scraps into rich food for your garden. Compost worms do most of the work, and they are easy to look after if you follow these steps.
 
 You will need:

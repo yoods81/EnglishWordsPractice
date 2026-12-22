@@ -1,6 +1,6 @@
 // Reading Y9 — passage 4 (debate speech). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P4 = {
-  id: "y9-service-debate", title: "First Negative Speaker: Compulsory Community Service", kind: "persuasive",
+  id: "y9-service-debate", title: "First Negative Speaker: Compulsory Community Service", kind: "persuasive", level: "y",
   text: `Topic: That community service should be compulsory for all Year 9 students.
 
 Good evening, adjudicator, members of the affirmative team, and audience.

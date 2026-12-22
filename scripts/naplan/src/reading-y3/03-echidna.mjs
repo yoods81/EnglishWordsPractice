@@ -1,6 +1,6 @@
 // Reading Y3 — passage 3 (informative, easier). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P3 = {
-  id: "y3-echidna", title: "The Spiky Echidna", kind: "informative",
+  id: "y3-echidna", title: "The Spiky Echidna", kind: "informative", level: "f",
   text: `Echidnas are small Australian animals covered in sharp spines. They live in many places, from snowy mountains to hot, dry deserts.
 
 An echidna has a long, thin snout. It does not have any teeth. Instead, it uses its long, sticky tongue to catch ants and termites. It can eat thousands of them in one day!

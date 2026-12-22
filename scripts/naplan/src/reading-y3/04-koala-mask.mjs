@@ -1,6 +1,6 @@
 // Reading Y3 — passage 4 (procedure, easier). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P4 = {
-  id: "y3-koala-mask", title: "How to Make a Paper Plate Koala Mask", kind: "procedure",
+  id: "y3-koala-mask", title: "How to Make a Paper Plate Koala Mask", kind: "procedure", level: "f",
   text: `What you need
 • two paper plates
 • grey paint and a paintbrush

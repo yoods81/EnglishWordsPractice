@@ -304,7 +304,7 @@
         </div>
         <aside class="nt-side" aria-label="${esc(L("Questions", "문제 목록"))}"><p class="nt-side-h">${esc(L("Questions", "문제 목록"))}</p>${board(true)}</aside>
       </div>
-      ${T.sheet ? sheetHtml() : ""}${T.modal ? T.modal() : ""}${T.calc && p.calculator && window.NaplanInputs ? NaplanInputs.calcHtml(T.calc) : ""}
+      ${T.sheet ? sheetHtml() : ""}${T.modal ? T.modal() : ""}${T.calc && p.calculator && window.NaplanInputs ? NaplanInputs.calcHtml(T.calc, it.type === "short" ? "nt-ans" : null) : ""}
     </div>`);
     setSaveState(T.saving || "saved");
     if (!T.sheet && !T.modal) {
@@ -525,7 +525,10 @@
     // calculator (Year 7/9 calculator part)
     if (d.ntCalc !== undefined) { T.calc = T.calc || { expr: "", shown: "0" }; return renderQuestion(); }
     if (d.niCalcclose !== undefined) { T.calc = null; return renderQuestion(); }
-    if (T.calc && window.NaplanInputs) { const c = NaplanInputs.calcKey(t, T.calc); if (c) { T.calc = c; const o = box.querySelector(".ni-calc-d"); if (o) o.textContent = c.shown; return; } }
+    if (T.calc && window.NaplanInputs) {
+      if (d.niCalcput !== undefined) { NaplanInputs.calcPut(t, T.calc); return; } // the answer box flashes and "Saved" follows
+      const c = NaplanInputs.calcKey(t, T.calc); if (c) { T.calc = c; NaplanInputs.calcSync(box, c); return; }
+    }
     // Phase 9 answer types: change the answer, save it when it is complete
     if (T.screen === "question" && window.NaplanInputs && T.st) {
       const it = cur().it;

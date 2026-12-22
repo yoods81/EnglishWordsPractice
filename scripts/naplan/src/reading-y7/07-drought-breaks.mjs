@@ -1,6 +1,6 @@
 // Reading Y7 — passage 7 (poem, original). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P7 = {
-  id: "y7-drought-breaks", title: "The Day the Drought Broke", kind: "poem",
+  id: "y7-drought-breaks", title: "The Day the Drought Broke", kind: "poem", level: "a",
   text: `For eleven months the sky was a locked door,
 blue and hard and polished,
 and the dams shrank back like shy animals

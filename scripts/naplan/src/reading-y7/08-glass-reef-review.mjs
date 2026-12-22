@@ -1,6 +1,6 @@
 // Reading Y7 — passage 8 (review of an invented film). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P8 = {
-  id: "y7-glass-reef-review", title: "Review: The Glass Reef", kind: "review",
+  id: "y7-glass-reef-review", title: "Review: The Glass Reef", kind: "review", level: "a",
   text: `Rated PG · 98 minutes · 3½ stars out of 5
 
 There is a moment about twenty minutes into The Glass Reef when the screen goes almost completely dark. A young diver named Wren has lost her torch inside an underwater cave, and for nearly a full minute we hear nothing but her breathing and the soft clicking of a creature we cannot see. It is the bravest minute of animation I have watched this year, and it tells you exactly what kind of film this is: one that trusts its audience to sit with silence.

@@ -1,6 +1,6 @@
 // Reading Y7 — passage 1 (narrative with a flashback). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P1 = {
-  id: "y7-the-crossing", title: "The Crossing", kind: "narrative",
+  id: "y7-the-crossing", title: "The Crossing", kind: "narrative", level: "f",
   text: `The ferry horn gave two long blasts, and the island slid out of the morning haze like a whale surfacing. Tess gripped the railing. Beside her, Grandpa Len had his eyes shut and his face turned to the wind, as if he were reading it.
 
 'Same old smell,' he said. 'Salt and diesel. Fifty years, and it hasn't changed a bit.'

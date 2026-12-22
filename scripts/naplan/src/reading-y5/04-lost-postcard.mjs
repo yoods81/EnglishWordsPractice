@@ -1,6 +1,6 @@
 // Reading Y5 — passage 4 (narrative). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P4 = {
-  id: "y5-lost-postcard", title: "The Postcard in Chapter Four", kind: "narrative",
+  id: "y5-lost-postcard", title: "The Postcard in Chapter Four", kind: "narrative", level: "y",
   text: `The book about lighthouses was the oldest one on the library shelf. Its spine was held together with yellowing tape, and the cover showed a red-and-white tower standing on a cliff. Ollie borrowed it anyway. He liked old things.
 
 That night, as he turned to chapter four, something slipped out from between the pages and landed on his blanket. It was a postcard. On the front was the same red-and-white lighthouse. On the back, in neat, curly writing, someone had written:

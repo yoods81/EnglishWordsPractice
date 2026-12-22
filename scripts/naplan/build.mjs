@@ -136,7 +136,7 @@ function expand(domain, year, strand, x, plan) {
   const it = {
     id, version: 1, status: "draft", year, domain, strand,
     learningObjective: x.obj, level: LV[x.lv], type, stem: x.stem, figure: x.fig || null,
-    ...(x.passage ? { passage: { id: x.passage.id, title: x.passage.title || "", text: x.passage.text, kind: x.passage.kind || null } } : {}),
+    ...(x.passage ? { passage: { id: x.passage.id, title: x.passage.title || "", text: x.passage.text, kind: x.passage.kind || null, ...(x.passage.level ? { level: LV[x.passage.level] } : {}) } } : {}),
     options: x.mc ? x.mc.map((t, i) => ({ id: "abcde"[i], text: String(t) })) : x.multi ? multiOpts : dragOpts || hotOpts || null,
     answer: x.mc ? x.ans : x.multi ? multiAns : dragAns ? dragAns : hotAns ? hotAns : { accept: x.short.map(String), caseSensitive: !!x.cs },
     hints: x.hints, explain: { steps }, distractorAnalysis: hotWhy || multiWhy || x.why,
@@ -151,7 +151,13 @@ function expand(domain, year, strand, x, plan) {
 
 // fields that make up "the content" (what a reviewer and the admin approved)
 // Korean text (Phase 8, scripts/naplan/ko/) is not content: adding or fixing a translation keeps the English approval.
-const contentOf = (it) => { const { version, status, review, ko, ...rest } = it; return rest; };
+// ko (translation) and passage.level (Reading Practice: which level a whole text is served at) are not part of what was
+// reviewed or approved, so changing them keeps the version and status
+const contentOf = (it) => {
+  const { version, status, review, ko, ...rest } = it;
+  if (rest.passage && rest.passage.level) { const { level, ...p } = rest.passage; rest.passage = p; }
+  return rest;
+};
 
 async function buildBank(name) {
   const [domain, y] = name.split("-y"), year = Number(y), dir = path.join(SRC, name);

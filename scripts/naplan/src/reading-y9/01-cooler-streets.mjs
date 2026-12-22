@@ -1,6 +1,6 @@
 // Reading Y9 — passage 1 (expository, environment). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P1 = {
-  id: "y9-cooler-streets", title: "Cooler Streets: Fighting the Urban Heat Island", kind: "informative",
+  id: "y9-cooler-streets", title: "Cooler Streets: Fighting the Urban Heat Island", kind: "informative", level: "f",
   text: `On a still summer afternoon in western Sydney, the air above a shopping-centre car park can be several degrees hotter than the air above a park only a few streets away. Scientists call this the urban heat island effect, and as Australian cities grow, it is becoming one of the quietest threats to people's health.
 
 The cause is not mysterious. Dark surfaces such as asphalt roads and roofs absorb most of the sunlight that strikes them and release that energy slowly as heat, long after sunset. Concrete and brick behave in a similar way. Meanwhile, the things that once cooled the land — trees, grass and open soil — have been paved over. A single large tree can release hundreds of litres of water into the air on a hot day through its leaves, a process called transpiration, which works rather like sweat cooling skin. Remove the tree, and that natural air-conditioner disappears.

@@ -1,6 +1,6 @@
 // Reading Y3 — passage 2 (narrative, easier). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P2 = {
-  id: "y3-runaway-kite", title: "The Runaway Kite", kind: "narrative",
+  id: "y3-runaway-kite", title: "The Runaway Kite", kind: "narrative", level: "f",
   text: `Ruby had a new red kite. It had a long tail made of bright ribbons. On Sunday, she took it to the park with her grandpa.
 
 The wind was strong. Ruby ran across the grass, and the kite rose into the sky. It went higher and higher until it was above the tall gum trees.

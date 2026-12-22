@@ -124,11 +124,29 @@
     return Math.round(v * 1e10) / 1e10;
   }
   const KEYS = ["C", "(", ")", "⌫", "7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "=", "+"];
-  function calcHtml(state) {
+  // the display shows a plain number (not a sum in progress or "Error"): it can go into the answer box
+  const calcNumber = (state) => /^-?\d+(\.\d+)?$/.test(String((state && state.shown) || ""));
+  // putTarget: id of the short-answer box — adds "Put in answer box" under the keys (short-answer questions only)
+  function calcHtml(state, putTarget) {
     return `<div class="ni-calc" role="dialog" aria-label="${esc(L("Calculator", "계산기"))}">
       <div class="ni-calc-h"><b>🧮 ${esc(L("Calculator", "계산기"))}</b><button type="button" class="np-x" data-ni-calcclose aria-label="${esc(L("Close", "닫기"))}">✕</button></div>
       <output class="ni-calc-d" aria-live="polite">${esc(state.shown || "0")}</output>
-      <div class="ni-calc-k">${KEYS.map((k) => `<button type="button" data-ni-key="${esc(k)}"${k === "=" ? ' class="eq"' : /[÷×−+()]/.test(k) ? ' class="op"' : ""}>${esc(k)}</button>`).join("")}</div></div>`;
+      <div class="ni-calc-k">${KEYS.map((k) => `<button type="button" data-ni-key="${esc(k)}"${k === "=" ? ' class="eq"' : /[÷×−+()]/.test(k) ? ' class="op"' : ""}>${esc(k)}</button>`).join("")}</div>
+      ${putTarget ? `<button type="button" class="ni-calc-put" data-ni-calcput="${esc(putTarget)}"${calcNumber(state) ? "" : " disabled"}>↓ ${esc(L("Put in answer box", "답 칸에 넣기"))}</button>` : ""}</div>`;
+  }
+  // after a key: show the new display and switch the put button on/off
+  function calcSync(root, state) {
+    const o = root.querySelector(".ni-calc-d"); if (o) o.textContent = state.shown;
+    const b = root.querySelector("[data-ni-calcput]"); if (b) b.disabled = !calcNumber(state);
+  }
+  // put the display's number into the answer box; an input event lets the page save it like typing
+  function calcPut(btn, state) {
+    const inp = document.getElementById(btn.dataset.niCalcput);
+    if (!inp || inp.disabled || !calcNumber(state)) return false;
+    inp.value = String(state.shown);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.classList.remove("ni-put"); void inp.offsetWidth; inp.classList.add("ni-put");
+    return true;
   }
   // returns the new state, or undefined when the click was not a calculator key
   function calcKey(t, state) {
@@ -141,7 +159,7 @@
     return { expr: e.slice(0, 40), shown: e.slice(0, 40) };
   }
 
-  window.NaplanInputs = { calc, calcHtml, calcKey, isNew: (it) => NEW.includes(it.type), html, click, ready, text, passage, hint };
+  window.NaplanInputs = { calc, calcHtml, calcKey, calcSync, calcPut, isNew: (it) => NEW.includes(it.type), html, click, ready, text, passage, hint };
 })();
 /* ± key next to Year 7/9 number answers: phone number keypads have no minus sign. Toggles a leading "-" and
    fires an input event so the page saves/handles it like typing. */
@@ -153,3 +171,26 @@ document.addEventListener("click", function (e) {
   inp.dispatchEvent(new Event("input", { bubbles: true }));
   inp.focus({ preventScroll: true });
 });
+
+/* Reading on wide screens: the text sits beside the questions. It stays in view while scrolling (sticky) only when it is
+   shorter than the window; a longer text simply makes the page longer (no scrollbar inside the text), and then the
+   question column stays in view instead. */
+(function () {
+  let queued = false;
+  function fit() {
+    queued = false;
+    const room = window.innerHeight - 24;
+    document.querySelectorAll(".ni-rd").forEach((rd) => {
+      const ps = rd.querySelector(":scope > .ni-passage"); if (!ps) return;
+      const fits = ps.offsetHeight <= room;
+      ps.classList.toggle("ni-stick", fits);
+      // a long text: the question beside it stays in view instead, so it is still there after reading down the text
+      for (const el of rd.children) if (el !== ps) el.classList.toggle("ni-stick", !fits && el.offsetHeight <= room);
+    });
+  }
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };
+  window.addEventListener("resize", later);
+  const start = () => new MutationObserver((ms) => { if (ms.some((m) => m.addedNodes.length)) later(); }).observe(document.body, { childList: true, subtree: true });
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  if (window.NaplanInputs) window.NaplanInputs.fitPassage = fit;
+})();

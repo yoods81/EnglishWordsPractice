@@ -403,3 +403,32 @@ test("W21 adaptive practice (Phase 10): stage 1 year-level, stage 2 picked by th
   for (const it of n.data.items) assert.ok(!r.data.items.some((x) => x.id === it.id), "stage 2 does not repeat stage 1");
   assert.equal((await call(null, "POST", "/naplan/practice/next", { year: 3, domain: "reading", score: 5 })).status, 400);
 });
+
+test("W22 reading practice: a round is 2 whole texts at the text's level, each text's questions in written order", async () => {
+  const bankItems = (await import("../worker/naplan/items/reading-y3.json", { with: { type: "json" } })).default
+    .filter((i) => i.testEligibility === "practice").map((i) => Object.assign(JSON.parse(JSON.stringify(i)), { status: "approved" }));
+  __setBankForTests({ items: bankItems, forms: [], examples: [] });
+  try {
+    const plv = new Map(bankItems.map((i) => [i.passage.id, i.passage.level]));
+    const meta = (await call(null, "GET", "/naplan/meta")).data;
+    const pc = meta.passages["3:reading"];
+    assert.equal(pc.foundation.texts + pc.yearlevel.texts + pc.advanced.texts, plv.size);
+    for (const level of ["foundation", "yearlevel", "advanced"]) {
+      const r = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "reading", level, strand: "inference", n: 10 });
+      assert.equal(r.status, 200);
+      const ids = [...new Set(r.data.items.map((i) => i.passage.id))];
+      assert.equal(ids.length, Math.min(2, pc[level].texts), "two texts per round");
+      for (const pid of ids) {
+        assert.equal(plv.get(pid), level, "every text is at the chosen level (topic is ignored for reading)");
+        const qs = r.data.items.filter((i) => i.passage.id === pid);
+        assert.ok(qs.length <= 5);
+        const no = qs.map((i) => Number(i.id.match(/(\d+)$/)[1]));
+        assert.deepEqual(no, [...no].sort((a, b) => a - b), "written order");
+        assert.equal(qs.length, Math.min(5, bankItems.filter((i) => i.passage.id === pid).length), "a text's questions come together");
+      }
+      // same day, done questions excluded: the guest's seen list is left out next time
+      const again = await call(null, "POST", "/naplan/practice/start", { year: 3, domain: "reading", level, n: 10, exclude: r.data.items.map((i) => i.id) });
+      for (const it of again.data.items || []) assert.ok(!r.data.items.some((x) => x.id === it.id));
+    }
+  } finally { __setBankForTests({ items, forms: [form], examples: [exAdd, exDraft] }); }
+});

@@ -1,6 +1,6 @@
 // Reading Y5 — passage 8 (poem). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P8 = {
-  id: "y5-rain-came-back", title: "The Night the Rain Came Back", kind: "poem",
+  id: "y5-rain-came-back", title: "The Night the Rain Came Back", kind: "poem", level: "a",
   text: `All summer the paddocks were the colour of toast.
 The dam shrank to a puddle
 and then to a crust of cracked clay,

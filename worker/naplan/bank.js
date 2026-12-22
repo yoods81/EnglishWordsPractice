@@ -74,7 +74,7 @@ export function publicItem(it) {
     id: it.id, version: it.version, year: it.year, domain: it.domain, strand: it.strand, level: it.level, type: it.type,
     stem: it.stem, figure: it.figure || null,
     // Reading (Phase 9): the text the questions are about; items of one text share the same passage id
-    passage: it.passage ? { id: it.passage.id, title: it.passage.title || "", text: it.passage.text, kind: it.passage.kind || null } : null,
+    passage: it.passage ? { id: it.passage.id, title: it.passage.title || "", text: it.passage.text, kind: it.passage.kind || null, level: it.passage.level || null } : null,
     // multi: how many to choose (the number is on the question, as in NAPLAN; not which ones)
     choose: it.type === "multi" && Array.isArray(it.answer) ? it.answer.length : undefined,
     options: Array.isArray(it.options) ? it.options.map((o) => ({ id: o.id, text: o.text })) : null,

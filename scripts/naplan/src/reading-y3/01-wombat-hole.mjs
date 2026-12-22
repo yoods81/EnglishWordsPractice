@@ -1,6 +1,6 @@
 // Reading Y3 — passage 1 (narrative). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P1 = {
-  id: "y3-wombat-hole", title: "The Hole Under the Fence", kind: "narrative",
+  id: "y3-wombat-hole", title: "The Hole Under the Fence", kind: "narrative", level: "y",
   text: `Every morning, Lena found a new pile of dirt beside the back fence. Her dad thought it was the neighbour's dog. Her brother Kai said it was a monster.
 
 Lena was not so sure. On Saturday she got up before the sun and waited on the back step with a torch and a blanket.

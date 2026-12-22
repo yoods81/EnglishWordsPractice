@@ -1,6 +1,6 @@
 // Reading Y9 — passage 5 (expository, science). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P5 = {
-  id: "y9-wood-wide-web", title: "The Wood Wide Web: What Do We Really Know?", kind: "informative",
+  id: "y9-wood-wide-web", title: "The Wood Wide Web: What Do We Really Know?", kind: "informative", level: "y",
   text: `Walk through a eucalypt forest and you will see trunks, leaves and curling strips of bark. What you will not see is the vast network threading through the soil beneath your feet. Fungi live in and around the roots of most plants, forming partnerships known as mycorrhizae, from the Greek words for "fungus" and "root". In recent years these underground networks have become famous, nicknamed the "wood wide web". But the story that has spread through documentaries and social media is, many scientists say, running ahead of the evidence.
 
 The basic partnership is well established. Fungal threads, called hyphae, are far thinner than roots and can reach into tiny gaps in the soil. They gather water and minerals such as phosphorus and pass them to the plant. In return, the plant supplies the fungus with sugars it has made through photosynthesis. Experiments have shown that many plants grow poorly without their fungal partners, and some, including several native orchids, cannot germinate at all without them.

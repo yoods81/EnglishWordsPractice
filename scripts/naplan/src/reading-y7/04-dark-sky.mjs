@@ -1,6 +1,6 @@
 // Reading Y7 — passage 4 (persuasive opinion piece). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P4 = {
-  id: "y7-dark-sky", title: "Switch Off and Look Up", kind: "persuasive",
+  id: "y7-dark-sky", title: "Switch Off and Look Up", kind: "persuasive", level: "y",
   text: `Ask anyone over seventy in Wattle Creek what the night sky used to look like and you will hear the same story. On a clear night, they say, the Milky Way stretched from one side of the sky to the other like a river of spilt sugar. Ask a ten-year-old the same question and you will probably get a shrug. Most children in our town have never seen it. That is not because the stars have gone anywhere. It is because we have drowned them in light.
 
 Every year, more streetlights, car-park floodlights and glowing shop signs pour light upwards, where it does nothing useful at all. Scientists call this light pollution, and it is one of the few kinds of pollution that could be fixed almost overnight. That is why the council should turn the old quarry reserve on the edge of town into an official dark-sky park.

@@ -1,6 +1,6 @@
 // Reading Y7 — passage 5 (informative, history). Written for Koala Study Mate; not from any NAPLAN or published text.
 const P5 = {
-  id: "y7-keepers-of-the-light", title: "Keepers of the Light", kind: "informative",
+  id: "y7-keepers-of-the-light", title: "Keepers of the Light", kind: "informative", level: "y",
   text: `For most of human history, the coastline at night was a sailor's worst enemy. Rocks and reefs that were easy to avoid by day became invisible after dark, and countless ships were wrecked within sight of land. The lighthouse was invented to solve this problem, and for more than two thousand years its basic job has stayed the same: to tell sailors where they are, and where danger lies.
 
 The earliest lights were simply fires burning on hilltops or towers. They were smoky, dim and hungry for fuel, and a strong wind could blow them out. Later, keepers burned candles or oil lamps behind glass, which helped, but most of the light still escaped in every direction except the one that mattered — out to sea.

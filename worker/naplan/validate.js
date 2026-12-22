@@ -155,6 +155,14 @@ export function bankProblems(items, forms = [], rules = null, opts = {}) {
     if (t === undefined) texts.set(it.passage.id, it.passage.text);
     else if (t !== it.passage.text) out.push({ id: it.id, problem: "passage " + it.passage.id + " has a different text in another item" });
   }
+  // Reading Practice is served a whole text at a time, at the text's own level: every Practice text has one level
+  const plv = new Map();
+  for (const it of items) if (it.domain === "reading" && it.testEligibility === "practice" && it.passage) {
+    const lv = it.passage.level;
+    if (!["foundation", "yearlevel", "advanced"].includes(lv)) { out.push({ id: it.id, problem: "reading practice: passage.level (f/y/a on the text) needed" }); continue; }
+    if (plv.has(it.passage.id) && plv.get(it.passage.id) !== lv) out.push({ id: it.id, problem: "passage " + it.passage.id + " has another level in another item" });
+    plv.set(it.passage.id, lv);
+  }
   for (const it of items) {
     const m = /^form:(.+)$/.exec(String(it.testEligibility));
     if (m && !formIds.has(m[1])) out.push({ id: it.id, problem: "testEligibility names a form that does not exist: " + m[1] });
