@@ -612,6 +612,13 @@
     open,
     leave() { if (T) { if (T.screen === "question") { commitTyped(); pauseQuietly(); } toHub(); } },
     get active() { return !!T && !box.hidden; },
+    // the site language changed: redraw what is on screen (answers live in T, typing is saved first)
+    relocalize() {
+      if (!T || box.hidden) return;
+      if (T.screen === "question") { commitTyped(); renderQuestion(); }
+      else if (T.screen === "result" && T.res) renderResult(T.res);
+      else if (T.screen === "intro" && T.forms !== undefined) renderIntro();
+    },
   };
   const prevStart = NaplanHub.onStart;
   NaplanHub.onStart = (req) => { if (req.mode === "test") { if (window.NaplanPractice) NaplanPractice.leave(); return open(req); } if (typeof prevStart === "function") return prevStart(req); return NaplanHub.notReady(req); };

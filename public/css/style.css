@@ -14909,6 +14909,6 @@ html body .wl-speak--example:not(#_)::after { inset: -12px; }   /* 24x24 icon ->
 html body #theme-toggle::before { inset: -10px -9px; }                       /* 26 wide -> 44 */
 html body :is(#children-add-btn, [data-start-review]) { position: relative; }
 /* ::after, not ::before: Review's ::before is its tick icon (.ico-review) */
-html body :is(#children-add-btn, [data-start-review])::after { content: ""; position: absolute; inset: -9px -4px; border-radius: inherit; }
+html body :is(#children-add-btn, [data-start-review])::after { content: ""; position: absolute; inset: -11px -4px; border-radius: inherit; }
 /* Phone bottom menu names (2026-12-22, option A): 11px, full names; 6 tabs still fit one line at 360px */
-html body .bottom-tab-btn { font-size: max(var(--fs-badge), .62rem); letter-spacing: -.01em; padding-left: 1px; padding-right: 1px; }
+html body .bottom-tab-btn { font-size: max(var(--fs-badge), .62rem); letter-spacing: -.02em; padding-left: 0; padding-right: 0; }

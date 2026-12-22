@@ -572,6 +572,9 @@
     open: openStart,
     leave() { if (S) toHub(); },
     get active() { return active(); },
+    // the site language changed: redraw the start box or results now; a question being answered keeps the
+    // pick/typing and its hints, and the next question comes in the new language
+    relocalize() { if (!S || !active()) return; if (S.screen === "start") renderStart(); else if (S.screen === "result") renderResult(); },
   };
   // the hub's Practice tiles start here
   const prevStart = NaplanHub.onStart;

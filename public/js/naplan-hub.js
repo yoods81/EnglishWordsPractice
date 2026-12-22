@@ -173,7 +173,12 @@
   /* ---------- clicks ---------- */
   const NaplanHub = {
     refresh(view) {
-      if (view === "naplan") { render(); loadMeta().then(render); }
+      if (view === "naplan") {
+        render(); loadMeta().then(render);
+        // a Practice round or Full Test open on top of the hub redraws in the new language too
+        if (window.NaplanPractice && NaplanPractice.relocalize) NaplanPractice.relocalize();
+        if (window.NaplanTest && NaplanTest.relocalize) NaplanTest.relocalize();
+      }
       else { syncEntrances(); if (window.NaplanPractice) NaplanPractice.leave(); if (window.NaplanTest) NaplanTest.leave(); } // leaving the page ends a round
       if (view === "landing" || view === "quiz" || view === "spelling" || view === "flashcards") loadMeta();
     },
