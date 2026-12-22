@@ -9100,7 +9100,7 @@ html[data-theme="dark"] .wl-chips-nav { background: var(--card, #1f2a28); color:
   line-height: 1;
   white-space: nowrap;
 }
-.wl-tag-check { font-size: 0.9em; }
+.wl-tag-check { font-size: 1em; }
 
 .wl-tag--done     { background: #10b981; color: #fff; }       /* emerald-500, 100% */
 .wl-tag--progress { background: #fbbf24; color: #0f172a; }    /* amber-400 / slate-900, 50% or below */

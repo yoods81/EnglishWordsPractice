@@ -3930,11 +3930,12 @@ function switchLanguage(lang) {
   renderTimesTableInstructions();
   try { renderTrialUI(); } catch (e) { /* trial section not set up yet */ }
 
-  if (savedLevels[lang]) {
-    populateLevelSelects();
-    refreshCurrentView();
-    renderCustomWords();
-  }
+  // Also when no level was ever picked in this language (currentLevel is then the default): skipping this left the
+  // open screen half in the old language and the Word List empty.
+  populateLevelSelects();
+  refreshCurrentView();
+  renderCustomWords();
+  if (lastPhotoAllowance) showPhotoAllowance(lastPhotoAllowance);
 }
 
 // Language dropdown: the button shows the current flag; the menu lists the others.
@@ -4185,8 +4186,9 @@ document.addEventListener("click", (e) => {
 });
 
 function refreshCurrentView() {
-  const active = document.querySelector(".tab-btn.active");
-  if (active) refreshView(active.dataset.view);
+  // The open .view, not the active nav button: My Account has no nav button of its own.
+  const view = currentViewName();
+  if (view) refreshView(view);
 }
 
 // Wide screens with the top nav row (tablet / laptop / Surface): scroll the page
@@ -16328,7 +16330,9 @@ async function extractWordsWithVision(file) {
   return Array.isArray(data.words) ? data.words : [];
 }
 // "Photos left" line on the photo card: free = 10 in total, trial = 10 a day, Premium = 30 a day (worker/photo.js).
+let lastPhotoAllowance = null; // kept so a language switch can redraw the line
 function showPhotoAllowance(p) {
+  lastPhotoAllowance = p;
   const card = document.getElementById("addword-extract-card");
   if (!card) return;
   let el = document.getElementById("ocr-allowance");
@@ -19105,7 +19109,12 @@ function renderHome() {
   window.__koalaUiReady = true; // the reward UI above is defined from here on
   // The tile icon already carries the emoji, so drop it from the title text.
   document.querySelectorAll(".landing-tile-title").forEach((el) => {
-    el.textContent = el.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+    // Change only the element that carries the translation key: Flashcards keeps it on an inner <span>, and writing
+    // to the outer title would delete that span, so the name would stay in the old language after a switch.
+    const label = el.querySelector("[data-i18n]") || el;
+    label.textContent = label.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+    const ico = el.querySelector(".fl-ico");
+    if (ico) ico.remove();
   });
   // Each part is isolated: one failing must never stop the rest of start-up.
   [renderHomeYears, renderMission, renderReviewCard].forEach((fn) => {
