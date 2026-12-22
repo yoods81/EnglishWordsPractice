@@ -1082,7 +1082,7 @@ const TRANSLATIONS = {
     missionSpelling: (n) => `스펠링 ${n}단어 쓰기`,
     missionQuiz: (n) => `퀴즈 ${n}문제 풀기`,
     missionTT: (n) => `구구단 ${n}문제 연습하기`,
-    missionGo: "GO",
+    missionGo: "시작",
     missionDoneMsg: "🎉 미션 완료! 내일 새로운 미션이 기다려요.",
     missionRetryMsg: "🎉 미션 완료! 미션에 다시 도전하면 코인을 더 벌 수 있어요.",
     missionRetryMsgGuest: "🎉 미션 완료! 새로운 미션에 다시 도전해 보세요.",
@@ -17437,7 +17437,7 @@ function koalaEarnHtml() {
     else if (!lp.capped) text = rwL(`${lp.have} / ${lp.goal} correct${lp.roundsDone ? ` · ${lp.roundsDone} of ${lp.roundsMax} rounds done today` : ""}`, `${lp.have} / ${lp.goal} 정답${lp.roundsDone ? ` · 오늘 ${lp.roundsDone}/${lp.roundsMax}회 완료` : ""}`);
     else if (lp.bonusAll) text = rwL("✓ Done! All bonuses collected today", "✓ 완료됨! 오늘 보너스도 모두 받았어요");
     else text = rwL(`✓ Done! Bonus +${lp.bonusCoins}: ${lp.have} / ${lp.goal} correct`, `✓ 완료됨! 보너스 +${lp.bonusCoins}: ${lp.have} / ${lp.goal} 정답`);
-    const btn = !lp.capped ? `<button type="button" class="pill small koala-earn-go" data-koala-go="${e.view}">${rwL("Go", "GO")}</button>` : lp.bonusAll ? doneBtnHtml() : moreBtnHtml(e.view);
+    const btn = !lp.capped ? `<button type="button" class="pill small koala-earn-go" data-koala-go="${e.view}">${rwL("Go", "시작")}</button>` : lp.bonusAll ? doneBtnHtml() : moreBtnHtml(e.view);
     return `<li class="koala-earn-row${lp.capped ? " koala-earn-row--done" : ""}"><span class="koala-earn-emoji" aria-hidden="true">${e.emoji}</span>
       <span class="koala-earn-main"><span class="koala-earn-name">${labels[e.why]} <b>+${lp.coins}</b> ${COIN_SVG}</span>
       <span class="koala-level-bar" aria-hidden="true"><span style="width:${barPct}%"></span></span>
@@ -17456,7 +17456,7 @@ function koalaEarnHtml() {
     <ul class="koala-earn-list">${rows}
       <li class="koala-earn-row${missionDone ? " koala-earn-row--done" : ""}"><span class="koala-earn-emoji" aria-hidden="true">🎯</span><span class="koala-earn-main"><span class="koala-earn-name">${labels.dailyMission} <b>+${mRound.n ? missionRetryCfg().coins : cfg.coins.dailyMission}</b> ${COIN_SVG}</span>
         <small>${missionDone ? (missionMore ? rwL(`✓ Completed! Retry for a new mission (+${missionRetryCfg().coins})`, `✓ 완료됨! 재도전하면 +${missionRetryCfg().coins}코인`) : rwL("✓ Completed! All missions done today", "✓ 완료됨! 오늘 미션을 모두 끝냈어요")) : rwL("Finish all 3 mission tasks", "미션 3개를 모두 끝내요")}</small></span>
-        ${missionDone ? (missionMore ? moreBtnHtml("landing") : doneBtnHtml()) : `<button type="button" class="pill small koala-earn-go" data-koala-go="landing">${rwL("Go", "GO")}</button>`}</li>
+        ${missionDone ? (missionMore ? moreBtnHtml("landing") : doneBtnHtml()) : `<button type="button" class="pill small koala-earn-go" data-koala-go="landing">${rwL("Go", "시작")}</button>`}</li>
       <li class="koala-earn-row"><span class="koala-earn-emoji" aria-hidden="true">🏆</span><span class="koala-earn-main"><span class="koala-earn-name">${labels.badge} <b>+${cfg.badgeDefault}</b> ${COIN_SVG}</span>
         <small>${rwL("Every new badge pays a bonus", "새 배지를 받을 때마다 보너스")}</small></span>
         <button type="button" class="pill small koala-earn-go" data-koala-tab="badges">${rwL("Badges", "배지")}</button></li>
