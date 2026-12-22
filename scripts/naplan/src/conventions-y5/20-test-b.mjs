@@ -53,7 +53,7 @@ export default [
   { n: 204, lv: "f", strand: "spelling", ...FORM, obj: "Recognise the correct spelling of a word with ough.",
     stem: "Which word is spelt correctly?",
     mc: ["thought", "thort", "thougt", "thougth"], ans: "a",
-    why: { b: "Wrote the word the way it sounds.", c: "Left out the h in ough.", d: "Put an extra h at the end." },
+    why: { b: "Wrote the word the way it sounds.", c: "Left out the h in ough.", d: "Swapped the h and the t at the end." },
     hints: ["This word uses the letters ough.", "It is th + ough + t."],
     u: "'thought' uses the ough pattern, which can say 'or'.", uf: syl("thought", ["th", "ough", "t"], 1, "ough"),
     s: "th + ough + t = thought.", c: "I thought it would rain today. ✓", cf: fix("I thought it would rain today.", "thought") },

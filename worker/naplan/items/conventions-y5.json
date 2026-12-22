@@ -14890,7 +14890,7 @@
   },
   {
     "id": "col-y5-spelling-204",
-    "version": 1,
+    "version": 2,
     "status": "reviewed",
     "year": 5,
     "domain": "conventions",
@@ -14968,7 +14968,7 @@
     "distractorAnalysis": {
       "b": "Wrote the word the way it sounds.",
       "d": "Left out the h in ough.",
-      "a": "Put an extra h at the end."
+      "a": "Swapped the h and the t at the end."
     },
     "accessibility": {
       "figureAlt": null,
@@ -14980,8 +14980,8 @@
     "difficultyScore": null,
     "estimatedTime": null,
     "review": {
-      "autoCheck": "2026-12-21",
-      "reviewer": "2026-12-21 · review agent · Test B review: 7 fixes"
+      "autoCheck": "2026-12-22",
+      "reviewer": "2026-12-22 · review agent · note fix"
     },
     "ko": {
       "hints": [
@@ -14996,7 +14996,7 @@
       "why": {
         "b": "소리 나는 대로 썼어요.",
         "d": "'ough'의 'h'를 빠뜨렸어요.",
-        "a": "끝에 'h'를 하나 더 넣었어요."
+        "a": "끝의 'h'와 't'의 자리를 바꿔 썼어요."
       }
     }
   },
