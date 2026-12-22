@@ -11,6 +11,9 @@ const MY_DECK_KEY = "ywp_my_deck_v1";
 // Words picked on the Word List with "Add to My words" (not typed in by the learner) — the Word List's
 // "My words" chip and the practice screens' "My words" scope show them next to the words the account added.
 const WL_MINE_KEY = "ywp_wordlist_mine_v1";
+// Typed-in words taken off the "My words" list with "Remove from My words" — the word itself stays (➕ Add Word);
+// only the My words list / "My words" practice leaves it out. { en: [lower-case words], ko: [...] }.
+const WL_MINE_HIDDEN_KEY = "ywp_wordlist_mine_hidden_v1";
 const GOAL_MIN = 5;
 // Three tiers of question-count ceiling: signed-out visitors are capped at
 // 30 (going further nudges them to sign up), a free account at 100 (going
@@ -608,7 +611,7 @@ const TRANSLATIONS = {
     removedFromWordlistMine: (removed, picked) =>
       removed === picked
         ? `Took ${removed} word${removed === 1 ? "" : "s"} out of My words.`
-        : `Took ${removed} of ${picked} out — words you typed in yourself are changed on ➕ Add Word.`,
+        : `Took ${removed} of ${picked} words out of My words.`,
     wlScrollLeft: "Scroll left",
     wlScrollRight: "Scroll right",
     wlMineEmpty: "No words here yet. Tick words in All and tap ⭐ Add to My words, or add your own in ➕ Add Word!",
@@ -1617,7 +1620,7 @@ const TRANSLATIONS = {
     removedFromWordlistMine: (removed, picked) =>
       removed === picked
         ? `${removed}개를 내 단어에서 뺐어요.`
-        : `${picked}개 중 ${removed}개를 뺐어요 — 직접 입력한 단어는 ➕ 단어 추가에서 바꿀 수 있어요.`,
+        : `${picked}개 중 ${removed}개를 내 단어에서 뺐어요.`,
     wlScrollLeft: "왼쪽으로",
     wlScrollRight: "오른쪽으로",
     wlMineEmpty: "아직 내 단어가 없어요. 전체에서 단어를 골라 ⭐ 내 단어에 추가를 누르거나, ➕ 단어 추가에서 직접 넣어 보세요!",
@@ -2647,31 +2650,67 @@ function saveWordlistMine() {
   try { localStorage.setItem(WL_MINE_KEY, JSON.stringify(wordlistMine)); } catch (e) { console.warn("Could not save My words", e); }
 }
 // The saved words for the language track on screen.
+function loadWordlistMineHidden() {
+  try { const v = JSON.parse(localStorage.getItem(WL_MINE_HIDDEN_KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
+}
+function saveWordlistMineHidden() {
+  try { localStorage.setItem(WL_MINE_HIDDEN_KEY, JSON.stringify(wordlistMineHidden)); } catch (e) { console.warn("Could not save My words", e); }
+}
+function hiddenMineHere() {
+  return new Set((wordlistMineHidden[currentLang] || []).map((w) => String(w).toLowerCase()));
+}
 function wordlistMineHere() {
   return wordlistMine.filter((w) => (w.lang || "en") === currentLang);
 }
 // Returns how many were actually added (words already in My words — saved here or added by the account — are skipped).
 function addToWordlistMine(entries) {
   const have = new Set(wordlistMineHere().map((w) => w.word.toLowerCase()));
-  myOwnWords().forEach((w) => have.add(w.word.toLowerCase()));
+  const hidden = hiddenMineHere();
+  const own = new Set(myOwnWords().map((w) => w.word.toLowerCase()));
+  own.forEach((w) => { if (!hidden.has(w)) have.add(w); });
   let added = 0;
+  let unhid = false;
   entries.forEach((e) => {
     const word = (e.word || "").trim();
     if (!word || have.has(word.toLowerCase())) return;
+    // A typed-in word that was taken off the list: just put it back on.
+    if (own.has(word.toLowerCase())) {
+      hidden.delete(word.toLowerCase());
+      have.add(word.toLowerCase());
+      unhid = true;
+      added++;
+      return;
+    }
     have.add(word.toLowerCase());
     wordlistMine.push({ word, definition: (e.definition || "").trim(), example: (e.example || "").trim(), level: e.level || currentLevel, lang: currentLang, addedAt: Date.now() });
     added++;
   });
+  if (unhid) { wordlistMineHidden[currentLang] = Array.from(hidden); saveWordlistMineHidden(); }
   if (added) saveWordlistMine();
   return added;
 }
-// Removes saved words only; words the account typed in are managed on the Add Word page.
+// Takes words off the "My words" list: saved ones are dropped; typed-in ones only leave the list
+// (the word itself stays on ➕ Add Word). Returns how many words left the list.
 function removeFromWordlistMine(words) {
   const drop = new Set(words.map((w) => w.toLowerCase()));
+  const gone = new Set();
   const before = wordlistMine.length;
-  wordlistMine = wordlistMine.filter((w) => (w.lang || "en") !== currentLang || !drop.has(w.word.toLowerCase()));
+  wordlistMine = wordlistMine.filter((w) => {
+    if ((w.lang || "en") !== currentLang || !drop.has(w.word.toLowerCase())) return true;
+    gone.add(w.word.toLowerCase());
+    return false;
+  });
   if (wordlistMine.length !== before) saveWordlistMine();
-  return before - wordlistMine.length;
+  const own = new Set(myOwnWords().map((w) => w.word.toLowerCase()));
+  const hidden = hiddenMineHere();
+  let hid = false;
+  drop.forEach((w) => {
+    if (!own.has(w)) return;
+    if (!hidden.has(w)) { hidden.add(w); hid = true; }
+    gone.add(w);
+  });
+  if (hid) { wordlistMineHidden[currentLang] = Array.from(hidden); saveWordlistMineHidden(); }
+  return gone.size;
 }
 
 function addToMyDeck(entries) {
@@ -2771,6 +2810,7 @@ let customWords = normCustomWordLevels(migrateCustomWords(loadCustomWords()).con
 ));
 let myDeck = loadMyDeck();
 let wordlistMine = loadWordlistMine();
+let wordlistMineHidden = loadWordlistMineHidden();
 let goals = loadGoals();
 let savedLevels = loadLevels();
 let currentLang = loadLang() || "en";
@@ -3420,9 +3460,11 @@ function getTownPool() {
 function isNarrowScope() { return isMineScope() || isPlacesScope(); }
 // "My words" at one level: the words the account added, then the ones saved from the Word List.
 function myWordsPool(level, custom) {
-  const own = custom || myOwnWords()
+  const hidden = hiddenMineHere();
+  const own = (custom || myOwnWords()
     .filter((w) => cwLevel(w) === level)
-    .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true }));
+    .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true })))
+    .filter((w) => !hidden.has(w.word.toLowerCase()));
   const seen = new Set(own.map((w) => w.word.toLowerCase()));
   const saved = wordlistMineHere()
     .filter((w) => w.level === level && !seen.has(w.word.toLowerCase()))
@@ -5249,7 +5291,7 @@ function closeAuthMenu() {
 // another account) sees nothing of it; it comes straight back when the same
 // account signs in again.
 function userDataKeys() {
-  return [STORAGE_KEY, MY_DECK_KEY, WL_MINE_KEY, TYPEGAME_HIGH_SCORE_KEY, TIMESTABLE_HIGH_SCORE_KEY, SHARED_WORDS_CACHE_KEY];
+  return [STORAGE_KEY, MY_DECK_KEY, WL_MINE_KEY, WL_MINE_HIDDEN_KEY, TYPEGAME_HIGH_SCORE_KEY, TIMESTABLE_HIGH_SCORE_KEY, SHARED_WORDS_CACHE_KEY];
 }
 function snapshotUserData() {
   const box = {};
@@ -13249,8 +13291,8 @@ function addWordlistSelectionToDeck() {
   if (picked.length === 0) return;
   let msg;
   if (wordlistMasteryFilter === "mine") {
-    // Every ticked word that was saved here comes out — also one that is shown as typed-in because the
-    // account has the same word on ➕ Add Word (that copy stays; it is managed there).
+    // Every ticked word leaves the list: saved ones are dropped, typed-in ones are only hidden from it
+    // (the word itself stays on ➕ Add Word; "Add to My words" puts it back).
     const removed = removeFromWordlistMine(picked.map((w) => w.word));
     msg = t("removedFromWordlistMine", removed, picked.length);
   } else {
