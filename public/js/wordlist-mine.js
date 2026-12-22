@@ -12,6 +12,8 @@
 //     words: { "<lang>:<lower word>": { word, definition, example, level, lang, at, del? } },
 //     hide:  { "<lang>:<lower word>": { on, at } }   // a word the account typed in (➕ Add Word), taken off the list
 //   }
+// One list for both screen languages: keys still carry the language the word was saved in (older data), but
+// every read looks at the word only — the newest change to a word under either language wins.
 // Removing a saved word keeps a tombstone (del: true + time) so another device's older copy can't bring it
 // back; two devices are merged key by key, the later `at` wins. Tombstones older than TOMBSTONE_DAYS go.
 (function (root, factory) {
@@ -32,24 +34,36 @@
     return p.wlMine;
   }
 
-  // The saved words for one language, oldest first (same order as before).
-  function list(p, lang) {
+  const wordOfKey = (k) => k.slice(k.indexOf(":") + 1);
+  // lower-case word -> newest entry of a map, whatever language key it sits under
+  function newestByWord(map) {
+    const out = new Map();
+    Object.keys(map || {}).forEach((k) => {
+      const v = map[k];
+      if (!v) return;
+      const w = wordOfKey(k);
+      const cur = out.get(w);
+      if (!cur || (v.at || 0) > (cur.at || 0)) out.set(w, v);
+    });
+    return out;
+  }
+  const keysOf = (map, low) => Object.keys(map || {}).filter((k) => wordOfKey(k) === low);
+
+  // The saved words (both languages), oldest first. `lang` on each says which screen language it was saved in.
+  function list(p) {
     const s = p && p.wlMine;
     if (!s || !s.words) return [];
-    return Object.values(s.words)
-      .filter((w) => w && !w.del && (w.lang || "en") === lang)
+    return Array.from(newestByWord(s.words).values())
+      .filter((w) => !w.del)
       .sort((a, b) => (a.at || 0) - (b.at || 0))
       .map((w) => ({ word: w.word, definition: w.definition || "", example: w.example || "", level: w.level, lang: w.lang || "en", addedAt: w.at || 0 }));
   }
 
-  function hidden(p, lang) {
+  function hidden(p) {
     const out = new Set();
     const s = p && p.wlMine;
     if (!s || !s.hide) return out;
-    Object.keys(s.hide).forEach((k) => {
-      const h = s.hide[k];
-      if (h && h.on && k.indexOf(`${lang}:`) === 0) out.add(k.slice(lang.length + 1));
-    });
+    newestByWord(s.hide).forEach((h, w) => { if (h.on) out.add(w); });
     return out;
   }
 
@@ -61,7 +75,7 @@
       const word = String((e && e.word) || "").trim();
       if (!word) return;
       const k = keyOf(lang, word);
-      const cur = s.words[k];
+      const cur = newestByWord(s.words).get(word.toLowerCase());
       if (cur && !cur.del) return;
       s.words[k] = { word, definition: String(e.definition || "").trim(), example: String(e.example || "").trim(), level: e.level, lang, at: now + i };
       added++;
@@ -74,21 +88,23 @@
     const s = ensure(p);
     const gone = new Set();
     (words || []).forEach((w) => {
-      const k = keyOf(lang, w);
-      const cur = s.words[k];
+      const low = String(w).trim().toLowerCase();
+      const cur = newestByWord(s.words).get(low);
       if (!cur || cur.del) return;
-      s.words[k] = { word: cur.word, lang, del: true, at: now };
-      gone.add(String(w).trim().toLowerCase());
+      // tombstone every language key of the word, so no older copy under the other language shows through
+      keysOf(s.words, low).forEach((k) => { s.words[k] = { word: cur.word, lang: s.words[k].lang || cur.lang, del: true, at: now }; });
+      gone.add(low);
     });
     return gone;
   }
 
   function setHidden(p, lang, word, on, now) {
     const s = ensure(p);
-    const k = keyOf(lang, word);
-    const cur = s.hide[k];
+    const low = String(word || "").trim().toLowerCase();
+    const cur = newestByWord(s.hide).get(low);
     if (!!(cur && cur.on) === !!on) return false;
-    s.hide[k] = { on: !!on, at: now };
+    keysOf(s.hide, low).forEach((k) => { s.hide[k] = { on: !!on, at: now }; });
+    s.hide[keyOf(lang, word)] = { on: !!on, at: now };
     return true;
   }
 
@@ -133,14 +149,14 @@
       if (!w || !w.word) return;
       const lang = w.lang || "en";
       const k = keyOf(lang, w.word);
-      if (s.words[k]) return;
+      if (newestByWord(s.words).has(String(w.word).trim().toLowerCase())) return;
       s.words[k] = { word: String(w.word).trim(), definition: w.definition || "", example: w.example || "", level: w.level, lang, at: w.addedAt || now };
       n++;
     });
     Object.keys(oldHidden && typeof oldHidden === "object" ? oldHidden : {}).forEach((lang) => {
       (Array.isArray(oldHidden[lang]) ? oldHidden[lang] : []).forEach((w) => {
         const k = keyOf(lang, w);
-        if (s.hide[k]) return;
+        if (newestByWord(s.hide).has(String(w).trim().toLowerCase())) return;
         s.hide[k] = { on: true, at: now };
         n++;
       });

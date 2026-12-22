@@ -2658,11 +2658,46 @@ function importLegacyWordlistMine() {
   } catch (e) { /* ignore */ }
 }
 function hiddenMineHere() {
-  return WordlistMine.hidden(progress, currentLang);
+  return WordlistMine.hidden(progress);
 }
-// The saved words for the language track on screen.
+// Word -> { level, definition, example } in the language on screen (built-in + shared + own words), so a word
+// saved on the other language's screen shows with this language's level and meaning.
+let wlMineIndexCache = null;
+function wordlistLangIndex() {
+  const sig = `${currentLang}|${customWords.length}`;
+  if (wlMineIndexCache && wlMineIndexCache.sig === sig) return wlMineIndexCache.map;
+  const map = new Map();
+  currentSystem().levels.forEach((lv) => {
+    getAllWordsForLevel(lv.id).forEach((w) => {
+      const low = String(w.word || "").toLowerCase();
+      if (low && !map.has(low)) map.set(low, { level: lv.id, definition: w.definition, example: w.example });
+    });
+  });
+  // Words the level lists don't carry (e.g. the built-in bank behind a level the admin now manages): this
+  // language's built-in entry still gives the right meaning and level.
+  const levelIds = new Set(currentSystem().levels.map((lv) => lv.id));
+  Object.values(currentSystem().bank || {}).forEach((list) => {
+    if (!Array.isArray(list)) return;
+    list.forEach((w) => {
+      const low = String((w && w.word) || "").toLowerCase();
+      const def = w && (w.definition || w.tip);
+      if (!low || map.has(low) || !def || !levelIds.has(w.level)) return;
+      map.set(low, { level: w.level, definition: def, example: w.example || "" });
+    });
+  });
+  wlMineIndexCache = { sig, map };
+  return map;
+}
+// The saved words — one list for both screen languages, each shown in the language on screen.
 function wordlistMineHere() {
-  return WordlistMine.list(progress, currentLang);
+  const list = WordlistMine.list(progress);
+  if (list.every((w) => w.lang === currentLang)) return list;
+  const idx = wordlistLangIndex();
+  return list.map((w) => {
+    if (w.lang === currentLang) return w;
+    const hit = idx.get(w.word.toLowerCase());
+    return hit ? { ...w, level: hit.level, definition: hit.definition || w.definition, example: hit.example || w.example } : w;
+  });
 }
 // Returns how many were actually added (words already in My words — saved here or added by the account — are skipped).
 function addToWordlistMine(entries) {
