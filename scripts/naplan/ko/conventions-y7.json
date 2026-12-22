@@ -1,0 +1,2250 @@
+{
+ "col-y7-grammar-001": {
+  "src": "a21e53286d",
+  "hints": [
+   "주어는 무엇일까요? 'Each'일까요, 'students'일까요?",
+   "'Each'는 '하나하나 모두'라는 뜻이에요. 하나일까요, 여럿일까요?"
+  ],
+  "steps": [
+   "주어는 'Each'예요. 'of the students'는 어느 무리인지 알려 줘요.",
+   "'Each'는 단수니까 동사는 'has'예요.",
+   "Each of the students has a locker for their bag. ✓"
+  ],
+  "why": {
+   "d": "주어는 '하나하나'를 뜻하는 'Each'예요. 하나 → has.",
+   "a": "'are'는 복수형이에요. 'Each'는 단수예요.",
+   "b": "'were'는 복수형이고 과거형이지만, 이 문장은 지금 이야기예요."
+  },
+  "tip": "한국어 동사는 주어가 하나든 여럿이든 모양이 같아서, 영어의 has/have 구분을 놓치기 쉬워요. 'Each'는 항상 단수로 봐요."
+ },
+ "col-y7-grammar-002": {
+  "src": "752616b8fa",
+  "hints": [
+   "이 일은 언제 일어났나요?",
+   "첫 번째 동사는 'packed'예요. 시제를 맞춰요."
+  ],
+  "steps": [
+   "'Yesterday'와 'packed'는 과거 시제를 보여 줘요.",
+   "두 동사를 모두 과거형으로 써요: packed … walked.",
+   "Yesterday we packed our bags and walked to the station. ✓"
+  ],
+  "why": {
+   "d": "'walk'는 현재형인데, 'Yesterday'와 'packed'는 과거예요.",
+   "c": "'walks'는 현재형이고 he, she, it과 함께 써요.",
+   "b": "'will walk'는 미래형이에요. 이 일은 이미 어제 일어났어요."
+  }
+ },
+ "col-y7-grammar-003": {
+  "src": "eb14bd87b9",
+  "hints": [
+   "'Sam and'를 가리고 읽어 보세요. 어느 쪽이 자연스러울까요?",
+   "to I … 일까요, to me … 일까요?"
+  ],
+  "steps": [
+   "빈칸은 전치사 'to' 뒤에 오니까 목적어예요.",
+   "'Sam and'를 가려 보세요: 'handed the trophies to me'. 그러니까 Sam and me.",
+   "The coach handed the trophies to Sam and me. ✓"
+  ],
+  "why": {
+   "d": "'Sam and'를 가려 보세요: 'handed the trophies to I'는 틀린 표현이에요.",
+   "c": "'myself'는 I가 주어이기도 할 때만 써요(I hurt myself).",
+   "a": "'mine'은 '내 것'이라는 뜻이에요."
+  }
+ },
+ "col-y7-grammar-004": {
+  "src": "2650174d13",
+  "hints": [
+   "누가 노래하나요? 쿠카버라 한 마리일까요, 여러 마리일까요?",
+   "주어가 복수 → 동사에 -s를 붙이지 않아요(they sing)."
+  ],
+  "steps": [
+   "'kookaburras'는 복수(여러 마리)예요.",
+   "They sing → the kookaburras sing.",
+   "Every morning the kookaburras sing in the gum tree. ✓"
+  ],
+  "why": {
+   "*": "주어를 찾고, 동사가 주어와 맞는지 확인해 보세요.",
+   "w4": "'kookaburras'는 주어예요. 이 낱말은 맞아요. 주어에 맞춰야 하는 건 동사예요.",
+   "w1": "'Every morning'은 언제인지 알려 줘요. 맞게 쓰였어요."
+  },
+  "tip": "명사 끝의 -s는 '여럿', 동사 끝의 -s는 '주어가 하나'라는 표시예요. 주어가 복수(kookaburras)면 동사에는 -s를 붙이지 않아요."
+ },
+ "col-y7-grammar-005": {
+  "src": "d0673da63e",
+  "hints": [
+   "헬멧 쓰기는 고를 수 있는 일일까요, 꼭 해야 하는 일일까요?",
+   "어떤 조동사가 꼭 해야 하는 일을 나타낼까요?"
+  ],
+  "steps": [
+   "'By law'(법에 따라)는 꼭 해야 한다는 뜻이에요.",
+   "'must'는 강한 의무를 나타내요.",
+   "By law, you must wear a helmet when you ride a bike. ✓"
+  ],
+  "why": {
+   "a": "'might'는 그럴 수도 있다는 뜻일 뿐인데, 법은 고를 수 있는 게 아니에요.",
+   "c": "'could'는 할 수 있거나 해도 된다는 뜻이지, 꼭 해야 한다는 뜻이 아니에요.",
+   "b": "'may'는 허락이나 가능성을 나타내요. 꼭 지켜야 하는 규칙을 말하지 않아요."
+  }
+ },
+ "col-y7-grammar-006": {
+  "src": "25af9e0227",
+  "hints": [
+   "'answer'는 단수일까요, 복수일까요?",
+   "'Neither answer'는 '이것도 저것도 아니다'라는 뜻이에요. 하나로 봐요."
+  ],
+  "steps": [
+   "주어는 'Neither answer'이고, 단수 명사 'answer'가 들어 있어요.",
+   "단수 주어 → is.",
+   "Neither answer is correct. ✓"
+  ],
+  "why": {
+   "d": "'Neither answer'는 이 답도 아니고 저 답도 아니라는 뜻으로, 하나씩 따로 봐요. 'answer'는 단수니까 동사는 'is'예요.",
+   "b": "'were'는 복수형이고 과거형이에요.",
+   "a": "'have'는 복수 주어와 함께 써요. 단수 주어에는 'has'를 써요."
+  }
+ },
+ "col-y7-grammar-007": {
+  "src": "bdf1e0ab7e",
+  "hints": [
+   "수동태에서는 동작을 당하는 것이 주어가 돼요.",
+   "수동태 = was/were + 과거분사(+ by …)."
+  ],
+  "steps": [
+   "능동태: 공(동작을 한 것)이 창문을 깼어요. 수동태에서는 창문이 앞에 와요.",
+   "The window(당한 것) + was broken(be + 과거분사) + by the cricket ball(동작을 한 것).",
+   "뜻은 같아요. 깬 것은 여전히 공이에요. ✓"
+  ],
+  "why": {
+   "b": "누가 무엇을 했는지가 뒤바뀌었어요. 깬 것은 공이에요.",
+   "c": "이건 여전히 능동태예요. 공이 여전히 동작을 하는 주어예요.",
+   "d": "수동태에는 'be' + 과거분사(was broken)가 필요해요. 'is breaking'이 아니에요."
+  }
+ },
+ "col-y7-grammar-008": {
+  "src": "276994096b",
+  "hints": [
+   "각 문장에서 물어보세요: 'she'는 누구를 가리킬까요?",
+   "대명사는 가리킬 수 있는 사람이 한 명뿐일 때 분명해요."
+  ],
+  "steps": [
+   "두 사람의 이름이 나오면 'she'가 누구인지 분명하지 않을 수 있어요.",
+   "'Ava was tired, so she went home after talking to Grace.'에서는 'Ava was tired'라고 이름을 직접 말하고, 'she'는 Ava일 수밖에 없어요.",
+   "'she'가 가리킬 수 있는 사람은 Ava 한 명뿐이에요. ✓"
+  ],
+  "why": {
+   "d": "'she'가 Ava일 수도, Grace일 수도 있어요.",
+   "c": "두 'she' 모두 Ava일 수도, Grace일 수도 있어요.",
+   "a": "'she'가 Ava일 수도, Grace일 수도 있어요."
+  }
+ },
+ "col-y7-grammar-009": {
+  "src": "ffe0c62a25",
+  "hints": [
+   "동사를 모두 찾아보세요.",
+   "두 동사는 과거형인데, 하나는 아니에요."
+  ],
+  "steps": [
+   "'rang'과 'packed'는 과거형이에요.",
+   "'leave'를 과거형으로 바꿔요: left.",
+   "When the bell rang, the students packed up and left the room. ✓"
+  ],
+  "why": {
+   "*": "동사마다 시제를 확인해 보세요.",
+   "w4": "'rang'은 과거형이라 문장의 나머지와 맞아요.",
+   "w7": "'packed'는 과거형이라 맞아요."
+  }
+ },
+ "col-y7-grammar-010": {
+  "src": "f46a4eca61",
+  "hints": [
+   "말하는 사람은 얼마나 확신하고 있나요?",
+   "어떤 조동사가 '그럴 수도 있지만 확실하지는 않다'는 뜻일까요?"
+  ],
+  "steps": [
+   "'We are not sure'는 그럴 가능성만 있다는 뜻이에요.",
+   "'might'는 확신이 낮을 때 써요.",
+   "The sky is clearing, but it might still rain later. We are not sure. ✓"
+  ],
+  "why": {
+   "a": "'must'는 확신이나 의무를 나타내는데, 말하는 사람은 확신하지 않아요.",
+   "d": "'will'은 비가 올 게 확실하다는 뜻이에요.",
+   "c": "'shall'은 I나 we와 함께 제안하거나 미래를 말할 때 쓰고, 확실하게 들려요."
+  }
+ },
+ "col-y7-grammar-011": {
+  "src": "18c7e92c33",
+  "hints": [
+   "문장 뒤쪽의 대명사를 보세요.",
+   "'its'는 단수니까 위원회를 한 덩어리로 보고 있어요."
+  ],
+  "steps": [
+   "'committee' 같은 집합명사는 한 무리(단수)로 볼 수도, 구성원들(복수)로 볼 수도 있어요. 문장 안에서는 한쪽으로 맞춰야 하는데, 'its'를 보면 한 무리로 보고 있어요.",
+   "한 무리 → has made.",
+   "The committee has made its final decision. ✓"
+  ],
+  "why": {
+   "c": "호주 영어에서 집합명사에 복수 동사를 쓸 수도 있지만, 그러면 'their'라고 해야 해요. 'its'는 위원회를 한 무리로 본다는 뜻이니까 동사도 단수여야 해요.",
+   "a": "'are made its decision'은 틀린 표현이고, 'are'는 복수형이에요.",
+   "b": "'were made'라고 하면 문장이 수동태이면서 복수가 돼요."
+  }
+ },
+ "col-y7-grammar-012": {
+  "src": "6c1b5f92f3",
+  "hints": [
+   "수동태에서는 주어가 동작을 당해요.",
+   "'be'의 한 형태 + 과거분사를 찾아보세요: was opened, were closed."
+  ],
+  "steps": [
+   "수동태: 주어가 동작을 당해요. 능동태: 주어가 동작을 해요.",
+   "'The library was opened'와 'The roads were closed' — 주어가 동작을 당해요.",
+   "수동태는 누가 했는지 꼭 말하지 않아도 돼요: 'The roads were closed'에는 동작을 한 사람이 나오지 않아요. ✓"
+  ],
+  "why": {
+   "d": "주어(the mayor)가 동작을 해요. 능동태예요.",
+   "a": "주어(the flood)가 동작을 해요. 능동태예요.",
+   "e": "'are opening'은 현재진행형이고, 학생들이 동작을 해요. 능동태예요."
+  }
+ },
+ "col-y7-grammar-013": {
+  "src": "ab9438caba",
+  "hints": [
+   "과거에 두 가지 일이 일어났어요. 어느 쪽이 먼저일까요?",
+   "과거의 두 일 중 더 먼저 일어난 일에는 had + 과거분사를 써요."
+  ],
+  "steps": [
+   "영화가 먼저 시작했고, 그다음에 우리가 도착했어요. 둘 다 과거예요.",
+   "더 먼저 일어난 일에는 과거완료를 써요: had started.",
+   "By the time we arrived at the cinema, the movie had already started. ✓"
+  ],
+  "why": {
+   "b": "'has started'는 현재완료예요. 과거의 'arrived'와 맞지 않아요.",
+   "a": "'have'는 'the movie'와 맞지 않고, 과거도 아니에요.",
+   "d": "'will have'는 미래완료인데, 우리는 과거에 도착했어요."
+  },
+  "tip": "한국어는 '이미 시작했었다'처럼 말해도 과거완료를 따로 구분하지 않는 경우가 많아요. 영어에서는 과거보다 더 먼저 일어난 일에 'had + 과거분사'를 써요."
+ },
+ "col-y7-grammar-014": {
+  "src": "95eb889bbe",
+  "hints": [
+   "창고 안에 있는 것은 무엇일까요?",
+   "'of …' 부분은 빼고 중심 명사를 찾아보세요."
+  ],
+  "steps": [
+   "중심 명사는 'box'예요. 'of old photos and letters'는 안에 무엇이 들었는지 알려 줘요.",
+   "상자 하나 → is.",
+   "The box of old photos and letters is in the shed. ✓"
+  ],
+  "why": {
+   "c": "주어는 'photos and letters'가 아니라 'The box'예요. 상자 하나 → is.",
+   "b": "'were'는 복수형이에요.",
+   "d": "'have been'은 복수형이에요. 상자 하나 → has been."
+  }
+ },
+ "col-y7-grammar-101": {
+  "src": "27e77609b8",
+  "hints": [
+   "까치는 몇 마리일까요?",
+   "동사는 뒤에 오는 명사에 맞춰요."
+  ],
+  "steps": [
+   "동사 뒤의 명사는 'three magpies'로, 복수예요.",
+   "복수 → are.",
+   "There are three magpies on the fence. ✓"
+  ],
+  "why": {
+   "d": "'is'는 하나와 함께 써요. 까치는 세 마리예요.",
+   "a": "'was'는 하나와 함께 쓰고, 과거형이에요.",
+   "c": "'There has three magpies'는 틀린 표현이에요."
+  },
+  "tip": "'There is/are' 문장에서는 동사 뒤의 명사가 진짜 주어예요. 뒤에 복수 명사(three magpies)가 오면 'are'를 써요."
+ },
+ "col-y7-grammar-102": {
+  "src": "abbd50abd7",
+  "hints": [
+   "언제 일어난 일일까요?",
+   "'hear'의 과거형은 불규칙해요."
+  ],
+  "steps": [
+   "'Last night'는 과거 시제를 보여 줘요.",
+   "hear → heard.",
+   "Last night I heard a strange noise outside my window. ✓"
+  ],
+  "why": {
+   "d": "'hear'는 현재형인데, 'Last night'는 과거예요.",
+   "a": "'hear'는 불규칙 동사예요. 과거형을 -ed로 만들지 않아요.",
+   "b": "'hearing'은 도와주는 동사가 필요해요(I was hearing)."
+  }
+ },
+ "col-y7-grammar-103": {
+  "src": "c9ad54afe2",
+  "hints": [
+   "해변 근처에 사는 사람은 누구일까요? 친구 한 명일까요, 모두일까요?",
+   "주어는 'One'이고, 단수예요."
+  ],
+  "steps": [
+   "주어는 'One'이에요. 'of my friends'는 어느 무리인지 알려 줘요.",
+   "One → lives.",
+   "One of my friends lives near the beach. ✓"
+  ],
+  "why": {
+   "*": "주어를 찾은 다음, 동사를 확인해 보세요.",
+   "w4": "'friends'는 'of my friends'라는 구의 일부예요. 주어는 'One'이에요.",
+   "w1": "'One'은 주어예요. 이 낱말은 맞아요. 주어에 맞춰야 하는 건 동사예요."
+  },
+  "tip": "'friends'가 동사 바로 앞에 있어서 복수 동사를 쓰기 쉬워요. 'One of ~'의 주어는 'One'이니까 동사에 -s를 붙여요."
+ },
+ "col-y7-grammar-104": {
+  "src": "82ed8c6b6c",
+  "hints": [
+   "'between'은 전치사예요.",
+   "전치사 뒤에는 me, him, her, us, them을 써요."
+  ],
+  "steps": [
+   "'you and ___'는 전치사 'between' 뒤에 와요.",
+   "목적격 대명사 → me.",
+   "Please keep this secret between you and me. ✓"
+  ],
+  "why": {
+   "c": "'between'은 전치사니까 목적격 대명사가 필요해요. 'between I'는 틀린 표현이에요.",
+   "d": "'myself'는 I가 문장의 주어이기도 할 때만 써요.",
+   "a": "'we'는 주격 대명사이고 복수예요."
+  }
+ },
+ "col-y7-grammar-105": {
+  "src": "f6a4eb80b5",
+  "hints": [
+   "동작을 당한 것으로 시작해요.",
+   "were + 과거분사를 쓰고, 그다음 'by …'."
+  ],
+  "steps": [
+   "수동태에서는 'two hundred trees'가 주어가 돼요.",
+   "Two hundred trees(복수) + were planted + by volunteers.",
+   "뜻이 같고, 'were'가 'trees'와 맞아요. ✓"
+  ],
+  "why": {
+   "b": "뜻이 바뀌었어요. 나무가 심는 것처럼 보여요.",
+   "c": "'trees'는 복수니까 'was'가 아니라 'were'가 필요해요.",
+   "a": "이건 여전히 능동태예요. 자원봉사자들이 여전히 주어예요."
+  }
+ },
+ "col-y7-grammar-106": {
+  "src": "383949ecb1",
+  "hints": [
+   "그 사람은 알았을까요? 태워 줬을까요?",
+   "If + had + 과거분사 … would have + 과거분사."
+  ],
+  "steps": [
+   "과거에 실제로 일어나지 않은 일을 말하고 있어요.",
+   "결과에는 'would have'를 써요.",
+   "If I had known you needed a lift, I would have picked you up. ✓"
+  ],
+  "why": {
+   "c": "'will have'는 미래에 대한 말인데, 이 문장은 일어나지 않은 과거에 대한 말이에요.",
+   "b": "'would of'는 'would've'의 소리를 듣고 잘못 쓴 거예요. 바른 형태는 'would have'예요.",
+   "d": "여기서 'can have picked'는 틀려요. 상상한 과거의 결과에는 'would have'가 필요해요."
+  }
+ },
+ "col-y7-punctuation-001": {
+  "src": "a93aa879fb",
+  "hints": [
+   "부츠의 주인은 누구일까요? 선수 한 명일까요, 여러 명일까요?",
+   "s로 끝나는 복수형은 s 뒤에 아포스트로피를 붙여요."
+  ],
+  "steps": [
+   "부츠의 주인은 여러 선수이고, 'players'는 이미 s로 끝나요.",
+   "s 뒤에 아포스트로피를 붙여요: players'.",
+   "'The boots of the players' → the players' boots. ✓"
+  ],
+  "why": {
+   "a": "'player's'는 선수 한 명이라는 뜻이에요. 부츠의 주인은 여러 선수예요.",
+   "c": "부츠가 선수들의 것임을 보여 주는 아포스트로피를 빠뜨렸어요.",
+   "b": "아포스트로피는 가진 물건이 아니라 주인에게 붙여요."
+  },
+  "tip": "한국어는 복수를 잘 표시하지 않아서 주인이 한 명인지 여러 명인지 놓치기 쉬워요. 한 명이면 player's, 여러 명이면 players'예요."
+ },
+ "col-y7-punctuation-002": {
+  "src": "755fedba83",
+  "hints": [
+   "각 문장을 'it is'나 'it has'로 바꿔 읽어 보세요.",
+   "it's = it is / it has. its = 그것의."
+  ],
+  "steps": [
+   "문장의 앞부분은 'It has been'이라는 뜻이에요. 뒷부분은 공이 개의 것임을 보여 줘요.",
+   "It has been → It's been. The dog's ball → its ball.",
+   "'It has been a long day' ✓ 그리고 'lost its ball'('his ball'처럼) ✓"
+  ],
+  "why": {
+   "b": "둘을 서로 바꿨어요. 'It has been'에는 it's가, 개의 공에는 its가 필요해요.",
+   "a": "'it's ball'은 'it is ball'이라는 뜻이 되어 말이 안 돼요.",
+   "c": "'Its been'은 'It has been'이라는 뜻이니까 'It's been'이라고 써야 해요."
+  }
+ },
+ "col-y7-punctuation-003": {
+  "src": "2743ac5f55",
+  "hints": [
+   "문장의 어느 부분이 혼자서는 문장이 될 수 없을까요?",
+   "'When …' 부분이 끝나는 곳에 쉼표를 찍어요."
+  ],
+  "steps": [
+   "'When the siren sounded'는 종속절이에요. 문장 맨 앞에 와요.",
+   "종속절이 끝나는 곳에 쉼표를 찍어요.",
+   "'the swimmers left the water'는 혼자서도 뜻이 통해요. ✓"
+  ],
+  "why": {
+   "b": "쉼표가 한 덩어리인 'When the siren sounded'를 갈라놓았어요.",
+   "a": "쉼표가 'the siren'과 그 동사 'sounded'를 떼어 놓았어요.",
+   "d": "쉼표가 'the swimmers'와 그 동사 'left'를 떼어 놓았어요."
+  }
+ },
+ "col-y7-punctuation-004": {
+  "src": "26122fd228",
+  "hints": [
+   "문장 속에 누군가의 것인 물건이 있어요.",
+   "카누의 주인은 누구일까요?"
+  ],
+  "steps": [
+   "카누는 삼촌의 것이에요. 주인을 나타내는 낱말에 아포스트로피가 필요해요.",
+   "삼촌 한 명의 것이니까 uncle's라고 써요.",
+   "'the canoe of my uncle' → my uncle's canoe. ✓"
+  ],
+  "why": {
+   "*": "주인을 찾아보세요. 무엇이 누구의 것일까요?",
+   "w5": "카누는 누군가가 가진 물건이에요. 아포스트로피는 주인에게 붙여요.",
+   "w8": "여기서 'weekend'는 아무것도 가지고 있지 않아요."
+  }
+ },
+ "col-y7-punctuation-005": {
+  "src": "563edb60d7",
+  "hints": [
+   "이 문장은 여러분에게 묻는 걸까요, 아니면 Lena가 무엇을 물었는지 알려 주는 걸까요?",
+   "전해 말하는 질문(간접 의문문)은 마침표로 끝나요."
+  ],
+  "steps": [
+   "이 문장은 간접 의문문(전해 말하는 질문)이에요. Lena가 무엇을 물었는지 알려 줘요.",
+   "알려 주는 문장은 마침표로 끝나요: Lena asked whether the bus was late.",
+   "Lena가 직접 한 말이라면 'Is the bus late?'이겠지만, 여기서는 전해 말하고 있어요. ✓"
+  ],
+  "why": {
+   "d": "이 문장은 Lena가 무엇을 물었는지 알려 줘요. 문장 자체는 질문이 아니니까 마침표로 끝나요.",
+   "b": "Lena가 한 말 그대로가 아니니까 따옴표를 쓰지 않아요.",
+   "a": "'whether' 뒤에는 쉼표가 없어요."
+  }
+ },
+ "col-y7-punctuation-006": {
+  "src": "293642f1f4",
+  "hints": [
+   "목록 앞에 오는 완전한 절을 찾아보세요.",
+   "콜론(:)은 완전한 절 뒤, 목록 앞에 와요."
+  ],
+  "steps": [
+   "'You will need three things'는 완전한 절이에요. 그 뒤에 목록이 와요.",
+   "'things' 뒤에 콜론을 찍어요.",
+   "콜론은 '바로 이것들이에요'라는 뜻이에요. ✓"
+  ],
+  "why": {
+   "d": "콜론은 'need' 바로 뒤가 아니라 완전한 절 뒤에 와야 해요.",
+   "b": "세미콜론(;)은 두 절을 이어요. 완전한 절 뒤에 오는 목록에는 콜론이 필요해요.",
+   "c": "콜론이 목록 한가운데에 있어요."
+  }
+ },
+ "col-y7-punctuation-007": {
+  "src": "4cc7a3ae72",
+  "hints": [
+   "완전한 절이 몇 개 있나요?",
+   "관련 있는 두 절은 이어 주는 말 없이 세미콜론으로 이을 수 있어요."
+  ],
+  "steps": [
+   "'The rain kept falling'과 'the creek rose higher'는 둘 다 완전한 절이에요.",
+   "세미콜론으로 이어요.",
+   "세미콜론 양쪽이 각각 문장이 될 수 있어요. ✓"
+  ],
+  "why": {
+   "b": "쉼표 하나만으로는 완전한 두 절을 이을 수 없어요. 이것을 쉼표 오류(comma splice)라고 해요.",
+   "c": "세미콜론과 'and' 중 하나만 써요. 둘 다 쓰지 않아요.",
+   "a": "세미콜론이 'The rain'과 그 동사를 떼어 놓았어요."
+  }
+ },
+ "col-y7-punctuation-008": {
+  "src": "577b5ee4e9",
+  "hints": [
+   "두 겹이 있어요. Mia가 하는 말, 그리고 표지판에 적힌 말이에요.",
+   "말 속에 또 인용하는 말은 다른 종류의 따옴표를 써요. 여기서는 Mia의 말에 큰따옴표를 썼으니까 표지판의 말에는 작은따옴표를 써요."
+  ],
+  "steps": [
+   "Mia가 말하고 있고, 그 말 속에서 표지판의 말을 인용해요.",
+   "Mia의 말 전체를 큰따옴표로 감싸고, 'Keep off the dunes'는 작은따옴표로 감싸요.",
+   "여는 따옴표마다 짝이 되는 닫는 따옴표가 있어요. (호주에서는 반대로 바깥에 작은따옴표, 안에 큰따옴표를 쓰는 사람도 많아요. 두 겹에 서로 다른 따옴표를 쓰면 둘 다 괜찮아요.) ✓"
+  ],
+  "why": {
+   "d": "큰따옴표를 두 번 쓰면 Mia의 말이 어디서 끝나는지 알기 어려워요.",
+   "c": "표지판의 말을 여는 따옴표만 있고 닫는 따옴표가 없어요.",
+   "a": "Mia의 말은 'The sign says'로 시작하니까, 따옴표는 'The' 앞에서 열려야 해요."
+  }
+ },
+ "col-y7-punctuation-009": {
+  "src": "90201375ed",
+  "hints": [
+   "어떤 낱말들을 빼도 완전한 문장이 남을까요?",
+   "괄호는 덧붙인 정보만 감싸요."
+  ],
+  "steps": [
+   "'a small marsupial'은 쿼카에 대해 덧붙인 정보예요.",
+   "'a small marsupial'을 괄호로 감싸요.",
+   "괄호와 그 안의 말을 빼 보세요: 'The quokka lives on Rottnest Island.' ✓"
+  ],
+  "why": {
+   "b": "닫는 괄호가 너무 늦게 왔어요. 'lives on Rottnest Island'는 원래 문장의 일부예요.",
+   "a": "'quokka'는 주어예요. 괄호 밖에 있어야 해요.",
+   "d": "'marsupial'만 괄호 안에 있어서 'a small'이 혼자 남았어요."
+  }
+ },
+ "col-y7-punctuation-010": {
+  "src": "c8b3249a54",
+  "hints": [
+   "아포스트로피마다 물어보세요: 소유를 나타낼까요, 빠진 글자를 나타낼까요?",
+   "아무것도 가지지 않은 복수형에는 절대 아포스트로피를 붙이지 않아요."
+  ],
+  "steps": [
+   "아포스트로피는 무엇이 누구의 것인지, 또는 글자가 빠졌다는 것을 보여 줘요.",
+   "women's team(여자들의 팀) ✓. school's canteen(학교의 매점) ✓. 나머지는 복수형이나 'its'에 아포스트로피를 붙였어요.",
+   "아포스트로피를 바르게 쓴 문장은 두 개예요. ✓"
+  ],
+  "why": {
+   "c": "'Sundays'는 주인이 아니라 복수형이니까 아포스트로피가 필요 없어요.",
+   "b": "'it's'는 'it is'라는 뜻이에요. 날개는 새의 것이니까 its wings예요.",
+   "d": "여기서 'neighbours'는 복수형이에요. 가진 것이 없으니까 아포스트로피를 쓰지 않아요."
+  },
+  "tip": "복수의 -s와 소유의 's를 헷갈리기 쉬워요. 여럿일 뿐이면 아포스트로피 없이 -s, 누구의 것이면 's예요."
+ },
+ "col-y7-punctuation-011": {
+  "src": "a9740eaa1c",
+  "hints": [
+   "어떤 낱말들이 할아버지에 대해 덧붙인 정보일까요?",
+   "문장 가운데에 덧붙인 정보는 쉼표 한 쌍으로 감싸요."
+  ],
+  "steps": [
+   "'who grew up in Darwin'은 덧붙인 정보예요. 누구를 말하는지(우리 할아버지) 이미 알기 때문에 꼭 필요한 절은 아니에요.",
+   "'who' 앞과 'Darwin' 뒤에 쉼표를 찍어요.",
+   "쉼표 사이의 부분을 빼 보세요: 'My grandfather loves tropical storms.' ✓"
+  ],
+  "why": {
+   "c": "여는 쉼표가 없어요. 덧붙인 정보는 양쪽 끝에 쉼표가 있어야 해요.",
+   "d": "'Darwin' 뒤의 닫는 쉼표가 없어요.",
+   "a": "'up' 뒤의 쉼표가 'who grew up in Darwin'이라는 절을 갈라놓았어요."
+  }
+ },
+ "col-y7-punctuation-012": {
+  "src": "1f7436f0f1",
+  "hints": [
+   "원래 문장 사이에 끼어든 말을 찾아보세요.",
+   "끼어든 말의 양쪽 끝에 같은 부호를 써요."
+  ],
+  "steps": [
+   "원래 문장은 'The old jetty creaked in the wind.'예요. 'at least, what was left of it'이 그 사이에 끼어들었어요.",
+   "'at least' 앞과 'it' 뒤에 대시(–)를 써요.",
+   "대시 사이의 말을 빼 보세요: 'The old jetty creaked in the wind.' ✓"
+  ],
+  "why": {
+   "b": "대시로 끼어든 말을 열었으니까 닫을 때도 쉼표가 아니라 대시를 써야 해요.",
+   "c": "첫 번째 대시의 자리가 틀렸어요. 끼어든 말은 'at least'에서 시작해요.",
+   "d": "대시가 한 덩어리인 'The old jetty'를 갈라놓았어요."
+  }
+ },
+ "col-y7-punctuation-013": {
+  "src": "8008ea7b9a",
+  "hints": [
+   "둘이 포스터 하나를 함께 만들었을까요, 각자 하나씩 만들었을까요?",
+   "두 사람이 하나를 같이 가지면 마지막 이름에만 's를 붙여요."
+  ],
+  "steps": [
+   "포스터 하나가 두 사람 모두의 것이에요.",
+   "함께 가진 것: 마지막 이름에만 's를 붙여요 — Jack and Lily's.",
+   "각자 만들었다면 Jack's and Lily's posters예요. 여기서는 하나니까 Jack and Lily's poster예요. ✓"
+  ],
+  "why": {
+   "a": "'Jack's and Lily's'라고 하면 포스터가 한 사람에 하나씩, 두 개라는 뜻이 돼요.",
+   "c": "Lily는 한 사람이니까 아포스트로피는 s 앞에 와요.",
+   "b": "소유를 나타내는 아포스트로피를 빠뜨렸어요."
+  }
+ },
+ "col-y7-punctuation-014": {
+  "src": "e735f4210c",
+  "hints": [
+   "목록의 항목마다 도시와 그 주(state)가 들어 있어요.",
+   "항목 안에 이미 쉼표가 있으면 항목끼리는 세미콜론으로 나눠요."
+  ],
+  "steps": [
+   "목록의 항목마다 쉼표가 하나씩 있어요: 'Broome, Western Australia'.",
+   "항목 안의 쉼표는 그대로 두고, 항목 사이에는 세미콜론을 써요.",
+   "분명한 세 항목: Broome, WA; Darwin, NT; Cairns, Qld. ✓"
+  ],
+  "why": {
+   "b": "쉼표만 쓰면 어느 도시가 어느 주에 있는지 알기 어려워요.",
+   "a": "세미콜론이 도시와 그 주 사이에 있어서 항목마다 둘로 갈라졌어요.",
+   "c": "콜론이 'visited' 바로 뒤에 왔고, 도시와 주 사이의 쉼표가 빠졌어요."
+  }
+ },
+ "col-y7-punctuation-101": {
+  "src": "4eb6e221c9",
+  "hints": [
+   "주차장을 쓰는 선생님은 몇 분일까요?",
+   "s로 끝나는 복수형 → s 뒤에 아포스트로피."
+  ],
+  "steps": [
+   "주차장은 여러 선생님의 것이에요.",
+   "teachers + ' = teachers'.",
+   "'the car park of the teachers' → the teachers' car park. ✓"
+  ],
+  "why": {
+   "a": "'teacher's'는 선생님 한 분의 주차장이라는 뜻이에요.",
+   "c": "아포스트로피는 문장 끝이 아니라 주인에게 붙여요.",
+   "d": "복수형이 s로 끝나면 그 뒤에 아포스트로피만 붙여요."
+  }
+ },
+ "col-y7-punctuation-102": {
+  "src": "0ca6b5d300",
+  "hints": [
+   "이 낱말은 'will not'의 줄임말이에요.",
+   "아포스트로피는 글자가 빠진 자리에 와요."
+  ],
+  "steps": [
+   "will not → won't. 이 줄임말은 철자가 바뀌어요.",
+   "won + 't = won't.",
+   "We will not go → We won't go. ✓"
+  ],
+  "why": {
+   "c": "아포스트로피 없는 'wont'는 '습관'이라는 뜻의 다른 낱말이에요.",
+   "b": "아포스트로피는 'not'의 o가 빠진 자리에 와요.",
+   "d": "'will not'의 줄임말은 won't예요."
+  }
+ },
+ "col-y7-punctuation-103": {
+  "src": "b20afb61cc",
+  "hints": [
+   "뒷부분이 그 문제가 무엇이었는지 설명해요.",
+   "콜론은 완전한 절 뒤에 와서 설명을 이끌 수 있어요."
+  ],
+  "steps": [
+   "'There was only one problem'은 완전한 절이에요. 나머지가 그것을 설명해요.",
+   "'problem' 뒤에 콜론을 찍어요.",
+   "콜론은 '무슨 말이냐면'이라는 뜻이에요. ✓"
+  ],
+  "why": {
+   "b": "'problem' 뒤에는 부호 하나만 있어야 하고, 'nobody' 뒤의 콜론이 설명을 갈라놓았어요.",
+   "a": "콜론은 완전한 절 'There was only one problem' 뒤에 와야 해요.",
+   "c": "콜론이 한 덩어리인 'one problem'을 갈라놓았어요."
+  }
+ },
+ "col-y7-punctuation-104": {
+  "src": "f2344d21b1",
+  "hints": [
+   "어떤 낱말은 두 낱말을 줄인 말이에요.",
+   "어느 낱말이 'they are'라는 뜻일까요?"
+  ],
+  "steps": [
+   "'Theyre'는 'They are'를 뜻해요. 아포스트로피는 a가 빠진 자리를 보여 줘요.",
+   "They are → They're.",
+   "They are waiting → They're waiting. ✓"
+  ],
+  "why": {
+   "*": "두 낱말이 하나로 합쳐진 낱말을 찾아보세요.",
+   "w3": "'outside'는 원래 한 낱말이에요. 줄임말이 아니에요.",
+   "w8": "'late'는 버스를 꾸며 줘요. 아포스트로피가 필요 없어요."
+  }
+ },
+ "col-y7-punctuation-105": {
+  "src": "416d93ad5a",
+  "hints": [
+   "완전한 절 두 개를 찾아보세요.",
+   "완전한 두 절은 세미콜론으로 이을 수 있어요."
+  ],
+  "steps": [
+   "'The tide was coming in'과 'we moved our towels'는 완전한 절이에요.",
+   "세미콜론으로 이어요.",
+   "양쪽이 각각 혼자서 문장이 될 수 있어요. ✓"
+  ],
+  "why": {
+   "a": "쉼표 하나만으로는 완전한 두 절을 이을 수 없어요. 이것을 쉼표 오류(comma splice)라고 해요.",
+   "c": "두 절이 아무 부호 없이 붙어 있어요.",
+   "d": "쉼표가 'The tide'와 그 동사를 떼어 놓았고, 두 절은 여전히 붙어 있어요."
+  }
+ },
+ "col-y7-punctuation-106": {
+  "src": "28770420f5",
+  "hints": [
+   "'who went on camp'는 어떤 학생들인지 알려 줄까요, 아니면 모든 학생에 대해 덧붙인 정보일까요?",
+   "어느 것인지 알려 주는 절에는 쉼표를 쓰지 않아요."
+  ],
+  "steps": [
+   "일부 학생만 캠프에 갔으니까, 'who went on camp'가 있어야 어떤 학생들인지 알 수 있어요.",
+   "꼭 필요한 절은 쉼표로 감싸지 않아요.",
+   "그 절을 빼 보세요: 'The students wrote a recount' — 어떤 학생들인지 알 수 없으니까 꼭 필요한 절이에요. ✓"
+  ],
+  "why": {
+   "d": "쉼표로 감싸면 모든 학생이 캠프에 갔다는 뜻이 돼요. 여기서 이 절은 어떤 학생들인지 알려 줘요.",
+   "b": "쉼표 하나가 주어와 그 동사 'wrote'를 떼어 놓았어요.",
+   "c": "'students' 뒤의 쉼표 하나가 주어를 둘로 갈라놓았어요."
+  }
+ },
+ "col-y7-punctuation-107": {
+  "src": "1a46a707f6",
+  "hints": [
+   "질문하는 사람은 누구일까요? 코치일까요, Ravi일까요?",
+   "Ravi의 말 속에 있는 코치의 말에는 다른 종류의 따옴표를 쓰고, 물음표는 질문하는 사람의 것이에요."
+  ],
+  "steps": [
+   "Ravi가 질문하고 있어요. 그 질문 속에서 코치가 한 말을 다시 말하는데, 코치의 말은 평서문이에요.",
+   "'today' 뒤에서 작은따옴표를 닫고, Ravi의 물음표를 찍은 다음, 큰따옴표를 닫아요.",
+   "여는 따옴표마다 짝이 되는 닫는 따옴표가 있고, 물음표는 Ravi의 질문에 속해요. (바깥에 작은따옴표, 안에 큰따옴표를 써도 두 겹이 서로 다르면 맞아요.) ✓"
+  ],
+  "why": {
+   "b": "두 겹 모두 큰따옴표를 쓰면 Ravi의 말이 어디서 끝나는지 알기 어려워요.",
+   "c": "Ravi의 말을 닫는 따옴표가 없고, 물음표는 코치의 말이 아니라 Ravi의 질문에 속해요.",
+   "a": "Ravi의 말은 'Did'로 시작하니까, 따옴표는 'Did' 앞에서 열려야 해요."
+  }
+ },
+ "col-y7-sentence-001": {
+  "src": "dc8324efb8",
+  "hints": [
+   "완전한 문장에는 주어와 동사가 있고, 혼자서도 뜻이 통해요.",
+   "어느 것이 뒷말을 기다리게 하지 않을까요?"
+  ],
+  "steps": [
+   "완전한 문장에는 주어, 동사, 그리고 끝맺은 생각이 필요해요.",
+   "'The ranger'(주어) 'showed'(동사) us the wombat burrow.",
+   "혼자서도 뜻이 통해요. ✓"
+  ],
+  "why": {
+   "c": "'Because'로 시작하니까 종속절이에요. 주절이 필요해요.",
+   "a": "주어가 없고, 'showing'에는 도와주는 동사가 필요해요.",
+   "b": "동사가 없어요. 레인저가 무엇을 했나요?"
+  },
+  "tip": "한국어는 주어를 자주 생략하지만, 영어 문장에는 주어와 동사가 꼭 있어야 해요."
+ },
+ "col-y7-sentence-002": {
+  "src": "1dbeec7da4",
+  "hints": [
+   "지쳤는데도 계속 달리는 건 뜻밖의 일일까요?",
+   "어느 낱말이 반대되는 내용을 보여 줄까요?"
+  ],
+  "steps": [
+   "두 생각이 서로 반대예요: 지쳤지만 계속 달렸어요.",
+   "'but'은 반대되는 두 절을 이어 줘요.",
+   "I was exhausted, but I kept running until the finish line. ✓"
+  ],
+  "why": {
+   "d": "'so'는 결과를 보여 줘요. 지쳤다고 해서 계속 달리게 되지는 않아요.",
+   "a": "'because'는 이유를 말하는데, 여기에는 맞지 않아요.",
+   "c": "'or'는 고르는 것을 나타내요."
+  }
+ },
+ "col-y7-sentence-003": {
+  "src": "c46a6ab032",
+  "hints": [
+   "첫 번째 생각이 어디서 끝나는지 찾아보세요.",
+   "두 절을 쉼표와 접속사로 잇거나, 마침표를 써요."
+  ],
+  "steps": [
+   "절이 두 개 있어요: 'The storm knocked out the power'와 'we used torches all night'.",
+   "두 번째가 첫 번째의 결과니까 ', so'로 이어요.",
+   "각 절이 완전하고, 'so'가 결과를 보여 줘요. ✓"
+  ],
+  "why": {
+   "a": "쉼표의 자리가 틀렸고, 두 절은 여전히 붙어 있어요.",
+   "b": "쉼표가 'The storm'과 그 동사를 떼어 놓았고, 붙어 있는 문장(run-on)도 고쳐지지 않았어요.",
+   "c": "'All night.'은 문장 조각이고, 두 절은 여전히 붙어 있어요."
+  }
+ },
+ "col-y7-sentence-004": {
+  "src": "f18c1a4552",
+  "hints": [
+   "이 절은 사람을 꾸며 줘요.",
+   "who → 사람, which → 사물."
+  ],
+  "steps": [
+   "'______ won the long jump'는 어떤 여자아이인지 알려 줘요.",
+   "사람에게는 'who'를 써요.",
+   "The girl who won the long jump is in my class. ✓"
+  ],
+  "why": {
+   "a": "'which'는 사람이 아니라 사물과 동물에 써요.",
+   "b": "'what'은 이렇게 명사를 꾸미는 절을 시작할 수 없어요.",
+   "d": "'whose'는 소유를 나타내요(the girl whose dog …)."
+  }
+ },
+ "col-y7-sentence-005": {
+  "src": "6178c44f1d",
+  "hints": [
+   "문장마다 첫 낱말을 보세요.",
+   "First → Next → Then → Finally."
+  ],
+  "steps": [
+   "순서를 나타내는 말은 절차의 단계 순서를 보여 줘요.",
+   "First(채우기), Next(옮기기), Then(물 주기), Finally(제자리에 두기).",
+   "각 단계가 앞 단계에 이어져요. ✓"
+  ],
+  "why": {
+   "*": "순서를 나타내는 말(First, Next, Then, Finally)과 앞뒤가 맞는지를 보세요. 물을 주려면 먼저 물뿌리개를 채워야 해요."
+  }
+ },
+ "col-y7-sentence-006": {
+  "src": "9d4d94bde0",
+  "hints": [
+   "종속절은 혼자서는 문장이 될 수 없어요.",
+   "어느 부분이 while, because, although 같은 낱말로 시작할까요?"
+  ],
+  "steps": [
+   "종속절에는 주어와 동사가 있지만 혼자서는 뜻이 통하지 않아요.",
+   "'While we waited for the bus'는 뒷말을 기다리게 하니까 종속절이에요.",
+   "'Mia read her book'은 혼자서도 문장이 돼요 — 이것이 주절이에요. ✓"
+  ],
+  "why": {
+   "b": "이것은 주절이에요. 혼자서도 뜻이 통해요.",
+   "d": "이 낱말들은 문장의 서로 다른 두 부분에서 왔어요.",
+   "c": "주어가 없고, 주절의 일부예요."
+  }
+ },
+ "col-y7-sentence-007": {
+  "src": "eca613b491",
+  "hints": [
+   "어느 문장이 모든 정보를 담으면서 자연스럽게 읽힐까요?",
+   "'sitting in a gum tree'가 코알라를 꾸미는지 확인해 보세요."
+  ],
+  "steps": [
+   "세 문장 모두 코알라 이야기예요. 하나의 주절을 중심으로 합칠 수 있어요.",
+   "주절: The sleepy koala ignored the visitors. 'sitting in a gum tree'를 덧붙인 정보로 넣어요.",
+   "모든 정보가 들어 있고, 나무에 있던 것이 누구인지 분명해요. ✓"
+  ],
+  "why": {
+   "c": "쉼표만으로는 완전한 문장들을 이을 수 없어요(쉼표 오류).",
+   "a": "'and'가 너무 많고, 낱말 순서도 말이 안 돼요.",
+   "d": "방문객들이 유칼립투스 나무에 앉아 있었다는 뜻이 돼요."
+  }
+ },
+ "col-y7-sentence-008": {
+  "src": "449c36d71a",
+  "hints": [
+   "텅 빈 댐은 비가 안 온 것과 어떻게 이어질까요?",
+   "어느 연결어가 결과를 보여 줄까요?"
+  ],
+  "steps": [
+   "비가 안 와서 댐이 비었어요.",
+   "'As a result'(그 결과)는 원인과 결과를 이어 줘요.",
+   "It had not rained for months. As a result, the dam was almost empty. ✓"
+  ],
+  "why": {
+   "c": "'However'는 반대되는 내용을 보여 주는데, 댐이 빈 건 당연히 예상되는 일이에요.",
+   "a": "'For example'은 결과가 아니라 예를 들어요.",
+   "b": "'Meanwhile'은 두 일이 같은 때에 일어난다는 뜻이에요."
+  }
+ },
+ "col-y7-sentence-009": {
+  "src": "da9803b4a3",
+  "hints": [
+   "문장 조각은 뒷말을 기다리게 해요.",
+   "각각 주어, 동사, 끝맺은 생각이 있는지 확인해 보세요."
+  ],
+  "steps": [
+   "문장 조각에는 주어, 동사, 또는 주절이 빠져 있어요.",
+   "'After the long drive to Kalbarri'에는 주어도 동사도 없어요. 'Although the wind was cold'는 주절 없는 종속절이에요.",
+   "둘 다 말을 더해야 완전해져요: 'Although the wind was cold, we stayed warm.' ✓"
+  ],
+  "why": {
+   "d": "주어(We)와 동사(set up)가 있고, 혼자서도 뜻이 통해요.",
+   "b": "주어(The stars)와 동사(were)가 있고, 혼자서도 뜻이 통해요.",
+   "e": "주어(Dad)와 동사(cooked)가 있고, 혼자서도 뜻이 통해요."
+  }
+ },
+ "col-y7-sentence-010": {
+  "src": "18bb7ff7ed",
+  "hints": [
+   "복문에는 혼자서는 문장이 될 수 없는 절이 있어요.",
+   "because, when, although 같은 종속 접속사를 찾아보세요."
+  ],
+  "steps": [
+   "복문 = 주절 + 종속절.",
+   "'Because the creek had flooded'는 종속절이고, 'the road was closed'는 주절이에요.",
+   "'Because …' 부분은 혼자서는 문장이 될 수 없어요. ✓"
+  ],
+  "why": {
+   "d": "주절 두 개를 'and'로 이으면 중문(compound sentence)이 돼요.",
+   "a": "단문 두 개예요.",
+   "b": "동사가 없으니까 문장이 아니에요."
+  }
+ },
+ "col-y7-sentence-011": {
+  "src": "a2db55134c",
+  "hints": [
+   "어느 문장이 수수두꺼비를 소개하고, 앞에 다른 문장이 필요 없을까요?",
+   "연결어를 보세요: Unfortunately, Instead, Today."
+  ],
+  "steps": [
+   "문단은 중심 문장으로 시작해요. 연결어는 나머지 문장들이 어떻게 이어지는지 보여 줘요.",
+   "중심 문장(퀸즐랜드에 들여옴) → Unfortunately(계획이 실패함) → Instead(대신 어떻게 되었는지) → Today(지금).",
+   "처음부터 읽어 보세요. 각 문장이 앞 문장에 이어져요. ✓"
+  ],
+  "why": {
+   "*": "주제를 소개하는 문장으로 시작하세요. 그다음 연결어를 따라가요: 'Unfortunately'는 그 계획에 대한 반응이고, 'Instead'는 실패 뒤에 오고, 'Today'는 이야기를 현재로 가져와요."
+  }
+ },
+ "col-y7-sentence-012": {
+  "src": "cb0f2236dd",
+  "hints": [
+   "앞에 오는 구는 바로 뒤에 오는 주어를 꾸며요.",
+   "버스를 타려고 달린 사람은 누구일까요?"
+  ],
+  "steps": [
+   "'Running for the bus'는 달리던 사람 바로 옆에 있어야 해요.",
+   "달린 사람은 Leo니까 쉼표 바로 뒤에 'Leo'가 와야 해요.",
+   "Leo가 달렸고, Leo가 휴대폰을 떨어뜨렸어요. ✓"
+  ],
+  "why": {
+   "c": "휴대폰이 버스를 타려고 달렸다는 뜻이 돼요.",
+   "d": "'which cracked'가 휴대폰이 아니라 보도를 꾸미는 것처럼 보여요.",
+   "a": "휴대폰이 달렸다는 뜻이 돼요."
+  }
+ },
+ "col-y7-sentence-013": {
+  "src": "36f065e7bb",
+  "hints": [
+   "누나(여동생)는 남자아이와 관계가 있어요.",
+   "어떤 관계대명사가 소유를 나타낼까요?"
+  ],
+  "steps": [
+   "'His'는 그 누나가 남자아이의 누나라는 걸 보여 줘요.",
+   "'His'를 'whose'로 바꿔 두 문장을 이어요.",
+   "whose = 누구의. ✓"
+  ],
+  "why": {
+   "b": "'who's'는 'who is'라는 뜻이에요. 'who is sister'는 말이 안 돼요.",
+   "d": "'which'는 사물에 쓰고, 소유를 나타내지 않아요.",
+   "c": "쉼표로는 완전한 두 문장을 이을 수 없어요."
+  }
+ },
+ "col-y7-sentence-014": {
+  "src": "13953f764e",
+  "hints": [
+   "목록에 있는 항목마다 형태를 보세요.",
+   "목록의 항목들은 같은 형태여야 해요."
+  ],
+  "steps": [
+   "목록에 활동이 세 가지 있어요. 모두 같은 형태여야 해요.",
+   "세 가지 모두 -ing 형태로: swimming, hiking and riding bikes.",
+   "항목마다 형태가 맞아요. ✓"
+  ],
+  "why": {
+   "c": "'to ride'가 -ing 형태인 'swimming', 'hiking'과 맞지 않아요.",
+   "b": "'to swim'이 'hiking', 'riding'과 맞지 않아요.",
+   "a": "'swimming'과 'to hike', 'ride'가 섞여 있어요."
+  }
+ },
+ "col-y7-sentence-101": {
+  "src": "5107f5fe2c",
+  "hints": [
+   "문장에는 주어, 동사, 끝맺은 생각이 필요해요.",
+   "어느 것이 혼자서도 뜻이 통할까요?"
+  ],
+  "steps": [
+   "각각 주어, 동사, 끝맺은 생각이 있는지 확인해요.",
+   "'Our class'(주어) 'visited'(동사) the museum on Friday.",
+   "혼자서도 뜻이 통해요. ✓"
+  ],
+  "why": {
+   "a": "주어도 동사도 없어요.",
+   "d": "종속절이에요. 뒷말을 기다리게 해요.",
+   "c": "주어가 없고, 'visiting'에는 도와주는 동사가 필요해요."
+  }
+ },
+ "col-y7-sentence-102": {
+  "src": "a79f0c750f",
+  "hints": [
+   "파이가 다 떨어져서 어떻게 되었나요?",
+   "어느 낱말이 결과를 보여 줄까요?"
+  ],
+  "steps": [
+   "파이가 없음 → 다른 것을 샀어요. 이건 결과예요.",
+   "'so'는 결과를 이끌어요.",
+   "The canteen had run out of pies, so I bought a salad roll. ✓"
+  ],
+  "why": {
+   "d": "'because'는 이유를 말해요. 샐러드 롤을 사서 파이가 떨어진 게 아니에요.",
+   "a": "'although'는 반대되는 내용을 보여 주는데, 다른 것을 사는 건 예상되는 일이에요.",
+   "c": "'unless'는 '~하지 않으면'이라는 뜻이라 맞지 않아요."
+  }
+ },
+ "col-y7-sentence-103": {
+  "src": "cf69cfe109",
+  "hints": [
+   "이 절은 사물에 대한 정보를 덧붙여요.",
+   "who/whom → 사람. which → 사물."
+  ],
+  "steps": [
+   "이 절은 자전거에 대해 더 알려 줘요.",
+   "사물에는 'which'를 써요.",
+   "The bike, which I got for my birthday, has a flat tyre. ✓"
+  ],
+  "why": {
+   "b": "'who'는 사물이 아니라 사람에게 써요.",
+   "d": "'whom'은 사물이 아니라 사람에게 써요.",
+   "a": "'whose'는 소유를 나타내는데, 여기서 자전거가 가진 것은 없어요."
+  }
+ },
+ "col-y7-sentence-104": {
+  "src": "0d30f74790",
+  "hints": [
+   "어느 문장이 이 문단이 무엇에 대한 것인지 알려 줄까요?",
+   "시간을 나타내는 말을 따라가 보세요."
+  ],
+  "steps": [
+   "중심 문장이 맨 앞에 와요. 나머지는 시간 연결어로 순서를 정해요.",
+   "주제(채소밭) → To begin with(화단 만들기) → After that(심기) → In term four(요리하기).",
+   "화단을 만들어야 심을 수 있고, 심어야 요리할 수 있어요. ✓"
+  ],
+  "why": {
+   "*": "주제를 소개하는 문장으로 시작하세요. 그다음 시간 연결어를 따라가요: To begin with → After that → In term four."
+  }
+ },
+ "col-y7-sentence-105": {
+  "src": "fe8798ed58",
+  "hints": [
+   "무엇이 무엇의 원인일까요?",
+   "원인은 'Because …' 절에 넣어요."
+  ],
+  "steps": [
+   "자원봉사자들이 일했기 때문에 트랙이 준비되었어요.",
+   "원인 앞에 'Because'를 붙이고, 쉼표로 결과와 이어요.",
+   "두 문장과 뜻이 같고, 하나의 완전한 문장이에요. ✓"
+  ],
+  "why": {
+   "c": "쉼표 하나만으로는 완전한 두 절을 이을 수 없어요.",
+   "b": "'Because the volunteers worked all weekend.'는 혼자 있으면 문장 조각이에요.",
+   "a": "뜻이 바뀌었어요. 트랙이 준비된 게 그들이 일한 이유가 아니었어요."
+  }
+ },
+ "col-y7-sentence-106": {
+  "src": "c3b23988a5",
+  "hints": [
+   "두 생각은 어떻게 이어질까요?",
+   "버스가 고장 난 것이 취소된 이유예요."
+  ],
+  "steps": [
+   "완전한 두 절이 쉼표 하나로만 이어져 있어요. 두 번째가 첫 번째의 이유예요.",
+   "쉼표를 'because'로 바꿔요.",
+   "분명한 복문 하나가 돼요. ✓"
+  ],
+  "why": {
+   "d": "'because' 뒤에는 쉼표를 쓰지 않아요.",
+   "c": "쉼표가 주어와 그 동사를 떼어 놓았고, 두 절은 여전히 붙어 있어요.",
+   "b": "'although'는 반대되는 내용을 보여 주는데, 버스 고장은 이유예요."
+  }
+ },
+ "col-y7-spelling-001": {
+  "src": "ac6420f61f",
+  "hints": [
+   "이 낱말은 'i before e'(e보다 i가 먼저) 규칙을 따르지 않아요.",
+   "e가 먼저 와요: w-e-…"
+  ],
+  "steps": [
+   "'weird'는 잘 알려진 예외예요. 앞에 c가 없는데도 e가 i보다 먼저 와요.",
+   "w-e-i-r-d: weird.",
+   "We heard a weird noise coming from the shed. ✓"
+  ],
+  "why": {
+   "wierd": "'i before e' 규칙을 따랐지만, 'weird'는 그 규칙의 예외예요.",
+   "weerd": "모음을 소리 나는 대로 썼어요."
+  }
+ },
+ "col-y7-spelling-002": {
+  "src": "98ef84dfd0",
+  "hints": [
+   "어떤 낱말은 빨리 말하다 보면 글자 하나가 빠져요.",
+   "천천히 말해 보세요: li – brar – y."
+  ],
+  "steps": [
+   "사람들은 흔히 'libary'라고 말하지만, 글로 쓸 때는 가운데에도 r이 있어요.",
+   "'library'에는 r이 두 개 있어요: l-i-b-r-a-r-y.",
+   "The library was closed for the public holiday. ✓"
+  ],
+  "why": {
+   "b": "'closed'는 바르게 썼어요.",
+   "c": "'public'은 바르게 썼어요.",
+   "d": "'holiday'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-003": {
+  "src": "eaf4a29846",
+  "hints": [
+   "기본 낱말은 'true'예요.",
+   "이 낱말은 -ly 앞에서 e를 빼는 몇 안 되는 낱말 중 하나예요."
+  ],
+  "steps": [
+   "대부분의 낱말은 -ly 앞에서 e를 그대로 둬요(lovely, safely). 하지만 'true'는 e를 빼요.",
+   "true − e + ly = truly.",
+   "I am truly sorry for breaking your ruler. ✓"
+  ],
+  "why": {
+   "truely": "'true'의 e를 그대로 뒀어요. 'truly'는 e를 빼는 특별한 낱말이에요.",
+   "truley": "e를 빼지 않고 자리만 옮겼어요."
+  }
+ },
+ "col-y7-spelling-004": {
+  "src": "d16600f373",
+  "hints": [
+   "어떤 낱말은 'great'에서 온 것처럼 들리지만, 사실은 아니에요.",
+   "'gratitude'(감사)와 같은 어근에서 왔어요."
+  ],
+  "steps": [
+   "'grateful'은 '고마워하는'이라는 뜻이에요. 'great'가 아니라 'gratitude'와 관련 있어요.",
+   "g-r-a-t-e-f-u-l: grateful.",
+   "Our neighbours were grateful for the help after the storm. ✓"
+  ],
+  "why": {
+   "*": "낱말을 하나씩 천천히 읽으며 철자를 확인해 보세요.",
+   "w2": "'neighbours'는 바르게 썼어요. 호주 영어에서는 -our 끝을 그대로 써요."
+  }
+ },
+ "col-y7-spelling-005": {
+  "src": "e4b55a1bb8",
+  "hints": [
+   "기본 낱말은 'argue'예요.",
+   "이 낱말은 -ment 앞에서 e를 빼요."
+  ],
+  "steps": [
+   "대부분의 낱말은 -ment 앞에서 e를 그대로 둬요(excitement, movement). 하지만 'argue'는 e를 빼요.",
+   "argue − e + ment = argument.",
+   "The two teams had an argument about the score. ✓"
+  ],
+  "why": {
+   "arguement": "'argue'의 e를 그대로 뒀어요. 'argument'는 e를 빼요.",
+   "argumant": "-mant라고 썼어요. 접미사는 -ment예요."
+  }
+ },
+ "col-y7-spelling-006": {
+  "src": "f68cdd1939",
+  "hints": [
+   "어떤 낱말은 동사 'govern'(다스리다)에서 만들어졌어요.",
+   "govern + ment. 빠진 글자가 있나요?"
+  ],
+  "steps": [
+   "'government' = govern + ment. 말할 때 'govern'의 n이 잘 안 들려서 빠뜨리기 쉬워요.",
+   "govern + ment = government.",
+   "The local government opened a new skate park. ✓"
+  ],
+  "why": {
+   "a": "'local'은 바르게 썼어요.",
+   "c": "'opened'는 바르게 썼어요.",
+   "d": "'skate'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-007": {
+  "src": "ee824397cf",
+  "hints": [
+   "기본 낱말은 'sincere'예요.",
+   "접미사가 자음으로 시작하면 e를 그대로 둬요."
+  ],
+  "steps": [
+   "sincerely = sincere + ly.",
+   "e를 그대로 둬요: sincere + ly = sincerely.",
+   "I sincerely hope you feel better soon. ✓"
+  ],
+  "why": {
+   "sincerly": "'sincere'의 e를 뺐어요. -ly는 자음으로 시작하니까 e를 그대로 둬요.",
+   "sincearly": "가운데를 'early'처럼 썼어요."
+  }
+ },
+ "col-y7-spelling-008": {
+  "src": "59be189a7b",
+  "hints": [
+   "앞부분을 천천히 말해 보세요. r 소리가 들리나요?",
+   "sur + prise."
+  ],
+  "steps": [
+   "사람들이 빨리 말할 때 'surprise'의 첫 번째 r을 자주 빼먹어요.",
+   "s-u-r-p-r-i-s-e: surprise.",
+   "The class planned a surprise party for Mrs Nguyen. ✓"
+  ],
+  "why": {
+   "suprise": "첫 번째 r을 빠뜨렸어요. 천천히 말해 보세요: sur – prise.",
+   "surprize": "z를 썼어요. 이 낱말의 끝은 -ise로 써요."
+  }
+ },
+ "col-y7-spelling-009": {
+  "src": "03297d679a",
+  "hints": [
+   "이 낱말은 ir + resist + ible이에요.",
+   "'irreversible'을 떠올려 보세요: ir + resist + 같은 끝."
+  ],
+  "steps": [
+   "irresistible = ir(아니다) + resist + ible. 접두사 ir-는 r 앞에 붙으니까 r이 두 개가 돼요.",
+   "ir + resist + ible = irresistible.",
+   "The smell of fresh bread was irresistible. ✓"
+  ],
+  "why": {
+   "irresistable": "-able을 썼어요. 'resist'는 -ible이 붙어요(resistible, irresistible).",
+   "iresistible": "r을 하나 빠뜨렸어요. 접두사 ir-가 'resistible' 앞에 붙어요."
+  }
+ },
+ "col-y7-spelling-010": {
+  "src": "f5da377147",
+  "hints": [
+   "-ant나 -ent로 끝나는 낱말을 찾아보세요.",
+   "명사 'independence'를 떠올려 보세요. -ence로 끝나요."
+  ],
+  "steps": [
+   "명사가 -ence로 끝나면 형용사는 보통 -ent로 끝나요: independence → independent.",
+   "independent는 -ent로 끝나요.",
+   "My older sister wants to be more independent next year. ✓"
+  ],
+  "why": {
+   "a": "'My'는 바르게 썼어요.",
+   "b": "'older'는 바르게 썼어요.",
+   "c": "'sister'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-011": {
+  "src": "5f67c44638",
+  "hints": [
+   "이 낱말에서 두 번 겹쳐 쓰는 글자는 한 쌍뿐이에요.",
+   "c는 두 개, s는 하나."
+  ],
+  "steps": [
+   "'occasion'은 c가 두 개지만 s는 하나뿐이에요.",
+   "o-cc-a-s-i-o-n: occasion.",
+   "Grandma's eightieth birthday was a special occasion. ✓"
+  ],
+  "why": {
+   "occassion": "s를 두 번 썼어요. 겹쳐 쓰는 건 c뿐이에요.",
+   "ocasion": "c를 하나 빠뜨렸어요. c는 두 개예요."
+  }
+ },
+ "col-y7-spelling-012": {
+  "src": "a0d4d4e0b2",
+  "hints": [
+   "어떤 낱말에는 겹쳐 쓰는 글자가 세 쌍 있어요.",
+   "m 두 개, t 두 개, e 두 개."
+  ],
+  "steps": [
+   "'committee'에는 mm, tt, ee가 있어요.",
+   "c-o-mm-i-tt-ee: committee.",
+   "The school committee meets every second Tuesday in the library. ✓"
+  ],
+  "why": {
+   "*": "낱말을 하나씩 꼼꼼히 확인해 보세요.",
+   "w7": "'Tuesday'는 바르게 썼어요.",
+   "w10": "'library'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-013": {
+  "src": "59838e201b",
+  "hints": [
+   "기본 낱말은 'appear'예요.",
+   "'disappearance'처럼 -ance로 끝나요."
+  ],
+  "steps": [
+   "appearance = appear + ance.",
+   "'appear'(p가 두 개)를 그대로 두고 -ance를 붙여요: appearance.",
+   "Kai changed his appearance for the school play. ✓"
+  ],
+  "why": {
+   "appearence": "-ence를 썼어요. 'appear'에는 -ance가 붙어요.",
+   "apearance": "p를 하나 빠뜨렸어요. 'appear'에는 p가 두 개 있어요."
+  }
+ },
+ "col-y7-spelling-014": {
+  "src": "63b310d003",
+  "hints": [
+   "'principle'과 소리가 똑같은 낱말이 두 개 있어요.",
+   "어느 쪽이 학교의 교장을 뜻할까요?"
+  ],
+  "steps": [
+   "principle = 원칙이나 믿음. principal = 학교의 교장(또는 '주된'). 'principle'은 철자는 맞지만 이 문장의 뜻에 맞지 않는 낱말이에요.",
+   "학교의 교장은 'principal'이에요. 기억하는 법: the principal is your pal(교장 선생님은 내 친구).",
+   "The new principal welcomed the families to the open night. ✓"
+  ],
+  "why": {
+   "a": "'new'는 바르게 쓰였어요.",
+   "c": "'welcomed'는 바르게 쓰였어요.",
+   "d": "'families'는 바르게 쓰였어요."
+  }
+ },
+ "col-y7-spelling-015": {
+  "src": "62b553d028",
+  "hints": [
+   "여기서 이 낱말은 물건·일의 이름(명사)일까요, 동작(동사)일까요?",
+   "호주 영어에서는 practice = 명사, practise = 동사예요. advice(명사)와 advise(동사)를 떠올려 보세요."
+  ],
+  "steps": [
+   "'netball ______'은 어떤 일의 이름이니까 명사예요.",
+   "명사는 c로 써요: practice. (동사는 'practise'예요: We practise every week.)",
+   "We have netball practice after school on Thursday. ✓"
+  ],
+  "why": {
+   "practise": "'practise'는 철자는 맞지만 이 문장의 뜻에 맞지 않는 낱말이에요. 동사거든요. 여기서는 명사(넷볼 연습)가 필요하니까 -ice로 끝나요.",
+   "practis": "이런 낱말은 없어요. 명사는 -ice로 써요."
+  }
+ },
+ "col-y7-spelling-016": {
+  "src": "5b4bde0c6c",
+  "hints": [
+   "이 낱말에는 겹쳐 쓰는 글자가 두 쌍 있어요.",
+   "r 두 개와 s 두 개."
+  ],
+  "steps": [
+   "'embarrassed'에는 rr과 ss가 있어요.",
+   "e-m-b-a-rr-a-ss-e-d: embarrassed.",
+   "Tom was embarrassed when he tripped on stage. ✓"
+  ],
+  "why": {
+   "embarassed": "r을 하나 빠뜨렸어요. r과 s 둘 다 두 개씩이에요.",
+   "embarrased": "s를 하나 빠뜨렸어요."
+  }
+ },
+ "col-y7-spelling-017": {
+  "src": "a3e2dc3213",
+  "hints": [
+   "어떤 낱말에서 겹쳐 쓴 글자의 자리가 틀렸어요.",
+   "기억하는 법: 셔츠 깃(collar, c)은 하나, 소매(sleeves, s)는 두 개."
+  ],
+  "steps": [
+   "'necessary'는 c가 하나, s가 두 개예요.",
+   "n-e-c-e-ss-a-r-y: necessary.",
+   "It is necessary to wear a hat in the playground. ✓"
+  ],
+  "why": {
+   "b": "'wear'는 바르게 썼어요.",
+   "c": "'hat'은 바르게 썼어요.",
+   "d": "'playground'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-018": {
+  "src": "8a5a2f5065",
+  "hints": [
+   "이 낱말은 'science'와 어근이 같아요.",
+   "con + sci + ous."
+  ],
+  "steps": [
+   "'conscious'는 라틴어 'scire'(알다)에서 왔어요. 'science', 'conscience'도 마찬가지예요.",
+   "con + sci + ous = conscious.",
+   "The swimmer was conscious of the strong current. ✓"
+  ],
+  "why": {
+   "concious": "ci 앞의 s를 빠뜨렸어요. 어근은 'science'처럼 'sci'예요.",
+   "conshus": "낱말을 소리 나는 대로 썼어요."
+  }
+ },
+ "col-y7-spelling-019": {
+  "src": "08215dff0f",
+  "hints": [
+   "c 뒤에 오는 ie와 ei의 철자 규칙을 떠올려 보세요.",
+   "이 낱말에는 소리 나지 않는 p도 있어요. 'receive'에 p를 더한 것처럼요."
+  ],
+  "steps": [
+   "'receipt'는 'receive'에서 왔어요. c 뒤에서는 모음을 ei로 쓰고, 소리 나지 않는 p가 있어요.",
+   "r-e-c-e-i-p-t: receipt.",
+   "Dad stapled the cheque to the receipt so it would not get lost. ✓"
+  ],
+  "why": {
+   "*": "낱말을 하나씩 꼼꼼히 확인해 보세요.",
+   "w4": "'cheque'는 바르게 썼어요. 은행 수표를 호주식으로 쓴 철자예요."
+  }
+ },
+ "col-y7-spelling-020": {
+  "src": "5e93f1d5e5",
+  "hints": [
+   "동사는 'maintain'이지만, 명사에서는 'tain'이 그대로 남지 않아요.",
+   "main – ten – ance."
+  ],
+  "steps": [
+   "'explain → explanation'처럼, 명사가 되면서 기본 낱말의 철자가 바뀌어요.",
+   "main + ten + ance = maintenance.",
+   "The pool is closed for maintenance this week. ✓"
+  ],
+  "why": {
+   "maintainance": "'maintain'을 그대로 썼어요. 명사에서는 'mainten-'으로 바뀌어요.",
+   "maintenence": "-ence를 썼어요. 끝은 -ance예요."
+  }
+ },
+ "col-y7-spelling-021": {
+  "src": "16801e3ab5",
+  "hints": [
+   "어떤 낱말은 그리스어에서 왔고, 맨 앞에 소리 나지 않는 글자가 있어요.",
+   "그리스어 어근 'psych'는 '마음'이라는 뜻이고, 'k' 소리는 ch로 써요."
+  ],
+  "steps": [
+   "psychology = psych(마음) + ology(~에 대한 학문).",
+   "p-s-y-c-h-o-l-o-g-y: psychology.",
+   "My cousin is studying psychology at university. ✓"
+  ],
+  "why": {
+   "a": "'My'는 바르게 썼어요.",
+   "b": "'cousin'은 바르게 썼어요.",
+   "c": "'studying'은 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-022": {
+  "src": "0edf753f29",
+  "hints": [
+   "기본 낱말은 'occur'예요.",
+   "마지막 음절에 강세가 있으니까(oc-CUR) -ence 앞에서 r을 두 번 써요."
+  ],
+  "steps": [
+   "occur는 모음 하나 + 자음 하나로 끝나고, 강세가 'cur'에 있어요.",
+   "occur + r + ence = occurrence.",
+   "Snow in Perth is a very rare occurrence. ✓"
+  ],
+  "why": {
+   "occurence": "r을 두 번 쓰지 않았어요. 'occur'는 모음으로 시작하는 접미사 앞에서 r을 두 번 써요(occurred, occurrence).",
+   "occurrance": "-ance를 썼어요. 끝은 -ence예요."
+  }
+ },
+ "col-y7-spelling-023": {
+  "src": "91b0bc51de",
+  "hints": [
+   "이 낱말은 'knowledge'처럼 끝나지 않아요.",
+   "d가 없어요: …l-e-g-e."
+  ],
+  "steps": [
+   "'privilege'는 d 없이 -lege로 끝나요.",
+   "priv + i + lege = privilege.",
+   "It was a privilege to meet the author. ✓"
+  ],
+  "why": {
+   "priviledge": "d를 넣었어요. 'knowledge'와 달리 이 낱말은 -lege로 끝나요.",
+   "privelege": "두 번째 부분에 e를 썼어요. 'privi'예요."
+  }
+ },
+ "col-y7-spelling-024": {
+  "src": "78113a8e8f",
+  "hints": [
+   "기본 낱말은 'humour'예요.",
+   "'humour', 'vigour' 같은 낱말은 -ous 앞에서 u를 빼요."
+  ],
+  "steps": [
+   "호주 영어에서는 'humour'를 -our로 쓰지만, 형용사는 u를 빼요: humorous.",
+   "humour − u + ous = humorous.",
+   "The speaker told a humorous story about her dog. ✓"
+  ],
+  "why": {
+   "humourous": "'humour'를 그대로 썼어요. 호주 영어에서 -our 낱말은 -ous 앞에서 u를 빼요: humour → humorous.",
+   "humerous": "e를 썼어요. 기본 낱말은 'humour'예요."
+  }
+ },
+ "col-y7-spelling-025": {
+  "src": "ab795f003b",
+  "hints": [
+   "-ance나 -ence로 끝나는 긴 명사를 찾아보세요.",
+   "동사는 'persevere'(끈기 있게 계속하다)예요. 명사는 -ance로 끝나요."
+  ],
+  "steps": [
+   "perseverance는 persevere에서 왔어요. 끝의 e를 빼고 -ance를 붙여요.",
+   "persever + ance = perseverance.",
+   "The athlete's perseverance paid off at the state carnival. ✓"
+  ],
+  "why": {
+   "a": "'athlete's'는 바르게 썼어요.",
+   "c": "'state'는 바르게 썼어요.",
+   "d": "'carnival'은 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-101": {
+  "src": "cce449d2cc",
+  "hints": [
+   "c 뒤에 오는 ie와 ei의 철자 규칙을 떠올려 보세요.",
+   "모음 앞에 c가 있나요?"
+  ],
+  "steps": [
+   "모음 앞에 c가 없으니까 ie로 써요.",
+   "b-e-l-i-e-f: belief.",
+   "It is my belief that everyone deserves a fair go. ✓"
+  ],
+  "why": {
+   "beleif": "i와 e의 자리를 바꿨어요. 앞에 c가 없으니까 ie예요.",
+   "beleaf": "끝부분을 나뭇잎(leaf)처럼 썼어요."
+  }
+ },
+ "col-y7-spelling-102": {
+  "src": "cc6d4afaba",
+  "hints": [
+   "어떤 낱말에 글자가 하나 더 들어갔어요.",
+   "'till'은 l이 두 개지만, 이 낱말은 하나뿐이에요."
+  ],
+  "steps": [
+   "'until'은 l 하나로 끝나요.",
+   "u-n-t-i-l: until.",
+   "We cannot start the game until everyone is here. ✓"
+  ],
+  "why": {
+   "a": "'cannot'은 바르게 썼어요.",
+   "b": "'start'는 바르게 썼어요.",
+   "d": "'everyone'은 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-103": {
+  "src": "f8289e93f9",
+  "hints": [
+   "낱말의 모든 부분을 소리 내어 말해 보세요.",
+   "'Feb' 바로 뒤에 r이 있어요."
+  ],
+  "steps": [
+   "많은 사람이 'Febuary'라고 말하지만, 글로 쓸 때는 'Feb' 뒤에 r이 있어요.",
+   "F-e-b-r-u-a-r-y: February.",
+   "School starts again in late February. ✓"
+  ],
+  "why": {
+   "Febuary": "첫 번째 r을 빠뜨렸어요. 천천히 말해 보세요: Feb – ru – ar – y.",
+   "Febrary": "u를 빠뜨렸어요."
+  }
+ },
+ "col-y7-spelling-104": {
+  "src": "5cfc7bee8c",
+  "hints": [
+   "어떤 낱말은 'ㅆ'(s) 소리로 끝나요.",
+   "많은 명사가 -ance로 끝나요: distance, balance, entrance."
+  ],
+  "steps": [
+   "이 명사의 끝 's' 소리는 ce로 써요.",
+   "d-i-s-t-a-n-c-e: distance.",
+   "We could hear the thunder rumbling in the distance. ✓"
+  ],
+  "why": {
+   "*": "낱말을 하나씩 꼼꼼히 확인해 보세요.",
+   "w6": "'rumbling'은 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-105": {
+  "src": "6dbdf8a1cc",
+  "hints": [
+   "이 낱말은 'weight'처럼 쓰지만, h로 시작해요.",
+   "h + eight."
+  ],
+  "steps": [
+   "'height'는 h 뒤에 'eight'와 같은 글자를 써요.",
+   "h + eight = height.",
+   "Measure the height of the bean plant every day. ✓"
+  ],
+  "why": {
+   "hieght": "e와 i의 자리를 바꿨어요.",
+   "hight": "e를 빠뜨렸어요."
+  }
+ },
+ "col-y7-spelling-106": {
+  "src": "ea65c25ed0",
+  "hints": [
+   "'a big' 뒤에는 명사가 와야 해요.",
+   "affect = 동사(영향을 주다). effect = 명사(결과, 영향)."
+  ],
+  "steps": [
+   "'a big' 뒤에는 명사가 필요해요. 'affect'는 철자는 맞지만 이 문장의 뜻에 맞지 않는 낱말이에요.",
+   "명사는 'effect'예요: the storm had a big effect.",
+   "The storm had a big effect on the wheat crops. ✓"
+  ],
+  "why": {
+   "a": "'storm'은 바르게 쓰였어요.",
+   "b": "'big'은 바르게 쓰였어요.",
+   "d": "'crops'는 바르게 쓰였어요."
+  }
+ },
+ "col-y7-spelling-107": {
+  "src": "43bfe74fa0",
+  "hints": [
+   "마지막 부분이 잘 안 들려요.",
+   "-dar로 끝나요."
+  ],
+  "steps": [
+   "마지막 모음에 강세가 없어서 틀리게 짐작하기 쉬워요.",
+   "cal + en + dar = calendar.",
+   "Write the excursion date on the calendar. ✓"
+  ],
+  "why": {
+   "calender": "-er을 썼어요. 끝은 -ar이에요.",
+   "calandar": "가운데에 a를 썼어요. 'cal-en-dar'예요."
+  }
+ },
+ "col-y7-spelling-108": {
+  "src": "b13e07c4b5",
+  "hints": [
+   "'엉'(ung) 소리를 특이한 방법으로 써요.",
+   "'league'처럼 소리 나지 않는 ue로 끝나요."
+  ],
+  "steps": [
+   "모음 소리는 o로 쓰고, 낱말은 소리 나지 않는 ue가 붙은 -ngue로 끝나요.",
+   "t-o-n-g-u-e: tongue.",
+   "The lizard flicked its tongue in and out. ✓"
+  ],
+  "why": {
+   "tounge": "o와 u의 자리를 바꿨어요.",
+   "tung": "낱말을 소리 나는 대로 썼어요."
+  }
+ },
+ "col-y7-spelling-109": {
+  "src": "0b154f7a21",
+  "hints": [
+   "기본 낱말은 'notice'예요.",
+   "e를 빼면 c가 'ㅋ'(k) 소리가 나 버려요."
+  ],
+  "steps": [
+   "-ce나 -ge로 끝나는 낱말은 -able 앞에서 e를 그대로 둬요. 그래야 c나 g가 부드러운 소리로 남아요: noticeable, manageable.",
+   "notice + able = noticeable.",
+   "There was a noticeable change in the weather. ✓"
+  ],
+  "why": {
+   "noticable": "e를 뺐어요. c가 부드러운 소리('ㅅ')로 남도록 e를 그대로 둬요.",
+   "noticeible": "-ible을 썼어요. 기본 낱말 'notice'에는 -able이 붙어요."
+  }
+ },
+ "col-y7-spelling-110": {
+  "src": "95f4f8e776",
+  "hints": [
+   "-able이나 -ible로 끝나는 낱말을 찾아보세요.",
+   "'responsibility'를 떠올려 보세요."
+  ],
+  "steps": [
+   "명사가 'responsibility'니까 형용사는 -ible로 끝나요.",
+   "respons + ible = responsible.",
+   "Each student is responsible for packing their own bag. ✓"
+  ],
+  "why": {
+   "a": "'student'는 바르게 썼어요.",
+   "c": "'packing'은 바르게 썼어요.",
+   "d": "'own'은 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-111": {
+  "src": "0db1d8e058",
+  "hints": [
+   "이 명사는 동사 'speak'에서 왔지만, 철자가 바뀌어요.",
+   "여기서 긴 '이' 소리(long e)는 ee로 써요."
+  ],
+  "steps": [
+   "speak → speech. 명사에서는 모음을 ee로 써요.",
+   "s-p-e-e-c-h: speech.",
+   "The new principal gave a short speech at assembly. ✓"
+  ],
+  "why": {
+   "*": "낱말을 하나씩 꼼꼼히 확인해 보세요.",
+   "w3": "'principal'은 바르게 썼어요. 학교의 교장이라는 뜻이에요."
+  }
+ },
+ "col-y7-spelling-112": {
+  "src": "83a73943dc",
+  "hints": [
+   "기본 낱말은 'exist'예요.",
+   "'insistence'처럼 -ence로 끝나요."
+  ],
+  "steps": [
+   "existence = exist + ence.",
+   "exist + ence = existence.",
+   "Scientists are studying the existence of water on Mars. ✓"
+  ],
+  "why": {
+   "existance": "-ance를 썼어요. 'exist'에는 -ence가 붙어요.",
+   "existense": "s를 썼어요. 끝은 -ence로 써요."
+  }
+ },
+ "col-y7-spelling-113": {
+  "src": "4dadf24a14",
+  "hints": [
+   "기본 낱말은 'refer'예요.",
+   "re-FER라고 말해 보세요. 강세가 마지막 부분에 있으니까 마지막 자음을 두 번 써요."
+  ],
+  "steps": [
+   "refer는 모음 하나 + 자음 하나로 끝나고, 강세가 'fer'에 있어요.",
+   "refer + r + ed = referred.",
+   "The teacher referred to the map on the wall. ✓"
+  ],
+  "why": {
+   "refered": "r을 두 번 쓰지 않았어요. re-FER는 마지막 음절에 강세가 있어요.",
+   "reffered": "r 대신 f를 두 번 썼어요."
+  }
+ },
+ "col-y7-spelling-114": {
+  "src": "0d9d99b598",
+  "hints": [
+   "규칙을 써 보세요: c 뒤가 아니면 e보다 i가 먼저(i before e, except after c).",
+   "모음 앞에 c가 있나요?"
+  ],
+  "steps": [
+   "모음 앞에 c가 없으니까 ie로 써요.",
+   "r-e-l-i-e-f: relief.",
+   "It was a big relief to finish the cross-country race. ✓"
+  ],
+  "why": {
+   "b": "'finish'는 바르게 썼어요.",
+   "c": "'cross-country'는 바르게 썼어요.",
+   "d": "'race'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-115": {
+  "src": "a70addd298",
+  "hints": [
+   "앞부분은 'guard'처럼 써요.",
+   "guar + an + tee."
+  ],
+  "steps": [
+   "g 뒤의 u는 소리가 나지 않고, 가운데 모음은 잘 안 들려요.",
+   "guar + an + tee = guarantee.",
+   "The shop gave us a two-year guarantee on the fridge. ✓"
+  ],
+  "why": {
+   "guarentee": "가운데에 e를 썼어요. 'guar-an-tee'예요.",
+   "garantee": "g 뒤의 소리 나지 않는 u를 빠뜨렸어요."
+  }
+ },
+ "col-y7-spelling-116": {
+  "src": "c197703d5b",
+  "hints": [
+   "이 낱말은 'i before e' 규칙의 예외예요.",
+   "'reign'처럼 소리 나지 않는 g로 끝나요."
+  ],
+  "steps": [
+   "'foreign'은 ei로 쓰고, 'reign'처럼 소리 나지 않는 g가 있어요.",
+   "f-o-r-e-i-g-n: foreign.",
+   "She can speak two foreign languages. ✓"
+  ],
+  "why": {
+   "foriegn": "'i before e' 규칙을 따랐어요. 'foreign'은 예외예요.",
+   "forein": "소리 나지 않는 g를 빠뜨렸어요."
+  }
+ },
+ "col-y7-spelling-117": {
+  "src": "2256e178e3",
+  "hints": [
+   "이 명사는 'respond'에서 왔어요.",
+   "'expend'에서 온 'expense'처럼 -nse로 끝나요."
+  ],
+  "steps": [
+   "respond → response. expend → expense와 같아요.",
+   "r-e-s-p-o-n-s-e: response.",
+   "The fire brigade was praised for its quick response to the call. ✓"
+  ],
+  "why": {
+   "*": "낱말을 하나씩 꼼꼼히 확인해 보세요.",
+   "w3": "'brigade'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-118": {
+  "src": "4e8fedff92",
+  "hints": [
+   "이 낱말은 '천 년'이라는 뜻이에요.",
+   "mill(천) + enn(해, 'annual'처럼) + ium."
+  ],
+  "steps": [
+   "millennium = mille(천) + annus(해). 두 어근 모두 겹쳐 쓰는 글자를 가져와요.",
+   "m-i-ll-e-nn-i-u-m: millennium.",
+   "The old fig tree has stood for almost a millennium. ✓"
+  ],
+  "why": {
+   "millenium": "n을 하나 빠뜨렸어요. 어근 'annus'(해)에서 n 두 개가 와요.",
+   "milennium": "l을 하나 빠뜨렸어요. 'mille'에는 l이 두 개 있어요."
+  }
+ },
+ "col-y7-spelling-119": {
+  "src": "c766962a74",
+  "hints": [
+   "여기서 두 낱말이 -ence나 -ent 소리로 끝나요. 틀린 건 하나뿐이에요.",
+   "명사가 'relevance'니까 형용사는 -ant로 끝나요."
+  ],
+  "steps": [
+   "relevance → relevant → irrelevant.",
+   "ir + relev + ant = irrelevant.",
+   "The lawyer said that the new evidence was irrelevant. ✓"
+  ],
+  "why": {
+   "a": "'lawyer'는 바르게 썼어요.",
+   "b": "'new'는 바르게 썼어요.",
+   "c": "'evidence'는 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-120": {
+  "src": "e1aea2a602",
+  "hints": [
+   "이 낱말에서 겹쳐 쓰는 글자는 한 쌍뿐이에요.",
+   "r은 하나, s는 두 개."
+  ],
+  "steps": [
+   "'harass'는 r이 하나, s가 두 개예요.",
+   "h-a-r-a-ss: harass.",
+   "Visitors must not harass the seals on the beach. ✓"
+  ],
+  "why": {
+   "harrass": "r을 두 번 썼어요. 겹쳐 쓰는 건 s뿐이에요.",
+   "harras": "r을 두 번 쓰고 s를 하나 빠뜨렸어요."
+  }
+ },
+ "col-y7-spelling-121": {
+  "src": "da98d128bf",
+  "hints": [
+   "기본 낱말은 'mischief'예요.",
+   "mis – chie – vous: 세 음절뿐이에요."
+  ],
+  "steps": [
+   "mischievous는 mischief에서 왔어요. f가 v로 바뀌고 -ous가 붙어요.",
+   "mischief → mischiev + ous = mischievous.",
+   "The mischievous cockatoo pulled the pegs off the line. ✓"
+  ],
+  "why": {
+   "mischievious": "i를 하나 더 넣었어요. 끝에 '이어스'(ee-us) 소리는 없어요.",
+   "mischeivous": "i와 e의 자리를 바꿨어요."
+  }
+ },
+ "col-y7-spelling-122": {
+  "src": "8c05456afb",
+  "hints": [
+   "어떤 낱말에 글자가 하나 더 들어갔어요.",
+   "equip + ment. 'equip'에 t가 있나요?"
+  ],
+  "steps": [
+   "equipment = equip + ment. p 뒤에 t가 없어요.",
+   "e-q-u-i-p-m-e-n-t: equipment.",
+   "Bring your own equipment to the training session. ✓"
+  ],
+  "why": {
+   "a": "'Bring'은 바르게 썼어요.",
+   "b": "'own'은 바르게 썼어요.",
+   "d": "'session'은 바르게 썼어요."
+  }
+ },
+ "col-y7-spelling-123": {
+  "src": "f0d2743e03",
+  "hints": [
+   "l 두 개는 낱말의 가운데에 있어요.",
+   "par + all + el."
+  ],
+  "steps": [
+   "가운데의 l 두 개를 나란한 두 줄(평행선)이라고 생각해 보세요.",
+   "p-a-r-a-ll-e-l: parallel.",
+   "Draw two parallel lines on the page. ✓"
+  ],
+  "why": {
+   "paralell": "l 두 개를 끝에 썼어요. l 두 개는 가운데에 와요.",
+   "paralel": "l을 하나 빠뜨렸어요."
+  }
+ },
+ "col-y7-spelling-124": {
+  "src": "6e787f355b",
+  "hints": [
+   "기본 낱말은 'vigour'예요.",
+   "humour → humorous를 떠올려 보세요."
+  ],
+  "steps": [
+   "호주 영어에서는 'vigour'라고 쓰지만, 형용사는 u를 빼요: vigorous.",
+   "vigour − u + ous = vigorous.",
+   "After a vigorous game of footy, the players rested. ✓"
+  ],
+  "why": {
+   "vigourous": "'vigour'를 그대로 썼어요. 호주 영어에서 -our 낱말은 -ous 앞에서 u를 빼요.",
+   "vigerous": "e를 썼어요. 기본 낱말은 'vigour'예요."
+  }
+ },
+ "col-y7-spelling-125": {
+  "src": "7869a370b0",
+  "hints": [
+   "어떤 낱말에 '미리, 앞서'라는 뜻의 접두사가 있어요.",
+   "fore + see + able."
+  ],
+  "steps": [
+   "foreseeable = fore(미리) + see + able. 접두사 fore-는 e를 그대로 둬요.",
+   "fore + see + able = foreseeable.",
+   "The council will repair the bridge in the foreseeable future. ✓"
+  ],
+  "why": {
+   "a": "'council'은 바르게 썼어요.",
+   "b": "'repair'는 바르게 썼어요.",
+   "c": "'bridge'는 바르게 썼어요."
+  }
+ },
+ "col-y7-wordclass-001": {
+  "src": "68b74d321e",
+  "hints": [
+   "이 낱말은 합창단이 어떻게 노래했는지 꾸며 줘요.",
+   "동사를 꾸미는 말은 부사이고, 많은 부사가 -ly로 끝나요."
+  ],
+  "steps": [
+   "빈칸은 합창단이 어떻게 노래했는지(동사) 알려 줘요.",
+   "부사가 동사를 꾸며요: sang beautifully.",
+   "The choir sang beautifully at the end-of-year concert. ✓"
+  ],
+  "why": {
+   "a": "'beautiful'은 형용사예요. 명사를 꾸미는데, 여기서는 어떻게 노래했는지 꾸며야 해요.",
+   "d": "'beauty'는 명사예요.",
+   "b": "'beautify'는 '아름답게 만들다'라는 뜻의 동사예요."
+  }
+ },
+ "col-y7-wordclass-002": {
+  "src": "66632d86c7",
+  "hints": [
+   "전치사는 어떤 것이 다른 것과 비교해 어디에, 언제 있는지 보여 줘요.",
+   "도마뱀은 어디에 숨었나요?"
+  ],
+  "steps": [
+   "전치사는 명사를 문장의 나머지와 이어 주고, 흔히 위치를 보여 줘요.",
+   "'under'는 도마뱀이 바위를 기준으로 어디에 있는지 보여 줘요.",
+   "Under the rock — 장소예요. ✓"
+  ],
+  "why": {
+   "a": "'skink'는 동물의 이름(명사)이에요.",
+   "b": "'hid'는 동작(동사)이에요.",
+   "d": "'flat'은 바위를 꾸며 줘요(형용사)."
+  },
+  "tip": "한국어는 '바위 밑에'처럼 위치를 나타내는 말이 명사 뒤에 오지만, 영어 전치사는 'under a rock'처럼 명사 앞에 와요."
+ },
+ "col-y7-wordclass-003": {
+  "src": "d5099c5815",
+  "hints": [
+   "접속사는 두 절을 이어 줘요.",
+   "어떤 낱말이 이유를 이끌까요?"
+  ],
+  "steps": [
+   "접속사는 절과 절을 이어 줘요.",
+   "'because'는 'We stayed inside'와 그 이유 'the wind was too strong'을 이어 줘요.",
+   "동작과 그 이유를 이어 줘요. ✓"
+  ],
+  "why": {
+   "a": "'stayed'는 동사예요.",
+   "b": "'inside'는 어디인지 알려 줘요(부사).",
+   "d": "'strong'은 바람을 꾸며 줘요(형용사)."
+  }
+ },
+ "col-y7-wordclass-004": {
+  "src": "70bf10ee1e",
+  "hints": [
+   "전치사는 흔히 위치를 보여 줘요: in, on, under, over, beside …",
+   "켈피(개)는 어디를 뛰어넘었나요?"
+  ],
+  "steps": [
+   "전치사는 명사가 문장의 나머지와 어떤 관계인지 보여 줘요.",
+   "'over'는 켈피가 문을 기준으로 어디로 뛰었는지 보여 줘요.",
+   "over the gate — 위치예요. ✓"
+  ],
+  "why": {
+   "*": "위치를 보여 주는 낱말을 찾아보세요.",
+   "w2": "'kelpie'는 개의 이름(명사)이에요.",
+   "w3": "'leapt'는 동작(동사)이에요.",
+   "w6": "'gate'는 물건의 이름(명사)이에요."
+  }
+ },
+ "col-y7-wordclass-005": {
+  "src": "7ed1ded05f",
+  "hints": [
+   "이 낱말은 Jordan이 어떻게 했는지 꾸며 줘요.",
+   "good = 형용사(a good test). well = 부사(did well)."
+  ],
+  "steps": [
+   "빈칸은 동사 'did'를 꾸며요.",
+   "동사는 부사가 꾸며요: did well.",
+   "Jordan studied hard and did well in the maths test. ✓"
+  ],
+  "why": {
+   "a": "'good'은 형용사예요. 누가 어떤 일을 어떻게 했는지 말할 때는 부사 'well'을 써요.",
+   "c": "'best'는 비교할 때 쓰는데, 여기서는 비교하는 것이 없어요.",
+   "b": "'goodly'는 'good'의 부사가 아니에요."
+  }
+ },
+ "col-y7-wordclass-006": {
+  "src": "71ba46159e",
+  "hints": [
+   "어느 낱말이 어떤 것의 이름일까요?",
+   "앞에 'a'나 'the'를 붙여 보세요: 'a ______'."
+  ],
+  "steps": [
+   "명사화는 동사를 명사로 바꾸는 거예요: decide → decision.",
+   "'a decision'은 어떤 것의 이름이니까 'decision'이 명사예요.",
+   "'a decision'이라고는 말하지만 'a decisive'라고는 말하지 않아요. ✓"
+  ],
+  "why": {
+   "c": "'decided'는 동사의 과거형이에요.",
+   "d": "'decisive'는 형용사예요(a decisive goal).",
+   "a": "'decidedly'는 부사예요."
+  }
+ },
+ "col-y7-wordclass-007": {
+  "src": "d2638c61a2",
+  "hints": [
+   "한정사는 명사 앞에 와서 어느 것인지, 몇 개인지 알려 줘요.",
+   "학생이 몇 명일까요?"
+  ],
+  "steps": [
+   "한정사에는 a, the, this, some, many, several, every 등이 있어요.",
+   "'Several'은 학생이 몇 명인지 알려 줘요.",
+   "Several students — 몇 명인지. ✓"
+  ],
+  "why": {
+   "b": "'students'는 명사예요.",
+   "c": "'forgot'은 동사예요.",
+   "d": "'hats'는 명사예요."
+  }
+ },
+ "col-y7-wordclass-008": {
+  "src": "f23b2fdafb",
+  "hints": [
+   "부사는 동사뿐 아니라 형용사도 꾸밀 수 있어요.",
+   "어느 낱말이 얼마나 차가운지 알려 줄까요?"
+  ],
+  "steps": [
+   "'cold'는 형용사예요. 다른 낱말이 얼마나 차가운지 알려 줘요.",
+   "'extremely'는 형용사 'cold'를 꾸미니까 부사예요.",
+   "얼마나 차가울까요? Extremely cold. ✓"
+  ],
+  "why": {
+   "a": "'water'는 명사예요.",
+   "b": "'jetty'는 명사예요.",
+   "d": "'cold'는 형용사예요. 물을 꾸며 줘요."
+  }
+ },
+ "col-y7-wordclass-009": {
+  "src": "05f3e0325b",
+  "hints": [
+   "사람은 셀 수 있나요?",
+   "fewer → 셀 수 있는 것. less → 셀 수 없는 것."
+  ],
+  "steps": [
+   "사람은 셀 수 있어요: one person, two people.",
+   "셀 수 있는 명사에는 'fewer'를 써요.",
+   "There were fewer people at the pool because of the cold weather. ✓"
+  ],
+  "why": {
+   "c": "'less'는 셀 수 없는 것에 써요(less water). 사람은 셀 수 있어요.",
+   "b": "'lesser'는 '덜 중요한'이라는 뜻이에요(a lesser prize).",
+   "d": "'little'은 셀 수 없는 것에 쓰고, 비교하는 말이 아니에요."
+  },
+  "tip": "한국어는 셀 수 있는지 없는지에 따라 '더 적은'을 다르게 말하지 않아요. 영어에서는 셀 수 있으면 fewer, 셀 수 없으면 less예요."
+ },
+ "col-y7-wordclass-010": {
+  "src": "c8863e5cb4",
+  "hints": [
+   "이 문장에는 절이 두 개 있어요.",
+   "어느 낱말이 둘을 이으면서 반대되는 내용을 보여 줄까요?"
+  ],
+  "steps": [
+   "'Ella wanted to swim'과 'the pool was closed'는 두 개의 절이에요.",
+   "'but'은 둘을 잇고 반대되는 내용을 보여 줘요.",
+   "but = 이어 주는 낱말. ✓"
+  ],
+  "why": {
+   "*": "두 절을 이어 주는 낱말을 찾아보세요.",
+   "w3": "'to'는 'swim'과 함께 'to swim'을 만들어요.",
+   "w8": "'was'는 동사예요."
+  }
+ },
+ "col-y7-wordclass-011": {
+  "src": "c95edaa094",
+  "hints": [
+   "동사에서 나온 명사를 찾아보세요.",
+   "destroy → destruction."
+  ],
+  "steps": [
+   "명사화는 동작을 '어떤 것'으로 바꿔요: destroy → destruction.",
+   "'The destruction of the wetland upset the community.'에서 주어는 'The destruction of the wetland'예요 — 동작이 명사가 되었어요.",
+   "'destruction' 앞에는 'the'를 붙일 수 있으니까 명사예요. ✓"
+  ],
+  "why": {
+   "d": "여기서 'destroyed'는 동사로 쓰였어요.",
+   "b": "'was destroyed'는 동사이고, 주어는 'The community'예요.",
+   "a": "'was destroyed'는 동사예요. 주어 'wetland'는 보통 명사예요."
+  }
+ },
+ "col-y7-wordclass-012": {
+  "src": "8155869f08",
+  "hints": [
+   "형용사는 명사를 꾸며요.",
+   "어느 문장에서 'light'가 무언가를 꾸밀까요?"
+  ],
+  "steps": [
+   "같은 낱말이 명사, 동사, 형용사가 될 수 있어요. 문장에서 어떤 일을 하는지 보세요.",
+   "'very light'는 책가방을 꾸미니까 형용사예요.",
+   "가방이 어떤가요? Light(무겁지 않아요). ✓"
+  ],
+  "why": {
+   "c": "여기서 'light'는 동작(동사)이에요.",
+   "d": "'The light'는 어떤 것의 이름(명사)이에요.",
+   "b": "'the light'는 어떤 것의 이름(명사)이에요."
+  }
+ },
+ "col-y7-wordclass-013": {
+  "src": "92b0cdab33",
+  "hints": [
+   "종속 접속사는 혼자서는 문장이 될 수 없는 절을 시작해요.",
+   "어느 낱말이 'it was late' 부분을 시작할까요?"
+  ],
+  "steps": [
+   "'Although it was late'는 혼자서는 문장이 될 수 없어요. 종속절이에요.",
+   "'Although'는 종속절을 시작하고, 그것을 'we kept reading'과 이어 줘요.",
+   "Although = even though(~인데도) — 이어 주는 낱말. ✓"
+  ],
+  "why": {
+   "b": "'late'는 형용사예요.",
+   "c": "'kept'는 동사예요.",
+   "d": "'reading'은 동사예요('kept reading'의 일부)."
+  }
+ },
+ "col-y7-wordclass-014": {
+  "src": "084fbd167f",
+  "hints": [
+   "추상명사는 보거나 만질 수 없는 생각이나 성질의 이름이에요.",
+   "어느 명사가 성질의 이름일까요?"
+  ],
+  "steps": [
+   "구체명사는 보거나 만질 수 있는 것의 이름이에요. 추상명사는 생각, 감정, 성질의 이름이에요.",
+   "'honesty'(정직함)는 성질이니까 추상명사예요.",
+   "정직함은 만질 수 없어요. ✓"
+  ],
+  "why": {
+   "a": "'Her'는 누구의 정직함인지 보여 줘요. 명사가 아니에요.",
+   "c": "'impressed'는 동사예요.",
+   "d": "'judges'는 구체명사예요. 심사위원은 눈으로 볼 수 있어요."
+  }
+ },
+ "col-y7-wordclass-101": {
+  "src": "e2d5ff3ef2",
+  "hints": [
+   "이 낱말은 개가 어떻게 짖었는지 알려 줘요.",
+   "부사는 흔히 -ly로 끝나요."
+  ],
+  "steps": [
+   "빈칸은 동사 'barked'를 꾸며요.",
+   "부사: barked loudly.",
+   "The dog barked loudly at the delivery van. ✓"
+  ],
+  "why": {
+   "a": "'loud'는 형용사예요. 개가 어떻게 짖었는지 꾸미려면 부사를 써요.",
+   "c": "'louder'는 두 가지를 비교해요.",
+   "b": "'loudest'는 셋 이상을 비교해요."
+  }
+ },
+ "col-y7-wordclass-102": {
+  "src": "7154aabafd",
+  "hints": [
+   "전치사는 위치를 보여 줘요.",
+   "고양이는 어디에서 잤나요?"
+  ],
+  "steps": [
+   "전치사는 어떤 것이 다른 것을 기준으로 어디에 있는지 보여 줘요.",
+   "'beneath'는 고양이가 어디에서 잤는지 보여 줘요.",
+   "beneath the table — 위치예요. ✓"
+  ],
+  "why": {
+   "a": "'cat'은 명사예요.",
+   "b": "'slept'는 동사예요.",
+   "d": "'old'는 형용사예요."
+  }
+ },
+ "col-y7-wordclass-103": {
+  "src": "01f4738a89",
+  "hints": [
+   "한정사는 명사 앞에 와서 어느 것인지, 몇 개인지 알려 줘요.",
+   "팀은 몇 개일까요?"
+  ],
+  "steps": [
+   "한정사에는 the, this, some, both, each, every 등이 있어요.",
+   "'Both'는 팀이 몇 개인지 알려 줘요.",
+   "Both teams — 두 팀. ✓"
+  ],
+  "why": {
+   "b": "'teams'는 명사예요.",
+   "c": "'played'는 동사예요.",
+   "d": "여기서 'final'은 명사예요(the grand final)."
+  }
+ },
+ "col-y7-wordclass-104": {
+  "src": "e9b2935963",
+  "hints": [
+   "어느 낱말이 어떤 것의 이름일까요?",
+   "'the ______ of the cave'에 넣어 보세요."
+  ],
+  "steps": [
+   "명사화는 동사를 명사로 바꾸는 거예요.",
+   "explore → exploration (the exploration of the cave).",
+   "'an exploration'은 어떤 것의 이름이에요. ✓"
+  ],
+  "why": {
+   "d": "'explored'는 동사의 과거형이에요.",
+   "b": "'exploratory'는 형용사예요(an exploratory walk).",
+   "c": "'explores'는 현재형 동사예요(she explores)."
+  }
+ },
+ "col-y7-wordclass-105": {
+  "src": "f69a99b122",
+  "hints": [
+   "부사는 동사의 뜻을 더해 줘요.",
+   "배가 부두에 완전히 도착했나요?"
+  ],
+  "steps": [
+   "동사는 'reached'예요. 한 낱말이 그 동작이 얼마나 이루어졌는지 바꿔요.",
+   "'almost'는 동사 'reached'를 꾸미니까 부사예요.",
+   "거의 그렇게 될 뻔했어요 — 'almost'가 얼마나인지 알려 줘요. ✓"
+  ],
+  "why": {
+   "*": "동사의 뜻을 바꿔 주는 낱말을 찾아보세요.",
+   "w4": "'reached'는 동사예요.",
+   "w7": "여기서 'before'는 전치사예요(before the storm).",
+   "w2": "'ferry'는 명사예요."
+  }
+ },
+ "col-y7-wordclass-106": {
+  "src": "8c7d7a9694",
+  "hints": [
+   "명사는 사람, 장소, 물건, 몸의 부분의 이름이에요.",
+   "어느 문장에서 'back' 앞에 'my'나 'the'를 붙여 무언가의 이름이 될까요?"
+  ],
+  "steps": [
+   "문장마다 'back'이 어떤 일을 하는지 보세요.",
+   "'my back'은 몸의 한 부분(등)의 이름이니까 명사예요.",
+   "my back — 어떤 것. ✓"
+  ],
+  "why": {
+   "b": "'come back'은 어디로인지 알려 줘요(부사).",
+   "a": "'back door'는 문을 꾸며 줘요(형용사).",
+   "d": "'will back'은 '지지하다'라는 뜻이에요(동사)."
+  }
+ },
+ "ex-col-y7-grammar-yearlevel": {
+  "src": "f4ea589638",
+  "title": "진짜 주어 찾기",
+  "steps": [
+   "중심 명사를 찾아요. 'of excursion rules'는 어떤 목록인지 알려 줄 뿐이에요.",
+   "주어는 단수인 'The list'니까 동사는 'is'예요.",
+   "'of' 부분을 가려 보세요: 'The list is on the noticeboard.' ✓"
+  ],
+  "answerText": "is"
+ },
+ "ex-col-y7-punctuation-yearlevel": {
+  "src": "6b9eaf1e83",
+  "title": "콜론일까, 세미콜론일까?",
+  "steps": [
+   "빈칸 뒤에 오는 말을 보세요. 'everyone helps pack up'은 그 규칙 하나가 무엇인지 설명해요.",
+   "콜론(:)은 완전한 절 뒤에서 설명이나 목록을 이끌어요. 세미콜론(;)은 관련 있고 무게가 같은 두 절을 이어요.",
+   "콜론은 '바로 이거예요'라는 뜻이에요: 규칙은 모두가 정리를 돕는 거예요. ✓"
+  ],
+  "answerText": ":"
+ },
+ "ex-col-y7-sentence-yearlevel": {
+  "src": "ecf8c08aae",
+  "title": "종속절 찾기",
+  "steps": [
+   "종속절에는 주어와 동사가 있지만 혼자서는 문장이 될 수 없어요. 흔히 until, because, when, although 같은 낱말로 시작해요.",
+   "'until the rain stopped'에는 주어(the rain)와 동사(stopped)가 있지만, 뒷말을 기다리게 해요.",
+   "'We played inside'는 혼자서도 뜻이 통하니까 주절이에요. ✓"
+  ],
+  "answerText": "until the rain stopped"
+ },
+ "ex-col-y7-spelling-yearlevel": {
+  "src": "1a6962beec",
+  "title": "-able을 쓸까, -ible을 쓸까?",
+  "steps": [
+   "기본 낱말 'rely'는 그 자체로 완전한 낱말이니까 끝은 보통 -able이에요. ('visible', 'possible' 같은 낱말은 접미사를 빼면 완전한 낱말이 아니에요.)",
+   "'rely'는 자음 + y로 끝나니까 y를 i로 바꿔요: reli + able = reliable.",
+   "아는 낱말로 확인해 보세요: depend → dependable. 완전한 낱말 + -able. ✓"
+  ],
+  "answerText": "reliable"
+ },
+ "ex-col-y7-wordclass-yearlevel": {
+  "src": "2ea7f42007",
+  "title": "형용사일까, 부사일까?",
+  "steps": [
+   "이 낱말이 무엇을 꾸미는지 물어보세요. 코알라가 어떻게 올라갔는지 알려 주니까 동사 'climbed'를 꾸며요.",
+   "동사를 꾸미는 말은 부사예요. 많은 부사는 형용사 + -ly예요: slow → slowly.",
+   "명사에는 'slow'(a slow koala), 동사에는 'slowly'(climbed slowly)를 써요. ✓"
+  ],
+  "answerText": "slowly"
+ }
+}

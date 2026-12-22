@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 5 실전 시험 시안</title>
+<style>
+:root{--bg:#eef8f5;--card:#fff;--mint:#22c79e;--mint-d:#13a581;--soft:#dff4ee;--text:#24302d;--grey:#5c6965;--amber:#f5a623;--red:#e5484d;--line:#cfeae2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f5;color:var(--text)}
+h1{font-size:22px;margin:24px 20px 4px}p.lead{margin:0 20px 18px;color:var(--grey);font-size:14px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:0 20px 28px;align-items:flex-start}
+.opt{display:flex;flex-direction:column;gap:8px}
+.opt h2{margin:0;font-size:17px}.opt .note{font-size:13px;color:var(--grey);max-width:390px;line-height:1.55}
+.phone{width:390px;height:780px;background:var(--bg);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.desk{width:900px;height:560px;background:var(--bg);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.top{padding:14px 16px 8px}
+.t1{display:flex;align-items:center;gap:10px}
+.x{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--mint-d)}
+.title{font-size:13px;color:var(--grey);font-weight:600;flex:1}
+.timer{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.timer.warn{color:#c47a00}.timer.hot{color:var(--red)}
+.bar{height:8px;background:var(--line);border-radius:8px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:8px}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);margin-top:6px}
+.card{background:var(--card);border-radius:18px;margin:8px 14px;padding:16px;box-shadow:0 3px 0 #cdeee4}
+.qn{font-size:12px;color:var(--grey);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.stem{font-size:17px;line-height:1.5;margin:8px 0 14px}
+.opts{display:grid;gap:10px}
+.o{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:#f3faf8;border:2px solid #d7eee7;font-size:16px}
+.o b{width:28px;height:28px;border-radius:9px;background:#fff;display:grid;place-items:center;font-size:13px;color:var(--mint-d)}
+.o.sel{border-color:var(--mint);background:#e3f8f1}.o.sel b{background:var(--mint);color:#fff}
+.fig{height:96px;border-radius:12px;background:repeating-linear-gradient(90deg,#e7f6f1 0 30px,#f6fcfa 30px 60px);display:grid;place-items:center;color:var(--grey);font-size:12px;margin-bottom:12px}
+.bottom{margin-top:auto;padding:10px 14px 16px;display:flex;gap:10px;background:linear-gradient(transparent,var(--bg) 30%)}
+.btn{flex:1;padding:14px 10px;border-radius:14px;font-weight:800;text-align:center;font-size:15px;border:0}
+.btn.p{background:var(--mint);color:#fff;box-shadow:0 4px 0 var(--mint-d)}
+.btn.s{background:#fff;color:var(--mint-d);box-shadow:0 4px 0 #cdeee4}
+.btn.f{flex:0 0 54px;background:#fff;box-shadow:0 4px 0 #cdeee4;font-size:20px;padding:11px 0}
+.btn.f.on{background:#fff3db;box-shadow:0 4px 0 #f1cf8e}
+.flagbtn{font-size:13px;font-weight:800;color:#b06f00;background:#fff3db;border-radius:10px;padding:6px 10px}
+.flagbtn.off{color:var(--grey);background:#f1f4f3}
+/* number grid */
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.n{height:36px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#fff;color:var(--grey);box-shadow:0 2px 0 #d7eee7;position:relative}
+.n.a{background:var(--mint);color:#fff;box-shadow:0 2px 0 var(--mint-d)}
+.n.cur{outline:3px solid #1b6f5a;outline-offset:1px}
+.n.fl::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid #fff}
+.n.lock{background:#e9eeec;color:#9aa7a3;box-shadow:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+.dim{position:absolute;inset:0;background:rgba(20,40,35,.35)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--grey);margin:10px 0 14px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.parth{font-size:13px;font-weight:800;margin:12px 0 8px;display:flex;justify-content:space-between}
+.strip{display:flex;align-items:center;gap:6px;padding:0 6px}
+.arrow{flex:0 0 30px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:800;color:var(--mint-d);box-shadow:0 2px 0 #d7eee7}
+.strip .ns{flex:1;display:flex;gap:6px;overflow:hidden}.strip .n{flex:0 0 36px}
+.side{width:300px;background:#fff;margin:12px 12px 12px 0;border-radius:18px;padding:14px;box-shadow:0 3px 0 #cdeee4}
+.side .grid{grid-template-columns:repeat(6,1fr)}
+.modal{position:absolute;left:24px;right:24px;top:170px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.modal h3{margin:0 0 8px;font-size:18px}.modal p{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--grey)}
+.stat{display:flex;gap:10px;margin-bottom:14px}.stat div{flex:1;background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--grey)}.stat b{display:block;font-size:20px;color:var(--text)}
+/* result */
+.big{font-size:40px;font-weight:900;margin:2px 0}.sub{color:var(--grey);font-size:13px}
+.tbar{display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:8px;font-size:13px;margin:7px 0}
+.tbar .tr{height:12px;background:#e6f1ee;border-radius:8px;overflow:hidden}.tbar .tr i{display:block;height:100%;background:var(--mint)}
+.tbar .tr i.lo{background:var(--amber)}
+.go{display:flex;justify-content:space-between;align-items:center;background:#fff7e6;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px}
+.go .btn{flex:0 0 auto;padding:8px 12px;font-size:13px}
+.tabs{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin:4px 0 10px}.tabs div{flex:1;text-align:center;padding:8px;border-radius:9px;font-size:13px;font-weight:700;color:var(--grey)}.tabs .on{background:var(--mint);color:#fff}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf5f2;font-size:14px}
+.it .mk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px}
+.it .ok{background:var(--mint)}.it .no{background:var(--red)}.it .sk{background:#b9c4c1}
+.it small{color:var(--grey);margin-left:auto;font-size:12px}
+.disc{font-size:11px;color:var(--grey);line-height:1.5;margin:10px 16px}
+.tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#1b6f5a;border-radius:6px;padding:2px 7px;margin-right:6px}
+</style></head><body>
+
+<h1>Phase 5 · 실전 시험(Full Test) 화면 시안</h1>
+<p class="lead">셋 다 같은 기능입니다. 서버 시계 타이머, 답을 고르면 바로 저장, 깃발, 철자 파트를 끝내면 잠금, 제출 전 확인, 새로고침·다른 기기에서 이어 치기.<br>
+<b>다른 점은 '문제 목록(답함·안 함·깃발)을 어떻게 보여 주느냐'</b>입니다. 결과 화면과 확인 창(맨 아래)은 셋 모두 같습니다.<br>
+타이머는 상태 표시라 알약·테두리 없이 글자만 씁니다(10분 남으면 주황, 5분 남으면 빨강).</p>
+
+<div class="row">
+ <!-- A -->
+ <div class="opt"><h2><span class="tag">A</span>아래 버튼 + 문제 목록 서랍</h2>
+  <div class="note">아래에 이전 · 깃발 · 다음. 위 '12 / 46 ▾'를 누르면 아래에서 번호판이 올라옵니다. 화면이 가장 넓고 단순합니다.</div>
+  <div class="phone">
+   <div class="top"><div class="t1"><div class="x">✕</div><div class="title">Year 5 Conventions · Test A</div><div class="timer">32:14</div></div>
+    <div class="bar"><i style="width:26%"></i></div><div class="meta"><span>Spelling · <b>12 / 22 ▾</b></span><span>11 answered · 1 flagged</span></div></div>
+   <div class="card"><div class="qn"><span>Question 12</span></div>
+    <div class="stem">Which word in this sentence is spelt <b>incorrectly</b>?<br><br>The children were exited about the school excursion.</div>
+    <div class="opts"><div class="o"><b>A</b>children</div><div class="o sel"><b>B</b>exited</div><div class="o"><b>C</b>school</div><div class="o"><b>D</b>excursion</div></div>
+   </div>
+   <div class="bottom"><div class="btn s">← Back</div><div class="btn f">⚑</div><div class="btn p">Next →</div></div>
+  </div>
+ </div>
+ <div class="opt"><h2>&nbsp;</h2><div class="note">A — '▾'를 눌렀을 때 서랍. 번호를 누르면 그 문제로. 파트 끝에 '철자 끝내기(잠금)' 버튼.</div>
+  <div class="phone">
+   <div class="top"><div class="t1"><div class="x">✕</div><div class="title">Year 5 Conventions · Test A</div><div class="timer">32:10</div></div><div class="bar"><i style="width:26%"></i></div></div>
+   <div class="dim"></div>
+   <div class="sheet"><div style="font-weight:900;font-size:16px">Questions</div>
+    <div class="legend"><span style="--c:var(--mint)">Answered 11</span><span style="--c:#fff;outline:1px solid #ccc">Not yet 11</span><span style="--c:var(--amber)">Flagged 1</span></div>
+    <div class="parth"><span>Part 1 · Spelling</span><span style="color:var(--grey)">22</span></div>
+    <div class="grid">
+     <div class="n a">1</div><div class="n a">2</div><div class="n a">3</div><div class="n a fl">4</div><div class="n a">5</div><div class="n a">6</div><div class="n a">7</div><div class="n a">8</div>
+     <div class="n a">9</div><div class="n a">10</div><div class="n a">11</div><div class="n cur">12</div><div class="n">13</div><div class="n">14</div><div class="n">15</div><div class="n">16</div>
+     <div class="n">17</div><div class="n">18</div><div class="n">19</div><div class="n">20</div><div class="n">21</div><div class="n">22</div></div>
+    <div class="parth"><span>Part 2 · Grammar &amp; punctuation 🔒</span><span style="color:var(--grey)">24</span></div>
+    <div style="font-size:13px;color:var(--grey);margin-bottom:12px">Opens when you finish Part 1. You can't go back to Part 1 after that.</div>
+    <div class="btn p" style="display:block">Finish Part 1</div>
+   </div>
+  </div>
+ </div>
+
+ <!-- B -->
+ <div class="opt"><h2><span class="tag">B</span>번호 줄이 항상 위에</h2>
+  <div class="note">진행 막대 대신 번호 한 줄(넘치면 ‹ › 화살표로 밀기). 답한 문제가 한눈에 보이고 바로 이동. 깃발은 문제 카드 오른쪽 위.</div>
+  <div class="phone">
+   <div class="top"><div class="t1"><div class="x">✕</div><div class="title">Year 5 Conventions · Test A</div><div class="timer warn">09:48</div></div></div>
+   <div class="strip"><div class="arrow">‹</div><div class="ns"><div class="n a">8</div><div class="n a">9</div><div class="n a">10</div><div class="n a fl">11</div><div class="n cur">12</div><div class="n">13</div><div class="n">14</div></div><div class="arrow">›</div></div>
+   <div class="meta" style="padding:6px 16px 0"><span>Part 1 · Spelling</span><span>11 / 22 answered</span></div>
+   <div class="card"><div class="qn"><span>Question 12</span><span class="flagbtn off">⚑ Flag</span></div>
+    <div class="stem">Listen to the word. Then write it in the gap.<br><br>The road is ______ when it floods.</div>
+    <div class="btn s" style="display:block;margin-bottom:12px">🔊 Hear the word</div>
+    <div class="o" style="background:#fff">Type your answer</div>
+   </div>
+   <div class="bottom"><div class="btn s">← Back</div><div class="btn p">Next →</div></div>
+  </div>
+ </div>
+
+ <!-- C -->
+ <div class="opt"><h2><span class="tag">C</span>태블릿·데스크탑: 옆에 번호판 고정</h2>
+  <div class="note">넓은 화면에서는 오른쪽에 번호판이 늘 보입니다(실제 온라인 시험과 비슷). 휴대폰은 A와 같습니다. → A 또는 B와 함께 고르는 옵션.</div>
+  <div class="desk">
+   <div class="top" style="padding:14px 20px 4px"><div class="t1"><div class="x">✕</div><div class="title">Year 5 Numeracy · Test A</div><div class="timer hot">04:31</div></div><div class="bar"><i style="width:70%"></i></div></div>
+   <div style="display:flex;flex:1;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column">
+     <div class="card" style="margin:12px"><div class="qn"><span>Question 28</span><span class="flagbtn">⚑ Flagged</span></div>
+      <div class="stem">How much change will Sam get from $20?</div><div class="fig">(그림: 동전·지폐)</div>
+      <div class="opts" style="grid-template-columns:1fr 1fr"><div class="o"><b>A</b>$5.40</div><div class="o sel"><b>B</b>$6.40</div><div class="o"><b>C</b>$13.60</div><div class="o"><b>D</b>$14.60</div></div></div>
+     <div class="bottom" style="padding:0 12px 14px"><div class="btn s">← Back</div><div class="btn p">Next →</div></div>
+    </div>
+    <div class="side"><div style="font-weight:900">Questions</div>
+     <div class="legend"><span style="--c:var(--mint)">27</span><span style="--c:#fff;outline:1px solid #ccc">12</span><span style="--c:var(--amber)">2</span></div>
+     <div class="grid">
+      <div class="n a">1</div><div class="n a">2</div><div class="n a">3</div><div class="n a">4</div><div class="n a fl">5</div><div class="n a">6</div>
+      <div class="n a">7</div><div class="n a">8</div><div class="n a">9</div><div class="n a">10</div><div class="n a">11</div><div class="n a">12</div>
+      <div class="n a">13</div><div class="n">14</div><div class="n a">15</div><div class="n a">16</div><div class="n a">17</div><div class="n a">18</div>
+      <div class="n a">19</div><div class="n a">20</div><div class="n a">21</div><div class="n a">22</div><div class="n a">23</div><div class="n a">24</div>
+      <div class="n a">25</div><div class="n a">26</div><div class="n a">27</div><div class="n cur a fl">28</div><div class="n">29</div><div class="n">30</div>
+      <div class="n">31</div><div class="n">32</div><div class="n">33</div><div class="n">34</div><div class="n">35</div><div class="n">36</div>
+      <div class="n">37</div><div class="n">38</div><div class="n">39</div><div class="n">40</div></div>
+     <div class="btn p" style="display:block;margin-top:14px">Submit test</div></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<h1 style="font-size:19px">공통 화면 (셋 모두 같음)</h1>
+<div class="row">
+ <div class="opt"><h2>시작 전 안내</h2><div class="note">로그인 필요(비회원은 로그인 안내). 시간·파트 규칙을 미리 보여 주고, 하던 시험이 있으면 '이어서 치기'.</div>
+  <div class="phone">
+   <div class="top"><div class="t1"><div class="x">✕</div><div class="title">Full Test</div></div></div>
+   <div class="card"><div style="font-size:22px;font-weight:900">Year 5 Conventions · Test A</div>
+    <div class="stat" style="margin-top:14px"><div><b>45</b>minutes</div><div><b>46</b>questions</div><div><b>2</b>parts</div></div>
+    <div style="font-size:14px;line-height:1.7">
+     ① <b>Spelling</b> (22) — listen with 🔊. When you finish it, it locks.<br>
+     ② <b>Grammar &amp; punctuation</b> (24)<br>
+     ⏱ The clock keeps going if you leave, like the real test.<br>
+     💾 Every answer saves straight away.<br>
+     🔍 Answers and explanations come after you submit.</div>
+    <div class="btn p" style="display:block;margin-top:18px">Start test</div>
+   </div>
+   <div class="disc">Practice results are not official NAPLAN results. Koala Study Mate is not affiliated with ACARA.</div>
+  </div>
+ </div>
+
+ <div class="opt"><h2>제출(또는 파트 잠금) 전 확인</h2><div class="note">안 푼 문제·깃발 문제 수를 보여 주고 바로 그 문제로 갈 수 있게. 시간이 끝나면 확인 없이 자동 제출.</div>
+  <div class="phone">
+   <div class="top"><div class="t1"><div class="x">✕</div><div class="title">Year 5 Conventions · Test A</div><div class="timer">12:02</div></div><div class="bar"><i style="width:90%"></i></div></div>
+   <div class="dim"></div>
+   <div class="modal"><h3>Submit your test?</h3>
+    <div class="stat"><div><b>41</b>answered</div><div><b style="color:var(--grey)">5</b>not yet</div><div><b style="color:#b06f00">2</b>flagged</div></div>
+    <p>You still have 12 minutes. After you submit you can't change your answers.</p>
+    <div class="btn s" style="display:block;margin-bottom:10px">Go to first unanswered (Q 33)</div>
+    <div class="btn p" style="display:block">Submit</div></div>
+  </div>
+ </div>
+
+ <div class="opt"><h2>결과</h2><div class="note">맞힌 수 / 답한 수 / 전체, 걸린 시간 → 주제별 막대 → 약한 주제 2개 Practice 바로가기 → 문제별 목록(전체 / 틀린 문제만). 문제를 누르면 Practice와 같은 그림 해설. 같은 시험지를 다시 쳤을 때만 지난번 점수 비교.</div>
+  <div class="phone" style="overflow:auto">
+   <div class="top"><div class="t1"><div class="x">✕</div><div class="title">Year 5 Conventions · Test A</div></div></div>
+   <div class="card" style="text-align:center"><div class="sub">Your score</div><div class="big">34 <span style="font-size:22px;color:var(--grey)">/ 46</span></div>
+    <div class="sub">43 answered · 38 min 12 s · last time 29 / 46</div></div>
+   <div class="card"><div style="font-weight:900;margin-bottom:6px">By topic</div>
+    <div class="tbar"><span>Spelling</span><div class="tr"><i style="width:77%"></i></div><b>17/22</b></div>
+    <div class="tbar"><span>Punctuation</span><div class="tr"><i class="lo" style="width:43%"></i></div><b>3/7</b></div>
+    <div class="tbar"><span>Grammar</span><div class="tr"><i style="width:86%"></i></div><b>6/7</b></div>
+    <div class="tbar"><span>Word classes</span><div class="tr"><i class="lo" style="width:60%"></i></div><b>3/5</b></div>
+    <div class="tbar"><span>Sentences</span><div class="tr"><i style="width:100%"></i></div><b>5/5</b></div>
+    <div class="go"><span>Practise <b>Punctuation</b></span><div class="btn p">Practice →</div></div>
+    <div class="go"><span>Practise <b>Word classes</b></span><div class="btn p">Practice →</div></div></div>
+   <div class="card"><div class="tabs"><div class="on">All 46</div><div>Wrong 12</div></div>
+    <div class="it"><span class="mk ok">✓</span>Q1 · Spelling<small>watch</small></div>
+    <div class="it"><span class="mk no">✕</span>Q2 · Spelling<small>you: jumpt</small></div>
+    <div class="it"><span class="mk sk">–</span>Q3 · Spelling<small>not answered</small></div>
+    <div class="it"><span class="mk ok">✓</span>Q4 · Spelling<small>write</small></div></div>
+  </div>
+ </div>
+</div>
+<p class="lead">추천: <b>A + C</b> (휴대폰은 화면이 넓은 A, 태블릿·데스크탑은 번호판이 늘 보이는 C).</p>
+</body></html>

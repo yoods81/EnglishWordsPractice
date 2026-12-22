@@ -12,9 +12,7 @@
 
   function fmtTime(ms) {
     if (!ms) return "";
-    return new Date(ms).toLocaleString(currentLang === "ko" ? "ko-KR" : "en-AU", {
-      day: "numeric", month: "short", hour: "numeric", minute: "2-digit",
-    });
+    return siteDate(ms, "time");
   }
 
   // "5 min ago" / "3 h ago" / "2 d ago", then a date for anything older.
@@ -24,7 +22,7 @@
     if (s < 3600) return L(`${Math.floor(s / 60)} min ago`, `${Math.floor(s / 60)}분 전`);
     if (s < 86400) return L(`${Math.floor(s / 3600)} h ago`, `${Math.floor(s / 3600)}시간 전`);
     if (s < 7 * 86400) return L(`${Math.floor(s / 86400)} d ago`, `${Math.floor(s / 86400)}일 전`);
-    return new Date(ms).toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { day: "numeric", month: "short" });
+    return siteDate(ms, "short");
   }
 
   const CATEGORIES = [

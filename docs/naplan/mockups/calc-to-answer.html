@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>계산기 '답 칸에 넣기' 시안</title>
+<style>
+:root{--bg:#eef8f5;--mint:#22c9a3;--mint-d:#0b7a62;--on-mint:#073d31;--text:#333a37;--grey:#5c6965}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f5;color:var(--text)}
+h1{font-size:22px;margin:24px 20px 4px}p.lead{margin:0 20px 18px;color:var(--grey);font-size:14px;line-height:1.6;max-width:900px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:0 20px 40px;align-items:flex-start}
+.opt{display:flex;flex-direction:column;gap:8px}.opt h2{margin:0;font-size:17px}.note{font-size:13px;color:var(--grey);max-width:390px;line-height:1.55;margin:0}
+.rec{display:inline-block;background:#fff3c4;color:#6a5200;font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px;margin-left:6px}
+.phone{position:relative;width:390px;height:760px;background:var(--bg);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800}
+.top .t{background:#e3f7f0;color:var(--mint-d);padding:5px 10px;border-radius:10px;font-size:14px}
+.part{margin:0 16px 8px;font-size:13px;font-weight:700;color:var(--mint-d)}
+.card{background:#fff;border-radius:20px;margin:0 14px;padding:18px 16px;box-shadow:0 3px 0 #c9efe2}
+.stem{font-size:17px;line-height:1.5;margin:0 0 14px}
+.inp{display:flex;gap:8px;align-items:center}.inp .pm{width:46px;height:50px;border-radius:12px;background:#eef6f3;display:grid;place-items:center;font-weight:800;font-size:20px}
+.inp .box{flex:1;height:50px;border:2px solid var(--mint-d);border-radius:14px;padding:0 14px;display:flex;align-items:center;font-size:20px;font-weight:700}
+.inp .box.flash{background:#e3f7f0}.inp .u{font-weight:700}
+.calcbtn{margin:14px 14px 0;display:inline-block;background:#fff;border-radius:12px;padding:9px 14px;font-weight:800;box-shadow:0 2px 0 #c9efe2}
+.calc{position:absolute;right:12px;bottom:84px;width:248px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.ch{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:800}
+.d{display:flex;align-items:center;gap:6px;background:#f1faf6;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.d span{flex:1;text-align:right;font-size:22px;font-weight:600}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.k i{font-style:normal;min-height:40px;border-radius:10px;background:#eef6f3;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 0 #d5e9e1}
+.k i.op{background:#e3f7f0;color:#0b6b57}.k i.eq{background:var(--mint);color:var(--on-mint)}
+.put{display:block;text-align:center;margin-top:8px;padding:11px;border-radius:12px;background:var(--mint);color:var(--on-mint);font-weight:800;box-shadow:0 3px 0 var(--mint-d)}
+.put.s{background:#fff;color:var(--mint-d);box-shadow:0 2px 0 #c9efe2;border:0}
+.mini{background:var(--mint);color:var(--on-mint);font-size:13px;font-weight:800;padding:6px 9px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 0 var(--mint-d)}
+.nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:12px 16px;background:#fff;font-weight:800}
+.nav span{padding:8px 14px;border-radius:12px;background:#eef6f3}.nav span.n{background:var(--mint);color:var(--on-mint)}
+.toast{position:absolute;left:50%;transform:translateX(-50%);top:265px;background:#24302d;color:#fff;font-size:13px;padding:7px 12px;border-radius:10px}
+</style></head><body>
+<h1>Part 2 계산기 — '답 칸에 넣기' 시안</h1>
+<p class="lead">7·9학년 수리력 실전 시험의 '계산기 사용' 파트, <b>단답 문제일 때만</b> 버튼이 보여요(객관식·순서 맞추기 등에서는 안 보임). 누르면 계산기 화면의 숫자가 답 칸에 들어가고 0.7초 뒤 자동 저장돼요. 계산 중이거나 "오류"일 때는 버튼이 꺼져요. 셋 다 아래 내용은 같고 버튼 자리와 모양만 달라요.</p>
+<div class="row">
+
+<div class="opt"><h2>A · 키패드 아래 큰 버튼 <span class="rec">추천</span></h2>
+<p class="note">'=' 다음에 손이 자연스럽게 내려가는 자리. 버튼이 커서 휴대폰에서 누르기 쉽고, 무엇을 하는지 글로 바로 보여요. 계산기가 조금 길어져요(약 +50px).</p>
+<div class="phone">
+ <div class="top"><span>✕</span><span>12 / 40 ▾</span><span class="t">⏱ 41:20</span></div>
+ <p class="part">Part 2 · 계산기 사용</p>
+ <div class="card"><p class="stem">A tank holds 1 250 L. It is 38% full. How many litres of water are in the tank?</p>
+  <div class="inp"><span class="pm">±</span><span class="box flash">475</span><span class="u">L</span></div></div>
+ <span class="calcbtn">🧮 계산기</span>
+ <div class="calc"><div class="ch"><span>🧮 계산기</span><span>✕</span></div>
+  <div class="d"><span>475</span></div>
+  <div class="k"><i>C</i><i class="op">(</i><i class="op">)</i><i>⌫</i><i>7</i><i>8</i><i>9</i><i class="op">÷</i><i>4</i><i>5</i><i>6</i><i class="op">×</i><i>1</i><i>2</i><i>3</i><i class="op">−</i><i>0</i><i>.</i><i class="eq">=</i><i class="op">+</i></div>
+  <span class="put">↓ 답 칸에 넣기</span></div>
+ <div class="nav"><span>← 이전</span><span>🚩</span><span class="n">다음 →</span></div>
+</div></div>
+
+<div class="opt"><h2>B · 화면 숫자 옆 작은 버튼</h2>
+<p class="note">숫자 바로 옆이라 '이 숫자를 넣는다'는 뜻이 분명하고 계산기 크기가 그대로예요. 대신 버튼이 작아서(약 34px) 어린 학생에게는 누르기 조금 어려워요.</p>
+<div class="phone">
+ <div class="top"><span>✕</span><span>12 / 40 ▾</span><span class="t">⏱ 41:20</span></div>
+ <p class="part">Part 2 · 계산기 사용</p>
+ <div class="card"><p class="stem">A tank holds 1 250 L. It is 38% full. How many litres of water are in the tank?</p>
+  <div class="inp"><span class="pm">±</span><span class="box flash">475</span><span class="u">L</span></div></div>
+ <span class="calcbtn">🧮 계산기</span>
+ <div class="calc"><div class="ch"><span>🧮 계산기</span><span>✕</span></div>
+  <div class="d"><span>475</span><b class="mini">답에 넣기 ↓</b></div>
+  <div class="k"><i>C</i><i class="op">(</i><i class="op">)</i><i>⌫</i><i>7</i><i>8</i><i>9</i><i class="op">÷</i><i>4</i><i>5</i><i>6</i><i class="op">×</i><i>1</i><i>2</i><i>3</i><i class="op">−</i><i>0</i><i>.</i><i class="eq">=</i><i class="op">+</i></div></div>
+ <div class="nav"><span>← 이전</span><span>🚩</span><span class="n">다음 →</span></div>
+</div></div>
+
+<div class="opt"><h2>C · 넣고 계산기 닫기</h2>
+<p class="note">A와 같은 자리지만 누르면 답을 넣고 계산기가 닫혀 문제가 다 보여요. "답 칸에 넣었어요" 알림이 잠깐 떠요. 다시 계산하려면 계산기를 다시 열어야 해요.</p>
+<div class="phone">
+ <div class="top"><span>✕</span><span>12 / 40 ▾</span><span class="t">⏱ 41:20</span></div>
+ <p class="part">Part 2 · 계산기 사용</p>
+ <div class="card"><p class="stem">A tank holds 1 250 L. It is 38% full. How many litres of water are in the tank?</p>
+  <div class="inp"><span class="pm">±</span><span class="box flash">475</span><span class="u">L</span></div></div>
+ <span class="calcbtn">🧮 계산기</span>
+ <div class="toast">✓ 답 칸에 넣었어요</div>
+ <div class="nav"><span>← 이전</span><span>🚩</span><span class="n">다음 →</span></div>
+</div></div>
+
+</div></body></html>

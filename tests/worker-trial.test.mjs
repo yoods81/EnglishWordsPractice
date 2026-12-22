@@ -225,6 +225,21 @@ test("daily job: week-1 report once, then 3-days-left and last-day emails (card-
   assert.equal(mails.length, 3, "each reminder once");
 });
 
+test("daily job: a trial cancelled early gets no reminder", async () => {
+  const { runTrialJobs } = await import("../worker/trial.js");
+  const { templates } = await import("../worker/email.js");
+  const quitter = addUser("t8", "quitter", "free");
+  const r = await call(quitter, "POST", "/billing/trial/start");
+  assert.equal(r.status, 200);
+  const t = trialRow("t8");
+  fake.subs[t.stripe_subscription_id].cancel_at_period_end = true;
+  const mails = [];
+  const deps = { templates, sendEmail: async (e, m) => { if (m.to === "t8@example.com") mails.push(m); return { ok: true }; }, reportFor: async () => null };
+  await runTrialJobs(env, deps, t.ends_at - 2.5 * DAY);
+  await runTrialJobs(env, deps, t.ends_at - 0.5 * DAY);
+  assert.deepEqual(mails.map((m) => m.kind).filter((k) => k !== "trial_report"), []);
+});
+
 test("promotion window and admin settings (with a change log)", async () => {
   setPromo({ on: true, start: "2099-01-01", end: "2099-01-31", days: 30 });
   assert.equal((await call(null, "GET", "/billing/trial")).data.promo.active, false);

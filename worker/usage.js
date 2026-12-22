@@ -25,7 +25,7 @@ async function sig(env, text) {
 }
 
 // The signed-out device id from the cookie, or a fresh one (setCookie is then filled in for the response).
-async function guestId(request, env) {
+export async function guestId(request, env) {
   const m = (request.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${GUEST_COOKIE}=([^;]+)`));
   if (m) {
     const [id, s] = decodeURIComponent(m[1]).split(".");

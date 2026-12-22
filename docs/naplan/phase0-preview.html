@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAPLAN Prep — Phase 0 샘플 10문제 · 그림 해설 시안</title>
+<style>
+:root{--bg:#eef9f5;--card:#fff;--text:#333a37;--muted:#5c6965;--accent:#22c9a3;--accent-d:#0b7a62;--soft:#d8f5ec;
+--ok:#22c55e;--ok-d:#159647;--bad:#ff4b4b;--bad-d:#d93434;--blue:#2d6cff;--amber:#f5a623;--purple:#9b6bff;
+--line:#b9e6d8;--block:#5fe0c2;--block-d:#0b7a62}
+html.dark{--bg:#14201d;--card:#1d2b28;--text:#e6f2ee;--muted:#9fb5ae;--soft:#24413a;--line:#35564d;--accent-d:#5fe0c2;--block:#2fb894;--block-d:#9ff0da}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+h1,h2,h3{font-family:"Fredoka","Segoe UI",sans-serif;margin:0}
+header{padding:28px 16px 8px;max-width:820px;margin:auto}
+header p{color:var(--muted);margin:6px 0 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 15px/1 "Segoe UI",sans-serif;border:1px solid var(--accent-d);background:var(--card);color:var(--accent-d);padding:10px 14px;border-radius:14px;box-shadow:0 2px 0 var(--accent-d);cursor:pointer}
+.btn.fill{background:var(--accent);color:#fff}
+.btn:active{transform:translateY(2px);box-shadow:none}
+main{max-width:820px;margin:auto;padding:8px 16px 40px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 3px 0 var(--line);padding:18px;margin:26px 0}
+.meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.meta b{color:var(--accent-d)}
+.stem{font-size:18px;white-space:pre-line;margin:6px 0 12px}
+.stem u{text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.opts{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--text);box-shadow:0 2px 0 var(--line);cursor:pointer}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok-d);box-shadow:0 2px 0 var(--ok-d)}
+.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad-d);box-shadow:0 2px 0 var(--bad-d)}
+.short{display:flex;gap:8px}
+.short input{flex:1;font-size:18px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--text)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.hint{margin-top:8px;padding:2px 0 2px 12px;border-left:4px solid var(--amber);color:var(--text)}
+.hint b{color:var(--amber)}
+.verdict{font-weight:700;font-size:17px;margin-top:14px}
+.verdict.ok{color:var(--ok-d)} .verdict.no{color:var(--bad-d)}
+html.dark .verdict.ok{color:var(--ok)} html.dark .verdict.no{color:#ff8080}
+.mistake{color:var(--muted);margin:4px 0 0}
+.steps{margin-top:14px;display:grid;gap:14px}
+.step h3{font-size:15px;color:var(--accent-d);margin-bottom:4px}
+.step p{margin:0 0 8px}
+.fig{width:100%;max-width:560px;display:block;margin:4px auto 0;overflow:visible}
+.fig text{font-family:"Segoe UI",sans-serif;fill:var(--text)}
+.replay{font-size:13px;padding:6px 10px;border-radius:12px}
+.anim{animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:13px;margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--c)}
+.sent{font-size:20px;line-height:2.4;text-align:center;padding:6px 4px}
+.sent .mk{font-weight:700;position:relative;padding-bottom:2px}
+.sent .wrong{color:var(--bad);text-decoration:underline wavy var(--bad);text-underline-offset:6px}
+.sent .fix,.sent .insert{color:var(--ok-d);border-bottom:3px solid var(--ok-d)}
+html.dark .sent .fix,html.dark .sent .insert{color:var(--ok);border-color:var(--ok)}
+.sent .clue{color:var(--amber);border-bottom:3px solid var(--amber)}
+.sent .ins{position:absolute;right:-4px;top:-1.3em;font-style:normal;font-size:15px;line-height:1;animation:pop .45s .3s ease both}
+.pos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 0}
+.pw{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:12px;font-size:20px}
+.pw small{font-size:13px}
+.pw.noun{background:rgba(45,108,255,.15);color:var(--blue)} .pw.verb{background:rgba(255,75,75,.15);color:var(--bad)}
+.pw.adjective{background:rgba(155,107,255,.15);color:var(--purple)} .pw.adverb{background:rgba(245,166,35,.18);color:#c47f0a}
+html.dark .pw.noun{color:#7ea6ff} html.dark .pw.adverb{color:var(--amber)}
+.pw.noun b{font-weight:800} .pw:not(.noun) b{font-weight:400}
+footer{max-width:820px;margin:auto;padding:0 16px 40px;font-size:12px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>NAPLAN Prep · Phase 0 시안</h1>
+  <p>Year 3 샘플 10문제(Numeracy 5 · Conventions of Language 5). 답을 고르면 Practice 모드처럼 그림 해설이 나옵니다. 힌트는 답을 내기 전에만 열 수 있습니다.</p>
+  <p>이 시안은 확인용입니다. 실제 앱에서는 정답과 해설이 서버(Worker)에서만 내려옵니다.</p>
+  <div class="bar">
+    <button class="btn" id="theme">🌙 어두운 테마</button>
+    <button class="btn" id="showall">해설 모두 펼치기</button>
+  </div>
+</header>
+<main id="list"></main>
+<footer>Koala Study Mate provides independently developed NAPLAN-style practice materials. It is not affiliated with, endorsed by, or operated by ACARA or any Australian government education authority. Practice results are not official NAPLAN results.</footer>
+<script>
+const ITEMS = [
+  {
+    "id": "num-y3-placevalue-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Identify the value of a digit in a 3-digit number.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "What is the value of the **4** in **347**?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "4" },
+      { "id": "b", "text": "40" },
+      { "id": "c", "text": "400" },
+      { "id": "d", "text": "347" }
+    ],
+    "answer": "b",
+    "check": { "compute": "Math.floor(347 / 10) % 10 * 10", "equals": "40" },
+    "hints": [
+      "Look at where the 4 sits: is it in the hundreds, tens or ones place?",
+      "Each place is worth 10 times the place to its right: hundreds, tens, ones.",
+      "Split 347 into 300 + __ + 7."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "A digit's value depends on its place. 347 has 3 hundreds, 4 tens and 7 ones.",
+        "figure": { "kind": "placeValue", "props": { "hundreds": 3, "tens": 4, "ones": 7, "highlight": "tens" } } },
+      { "phase": "solve", "text": "The 4 is in the tens place, so it means 4 tens. 4 tens = 40.", "figure": null },
+      { "phase": "check", "text": "300 + 40 + 7 = 347. ✓ The 4 is worth 40.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Gave the digit itself, not its value in the tens place.",
+      "c": "Mixed up the tens place with the hundreds place.",
+      "d": "Gave the whole number instead of the value of one digit."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-addition-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Add two 2-digit numbers by bridging to the next ten.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "Mia has 38 stickers. Her friend gives her 25 more. How many stickers does Mia have now?",
+    "figure": null,
+    "options": null,
+    "answer": { "accept": ["63"], "caseSensitive": false },
+    "check": { "compute": "38 + 25", "equals": "63" },
+    "hints": [
+      "'Gives her more' means the number of stickers gets bigger. Which operation is that?",
+      "Jump to the next ten first, then add the rest.",
+      "38 + 2 = 40. How much of the 25 is left to add?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "Mia starts with 38 and gets 25 more, so we add: 38 + 25.", "figure": null },
+      { "phase": "solve", "text": "Start at 38. Jump +2 to reach 40. Jump +20 to reach 60. Jump +3 to reach 63.",
+        "figure": { "kind": "numberLine", "props": { "from": 35, "to": 65, "tick": 5, "jumps": [
+          { "from": 38, "to": 40, "label": "+2" },
+          { "from": 40, "to": 60, "label": "+20" },
+          { "from": 60, "to": 63, "label": "+3" } ] } } },
+      { "phase": "check", "text": "2 + 20 + 3 = 25, so we added exactly 25. ✓ Mia has 63 stickers.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "53": "Added the ones (8 + 5 = 13) but forgot to carry the ten.",
+      "13": "Subtracted instead of adding (38 − 25).",
+      "513": "Wrote the tens and ones sums side by side (5 and 13) instead of regrouping."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-fractions-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Name the fraction of a shape that is shaded when all parts are equal.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "This bar is cut into equal parts. What fraction of the bar is shaded?",
+    "figure": { "kind": "fraction", "props": { "shape": "bar", "parts": 8, "shaded": 3 } },
+    "options": [
+      { "id": "a", "text": "3/5" },
+      { "id": "b", "text": "3/8" },
+      { "id": "c", "text": "5/8" },
+      { "id": "d", "text": "1/3" }
+    ],
+    "answer": "b",
+    "check": { "compute": "'3/8'", "equals": "3/8" },
+    "hints": [
+      "Count all the parts first, then count the shaded parts.",
+      "The bottom number is how many equal parts in total. The top number is how many are shaded."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "A fraction tells us how many equal parts we have out of the whole.", "figure": null },
+      { "phase": "solve", "text": "There are 8 equal parts in total. 3 of them are shaded. So the fraction is 3 out of 8 = 3/8.",
+        "figure": { "kind": "fraction", "props": { "shape": "bar", "parts": 8, "shaded": 3, "count": true } } },
+      { "phase": "check", "text": "Shaded 3 + not shaded 5 = 8 parts. ✓ 3/8 is shaded.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Compared shaded parts with unshaded parts (3 and 5) instead of with all 8 parts.",
+      "c": "Counted the parts that are not shaded.",
+      "d": "Used the number of shaded parts as the bottom number."
+    },
+    "accessibility": { "figureAlt": "A bar cut into 8 equal parts. The first 3 parts are shaded.", "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-time-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Work out elapsed time across the hour using a clock.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "A movie starts at **2:30** and finishes at **4:15**. How long is the movie?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "1 hour 15 minutes" },
+      { "id": "b", "text": "1 hour 45 minutes" },
+      { "id": "c", "text": "2 hours 15 minutes" },
+      { "id": "d", "text": "2 hours 45 minutes" }
+    ],
+    "answer": "b",
+    "check": { "compute": "(4*60+15) - (2*60+30)", "equals": "105" },
+    "hints": [
+      "Count from the start time to the finish time.",
+      "Count in whole hours first, then count the minutes that are left.",
+      "From 2:30, one hour later is 3:30. How long from 3:30 to 4:15?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "We need the time between 2:30 and 4:15.", "figure": null },
+      { "phase": "solve", "text": "2:30 → 3:30 is 1 hour. 3:30 → 4:00 is 30 minutes. 4:00 → 4:15 is 15 minutes. 1 hour + 30 minutes + 15 minutes = 1 hour 45 minutes.",
+        "figure": { "kind": "clock", "props": { "from": "2:30", "to": "4:15", "steps": ["3:30", "4:00"] } } },
+      { "phase": "check", "text": "Add 1 hour 45 minutes to 2:30: 3:30, then 45 more minutes is 4:15. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Subtracted the minutes the wrong way round (30 − 15) and got 15 minutes.",
+      "c": "Subtracted hours (4 − 2) and minutes (30 − 15) separately without crossing the hour.",
+      "d": "Took 2 hours and then added the 45 minutes on top."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-money-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Calculate change from a whole-dollar amount.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Sam buys an apple for **85c**. He pays with a **$2 coin**. How much change should Sam get?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "$1.25" },
+      { "id": "b", "text": "$0.15" },
+      { "id": "c", "text": "$1.15" },
+      { "id": "d", "text": "$1.85" }
+    ],
+    "answer": "c",
+    "check": { "compute": "200 - 85", "equals": "115" },
+    "hints": [
+      "Change = the money you pay − the price.",
+      "Count up from 85c to $2.",
+      "85c + 15c = $1. How much more to get to $2?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "Sam paid $2 (200c). The apple costs 85c. The change is what is left: $2 − 85c.", "figure": null },
+      { "phase": "solve", "text": "Count up: 85c + 5c = 90c, + 10c = $1, + $1 = $2. That is 5c + 10c + $1 = $1.15.",
+        "figure": { "kind": "coins", "props": { "start": 85, "target": 200, "items": [5, 10, 100] } } },
+      { "phase": "check", "text": "85c + $1.15 = $2.00. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Made a counting error crossing to the next dollar (counted up 25c instead of 15c).",
+      "b": "Only counted up to $1 instead of $2.",
+      "d": "Added the price to $1 instead of working out what is left."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-spelling-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Correct a commonly misspelt word by hearing every syllable.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nOur class is going to the __libary__ on Friday.",
+    "figure": null,
+    "options": null,
+    "answer": { "accept": ["library"], "caseSensitive": false },
+    "hints": [
+      "Say the word slowly and clap each part.",
+      "There are three parts: li – brar – y. Which part is missing a letter?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "Many people say 'libary' quickly and drop a sound. The written word keeps every sound.",
+        "figure": { "kind": "sentence", "props": { "text": "Our class is going to the libary on Friday.", "marks": [ { "word": "libary", "type": "wrong" } ] } } },
+      { "phase": "solve", "text": "Break it into syllables: li + brar + y. The middle part has two r's: b-r-a-r.",
+        "figure": { "kind": "syllables", "props": { "word": "library", "parts": ["li", "brar", "y"], "focus": 1, "rule": "Say every syllable: li – brar – y." } } },
+      { "phase": "check", "text": "Our class is going to the library on Friday. ✓",
+        "figure": { "kind": "sentence", "props": { "text": "Our class is going to the library on Friday.", "marks": [ { "word": "library", "type": "fix" } ] } } }
+    ] },
+    "distractorAnalysis": {
+      "libary": "Copied the misspelling — the first r sound is dropped.",
+      "librery": "Heard the vowel in the middle part as 'e'.",
+      "liberry": "Spelt the word the way it is often said aloud."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-punctuation-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use an apostrophe to show that something belongs to one person.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Ben has one dog. Which sentence is correct?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "Bens dog is called Max." },
+      { "id": "b", "text": "Bens' dog is called Max." },
+      { "id": "c", "text": "Ben's dog is called Max." },
+      { "id": "d", "text": "Ben,s dog is called Max." }
+    ],
+    "answer": "c",
+    "hints": [
+      "The dog belongs to Ben. What mark shows that something belongs to someone?",
+      "For one owner, add an apostrophe and then s: owner + 's."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "The dog belongs to Ben, so we need to show ownership.", "figure": null },
+      { "phase": "solve", "text": "For one owner, write the name, then an apostrophe, then s: Ben + 's = Ben's.",
+        "figure": { "kind": "sentence", "props": { "text": "Ben's dog is called Max.", "marks": [ { "word": "Ben's", "type": "insert", "value": "'" } ] } } },
+      { "phase": "check", "text": "Read it as 'the dog of Ben' — Ben's dog. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Left out the apostrophe, so it looks like more than one Ben.",
+      "b": "Put the apostrophe after the s. That is used when the name or noun already ends in s, or for plural owners.",
+      "d": "Used a comma instead of an apostrophe."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-grammar-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Choose the past tense of an irregular verb to match a time word.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nYesterday, we ______ to the park.",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "go" },
+      { "id": "b", "text": "goes" },
+      { "id": "c", "text": "went" },
+      { "id": "d", "text": "going" }
+    ],
+    "answer": "c",
+    "hints": [
+      "Look for the word that tells you when it happened.",
+      "'Yesterday' means the past. Some verbs change completely in the past tense."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "'Yesterday' tells us the action already happened, so we need a past tense verb.",
+        "figure": { "kind": "sentence", "props": { "text": "Yesterday, we ______ to the park.", "marks": [ { "word": "Yesterday,", "type": "clue" } ] } } },
+      { "phase": "solve", "text": "The past tense of 'go' is 'went'. It does not follow the usual -ed pattern (not 'goed').", "figure": null },
+      { "phase": "check", "text": "Yesterday, we went to the park. ✓",
+        "figure": { "kind": "sentence", "props": { "text": "Yesterday, we went to the park.", "marks": [ { "word": "went", "type": "fix" } ] } } }
+    ] },
+    "distractorAnalysis": {
+      "a": "Used the present tense even though 'Yesterday' shows the past.",
+      "b": "Used the present tense form for one person (he/she goes), which does not match 'we'.",
+      "d": "'going' needs a helping verb (we were going)."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-punctuation-002",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "End a question with a question mark.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which punctuation mark should go at the end of this sentence?\n\nWhere did I leave my hat",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "." },
+      { "id": "b", "text": "?" },
+      { "id": "c", "text": "!" },
+      { "id": "d", "text": "," }
+    ],
+    "answer": "b",
+    "hints": [
+      "Is the sentence telling something, or asking something?",
+      "Sentences that start with Who, What, Where, When, Why or How often ask a question."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "The sentence starts with 'Where', and the speaker wants an answer. It is a question.",
+        "figure": { "kind": "sentence", "props": { "text": "Where did I leave my hat", "marks": [ { "word": "Where", "type": "clue" } ] } } },
+      { "phase": "solve", "text": "Every question ends with a question mark.",
+        "figure": { "kind": "sentence", "props": { "text": "Where did I leave my hat?", "marks": [ { "word": "hat?", "type": "insert", "value": "?" } ] } } },
+      { "phase": "check", "text": "Could someone answer it? Yes: 'On the chair.' ✓ So it is a question.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "A full stop ends a telling sentence, not a question.",
+      "c": "An exclamation mark shows strong feeling, not a question.",
+      "d": "A comma cannot end a sentence."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-wordclass-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Identify a noun in a sentence.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word in this sentence is a **noun**?\n\nThe sleepy koala climbed slowly.",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "sleepy" },
+      { "id": "b", "text": "koala" },
+      { "id": "c", "text": "climbed" },
+      { "id": "d", "text": "slowly" }
+    ],
+    "answer": "b",
+    "hints": [
+      "A noun names a person, animal, place or thing.",
+      "Ask: which word can you put 'a' or 'the' in front of?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "A noun is a naming word: a person, animal, place or thing.", "figure": null },
+      { "phase": "solve", "text": "'koala' names an animal, so it is the noun. 'sleepy' describes the koala (adjective), 'climbed' is the action (verb), 'slowly' tells how (adverb).",
+        "figure": { "kind": "posColour", "props": { "words": [
+          { "w": "The", "pos": null }, { "w": "sleepy", "pos": "adjective" }, { "w": "koala", "pos": "noun" },
+          { "w": "climbed", "pos": "verb" }, { "w": "slowly.", "pos": "adverb" } ] } } },
+      { "phase": "check", "text": "'the koala' makes sense, 'the climbed' does not. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Chose the describing word (adjective).",
+      "c": "Chose the action word (verb).",
+      "d": "Chose the word that tells how (adverb)."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  }
+];
+const NS = "http://www.w3.org/2000/svg";
+const LV = { foundation: "Foundation", yearlevel: "Year-level", advanced: "Advanced" };
+const DOM = { numeracy: "Numeracy", conventions: "Conventions of Language" };
+const PHASE = { understand: "1 · Understand", solve: "2 · Work it out", check: "3 · Check" };
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__([A-Za-z][^_]*?)__/g, "<u>$1</u>");
+
+function svg(w, h, label) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.setAttribute("class", "fig anim");
+  s.setAttribute("role", "img"); s.setAttribute("aria-label", label);
+  return s;
+}
+function el(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e); return e;
+}
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+const FIG = {
+  placeValue(p) {
+    const s = svg(520, 200, `Place value blocks: ${p.hundreds} hundreds, ${p.tens} tens, ${p.ones} ones`);
+    const cols = [["hundreds", p.hundreds, "Hundreds"], ["tens", p.tens, "Tens"], ["ones", p.ones, "Ones"]];
+    cols.forEach(([k, n, name], ci) => {
+      const x0 = 20 + ci * 170, hl = p.highlight === k;
+      el(s, "rect", { x: x0 - 8, y: 4, width: 160, height: 192, rx: 14, fill: hl ? css("--soft") : "none", stroke: hl ? css("--amber") : "none", "stroke-width": 3 });
+      el(s, "text", { x: x0 + 72, y: 26, "text-anchor": "middle", "font-size": 15, "font-weight": 700 }, name);
+      for (let i = 0; i < n; i++) {
+        const g = el(s, "g", { class: "anim", style: `animation-delay:${(ci * 4 + i) * 60}ms` });
+        if (k === "hundreds") el(g, "rect", { x: x0 + (i % 2) * 56, y: 40 + Math.floor(i / 2) * 56, width: 50, height: 50, rx: 4, fill: css("--block"), stroke: css("--block-d") });
+        if (k === "tens") el(g, "rect", { x: x0 + i * 22, y: 40, width: 14, height: 110, rx: 3, fill: css("--block"), stroke: css("--block-d") });
+        if (k === "ones") el(g, "rect", { x: x0 + (i % 4) * 24, y: 40 + Math.floor(i / 4) * 24, width: 16, height: 16, rx: 3, fill: css("--block"), stroke: css("--block-d") });
+      }
+      el(s, "text", { x: x0 + 72, y: 184, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: hl ? css("--amber") : css("--text") }, `${n}${k === "hundreds" ? "00" : k === "tens" ? "0" : ""}`);
+    });
+    return s;
+  },
+  numberLine(p) {
+    const W = 540, L = 30, R = W - 30, Y = 130;
+    const s = svg(W, 170, `Number line from ${p.from} to ${p.to} with jumps ` + p.jumps.map((j) => `${j.label} to ${j.to}`).join(", "));
+    const X = (v) => L + ((v - p.from) / (p.to - p.from)) * (R - L);
+    el(s, "line", { x1: L - 10, y1: Y, x2: R + 10, y2: Y, stroke: css("--muted"), "stroke-width": 3, "stroke-linecap": "round" });
+    for (let v = p.from; v <= p.to; v++) {
+      const big = v % p.tick === 0;
+      el(s, "line", { x1: X(v), y1: Y - (big ? 9 : 5), x2: X(v), y2: Y + (big ? 9 : 5), stroke: css("--muted"), "stroke-width": big ? 2 : 1 });
+      if (big) el(s, "text", { x: X(v), y: Y + 30, "text-anchor": "middle", "font-size": 14 }, v);
+    }
+    const colors = [css("--blue"), css("--accent"), css("--purple")];
+    p.jumps.forEach((j, i) => {
+      const x1 = X(j.from), x2 = X(j.to), h = Math.max(28, (x2 - x1) * 0.45);
+      const g = el(s, "g", { class: "anim", style: `animation-delay:${i * 450}ms` });
+      el(g, "path", { d: `M${x1},${Y - 4} Q${(x1 + x2) / 2},${Y - h * 1.6} ${x2},${Y - 4}`, fill: "none", stroke: colors[i % 3], "stroke-width": 3 });
+      el(g, "path", { d: `M${x2 - 7},${Y - 13} L${x2},${Y - 3} L${x2 + 3},${Y - 15}`, fill: "none", stroke: colors[i % 3], "stroke-width": 3, "stroke-linejoin": "round" });
+      el(g, "text", { x: (x1 + x2) / 2, y: Y - h * 0.8 - 8, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: colors[i % 3] }, j.label);
+      el(g, "circle", { cx: x2, cy: Y, r: 5, fill: colors[i % 3] });
+      if (j.to % p.tick !== 0) el(g, "text", { x: x2, y: Y + 30, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: colors[i % 3] }, j.to);
+    });
+    const st = X(p.jumps[0].from);
+    el(s, "circle", { cx: st, cy: Y, r: 6, fill: css("--text") });
+    el(s, "text", { x: st, y: Y + 30, "text-anchor": "middle", "font-size": 14, "font-weight": 700 }, p.jumps[0].from);
+    return s;
+  },
+  fraction(p) {
+    const s = svg(520, p.count ? 110 : 80, `A bar cut into ${p.parts} equal parts, ${p.shaded} shaded`);
+    const w = 480 / p.parts;
+    for (let i = 0; i < p.parts; i++) {
+      el(s, "rect", { x: 20 + i * w, y: 10, width: w, height: 56, fill: i < p.shaded ? css("--accent") : css("--card"), stroke: css("--accent-d"), "stroke-width": 2, class: "anim", style: `animation-delay:${i * 70}ms` });
+      if (p.count) el(s, "text", { x: 20 + i * w + w / 2, y: 92, "text-anchor": "middle", "font-size": 15, "font-weight": i < p.shaded ? 700 : 400, fill: i < p.shaded ? css("--accent-d") : css("--muted") }, i + 1);
+    }
+    return s;
+  },
+  clock(p) {
+    const times = [p.from, ...p.steps, p.to];
+    const s = svg(540, 210, `Clocks showing ${times.join(", ")}`);
+    const n = times.length, gap = 540 / n;
+    times.forEach((t, i) => {
+      const [h, m] = t.split(":").map(Number), cx = gap * i + gap / 2, cy = 80, r = 52;
+      const g = el(s, "g", { class: "anim", style: `animation-delay:${i * 350}ms` });
+      el(g, "circle", { cx, cy, r, fill: css("--card"), stroke: css("--accent-d"), "stroke-width": 3 });
+      for (let k = 0; k < 12; k++) { const a = (k * 30 * Math.PI) / 180; el(g, "line", { x1: cx + Math.sin(a) * (r - 8), y1: cy - Math.cos(a) * (r - 8), x2: cx + Math.sin(a) * (r - 3), y2: cy - Math.cos(a) * (r - 3), stroke: css("--muted"), "stroke-width": 2 }); }
+      const ma = (m * 6 * Math.PI) / 180, ha = (((h % 12) * 30 + m * 0.5) * Math.PI) / 180;
+      el(g, "line", { x1: cx, y1: cy, x2: cx + Math.sin(ha) * 28, y2: cy - Math.cos(ha) * 28, stroke: css("--text"), "stroke-width": 5, "stroke-linecap": "round" });
+      el(g, "line", { x1: cx, y1: cy, x2: cx + Math.sin(ma) * 42, y2: cy - Math.cos(ma) * 42, stroke: css("--blue"), "stroke-width": 3, "stroke-linecap": "round" });
+      el(g, "circle", { cx, cy, r: 4, fill: css("--text") });
+      el(g, "text", { x: cx, y: 164, "text-anchor": "middle", "font-size": 24, "font-weight": 700 }, t);
+      if (i > 0) {
+        const [h0, m0] = times[i - 1].split(":").map(Number), d = h * 60 + m - (h0 * 60 + m0);
+        el(g, "text", { x: cx - gap / 2, y: 20, "text-anchor": "middle", "font-size": 19, "font-weight": 700, fill: css("--purple") }, d >= 60 ? `+${d / 60} h` : `+${d} min`);
+        el(g, "path", { d: `M${cx - gap + r + 6},${cy} L${cx - r - 8},${cy}`, stroke: css("--purple"), "stroke-width": 2.5, "stroke-dasharray": "4 4" });
+      }
+    });
+    el(s, "text", { x: 270, y: 202, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: css("--accent-d") }, "1 h + 30 min + 15 min = 1 h 45 min");
+    return s;
+  },
+  coins(p) {
+    const s = svg(540, 170, `Counting up from ${p.start} cents to ${p.target / 100} dollars with coins ${p.items.join(", ")} cents`);
+    let at = p.start; const pos = [70, 200, 330, 470];
+    el(s, "text", { x: pos[0], y: 40, "text-anchor": "middle", "font-size": 18, "font-weight": 700 }, `${p.start}c`);
+    el(s, "text", { x: pos[0], y: 62, "text-anchor": "middle", "font-size": 13, fill: css("--muted") }, "price");
+    p.items.forEach((c, i) => {
+      at += c; const x = pos[i + 1];
+      const g = el(s, "g", { class: "anim", style: `animation-delay:${i * 400}ms` });
+      const gold = c >= 100, r = gold ? 26 : c === 5 ? 18 : 22;
+      el(g, "circle", { cx: x - 40, cy: 116, r, fill: gold ? "#f4c542" : "#d9dde3", stroke: gold ? "#b88a12" : "#8d96a3", "stroke-width": 3 });
+      el(g, "text", { x: x - 40, y: 121, "text-anchor": "middle", "font-size": gold ? 14 : 13, "font-weight": 700, fill: "#333" }, gold ? `$${c / 100}` : `${c}c`);
+      el(g, "path", { d: `M${pos[i] + 30},34 L${x - 34},34`, stroke: css("--accent-d"), "stroke-width": 2.5, "marker-end": "" });
+      el(g, "text", { x, y: 40, "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: at === p.target ? css("--accent-d") : css("--text") }, at >= 100 ? `$${(at / 100).toFixed(2)}` : `${at}c`);
+    });
+    el(s, "text", { x: 280, y: 166, "text-anchor": "middle", "font-size": 20, "font-weight": 700, fill: css("--accent-d") }, "Change: 5c + 10c + $1 = $1.15");
+    return s;
+  },
+  sentence(p) {
+    const d = document.createElement("div"); d.className = "fig anim sent"; d.setAttribute("role", "img"); d.setAttribute("aria-label", "Sentence: " + p.text);
+    d.innerHTML = p.text.split(" ").map((w) => {
+      const mk = p.marks.find((m) => m.word === w);
+      if (!mk) return `<span>${esc(w)}</span>`;
+      const ins = mk.type === "insert" ? `<i class="ins">▼ ${esc(mk.value)}</i>` : "";
+      return `<span class="mk ${mk.type}">${ins}${esc(w)}</span>`;
+    }).join(" ");
+    return d;
+  },
+  syllables(p) {
+    const s = svg(520, 150, `${p.word} split into syllables ${p.parts.join(", ")}`);
+    const w = 130, x0 = 260 - (p.parts.length * (w + 14) - 14) / 2;
+    p.parts.forEach((pt, i) => {
+      const f = i === p.focus, g = el(s, "g", { class: "anim", style: `animation-delay:${i * 300}ms` });
+      el(g, "rect", { x: x0 + i * (w + 14), y: 14, width: w, height: 64, rx: 14, fill: f ? css("--amber") : css("--soft"), stroke: f ? "#c47f0a" : css("--line"), "stroke-width": 2 });
+      el(g, "text", { x: x0 + i * (w + 14) + w / 2, y: 56, "text-anchor": "middle", "font-size": 28, "font-weight": 700, fill: f ? "#fff" : css("--text") }, pt);
+      el(g, "text", { x: x0 + i * (w + 14) + w / 2, y: 98, "text-anchor": "middle", "font-size": 18, fill: css("--muted") }, "👏");
+    });
+    el(s, "text", { x: 260, y: 138, "text-anchor": "middle", "font-size": 20, "font-weight": 700, fill: css("--accent-d") }, p.rule);
+    return s;
+  },
+  posColour(p) {
+    const d = document.createElement("div"); d.className = "fig anim pos"; d.setAttribute("role", "img");
+    d.setAttribute("aria-label", "Word classes: " + p.words.filter((w) => w.pos).map((w) => `${w.w} ${w.pos}`).join(", "));
+    d.innerHTML = p.words.map((w, i) => `<span class="pw ${w.pos || ""} anim" style="animation-delay:${i * 150}ms"><b>${esc(w.w)}</b><small>${w.pos || "&nbsp;"}</small></span>`).join("");
+    return d;
+  },
+};
+
+function figure(f) { return f && FIG[f.kind] ? FIG[f.kind](f.props) : null; }
+
+function render(it, idx) {
+  const c = document.createElement("section"); c.className = "card";
+  c.innerHTML = `<div class="meta">${idx + 1} / ${ITEMS.length} · <b>${DOM[it.domain]}</b> · ${it.strand} · ${LV[it.level]} · <code>${it.id}</code></div>
+    <div class="stem">${md(it.stem)}</div><div class="qfig"></div><div class="ans"></div>
+    <div class="row"><button class="btn hintbtn">💡 Show hint (${it.hints.length})</button></div><div class="hints"></div><div class="result"></div>`;
+  const qf = figure(it.figure); if (qf) { qf.classList.remove("anim"); c.querySelector(".qfig").appendChild(qf); }
+  let used = 0, done = false;
+  const hb = c.querySelector(".hintbtn");
+  hb.onclick = () => {
+    if (done || used >= it.hints.length) return;
+    c.querySelector(".hints").insertAdjacentHTML("beforeend", `<div class="hint anim"><b>Hint ${used + 1}</b> ${esc(it.hints[used])}</div>`);
+    used++; hb.textContent = used < it.hints.length ? `💡 Next hint (${it.hints.length - used} left)` : "💡 No more hints";
+  };
+  const finish = (given, ok) => {
+    if (done) return; done = true; hb.disabled = true;
+    const r = c.querySelector(".result");
+    const mistake = ok ? "" : it.distractorAnalysis[given] || it.distractorAnalysis[String(given).trim().toLowerCase()];
+    r.innerHTML = `<div class="verdict ${ok ? "ok" : "no"}">${ok ? (used ? "✓ Correct (with a hint)" : "✓ Correct!") : "✗ Not quite"}</div>${mistake ? `<p class="mistake">Common mistake: ${esc(mistake)}</p>` : ""}<div class="steps"></div>`;
+    const st = r.querySelector(".steps");
+    it.explain.steps.forEach((s) => {
+      const d = document.createElement("div"); d.className = "step";
+      d.innerHTML = `<h3>${PHASE[s.phase]}</h3><p>${md(s.text)}</p>`;
+      const f = figure(s.figure);
+      if (f) {
+        d.appendChild(f);
+        const rp = document.createElement("button"); rp.className = "btn replay"; rp.textContent = "↻ Play again";
+        rp.onclick = () => { const n = figure(s.figure); d.replaceChild(n, d.querySelector(".fig")); };
+        d.appendChild(rp);
+      }
+      st.appendChild(d);
+    });
+  };
+  const ans = c.querySelector(".ans");
+  if (it.type === "mc") {
+    ans.innerHTML = `<div class="opts">${it.options.map((o) => `<button class="opt" data-id="${o.id}">${esc(o.text)}</button>`).join("")}</div>`;
+    ans.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+      if (done) return;
+      const ok = b.dataset.id === it.answer;
+      b.classList.add(ok ? "right" : "wrong");
+      if (!ok) ans.querySelector(`[data-id="${it.answer}"]`).classList.add("right");
+      finish(b.dataset.id, ok);
+    });
+  } else {
+    ans.innerHTML = `<form class="short"><input aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn fill">Check</button></form>`;
+    ans.querySelector("form").onsubmit = (e) => {
+      e.preventDefault(); const v = ans.querySelector("input").value.trim(); if (!v) return;
+      finish(v, it.answer.accept.some((a) => a.toLowerCase() === v.toLowerCase()));
+    };
+  }
+  c._reveal = () => { if (!done) { used = 0; finish(null, true); c.querySelector(".verdict").textContent = "Answer & explanation"; } };
+  return c;
+}
+
+function draw() { const L = document.getElementById("list"); L.innerHTML = ""; ITEMS.forEach((it, i) => L.appendChild(render(it, i))); }
+document.getElementById("theme").onclick = (e) => { const d = document.documentElement.classList.toggle("dark"); e.target.textContent = d ? "☀️ 밝은 테마" : "🌙 어두운 테마"; draw(); };
+document.getElementById("showall").onclick = () => document.querySelectorAll(".card").forEach((c) => c._reveal());
+if (location.hash.includes("dark")) document.documentElement.classList.add("dark");
+draw();
+if (location.hash.includes("all")) document.getElementById("showall").click();
+</script>
+</body>
+</html>

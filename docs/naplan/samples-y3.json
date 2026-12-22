@@ -1,0 +1,420 @@
+[
+  {
+    "id": "num-y3-placevalue-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "learningObjective": "Identify the value of a digit in a 3-digit number.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "What is the value of the **4** in **347**?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "4" },
+      { "id": "b", "text": "40" },
+      { "id": "c", "text": "400" },
+      { "id": "d", "text": "347" }
+    ],
+    "answer": "b",
+    "check": { "compute": "Math.floor(347 / 10) % 10 * 10", "equals": "40" },
+    "hints": [
+      "Look at where the 4 sits: is it in the hundreds, tens or ones place?",
+      "Each place is worth 10 times the place to its right: hundreds, tens, ones.",
+      "Split 347 into 300 + __ + 7."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "A digit's value depends on its place. 347 has 3 hundreds, 4 tens and 7 ones.",
+        "figure": { "kind": "placeValue", "props": { "hundreds": 3, "tens": 4, "ones": 7, "highlight": "tens" } } },
+      { "phase": "solve", "text": "The 4 is in the tens place, so it means 4 tens. 4 tens = 40.", "figure": null },
+      { "phase": "check", "text": "300 + 40 + 7 = 347. ✓ The 4 is worth 40.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Gave the digit itself, not its value in the tens place.",
+      "c": "Mixed up the tens place with the hundreds place.",
+      "d": "Gave the whole number instead of the value of one digit."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-addition-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "addition",
+    "learningObjective": "Add two 2-digit numbers by bridging to the next ten.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "Mia has 38 stickers. Her friend gives her 25 more. How many stickers does Mia have now?",
+    "figure": null,
+    "options": null,
+    "answer": { "accept": ["63"], "caseSensitive": false },
+    "check": { "compute": "38 + 25", "equals": "63" },
+    "hints": [
+      "'Gives her more' means the number of stickers gets bigger. Which operation is that?",
+      "Jump to the next ten first, then add the rest.",
+      "38 + 2 = 40. How much of the 25 is left to add?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "Mia starts with 38 and gets 25 more, so we add: 38 + 25.", "figure": null },
+      { "phase": "solve", "text": "Start at 38. Jump +2 to reach 40. Jump +20 to reach 60. Jump +3 to reach 63.",
+        "figure": { "kind": "numberLine", "props": { "from": 35, "to": 65, "tick": 5, "jumps": [
+          { "from": 38, "to": 40, "label": "+2" },
+          { "from": 40, "to": 60, "label": "+20" },
+          { "from": 60, "to": 63, "label": "+3" } ] } } },
+      { "phase": "check", "text": "2 + 20 + 3 = 25, so we added exactly 25. ✓ Mia has 63 stickers.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "53": "Added the ones (8 + 5 = 13) but forgot to carry the ten.",
+      "13": "Subtracted instead of adding (38 − 25).",
+      "513": "Wrote the tens and ones sums side by side (5 and 13) instead of regrouping."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-fractions-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "fractions",
+    "learningObjective": "Name the fraction of a shape that is shaded when all parts are equal.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "This bar is cut into equal parts. What fraction of the bar is shaded?",
+    "figure": { "kind": "fraction", "props": { "shape": "bar", "parts": 8, "shaded": 3 } },
+    "options": [
+      { "id": "a", "text": "3/5" },
+      { "id": "b", "text": "3/8" },
+      { "id": "c", "text": "5/8" },
+      { "id": "d", "text": "1/3" }
+    ],
+    "answer": "b",
+    "check": { "compute": "'3/8'", "equals": "3/8" },
+    "hints": [
+      "Count all the parts first, then count the shaded parts.",
+      "The bottom number is how many equal parts in total. The top number is how many are shaded."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "A fraction tells us how many equal parts we have out of the whole.", "figure": null },
+      { "phase": "solve", "text": "There are 8 equal parts in total. 3 of them are shaded. So the fraction is 3 out of 8 = 3/8.",
+        "figure": { "kind": "fraction", "props": { "shape": "bar", "parts": 8, "shaded": 3, "count": true } } },
+      { "phase": "check", "text": "Shaded 3 + not shaded 5 = 8 parts. ✓ 3/8 is shaded.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Compared shaded parts with unshaded parts (3 and 5) instead of with all 8 parts.",
+      "c": "Counted the parts that are not shaded.",
+      "d": "Used the number of shaded parts as the bottom number."
+    },
+    "accessibility": { "figureAlt": "A bar cut into 8 equal parts. The first 3 parts are shaded.", "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-time-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "time",
+    "learningObjective": "Work out elapsed time across the hour using a clock.",
+    "level": "advanced",
+    "type": "mc",
+    "stem": "A movie starts at **2:30** and finishes at **4:15**. How long is the movie?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "1 hour 15 minutes" },
+      { "id": "b", "text": "1 hour 45 minutes" },
+      { "id": "c", "text": "2 hours 15 minutes" },
+      { "id": "d", "text": "2 hours 45 minutes" }
+    ],
+    "answer": "b",
+    "check": { "compute": "(4*60+15) - (2*60+30)", "equals": "105" },
+    "hints": [
+      "Count from the start time to the finish time.",
+      "Count in whole hours first, then count the minutes that are left.",
+      "From 2:30, one hour later is 3:30. How long from 3:30 to 4:15?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "We need the time between 2:30 and 4:15.", "figure": null },
+      { "phase": "solve", "text": "2:30 → 3:30 is 1 hour. 3:30 → 4:00 is 30 minutes. 4:00 → 4:15 is 15 minutes. 1 hour + 30 minutes + 15 minutes = 1 hour 45 minutes.",
+        "figure": { "kind": "clock", "props": { "from": "2:30", "to": "4:15", "steps": ["3:30", "4:00"] } } },
+      { "phase": "check", "text": "Add 1 hour 45 minutes to 2:30: 3:30, then 45 more minutes is 4:15. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Subtracted the minutes the wrong way round (30 − 15) and got 15 minutes.",
+      "c": "Subtracted hours (4 − 2) and minutes (30 − 15) separately without crossing the hour.",
+      "d": "Took 2 hours and then added the 45 minutes on top."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "num-y3-money-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "numeracy",
+    "strand": "money",
+    "learningObjective": "Calculate change from a whole-dollar amount.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Sam buys an apple for **85c**. He pays with a **$2 coin**. How much change should Sam get?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "$1.25" },
+      { "id": "b", "text": "$0.15" },
+      { "id": "c", "text": "$1.15" },
+      { "id": "d", "text": "$1.85" }
+    ],
+    "answer": "c",
+    "check": { "compute": "200 - 85", "equals": "115" },
+    "hints": [
+      "Change = the money you pay − the price.",
+      "Count up from 85c to $2.",
+      "85c + 15c = $1. How much more to get to $2?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "Sam paid $2 (200c). The apple costs 85c. The change is what is left: $2 − 85c.", "figure": null },
+      { "phase": "solve", "text": "Count up: 85c + 5c = 90c, + 10c = $1, + $1 = $2. That is 5c + 10c + $1 = $1.15.",
+        "figure": { "kind": "coins", "props": { "start": 85, "target": 200, "items": [5, 10, 100] } } },
+      { "phase": "check", "text": "85c + $1.15 = $2.00. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Made a counting error crossing to the next dollar (counted up 25c instead of 15c).",
+      "b": "Only counted up to $1 instead of $2.",
+      "d": "Added the price to $1 instead of working out what is left."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-spelling-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "spelling",
+    "learningObjective": "Correct a commonly misspelt word by hearing every syllable.",
+    "level": "yearlevel",
+    "type": "short",
+    "stem": "The underlined word is spelt incorrectly. Write the correct spelling.\n\nOur class is going to the __libary__ on Friday.",
+    "figure": null,
+    "options": null,
+    "answer": { "accept": ["library"], "caseSensitive": false },
+    "hints": [
+      "Say the word slowly and clap each part.",
+      "There are three parts: li – brar – y. Which part is missing a letter?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "Many people say 'libary' quickly and drop a sound. The written word keeps every sound.",
+        "figure": { "kind": "sentence", "props": { "text": "Our class is going to the libary on Friday.", "marks": [ { "word": "libary", "type": "wrong" } ] } } },
+      { "phase": "solve", "text": "Break it into syllables: li + brar + y. The middle part has two r's: b-r-a-r.",
+        "figure": { "kind": "syllables", "props": { "word": "library", "parts": ["li", "brar", "y"], "focus": 1, "rule": "Say every syllable: li – brar – y." } } },
+      { "phase": "check", "text": "Our class is going to the library on Friday. ✓",
+        "figure": { "kind": "sentence", "props": { "text": "Our class is going to the library on Friday.", "marks": [ { "word": "library", "type": "fix" } ] } } }
+    ] },
+    "distractorAnalysis": {
+      "libary": "Copied the misspelling — the first r sound is dropped.",
+      "librery": "Heard the vowel in the middle part as 'e'.",
+      "liberry": "Spelt the word the way it is often said aloud."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-punctuation-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "Use an apostrophe to show that something belongs to one person.",
+    "level": "yearlevel",
+    "type": "mc",
+    "stem": "Ben has one dog. Which sentence is correct?",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "Bens dog is called Max." },
+      { "id": "b", "text": "Bens' dog is called Max." },
+      { "id": "c", "text": "Ben's dog is called Max." },
+      { "id": "d", "text": "Ben,s dog is called Max." }
+    ],
+    "answer": "c",
+    "hints": [
+      "The dog belongs to Ben. What mark shows that something belongs to someone?",
+      "For one owner, add an apostrophe and then s: owner + 's."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "The dog belongs to Ben, so we need to show ownership.", "figure": null },
+      { "phase": "solve", "text": "For one owner, write the name, then an apostrophe, then s: Ben + 's = Ben's.",
+        "figure": { "kind": "sentence", "props": { "text": "Ben's dog is called Max.", "marks": [ { "word": "Ben's", "type": "insert", "value": "'" } ] } } },
+      { "phase": "check", "text": "Read it as 'the dog of Ben' — Ben's dog. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Left out the apostrophe, so it looks like more than one Ben.",
+      "b": "Put the apostrophe after the s. That is used when the name or noun already ends in s, or for plural owners.",
+      "d": "Used a comma instead of an apostrophe."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-grammar-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "grammar",
+    "learningObjective": "Choose the past tense of an irregular verb to match a time word.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word correctly completes the sentence?\n\nYesterday, we ______ to the park.",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "go" },
+      { "id": "b", "text": "goes" },
+      { "id": "c", "text": "went" },
+      { "id": "d", "text": "going" }
+    ],
+    "answer": "c",
+    "hints": [
+      "Look for the word that tells you when it happened.",
+      "'Yesterday' means the past. Some verbs change completely in the past tense."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "'Yesterday' tells us the action already happened, so we need a past tense verb.",
+        "figure": { "kind": "sentence", "props": { "text": "Yesterday, we ______ to the park.", "marks": [ { "word": "Yesterday,", "type": "clue" } ] } } },
+      { "phase": "solve", "text": "The past tense of 'go' is 'went'. It does not follow the usual -ed pattern (not 'goed').", "figure": null },
+      { "phase": "check", "text": "Yesterday, we went to the park. ✓",
+        "figure": { "kind": "sentence", "props": { "text": "Yesterday, we went to the park.", "marks": [ { "word": "went", "type": "fix" } ] } } }
+    ] },
+    "distractorAnalysis": {
+      "a": "Used the present tense even though 'Yesterday' shows the past.",
+      "b": "Used the present tense form for one person (he/she goes), which does not match 'we'.",
+      "d": "'going' needs a helping verb (we were going)."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-punctuation-002",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "learningObjective": "End a question with a question mark.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which punctuation mark should go at the end of this sentence?\n\nWhere did I leave my hat",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "." },
+      { "id": "b", "text": "?" },
+      { "id": "c", "text": "!" },
+      { "id": "d", "text": "," }
+    ],
+    "answer": "b",
+    "hints": [
+      "Is the sentence telling something, or asking something?",
+      "Sentences that start with Who, What, Where, When, Why or How often ask a question."
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "The sentence starts with 'Where', and the speaker wants an answer. It is a question.",
+        "figure": { "kind": "sentence", "props": { "text": "Where did I leave my hat", "marks": [ { "word": "Where", "type": "clue" } ] } } },
+      { "phase": "solve", "text": "Every question ends with a question mark.",
+        "figure": { "kind": "sentence", "props": { "text": "Where did I leave my hat?", "marks": [ { "word": "hat?", "type": "insert", "value": "?" } ] } } },
+      { "phase": "check", "text": "Could someone answer it? Yes: 'On the chair.' ✓ So it is a question.", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "A full stop ends a telling sentence, not a question.",
+      "c": "An exclamation mark shows strong feeling, not a question.",
+      "d": "A comma cannot end a sentence."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  },
+  {
+    "id": "col-y3-wordclass-001",
+    "version": 1,
+    "status": "draft",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "learningObjective": "Identify a noun in a sentence.",
+    "level": "foundation",
+    "type": "mc",
+    "stem": "Which word in this sentence is a **noun**?\n\nThe sleepy koala climbed slowly.",
+    "figure": null,
+    "options": [
+      { "id": "a", "text": "sleepy" },
+      { "id": "b", "text": "koala" },
+      { "id": "c", "text": "climbed" },
+      { "id": "d", "text": "slowly" }
+    ],
+    "answer": "b",
+    "hints": [
+      "A noun names a person, animal, place or thing.",
+      "Ask: which word can you put 'a' or 'the' in front of?"
+    ],
+    "explain": { "steps": [
+      { "phase": "understand", "text": "A noun is a naming word: a person, animal, place or thing.", "figure": null },
+      { "phase": "solve", "text": "'koala' names an animal, so it is the noun. 'sleepy' describes the koala (adjective), 'climbed' is the action (verb), 'slowly' tells how (adverb).",
+        "figure": { "kind": "posColour", "props": { "words": [
+          { "w": "The", "pos": null }, { "w": "sleepy", "pos": "adjective" }, { "w": "koala", "pos": "noun" },
+          { "w": "climbed", "pos": "verb" }, { "w": "slowly.", "pos": "adverb" } ] } } },
+      { "phase": "check", "text": "'the koala' makes sense, 'the climbed' does not. ✓", "figure": null }
+    ] },
+    "distractorAnalysis": {
+      "a": "Chose the describing word (adjective).",
+      "c": "Chose the action word (verb).",
+      "d": "Chose the word that tells how (adverb)."
+    },
+    "accessibility": { "figureAlt": null, "audio": false },
+    "testEligibility": "practice",
+    "calculator": null,
+    "curriculumCode": null,
+    "difficultyScore": null,
+    "estimatedTime": null
+  }
+]

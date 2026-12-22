@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="css/koala-house.css" />
   <link rel="stylesheet" href="css/themes.css" />
   <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/naplan.css" />
   <link rel="stylesheet" href="css/typing.css" />
 </head>
 <body class="on-landing">
@@ -68,7 +69,7 @@
           <div class="intro-hero-promo">
             <p class="intro-eyebrow"><span class="t-en">English words, spelling &amp; times tables · Years 3–6</span><span class="t-ko">영어 단어·스펠링·구구단 · 호주 3~6학년</span></p>
             <h2 class="intro-promo-h"><span class="t-en">Try Premium free for 1 month</span><span class="t-ko">프리미엄 1개월 무료 체험</span></h2>
-            <p><span class="t-en">No card needed. Then <span class="intro-price-m2">AU$5.99</span>/month or <span class="intro-price-y">AU$59.99</span>/year — only if you choose to continue. Offer ends <span class="intro-promo-end">31 January</span>.</span><span class="t-ko">카드 필요 없음. 계속 쓰고 싶을 때만 월 <span class="intro-price-m2">AU$5.99</span> 또는 연 <span class="intro-price-y">AU$59.99</span>. <span class="intro-promo-end">1월 31일</span>까지.</span></p>
+            <p><span class="t-en">No card needed. Then <span class="intro-price-m2">AU$5.99</span>/month — only if you choose to continue. Offer ends <span class="intro-promo-end">31 January</span>.</span><span class="t-ko">카드 필요 없음. 계속 쓰고 싶을 때만 월 <span class="intro-price-m2">AU$5.99</span>. <span class="intro-promo-end">1월 31일</span>까지.</span></p>
             <button type="button" class="intro-cta intro-cta-caps" data-intro-trial>START FREE</button>
             <button type="button" class="intro-alt" data-intro-start><span class="t-en">or play now without an account →</span><span class="t-ko">또는 가입 없이 바로 해 보기 →</span></button>
           </div>
@@ -507,7 +508,7 @@
        confirm() so an admin can pick why they adjusted a student's coins. -->
   <div id="koala-reason-overlay" class="kid-modal-overlay" hidden>
     <div class="kid-modal-card koala-reason-card">
-      <div class="koala-reason-icon" aria-hidden="true"><svg class="koala-coin" viewBox="0 0 24 24" width="1.1em" height="1.1em" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#f6c343" stroke="#c98a12" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#e0a21a" stroke-width="1.2"/><path d="M12 7.2v9.6M9.3 9.6c0-1.2 1.2-1.9 2.7-1.9s2.7.7 2.7 1.9c0 2.7-5.4 1.5-5.4 4.2 0 1.2 1.2 2 2.7 2s2.7-.8 2.7-2" fill="none" stroke="#a86f0c" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div class="koala-reason-icon" aria-hidden="true"><svg class="koala-coin" viewBox="0 0 64 64" width="1.1em" height="1.1em" focusable="false"><circle cx="32" cy="34" r="29" fill="#b97a10"/><circle cx="32" cy="31" r="29" fill="#f6c343" stroke="#c98a12" stroke-width="2"/><circle cx="27" cy="25" r="20" fill="#ffd86b" opacity=".55"/><circle cx="32" cy="31" r="22.5" fill="none" stroke="#e0a21a" stroke-width="1.6" stroke-dasharray="2 2.4"/><g fill="#c98a12"><circle cx="17" cy="23" r="9.5"/><circle cx="47" cy="23" r="9.5"/><ellipse cx="32" cy="34" rx="13.5" ry="12.5"/></g><g fill="#f0b733"><circle cx="17" cy="23" r="5"/><circle cx="47" cy="23" r="5"/></g><ellipse cx="32" cy="36" rx="5" ry="6.3" fill="#8a5a08"/><circle cx="26.5" cy="30" r="1.7" fill="#8a5a08"/><circle cx="37.5" cy="30" r="1.7" fill="#8a5a08"/><path d="M14 18a22 22 0 0 1 14-9" stroke="#fff6c9" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg></div>
       <div class="kid-modal-brand" id="koala-reason-title"></div>
       <p class="kid-modal-message koala-reason-message" id="koala-reason-message"></p>
       <div class="koala-reason-list" id="koala-reason-list"></div>
@@ -627,6 +628,8 @@
             <button data-view="typegame" class="tab-btn tab-dropdown-item"><span data-i18n="navTypeGame">⌨️ Typing Game</span></button>
           </div>
         </div>
+        <!-- NAPLAN Prep (Phase 2): shown by js/naplan-hub.js only when /api/naplan/meta says it is open for this account. -->
+        <button data-view="naplan" class="tab-btn nap-entry" hidden><span data-i18n="navNaplan">📝 NAPLAN</span></button>
         <button data-view="stats" class="tab-btn tab-btn-highlight"><span data-i18n="navStats">📊 My Progress</span><span class="nav-badge nav-badge-star" aria-hidden="true">⭐</span></button>
         <button data-view="koala" class="tab-btn tab-btn-highlight"><span data-i18n="navKoala">My Koala</span></button>
         <button data-view="addword" class="tab-btn tab-btn-highlight"><span data-i18n="navAddword">➕ Add Word</span><span class="nav-badge nav-badge-lock" aria-hidden="true">🔒</span></button>
@@ -665,6 +668,8 @@
           <span class="hero-line hl-3" data-i18n="heroWord3">Remember.</span>
         </h2>
         <p class="hero-sub" data-i18n="heroSub">A fun study buddy for Australian primary students, helping you build vocabulary, spelling and times-table skills.</p>
+        <!-- NAPLAN hero card (2026-12-08, mockups 4 + 2: gold card with a D-day). Filled by js/naplan-hub.js renderHomeHero. -->
+        <div class="nap-entry nap-hero" id="nap-hero" hidden></div>
       </div>
       <!-- Free-month offer / trial countdown (C2, js/app.js renderTrialBanner) -->
       <div class="trial-banner" id="trial-banner" hidden>
@@ -761,6 +766,18 @@
         </button>
       </div>
         </div>
+      </div>
+      <!-- NAPLAN Prep home card (Phase 2, design H1). The year line is filled in by js/naplan-hub.js. -->
+      <div class="home-group nap-entry nap-home" id="nap-home" hidden>
+        <h2 class="home-section-title" data-i18n="homeTestPrep">Test prep</h2>
+        <button data-view="naplan" class="tab-btn nap-home-card" type="button">
+          <span class="nap-home-ico" aria-hidden="true">📝</span>
+          <span class="nap-home-tx">
+            <span class="nap-home-title" data-i18n="naplanTitle">NAPLAN Prep</span>
+            <span class="nap-home-desc" id="nap-home-desc">Numeracy &amp; Conventions practice and full tests</span>
+          </span>
+          <span class="nap-home-go" aria-hidden="true" data-i18n="naplanGo">Start →</span>
+        </button>
       </div>
       <div class="home-groups-row">
         <div class="home-group">
@@ -980,6 +997,7 @@ to Flip!</span></div>
                 </div>
               </div>
               <div class="flashcard-face flashcard-back">
+                <img class="flash-pic" id="flash-pic" alt="" hidden decoding="async">
                 <div class="flash-back-row"><div class="definition speakable-line" id="flash-definition" title="Tap to hear">definition</div><button type="button" class="wl-speak wl-speak--word" id="flash-def-speak" title="Hear it" aria-label="Hear it"></button></div>
                 <div class="flash-back-row flash-back-row--ex"><div class="example speakable-line" id="flash-example" title="Tap to hear">example sentence</div><button type="button" class="wl-speak wl-speak--example" id="flash-ex-speak" title="Hear it" aria-label="Hear it"></button></div>
               </div>
@@ -1972,6 +1990,15 @@ to Flip!</span></div>
     </section>
 
     <!-- Word list -->
+    <!-- NAPLAN Prep hub (Phase 2, design A). Drawn by js/naplan-hub.js. -->
+    <section id="view-naplan" class="view">
+      <div class="nap-hub" id="nap-hub"></div>
+      <!-- Practice player (Phase 3): js/naplan-practice.js -->
+      <div class="nap-play" id="nap-play" hidden></div>
+      <!-- Full Test player (Phase 5, design A + C): js/naplan-test.js -->
+      <div class="nap-test" id="nap-test" hidden></div>
+    </section>
+
     <section id="view-wordlist" class="view">
       <div class="card">
         <div class="wordlist-filters">
@@ -2005,6 +2032,12 @@ to Flip!</span></div>
           <button type="button" class="pill accent small" id="wordlist-add-deck-btn" data-i18n="addToWordlistMineBtn" disabled>⭐ Add to My words</button>
         </div>
         <div class="wordlist-grid" id="wordlist-grid"></div>
+        <button type="button" class="load-more-bar" id="wordlist-load-more-btn" hidden>
+          <span class="load-more-bar-label" id="wordlist-load-more-label"></span>
+          <span class="load-more-bar-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+        </button>
       </div>
       <!-- Phones: appears only while something is ticked, above the bottom tab bar. -->
       <div class="wl-action-bar" id="wordlist-action-bar" hidden>
@@ -2269,7 +2302,7 @@ to Flip!</span></div>
         <div class="ocr-review-header failed-words-banner" id="custom-words-failed-banner" hidden>
           <p class="muted" id="custom-words-failed-text"></p>
           <div class="failed-actions">
-            <button type="button" class="pill neutral" id="custom-retry-all-btn" data-i18n="retryAllBtn">🔄 Retry All</button>
+            <button type="button" class="pill neutral ico-redo" id="custom-retry-all-btn" data-i18n="retryAllBtn">Retry All</button>
             <button type="button" class="pill error" id="custom-delete-failed-btn" data-i18n="deleteAllFailedBtn">🗑️ Delete All Failed</button>
           </div>
         </div>
@@ -2336,6 +2369,7 @@ to Flip!</span></div>
         </div>
         <div id="stats-panel-overview">
           <div id="stats-skills"></div>
+          <div id="nap-progress" class="nap-progress" hidden></div>
           <details class="more-stats">
             <summary data-i18n="moreStats">More stats</summary>
             <div class="stats-grid" id="stats-grid"></div>
@@ -2419,8 +2453,9 @@ to Flip!</span></div>
         <button type="button" class="admin-tab active" role="tab" data-admin-tab="overview"><span class="admin-tab-ico" aria-hidden="true">📊</span><span class="admin-tab-label" data-admin-label="overview">Overview</span></button>
         <button type="button" class="admin-tab" role="tab" data-admin-tab="customers"><span class="admin-tab-ico" aria-hidden="true">👥</span><span class="admin-tab-label" data-admin-label="customers">Customers</span></button>
         <button type="button" class="admin-tab" role="tab" data-admin-tab="inbox"><span class="admin-tab-ico" aria-hidden="true">💬</span><span class="admin-tab-label" data-admin-label="inbox">Inbox</span><span class="admin-tab-badge" id="admin-inbox-badge" hidden></span></button>
-        <button type="button" class="admin-tab" role="tab" data-admin-tab="coins"><span class="admin-tab-ico" aria-hidden="true"><svg class="koala-coin" viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#f6c343" stroke="#c98a12" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#e0a21a" stroke-width="1.2"/><path d="M12 7.2v9.6M9.3 9.6c0-1.2 1.2-1.9 2.7-1.9s2.7.7 2.7 1.9c0 2.7-5.4 1.5-5.4 4.2 0 1.2 1.2 2 2.7 2s2.7-.8 2.7-2" fill="none" stroke="#a86f0c" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="admin-tab-label" data-admin-label="coins">Coins</span></button>
+        <button type="button" class="admin-tab" role="tab" data-admin-tab="coins"><span class="admin-tab-ico" aria-hidden="true"><svg class="koala-coin" viewBox="0 0 64 64" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="32" cy="34" r="29" fill="#b97a10"/><circle cx="32" cy="31" r="29" fill="#f6c343" stroke="#c98a12" stroke-width="2"/><circle cx="27" cy="25" r="20" fill="#ffd86b" opacity=".55"/><circle cx="32" cy="31" r="22.5" fill="none" stroke="#e0a21a" stroke-width="1.6" stroke-dasharray="2 2.4"/><g fill="#c98a12"><circle cx="17" cy="23" r="9.5"/><circle cx="47" cy="23" r="9.5"/><ellipse cx="32" cy="34" rx="13.5" ry="12.5"/></g><g fill="#f0b733"><circle cx="17" cy="23" r="5"/><circle cx="47" cy="23" r="5"/></g><ellipse cx="32" cy="36" rx="5" ry="6.3" fill="#8a5a08"/><circle cx="26.5" cy="30" r="1.7" fill="#8a5a08"/><circle cx="37.5" cy="30" r="1.7" fill="#8a5a08"/><path d="M14 18a22 22 0 0 1 14-9" stroke="#fff6c9" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg></span><span class="admin-tab-label" data-admin-label="coins">Coins</span></button>
         <button type="button" class="admin-tab" role="tab" data-admin-tab="system"><span class="admin-tab-ico" aria-hidden="true">⚙️</span><span class="admin-tab-label" data-admin-label="system">System</span></button>
+        <button type="button" class="admin-tab" role="tab" data-admin-tab="naplan"><span class="admin-tab-ico" aria-hidden="true">📝</span><span class="admin-tab-label" data-admin-label="naplan">NAPLAN</span></button>
       </div>
 
       <!-- Overview -->
@@ -2479,7 +2514,7 @@ to Flip!</span></div>
       <!-- Coins -->
       <div class="admin-pane" data-admin-pane="coins" hidden>
       <div class="card" id="admin-koala-card">
-        <h3><svg class="koala-coin" viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#f6c343" stroke="#c98a12" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#e0a21a" stroke-width="1.2"/><path d="M12 7.2v9.6M9.3 9.6c0-1.2 1.2-1.9 2.7-1.9s2.7.7 2.7 1.9c0 2.7-5.4 1.5-5.4 4.2 0 1.2 1.2 2 2.7 2s2.7-.8 2.7-2" fill="none" stroke="#a86f0c" stroke-width="1.3" stroke-linecap="round"/></svg> <span id="admin-koala-title-text">Koala Coins</span></h3>
+        <h3><svg class="koala-coin" viewBox="0 0 64 64" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="32" cy="34" r="29" fill="#b97a10"/><circle cx="32" cy="31" r="29" fill="#f6c343" stroke="#c98a12" stroke-width="2"/><circle cx="27" cy="25" r="20" fill="#ffd86b" opacity=".55"/><circle cx="32" cy="31" r="22.5" fill="none" stroke="#e0a21a" stroke-width="1.6" stroke-dasharray="2 2.4"/><g fill="#c98a12"><circle cx="17" cy="23" r="9.5"/><circle cx="47" cy="23" r="9.5"/><ellipse cx="32" cy="34" rx="13.5" ry="12.5"/></g><g fill="#f0b733"><circle cx="17" cy="23" r="5"/><circle cx="47" cy="23" r="5"/></g><ellipse cx="32" cy="36" rx="5" ry="6.3" fill="#8a5a08"/><circle cx="26.5" cy="30" r="1.7" fill="#8a5a08"/><circle cx="37.5" cy="30" r="1.7" fill="#8a5a08"/><path d="M14 18a22 22 0 0 1 14-9" stroke="#fff6c9" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg> <span id="admin-koala-title-text">Koala Coins</span></h3>
         <p class="muted admin-koala-desc" id="admin-koala-desc-text">Your own coins are unlimited. Give coins to a student, or take some back. A student receives them the next time they open the app.</p>
         <div class="admin-panel-search-row">
           <input type="text" id="admin-koala-search" class="wordlist-search admin-panel-search-inline" placeholder="Search by username" />
@@ -2604,6 +2639,8 @@ to Flip!</span></div>
         <p class="muted" id="admin-email-log-empty" hidden data-i18n="adminEmailLogEmpty">No emails sent yet.</p>
       </div>
       </div>
+      <!-- NAPLAN Prep items: preview, approve, switch off (Phase 1). Filled in by js/naplan-admin.js. -->
+      <div class="admin-pane" data-admin-pane="naplan" id="nap-adm" hidden></div>
     </section>
 
     <!-- My Account: a signed-in user's own status + password change -->
@@ -2807,11 +2844,13 @@ to Flip!</span></div>
   <script src="js/words.js"></script>
   <script src="js/words_ko.js"></script>
   <script src="js/town-words-data.js"></script>
+  <script src="js/word-images.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.7.2/mammoth.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="js/koala-core.js"></script>
+  <script src="js/wordlist-mine.js"></script>
   <script src="js/quiz-core.js"></script>
   <script src="js/asmr-sound.js"></script>
   <script src="js/koala-wardrobe.js"></script>
@@ -2824,6 +2863,13 @@ to Flip!</span></div>
   <script src="js/support.js"></script>
   <script src="js/faq-data.js"></script>
   <script src="js/faq.js"></script>
+  <script src="js/naplan-figures.js"></script>
+  <script src="js/naplan-admin.js"></script>
+  <script src="js/naplan-hub.js"></script>
+  <script src="js/naplan-inputs.js"></script>
+  <script src="js/naplan-practice.js"></script>
+  <script src="js/naplan-test.js"></script>
+  <script src="js/naplan-records.js"></script>
   <script src="js/admin-cs.js"></script>
 </body>
 </html>

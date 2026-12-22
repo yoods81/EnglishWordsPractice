@@ -1,0 +1,317 @@
+[
+  {
+    "id": "ex-col-y3-spelling-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "spelling",
+    "level": "yearlevel",
+    "title": "Adding -ing to a short word",
+    "stem": "Write the missing word: The children were ______ in a circle. (sit + ing)",
+    "figure": null,
+    "answerText": "sitting",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The base word is sit. It has one vowel (i) and ends in one consonant (t).",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Double the last consonant, then add -ing: sit → sitt → sitting.",
+        "figure": {
+          "kind": "syllables",
+          "props": {
+            "word": "sitting",
+            "parts": [
+              "sit",
+              "t",
+              "ing"
+            ],
+            "focus": 1,
+            "rule": "sit + t + ing"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Without the double t it would say 'site-ing'. The children were sitting in a circle. ✓",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "The children were sitting in a circle.",
+            "marks": [
+              {
+                "word": "sitting",
+                "type": "fix"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "짧은 단어에 -ing 붙이기",
+      "steps": [
+        "기본 단어는 'sit'이에요. 모음이 하나(i)이고 자음 하나(t)로 끝나요.",
+        "마지막 자음을 두 번 쓰고 -ing를 붙여요: sit → sitt → sitting.",
+        "t를 두 번 쓰지 않으면 'site-ing'처럼 읽혀요. The children were sitting in a circle. ✓"
+      ],
+      "answerText": "sitting"
+    }
+  },
+  {
+    "id": "ex-col-y3-punctuation-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "level": "yearlevel",
+    "title": "Commas in a list",
+    "stem": "Add commas: At the beach we saw shells crabs seagulls and a dolphin.",
+    "figure": null,
+    "answerText": "At the beach we saw shells, crabs, seagulls and a dolphin.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Find the things in the list: shells, crabs, seagulls, a dolphin.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Put a comma between the items. Before the last item, use 'and' instead of a comma.",
+        "figure": {
+          "kind": "punctuation",
+          "props": {
+            "before": "At the beach we saw shells crabs seagulls and a dolphin.",
+            "after": "At the beach we saw shells, crabs, seagulls and a dolphin."
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Read it with a small pause at each comma. Every item is separated. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "목록에 쉼표 찍기",
+      "steps": [
+        "목록에 나오는 것들을 찾아요: shells, crabs, seagulls, a dolphin.",
+        "하나하나 사이에 쉼표를 찍어요. 마지막 것 앞에는 쉼표 대신 'and'를 써요.",
+        "쉼표마다 살짝 쉬면서 읽어 보세요. 모두 잘 나뉘어 있어요. ✓"
+      ],
+      "answerText": "At the beach we saw shells, crabs, seagulls and a dolphin."
+    }
+  },
+  {
+    "id": "ex-col-y3-grammar-foundation",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "grammar",
+    "level": "foundation",
+    "title": "Past tense: look for the time word",
+    "stem": "Last week, my sister ______ a kite.\n(make / makes / made / making)",
+    "figure": null,
+    "answerText": "made",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "'Last week' tells us it already happened, so the verb must be in the past tense.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "Last week, my sister ______ a kite.",
+            "marks": [
+              {
+                "word": "Last",
+                "type": "clue"
+              },
+              {
+                "word": "week,",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "The past tense of 'make' is 'made'. It does not add -ed (not 'maked').",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Read it again: Last week, my sister made a kite. It sounds right.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "Last week, my sister made a kite.",
+            "marks": [
+              {
+                "word": "made",
+                "type": "fix"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "과거형: 때를 나타내는 말을 찾아요",
+      "steps": [
+        "'Last week'는 이미 지난 일이라는 뜻이니까 동사도 과거형이어야 해요.",
+        "'make'의 과거형은 'made'예요. -ed를 붙이지 않아요('maked'가 아니에요).",
+        "다시 읽어 보세요: Last week, my sister made a kite. 자연스럽게 들려요."
+      ],
+      "answerText": "made"
+    }
+  },
+  {
+    "id": "ex-col-y3-wordclass-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "level": "yearlevel",
+    "title": "Finding the word class",
+    "stem": "Which word describes the firefighter? The brave firefighter climbed the tall ladder.",
+    "figure": null,
+    "answerText": "brave",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "An adjective describes a noun. First find the nouns: firefighter, ladder.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Now look for words that describe them: brave firefighter, tall ladder.",
+        "figure": {
+          "kind": "posColour",
+          "props": {
+            "words": [
+              {
+                "w": "The",
+                "pos": null
+              },
+              {
+                "w": "brave",
+                "pos": "adjective"
+              },
+              {
+                "w": "firefighter",
+                "pos": "noun"
+              },
+              {
+                "w": "climbed",
+                "pos": "verb"
+              },
+              {
+                "w": "the",
+                "pos": null
+              },
+              {
+                "w": "tall",
+                "pos": "adjective"
+              },
+              {
+                "w": "ladder.",
+                "pos": "noun"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Ask 'what kind of firefighter?': brave. (tall is an adjective too, but it describes the ladder.) ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "품사 찾기",
+      "steps": [
+        "형용사는 명사를 꾸며 줘요. 먼저 명사를 찾아요: firefighter, ladder.",
+        "이제 명사를 꾸며 주는 단어를 찾아요: brave firefighter, tall ladder.",
+        "'어떤 소방관?'이라고 물어보세요: brave. ('tall'도 형용사지만 사다리를 꾸며 줘요.) ✓"
+      ],
+      "answerText": "brave"
+    }
+  },
+  {
+    "id": "ex-col-y3-sentence-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 3,
+    "domain": "conventions",
+    "strand": "sentence",
+    "level": "yearlevel",
+    "title": "Choosing a joining word",
+    "stem": "Which word best completes the sentence? I put on my jumper ______ it was cold. (because / but / or)",
+    "figure": null,
+    "answerText": "because",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Think about how the two parts are linked: putting on a jumper, and being cold.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Being cold is the reason, so we need the word that gives a reason: because.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "I put on my jumper because it was cold.",
+            "marks": [
+              {
+                "word": "because",
+                "type": "fix"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Ask 'Why?': Why did I put on my jumper? Because it was cold. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-06",
+      "reviewer": "2026-12-06 · review agent · 2 agents checked every answer, mistake note and figure; 31 findings fixed"
+    },
+    "ko": {
+      "title": "잇는 말 고르기",
+      "steps": [
+        "두 부분이 어떻게 이어지는지 생각해 보세요: 점퍼를 입은 것, 그리고 추웠던 것.",
+        "추웠던 것이 이유니까 이유를 나타내는 말이 필요해요: because.",
+        "'왜?'라고 물어보세요: 왜 점퍼를 입었나요? Because it was cold. ✓"
+      ],
+      "answerText": "because"
+    }
+  }
+]

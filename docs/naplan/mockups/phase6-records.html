@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 6 학습 기록 시안</title>
+<style>
+:root{--bg:#eef8f5;--card:#fff;--mint:#22c79e;--mint-d:#13a581;--soft:#dff4ee;--text:#24302d;--grey:#5c6965;--amber:#c47a00;--red:#d03b40;--line:#cfeae2;
+  --s0:#d05a3c;--s1:#c47a00;--s2:#2f7fd0;--s3:#0b7a62}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f5;color:var(--text)}
+h1{font-size:22px;margin:24px 20px 4px}h1.sec{margin-top:40px;padding-top:20px;border-top:2px dashed #d5e3df}
+p.lead{margin:0 20px 18px;color:var(--grey);font-size:14px;line-height:1.6;max-width:900px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:0 20px 28px;align-items:flex-start}
+.opt{display:flex;flex-direction:column;gap:8px}
+.opt h2{margin:0;font-size:17px}.opt .note{font-size:13px;color:var(--grey);max-width:390px;line-height:1.55}
+.phone{width:390px;min-height:700px;background:var(--bg);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;padding-bottom:16px}
+.hd{padding:16px 18px 4px;font-weight:800;font-size:20px}.hd small{display:block;font-weight:500;font-size:13px;color:var(--grey);margin-top:2px}
+.tabs{display:flex;gap:0;margin:10px 14px 4px;background:#d8f1e9;border-radius:14px;padding:4px}
+.tabs span{flex:1;text-align:center;font-size:13px;font-weight:700;padding:9px 0;border-radius:11px;color:#3d6b5f}
+.tabs span.on{background:var(--mint);color:#fff}
+.sub2{display:flex;margin:8px 14px 0;border-bottom:3px solid #cdeee4}
+.sub2 span{padding:8px 14px;font-size:14px;font-weight:700;color:var(--grey);margin-bottom:-3px}
+.sub2 span.on{color:var(--mint-d);border-bottom:3px solid var(--mint)}
+.card{background:var(--card);border-radius:18px;margin:10px 14px;padding:14px 16px;box-shadow:0 3px 0 #cdeee4}
+.card h3{margin:0 0 2px;font-size:16px}.muted{color:var(--grey);font-size:12.5px;line-height:1.5}
+.dh{font-size:12px;font-weight:800;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;margin:14px 0 4px}
+.topic{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:8px 0;border-bottom:1px solid #eef3f1}
+.topic:last-child{border-bottom:0}
+.tn{font-size:14.5px;font-weight:600}
+.st{font-size:12.5px;font-weight:700;text-align:right}
+.cells{display:flex;gap:3px;justify-content:flex-end;margin-top:3px}.cells i{width:16px;height:6px;border-radius:3px;background:#e3ebe8}
+.s0{color:var(--s0)}.s1{color:var(--s1)}.s2{color:var(--s2)}.s3{color:var(--s3)}.sq{color:#8a9894;font-weight:500}
+.s0 .cells i:nth-child(-n+1),.c0 i:nth-child(-n+1){background:var(--s0)}
+.c1 i:nth-child(-n+2){background:var(--s1)}.c2 i:nth-child(-n+3){background:var(--s2)}.c3 i{background:var(--s3)}
+.btn{display:inline-block;padding:10px 16px;border-radius:13px;font-weight:800;text-align:center;font-size:14px;background:var(--mint);color:#fff;box-shadow:0 3px 0 var(--mint-d)}
+.btn.s{background:#fff;color:var(--mint-d);box-shadow:0 3px 0 #cdeee4}.btn.sm{padding:7px 12px;font-size:13px}
+.tests{font-size:13px;margin-top:4px}.tests div{display:flex;justify-content:space-between;padding:5px 0;color:var(--text)}
+.tests b{font-variant-numeric:tabular-nums}
+.lock{margin-top:10px;padding:10px 12px;background:#fff7dc;border-radius:12px;font-size:12.5px;color:#6a5200}
+.spark{display:flex;align-items:flex-end;gap:5px;height:42px;margin-top:6px}.spark i{flex:1;background:#bde9dc;border-radius:4px 4px 0 0}.spark i:last-child{background:var(--mint)}
+.spl{display:flex;justify-content:space-between;font-size:10.5px;color:#8a9894;margin-top:3px}
+.tile2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.tile{background:#f3faf8;border-radius:14px;padding:12px}
+.tile b{display:block;font-size:14px;margin-bottom:6px}
+.bars4{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:6px 0 6px}.bars4 i{display:block}
+.leg{font-size:11.5px;line-height:1.7}
+.next{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f3faf8;border-radius:14px;margin-top:8px}
+.next .ico{font-size:22px}.next div{flex:1}.next b{font-size:14.5px;display:block}
+.mist{background:#fff;border-radius:16px;margin:10px 14px;padding:12px 14px;box-shadow:0 3px 0 #cdeee4}
+.mist .src{font-size:11.5px;color:var(--grey);font-weight:700;display:flex;justify-content:space-between}
+.mist .q{font-size:14.5px;margin:6px 0 8px;line-height:1.45}
+.ans{display:flex;gap:14px;font-size:13.5px}.ans .no{color:var(--red)}.ans .ok{color:var(--s3);font-weight:700}
+.more{font-size:13px;color:var(--mint-d);font-weight:700;margin-top:8px}
+.exp{margin-top:8px;padding:10px 12px;background:#f3faf8;border-radius:12px;font-size:13px;line-height:1.55}
+.grp{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eef3f1}
+.grp:last-child{border-bottom:0}.grp b{font-size:15px}.grp small{display:block;color:var(--grey);font-size:12px;margin-top:2px}
+.rev{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;margin:10px 14px;padding:14px 16px;box-shadow:0 3px 0 #f1dca6}
+.rev .ico{font-size:28px}.rev div{flex:1}.rev b{font-size:16px;display:block}.rev small{color:var(--grey);font-size:12.5px}
+.hubbar{display:flex;gap:6px;margin:8px 14px}.hubbar span{flex:1;text-align:center;padding:8px 0;font-weight:800;font-size:13px;border-radius:10px;background:#d8f1e9;color:#3d6b5f}.hubbar span.on{background:var(--mint);color:#fff}
+.hubtile{background:#fff;border-radius:18px;margin:10px 14px;padding:14px 16px;box-shadow:0 3px 0 #cdeee4;display:flex;align-items:center;gap:12px}
+.hubtile .ico{font-size:28px}.hubtile b{font-size:16px}.hubtile small{display:block;color:var(--grey);font-size:12.5px}
+.home{background:#fff;border-radius:18px;margin:10px 14px;padding:14px 16px;box-shadow:0 3px 0 #cdeee4}
+.left{font-size:12.5px;color:var(--grey);margin:2px 16px 0}
+.tag{font-size:11px;font-weight:800;color:#8a5a00;background:#fff3d6;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+</style></head><body>
+
+<h1>Phase 6 시안 — 학습 기록 화면</h1>
+<p class="lead">세 군데를 고르시면 됩니다: ① My Progress의 NAPLAN 카드 ② 오답 노트의 NAPLAN 탭 ③ 복습 카드 위치. 지표는 결정대로 <b>글자색 + 작은 막대 4칸</b>(알약·테두리 없음), 단계 이름 Starting out / Practising / Nearly there / Got it!. 무료는 기본 지표·최근 시험·최근 오답 10개, 프리미엄은 추이·추천·전체 오답·복습 카드가 더 나옵니다(각 시안에 <span class="tag">Premium</span> 표시). 비회원은 My Progress에 NAPLAN 카드가 없고(기록 없음) 연습 결과 화면에서만 점수를 봅니다.</p>
+
+<!-- ========== 1. My Progress card ========== -->
+<h1 class="sec">① My Progress — NAPLAN 카드 (Overview 탭 맨 아래, 다른 점수와 섞지 않음)</h1>
+<div class="row">
+
+<div class="opt"><h2>A. 주제 목록형</h2><div class="note">영역별로 주제를 한 줄씩. 오른쪽에 단계 글자 + 막대 4칸. 아직 5문제가 안 된 주제는 "2 more questions"(회색). 아래에 최근 실전 테스트. 가장 정직하고 한눈에 다 보임.</div>
+<div class="phone">
+  <div class="hd">My Progress<small>See how you're doing and what to practise next.</small></div>
+  <div class="tabs"><span class="on">📊 Overview</span><span>📕 Mistakes</span><span>👪 Parent</span><span>🏅 Badges</span></div>
+  <div class="card">
+    <h3>📝 NAPLAN Prep · Year 3</h3>
+    <div class="muted">Based on your last 10 answers in each topic.</div>
+    <div class="dh">Numeracy</div>
+    <div class="topic"><span class="tn">Addition &amp; subtraction</span><div class="st s3">Got it!<div class="cells c3"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Fractions</span><div class="st s2">Nearly there<div class="cells c2"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Time</span><div class="st s1">Practising<div class="cells c1"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Money</span><div class="st sq">2 more questions<div class="cells"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="dh">Conventions</div>
+    <div class="topic"><span class="tn">Spelling</span><div class="st s0">Starting out<div class="cells c0"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Punctuation</span><div class="st s2">Nearly there<div class="cells c2"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="dh">Recent full tests</div>
+    <div class="tests"><div><span>Numeracy · Test A</span><b>27 / 35</b></div><div><span>Conventions · Test A</span><b>31 / 40</b></div></div>
+    <div class="dh">This term <span class="tag">Premium</span></div>
+    <div class="spark"><i style="height:35%"></i><i style="height:48%"></i><i style="height:44%"></i><i style="height:60%"></i><i style="height:66%"></i><i style="height:78%"></i></div>
+    <div class="spl"><span>5 weeks ago</span><span>this week · 78%</span></div>
+    <div style="margin-top:12px"><span class="btn sm">Open NAPLAN Prep →</span></div>
+  </div>
+</div></div>
+
+<div class="opt"><h2>B. 영역 요약 + 펼치기</h2><div class="note">처음엔 영역 2칸만(단계별 주제 수를 색 막대로). 칸을 누르면 A처럼 주제 목록이 펼쳐짐. 화면을 적게 차지하지만 한 번 더 눌러야 주제가 보임.</div>
+<div class="phone">
+  <div class="hd">My Progress<small>See how you're doing and what to practise next.</small></div>
+  <div class="tabs"><span class="on">📊 Overview</span><span>📕 Mistakes</span><span>👪 Parent</span><span>🏅 Badges</span></div>
+  <div class="card">
+    <h3>📝 NAPLAN Prep · Year 3</h3>
+    <div class="muted">Topics by step, from your last 10 answers in each.</div>
+    <div class="tile2">
+      <div class="tile"><b>Numeracy ▾</b>
+        <div class="bars4"><i style="width:30%;background:var(--s3)"></i><i style="width:30%;background:var(--s2)"></i><i style="width:20%;background:var(--s1)"></i><i style="width:20%;background:#e3ebe8"></i></div>
+        <div class="leg"><span class="s3">■</span> Got it! 3<br><span class="s2">■</span> Nearly there 3<br><span class="s1">■</span> Practising 2<br><span class="sq">■ not yet 2</span></div></div>
+      <div class="tile"><b>Conventions ▾</b>
+        <div class="bars4"><i style="width:40%;background:var(--s2)"></i><i style="width:20%;background:var(--s0)"></i><i style="width:40%;background:#e3ebe8"></i></div>
+        <div class="leg"><span class="s2">■</span> Nearly there 2<br><span class="s0">■</span> Starting out 1<br><span class="sq">■ not yet 2</span></div></div>
+    </div>
+    <div class="dh">Recent full tests</div>
+    <div class="tests"><div><span>Numeracy · Test A</span><b>27 / 35</b></div><div><span>Conventions · Test A</span><b>31 / 40</b></div></div>
+    <div class="dh">Try next <span class="tag">Premium</span></div>
+    <div class="next"><span class="ico">✏️</span><div><b>Spelling</b><span class="muted">Starting out</span></div><span class="btn sm">Practise</span></div>
+    <div class="next"><span class="ico">🕒</span><div><b>Time</b><span class="muted">Practising</span></div><span class="btn sm">Practise</span></div>
+  </div>
+</div></div>
+
+<div class="opt"><h2>C. "다음에 할 것" 먼저</h2><div class="note">맨 위에 추천 주제 2개와 바로 가기 버튼(프리미엄), 그 아래 주제 목록(A와 같음, 단계 글자만·막대 4칸). 아이가 바로 행동하기 좋음. 무료는 추천 자리에 "Premium으로 추천 받기" 안내 한 줄.</div>
+<div class="phone">
+  <div class="hd">My Progress<small>See how you're doing and what to practise next.</small></div>
+  <div class="tabs"><span class="on">📊 Overview</span><span>📕 Mistakes</span><span>👪 Parent</span><span>🏅 Badges</span></div>
+  <div class="card">
+    <h3>📝 NAPLAN Prep · Year 3</h3>
+    <div class="dh">Practise next <span class="tag">Premium</span></div>
+    <div class="next"><span class="ico">✏️</span><div><b>Spelling</b><span class="muted s0" style="font-weight:700">Starting out</span></div><span class="btn sm">Go</span></div>
+    <div class="next"><span class="ico">🕒</span><div><b>Time</b><span class="muted s1" style="font-weight:700">Practising</span></div><span class="btn sm">Go</span></div>
+    <div class="dh">All topics</div>
+    <div class="topic"><span class="tn">Addition &amp; subtraction</span><div class="st s3">Got it!<div class="cells c3"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Fractions</span><div class="st s2">Nearly there<div class="cells c2"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Punctuation</span><div class="st s2">Nearly there<div class="cells c2"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Money</span><div class="st sq">2 more questions<div class="cells"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="muted" style="margin-top:6px">+ 4 more topics ▾</div>
+    <div class="dh">Recent full tests</div>
+    <div class="tests"><div><span>Numeracy · Test A</span><b>27 / 35</b></div></div>
+  </div>
+</div></div>
+</div>
+
+<!-- ========== 2. Mistakes tab ========== -->
+<h1 class="sec">② 오답 노트 — NAPLAN 탭 (Mistakes 탭 안에 Words / NAPLAN)</h1>
+<div class="row">
+
+<div class="opt"><h2>A. 문제 카드 목록</h2><div class="note">최신 순. 카드마다 출처(Practice · 주제 / Test A), 문제 앞부분, 내 답 ✗ · 정답 ✓. "See why"를 누르면 그림 해설이 펼쳐짐. 무료는 최근 10개 + 아래 안내.</div>
+<div class="phone">
+  <div class="hd">My Progress</div>
+  <div class="tabs"><span>📊 Overview</span><span class="on">📕 Mistakes</span><span>👪 Parent</span><span>🏅 Badges</span></div>
+  <div class="sub2"><span>Words</span><span class="on">NAPLAN</span></div>
+  <div class="mist"><div class="src"><span>Practice · Fractions</span><span>Today</span></div>
+    <div class="q">Which shape has ¼ shaded?</div>
+    <div class="ans"><span class="no">✗ Your answer: B</span><span class="ok">✓ C</span></div><div class="more">See why ▾</div></div>
+  <div class="mist"><div class="src"><span>Test A · Conventions</span><span>Mon</span></div>
+    <div class="q">Which word correctly completes the sentence? “We ___ to the beach yesterday.”</div>
+    <div class="ans"><span class="no">✗ goed</span><span class="ok">✓ went</span></div>
+    <div class="more">Hide ▴</div>
+    <div class="exp"><b>Understand</b> — yesterday means the past.<br><b>Solve</b> — “go” is irregular: go → went.<br><b>Check</b> — “We went to the beach yesterday.” ✓</div></div>
+  <div class="mist"><div class="src"><span>Practice · Time</span><span>Sun</span></div>
+    <div class="q">What time does the clock show?</div>
+    <div class="ans"><span class="no">✗ 3:45</span><span class="ok">✓ 9:15</span></div><div class="more">See why ▾</div></div>
+  <div class="lock">Free shows your last 10 NAPLAN mistakes. Premium keeps them all and brings them back for review.</div>
+</div></div>
+
+<div class="opt"><h2>B. 주제별 묶음</h2><div class="note">주제마다 틀린 문제 수와 "Practise this topic" 버튼(같은 주제의 새 문제로 연습). 주제를 누르면 A 카드들이 펼쳐짐. 복습과 바로 이어지지만 개별 문제는 한 번 더 눌러야 보임.</div>
+<div class="phone">
+  <div class="hd">My Progress</div>
+  <div class="tabs"><span>📊 Overview</span><span class="on">📕 Mistakes</span><span>👪 Parent</span><span>🏅 Badges</span></div>
+  <div class="sub2"><span>Words</span><span class="on">NAPLAN</span></div>
+  <div class="card">
+    <div class="grp"><div><b>Fractions ▾</b><small>3 questions · last: today</small></div><span class="btn sm s">Practise</span></div>
+    <div class="grp"><div><b>Grammar ▴</b><small>2 questions · Test A</small></div><span class="btn sm s">Practise</span></div>
+    <div style="padding:4px 0 8px">
+      <div class="mist" style="margin:6px 0;box-shadow:none;background:#f3faf8"><div class="q" style="margin-top:0">“We ___ to the beach yesterday.”</div><div class="ans"><span class="no">✗ goed</span><span class="ok">✓ went</span></div><div class="more">See why ▾</div></div>
+      <div class="mist" style="margin:6px 0;box-shadow:none;background:#f3faf8"><div class="q" style="margin-top:0">Which is a complete sentence?</div><div class="ans"><span class="no">✗ A</span><span class="ok">✓ D</span></div><div class="more">See why ▾</div></div>
+    </div>
+    <div class="grp"><div><b>Time ▾</b><small>1 question · last: Sun</small></div><span class="btn sm s">Practise</span></div>
+    <div class="grp"><div><b>Spelling ▾</b><small>4 questions · Test A</small></div><span class="btn sm s">Practise</span></div>
+  </div>
+</div></div>
+</div>
+
+<!-- ========== 3. Review card ========== -->
+<h1 class="sec">③ 복습 카드 (프리미엄, 자동으로 시작하지 않음 — 카드만)</h1>
+<p class="lead">틀린 그날·다음 날·3일 뒤에 카드가 나타나고, 그 주제를 연습하면 사라집니다. 카드를 누르면 같은 주제의 <b>새 문제</b>로 연습(그 주제를 처음 만나면 풀이 예시부터).</p>
+<div class="row">
+
+<div class="opt"><h2>A. NAPLAN 허브 맨 위</h2><div class="note">NAPLAN Prep 화면을 열면 학년 바 아래에 노란 그림자 카드 하나. 주제가 여러 개면 가장 많은 주제로 시작하고 나머지는 이름만.</div>
+<div class="phone">
+  <div class="hd">NAPLAN Prep</div>
+  <div class="hubbar"><span class="on">Year 3</span><span>Year 5</span><span>Year 7</span><span>Year 9</span></div>
+  <div class="rev"><span class="ico">🔁</span><div><b>3 questions to review</b><small>Fractions 2 · Grammar 1</small></div><span class="btn sm">Review</span></div>
+  <div class="hubtile"><span class="ico">🔢</span><div><b>Numeracy</b><small>Practice · Full Test</small></div></div>
+  <div class="hubtile"><span class="ico">✏️</span><div><b>Language Conventions</b><small>Practice · Full Test</small></div></div>
+  <div class="left">Today: Numeracy 30 left · Conventions 30 left</div>
+</div></div>
+
+<div class="opt"><h2>B. 앱 홈 + NAPLAN 허브 둘 다</h2><div class="note">A에 더해 앱 홈의 'Test prep' 카드 안에도 한 줄("🔁 3 to review"). 홈에서 바로 보이지만 홈 카드가 조금 길어짐.</div>
+<div class="phone">
+  <div class="hd">Home</div>
+  <div class="home"><b style="font-size:16px">📝 Test prep</b><div class="muted">NAPLAN Prep — Year 3 practice and full tests</div>
+    <div class="next" style="background:#fff7dc"><span class="ico">🔁</span><div><b>3 questions to review</b><span class="muted">Fractions · Grammar</span></div><span class="btn sm">Review</span></div></div>
+  <div class="home" style="opacity:.55"><b>🎮 Play</b><div class="muted">…</div></div>
+  <div class="home" style="opacity:.55"><b>📚 Study</b><div class="muted">…</div></div>
+</div></div>
+
+<div class="opt"><h2>C. My Progress 안에만</h2><div class="note">NAPLAN 카드(①) 맨 위에 한 줄. 아이가 찾아 들어가야 보이므로 가장 조용함.</div>
+<div class="phone">
+  <div class="hd">My Progress</div>
+  <div class="tabs"><span class="on">📊 Overview</span><span>📕 Mistakes</span><span>👪 Parent</span><span>🏅 Badges</span></div>
+  <div class="card"><h3>📝 NAPLAN Prep · Year 3</h3>
+    <div class="next" style="background:#fff7dc"><span class="ico">🔁</span><div><b>3 questions to review</b><span class="muted">Fractions 2 · Grammar 1</span></div><span class="btn sm">Review</span></div>
+    <div class="dh">Numeracy</div>
+    <div class="topic"><span class="tn">Addition &amp; subtraction</span><div class="st s3">Got it!<div class="cells c3"><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="topic"><span class="tn">Fractions</span><div class="st s2">Nearly there<div class="cells c2"><i></i><i></i><i></i><i></i></div></div></div>
+  </div>
+</div></div>
+</div>
+</body></html>

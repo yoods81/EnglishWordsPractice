@@ -1,0 +1,88 @@
+[
+  {
+    "id": "ex-rd-y9-purpose-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 9,
+    "domain": "reading",
+    "strand": "purpose",
+    "level": "yearlevel",
+    "title": "Why a writer uses a comparison",
+    "stem": "Read the text.\n\nA bee's waggle dance works like a map drawn in the air. The angle of the dance shows the direction of the flowers, and the length of the waggle shows how far away they are.\n\nWhy does the writer compare the waggle dance to 'a map drawn in the air'?",
+    "figure": null,
+    "answerText": "to help readers quickly understand that the dance gives directions, using something familiar",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "A purpose question asks why the writer made a choice, not what the bees do. Here the choice is a comparison.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Most readers have never seen a waggle dance, but everyone knows what a map does: it shows direction and distance. The next sentence confirms this — the dance shows 'the direction' and 'how far away'. The comparison turns something unfamiliar into something familiar.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Check: the writer is explaining, not persuading or entertaining, so a comparison that makes the idea clearer fits the text's purpose. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+    },
+    "ko": {
+      "title": "글쓴이가 비유를 쓰는 이유",
+      "steps": [
+        "목적을 묻는 질문은 벌이 무엇을 하는지가 아니라 글쓴이가 왜 그런 선택을 했는지를 물어요. 여기서 그 선택은 비유예요.",
+        "독자 대부분은 엉덩이춤(waggle dance)을 본 적이 없지만, 지도가 방향과 거리를 보여 준다는 건 누구나 알아요. 다음 문장이 이를 확인해 줘요. 춤은 'the direction'과 'how far away'를 보여 줘요. 비유가 낯선 것을 익숙한 것으로 바꿔 줘요.",
+        "확인해 보세요. 글쓴이는 설득하거나 즐거움을 주려는 게 아니라 설명하고 있으니, 생각을 더 분명하게 해 주는 비유는 글의 목적에 잘 맞아요. ✓"
+      ],
+      "answerText": "익숙한 것을 이용해, 춤이 방향을 알려 준다는 것을 독자가 빨리 이해하도록 돕기 위해"
+    }
+  },
+  {
+    "id": "ex-rd-y9-inference-advanced",
+    "version": 1,
+    "status": "reviewed",
+    "year": 9,
+    "domain": "reading",
+    "strand": "inference",
+    "level": "advanced",
+    "title": "Reading between a narrator's lines",
+    "stem": "Read the text.\n\nI wasn't nervous about the speech at all. I just read my cards fourteen times on the bus, and I wasn't hungry at lunch, which happens to everyone.\n\nHow does the narrator most likely feel about the speech?",
+    "figure": null,
+    "answerText": "nervous, even though he says he is not",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "This narrator tells us how he feels, but we should check that against what he does. When the two do not match, trust the actions.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "He says he 'wasn't nervous at all'. But reading cards fourteen times and losing his appetite are classic signs of nerves. The excuse 'which happens to everyone' sounds like he is explaining it away.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Test the other reading: if he were truly calm, he would have no reason to reread his cards so often. The clues point to nerves. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · reading Y9 review: 13 fixes"
+    },
+    "ko": {
+      "title": "서술자의 말 속에 숨은 뜻 읽기",
+      "steps": [
+        "이 서술자는 자기 기분을 말해 주지만, 우리는 그것을 그의 행동과 비교해 봐야 해요. 둘이 맞지 않으면 행동을 믿으세요.",
+        "그는 'wasn't nervous at all'이라고 말해요. 하지만 카드를 열네 번 읽고 입맛을 잃는 건 긴장했을 때 나타나는 전형적인 신호예요. 'which happens to everyone'이라는 핑계는 그것을 둘러대는 것처럼 들려요.",
+        "다른 해석도 따져 보세요. 정말 차분했다면 카드를 그렇게 자주 다시 읽을 이유가 없어요. 단서들은 긴장을 가리켜요. ✓"
+      ],
+      "answerText": "아니라고 말하지만, 긴장하고 있어요"
+    }
+  }
+]

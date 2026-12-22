@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ex-col-y9-spelling-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 9,
+    "domain": "conventions",
+    "strand": "spelling",
+    "level": "yearlevel",
+    "title": "-cede, -ceed or -sede?",
+    "stem": "Write the correct spelling of the word that means 'to go forward': pro______.",
+    "figure": null,
+    "answerText": "proceed",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Words ending in the sound 'seed' can be spelt -cede, -ceed or -sede.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Only three common words use -ceed: exceed, proceed and succeed. Only one uses -sede: supersede. All the rest use -cede (precede, recede, concede).",
+        "figure": {
+          "kind": "syllables",
+          "props": {
+            "word": "proceed",
+            "parts": [
+              "pro",
+              "ceed"
+            ],
+            "focus": 1,
+            "rule": "exceed, proceed, succeed"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "'proceed' is one of the three -ceed words, so it is spelt p-r-o-c-e-e-d. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "-cede, -ceed, -sede 중 무엇일까요?",
+      "steps": [
+        "'seed' 소리로 끝나는 낱말은 '-cede', '-ceed', '-sede'로 쓸 수 있어요.",
+        "'-ceed'를 쓰는 흔한 낱말은 'exceed', 'proceed', 'succeed' 세 개뿐이에요. '-sede'는 'supersede' 하나뿐이에요. 나머지는 모두 '-cede'를 써요('precede', 'recede', 'concede').",
+        "'proceed'는 '-ceed' 세 낱말 중 하나니까 p-r-o-c-e-e-d로 써요. ✓"
+      ],
+      "answerText": "proceed"
+    }
+  },
+  {
+    "id": "ex-col-y9-punctuation-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 9,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "level": "yearlevel",
+    "title": "Semicolons in a complex list",
+    "stem": "Punctuate this list: We need Ana, the goalkeeper Ben, the captain and Cy, the coach.",
+    "figure": null,
+    "answerText": "We need Ana, the goalkeeper; Ben, the captain; and Cy, the coach.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Each item has two parts: a name and a role. The commas inside the items make the list confusing.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Keep the comma inside each item. Put a semicolon between the items, including before the final 'and'.",
+        "figure": {
+          "kind": "punctuation",
+          "props": {
+            "before": "We need Ana, the goalkeeper Ben, the captain and Cy, the coach.",
+            "after": "We need Ana, the goalkeeper; Ben, the captain; and Cy, the coach."
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Now it is clear there are three people, not six. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "복잡한 목록의 세미콜론",
+      "steps": [
+        "항목마다 이름과 맡은 일, 두 부분이 있어요. 항목 안의 쉼표 때문에 목록이 헷갈려요.",
+        "항목 안의 쉼표는 그대로 둬요. 항목 사이에는 세미콜론을 찍고, 마지막 'and' 앞에도 찍어요.",
+        "이제 여섯 명이 아니라 세 명이라는 것이 분명해요. ✓"
+      ],
+      "answerText": "We need Ana, the goalkeeper; Ben, the captain; and Cy, the coach."
+    }
+  },
+  {
+    "id": "ex-col-y9-grammar-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 9,
+    "domain": "conventions",
+    "strand": "grammar",
+    "level": "yearlevel",
+    "title": "Neither … nor: agree with the nearer subject",
+    "stem": "Choose the verb: Neither the players nor the coach (was / were) late.",
+    "figure": null,
+    "answerText": "was",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "In 'neither A nor B' (and 'either A or B'), the verb agrees with the subject that is nearer to it.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The subject nearest the verb is 'the coach', which is singular, so the verb is 'was'.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "Neither the players nor the coach was late.",
+            "marks": [
+              {
+                "word": "coach",
+                "type": "clue"
+              },
+              {
+                "word": "was",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Swap the order: 'Neither the coach nor the players were late.' Now the nearer subject is plural, so the verb changes too. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "Neither … nor: 더 가까운 주어에 맞춰요",
+      "steps": [
+        "'neither A nor B'(그리고 'either A or B')에서 동사는 동사에 더 가까운 주어에 맞춰요.",
+        "동사에 가장 가까운 주어는 단수인 'the coach'니까 동사는 'was'예요.",
+        "순서를 바꿔 봐요: 'Neither the coach nor the players were late.' 이제 더 가까운 주어가 복수라서 동사도 바뀌어요. ✓"
+      ],
+      "answerText": "was"
+    }
+  },
+  {
+    "id": "ex-col-y9-wordclass-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 9,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "level": "yearlevel",
+    "title": "Nominalisation: verbs into nouns",
+    "stem": "Rewrite with a noun: 'The team celebrated loudly because they won.'",
+    "figure": null,
+    "answerText": "The team's victory led to a loud celebration.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Nominalisation turns verbs (and adjectives) into nouns. It is common in formal and academic writing.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "won → victory, celebrated → celebration. Make the nouns the main ideas of the sentence.",
+        "figure": {
+          "kind": "posColour",
+          "props": {
+            "words": [
+              {
+                "w": "The",
+                "pos": null
+              },
+              {
+                "w": "team's",
+                "pos": "noun"
+              },
+              {
+                "w": "victory",
+                "pos": "noun"
+              },
+              {
+                "w": "led",
+                "pos": "verb"
+              },
+              {
+                "w": "to",
+                "pos": null
+              },
+              {
+                "w": "a",
+                "pos": null
+              },
+              {
+                "w": "loud",
+                "pos": "adjective"
+              },
+              {
+                "w": "celebration.",
+                "pos": "noun"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "The meaning is the same, but the sentence sounds more formal. Watch for endings like -tion, -ment and -ness. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "명사화: 동사를 명사로",
+      "steps": [
+        "명사화는 동사(와 형용사)를 명사로 바꿔요. 격식 있는 글이나 학술적인 글에서 많이 써요.",
+        "won → victory, celebrated → celebration. 이 명사들을 문장의 중심 생각으로 삼아요.",
+        "뜻은 같지만 문장이 더 격식 있게 들려요. -tion, -ment, -ness 같은 끝말을 눈여겨봐요. ✓"
+      ],
+      "answerText": "The team's victory led to a loud celebration."
+    }
+  },
+  {
+    "id": "ex-col-y9-sentence-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 9,
+    "domain": "conventions",
+    "strand": "sentence",
+    "level": "yearlevel",
+    "title": "Dangling modifiers",
+    "stem": "Fix this sentence: 'Walking to school, the rain started to fall.'",
+    "figure": null,
+    "answerText": "Walking to school, I felt the rain start to fall.",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "An opening phrase like 'Walking to school' describes the subject that comes straight after the comma.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "In the original, the subject after the comma is 'the rain', so it says the rain was walking to school. Put the real walker after the comma.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "Walking to school, I felt the rain start to fall.",
+            "marks": [
+              {
+                "word": "Walking",
+                "type": "clue"
+              },
+              {
+                "word": "I",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Another fix: 'As I was walking to school, the rain started to fall.' Now the walker is named in the opening clause. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y9 review: 11 fixes"
+    },
+    "ko": {
+      "title": "매달린 수식어(dangling modifier)",
+      "steps": [
+        "'Walking to school' 같은 앞에 온 구는 쉼표 바로 뒤에 오는 주어를 꾸며 줘요.",
+        "원래 문장에서는 쉼표 뒤의 주어가 'the rain'이라서, 비가 학교에 걸어가고 있었다는 뜻이 돼요. 실제로 걸어간 사람을 쉼표 뒤에 써요.",
+        "다른 방법: 'As I was walking to school, the rain started to fall.' 이제 앞에 온 절에서 걸어간 사람이 밝혀져요. ✓"
+      ],
+      "answerText": "Walking to school, I felt the rain start to fall."
+    }
+  }
+]

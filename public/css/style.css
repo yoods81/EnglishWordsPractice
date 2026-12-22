@@ -3146,7 +3146,7 @@ button.speak-btn-hero.speak-btn-active {
    wash of the accent color rather than a solid fill, darkening slightly on
    hover/press so it still reads as clickable without looking like a heavy
    boxed button sitting under the list. */
-#custom-words-load-more-btn {
+#custom-words-load-more-btn, #wordlist-load-more-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3170,13 +3170,13 @@ button.speak-btn-hero.speak-btn-active {
    source order — without this the bar showed up (empty, with just its
    chevron) on every word list, including the empty-state one, instead of
    only when there's actually a next page to load. */
-#custom-words-load-more-btn[hidden] {
+#custom-words-load-more-btn[hidden], #wordlist-load-more-btn[hidden] {
   display: none;
 }
-#custom-words-load-more-btn:hover {
+#custom-words-load-more-btn:hover, #wordlist-load-more-btn:hover {
   background: rgba(14, 156, 125, 0.2);
 }
-#custom-words-load-more-btn:active {
+#custom-words-load-more-btn:active, #wordlist-load-more-btn:active {
   transform: translateY(1px);
   background: rgba(14, 156, 125, 0.26);
 }
@@ -8977,10 +8977,8 @@ html[data-theme="dark"] .wl-chips-nav { background: var(--card, #1f2a28); color:
   .wl-action-bar { animation: none !important; }
 }
 
-@media (max-width: 640px) {
-  /* One scroll (the page) instead of a scroller nested inside it. */
-  #wordlist-grid { max-height: none; overflow: visible; }
-}
+/* One scroll (the page) instead of a scroller nested inside it — every width (2026-12-22: desktop too). */
+#wordlist-grid { max-height: none; overflow: visible; }
 
 /* --- Rows: roomier for touch ---------------------------------------------- */
 #wordlist-grid { gap: 12px; }
@@ -9102,7 +9100,7 @@ html[data-theme="dark"] .wl-chips-nav { background: var(--card, #1f2a28); color:
   line-height: 1;
   white-space: nowrap;
 }
-.wl-tag-check { font-size: 0.9em; }
+.wl-tag-check { font-size: 1em; }
 
 .wl-tag--done     { background: #10b981; color: #fff; }       /* emerald-500, 100% */
 .wl-tag--progress { background: #fbbf24; color: #0f172a; }    /* amber-400 / slate-900, 50% or below */
@@ -9852,7 +9850,7 @@ html body #flash-practice .flash-back-row .speakable-line::after { content: none
 html body #flash-practice .flash-back-row--ex { padding-top: 12px; border-top: 2px dashed #cfe9df; }
 html body #flash-practice .flash-back-row--ex .example { border-top: 0; padding-top: 0; }
 html body #flash-practice .flashcard-back .definition { margin-bottom: 0; }
-html body #flash-practice .flash-back-row:first-child { margin-bottom: 14px; }
+html body #flash-practice .flash-back-row:first-of-type { margin-bottom: 14px; }
 html body #flash-practice .flash-controls { max-width: 320px; }
 html body #flash-practice .flash-controls .pill { min-height: 46px; font-size: 1rem; }
 
@@ -11885,7 +11883,8 @@ html[data-theme="dark"] body #view-stats .more-stats > summary { background: rgb
 /* tappable stat cards */
 button.dash-sum, button.stat-tap { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
 button.dash-sum { position: relative; }
-button.dash-sum::after { content: "📈"; position: absolute; top: 5px; right: 6px; font-size: .7rem; opacity: .55; }
+/* opens a chart: the same clear › as the category cards */
+button.dash-sum::after { content: "›" / ""; position: absolute; top: 2px; right: 8px; font-size: 1.35rem; line-height: 1; font-weight: 800; color: var(--accent-dark); }
 button.dash-sum:active, button.stat-tap:active { transform: scale(.96); }
 button.dash-sum:focus-visible, button.stat-tap:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--accent); }
 button.stat-tap { width: 100%; }
@@ -12324,6 +12323,7 @@ html body #flash-report[data-check="1"] .sp-report-card > :not(h3):not(.flash-ch
 .fc-prog{text-align:center;font-weight:700;opacity:.65;margin-bottom:6px}
 .fc-q{font-size:1.15rem;font-weight:800;text-align:center;padding:14px 10px;border-radius:16px;background:#f2fbf8;color:#17463c;margin-bottom:12px}
 .fc-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc-opts.one-col{grid-template-columns:1fr}
 .fc-opt{min-height:48px;font-weight:800}
 .fc-opt.fc-right{background:#c9f2dd !important;border-color:#2fb37a !important;color:#0b5a3b !important}
 .fc-opt.fc-wrong{background:#ffe0dc !important;border-color:#e0574a !important;color:#8a1f15 !important}
@@ -14837,6 +14837,15 @@ html body .scope-pick > .town-box { flex: 0 0 auto; width: 100%; min-width: 0; }
 /* Free-month offer / trial countdown card above Today's Mission (C2, 2026-11-25, js/app.js renderTrialBanner) */
 .trial-banner { display: flex; align-items: center; gap: 12px; background: linear-gradient(#fff7e3, #ffefc7); border-radius: 18px; box-shadow: 0 3px 0 #f0d79a; padding: 12px 14px; margin: 0 0 14px; text-align: left; }
 .trial-banner[hidden] { display: none; }
+/* Last 3 days of a trial: the reminder stands out a little more (same card, warmer edge). */
+.trial-banner--soon { background: linear-gradient(#ffeccc, #ffdca0); box-shadow: 0 3px 0 #e8b25a; }
+.trial-banner--soon { flex-wrap: wrap; }
+.trial-banner--soon .trial-banner-text { flex: 1 1 0; }
+.trial-banner--soon .trial-banner-btn { flex: 1 1 100%; margin-left: 0; }
+@media (min-width: 700px) {
+  .trial-banner--soon { flex-wrap: nowrap; }
+  .trial-banner--soon .trial-banner-btn { flex: none; margin-left: auto; }
+}
 .trial-banner-ico { font-size: 1.6rem; flex: none; }
 .trial-banner-text { min-width: 0; }
 .trial-banner-text b { display: block; font-family: var(--font-heading); color: #4a2c00; line-height: 1.25; }
@@ -14847,3 +14856,115 @@ html body .scope-pick > .town-box { flex: 0 0 auto; width: 100%; min-width: 0; }
 /* Photo card: photos left (worker/photo.js limits) */
 .ocr-allowance { margin: 2px 0 8px; font-size: .85rem; }
 .ocr-allowance.is-out { color: #b4570a; font-weight: 700; }
+
+/* Review / retry icons (2026-12-08): the old 🔁 / 🔄 emoji drew as a blue square on most devices and
+   clashed with the mint site. A text-colored SVG mask instead: .ico-review = note with a tick (same as the
+   NAPLAN review card), .ico-redo = two arrows (retry / search again). */
+.ico-review::before,
+.ico-redo::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.35em;
+  vertical-align: -0.17em;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+}
+.ico-review { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h10l4 4v12H5z'/%3E%3Cpath d='M15 4v4h4'/%3E%3Cpath d='M8.5 14.5l2.2 2.2 4.8-5'/%3E%3C/svg%3E"); }
+.ico-redo { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 0 1 13.66-5.66M20 12a8 8 0 0 1-13.66 5.66'/%3E%3Cpath d='M17 3v4.5h-4.5M7 21v-4.5h4.5'/%3E%3C/svg%3E"); }
+
+/* Long answer choices (2026-12-08): one per row instead of 2×2. */
+.options.one-col { grid-template-columns: 1fr; }
+
+/* ===== Flashcard picture (back side, 2026-12-13): 160x160 WebP from /img/words, only for words that have one.
+   Shrinks with the card height so the meaning and example always fit. ===== */
+.flash-pic { display: block; flex: 0 0 auto; width: auto; height: min(136px, 32%); aspect-ratio: 1; object-fit: contain; margin: 0 auto 10px; border-radius: 0; }
+.flash-pic[hidden] { display: none; }
+html body #flash-practice .flashcard.has-pic .flashcard-back { padding-top: 12px; padding-bottom: 12px; }
+html body #flash-practice .flashcard.has-pic .flashcard-back .definition { font-size: 1.2rem; }
+html body #flash-practice .flashcard.has-pic .flash-back-row:first-of-type { margin-bottom: 10px; }
+html body #flash-practice .flashcard.has-pic .flash-back-row--ex { padding-top: 10px; }
+
+/* ---- Readable text floor (2026-12-22 site check) --------------------------------------------------------------
+   Text a child reads is at least --fs-min, badges and tags at least --fs-badge. max() keeps anything that is
+   already bigger (desktop's larger root) as it was. Not here on purpose: the version mark beside the title (v328)
+   and text drawn inside SVG pictures (it scales with the picture). */
+:root { --fs-min: 12px; --fs-badge: 11px; }
+html:root:root:root body .scope-seg .qz-seg-btn small { font-size: max(var(--fs-badge), .74em); }
+html:root:root:root body :is(.pos-tag, .wl-tag, .pa-lbl b) { font-size: max(var(--fs-badge), .78rem); }
+html:root:root:root body :is(
+  #app-footer-text, #app-footer .footer-link,
+  .pa-lbl span, #promo-btn, #view-landing .mission-go, .mission-text small, .nap-home-desc, .nap-home-go, .home-about-feats span, .nap-hero-num small,
+  .ocr-dropzone-caption-sub, #addword-extract-card .info-icon, .info-icon .info-tooltip, .add-mode-toggle .pill, #custom-filter-toggle-btn, #manual-add-form label,
+  #view-myaccount .auth-hint, #view-myaccount .stat-box .lbl, #children-add-btn, #my-account-support-new-btn, #my-account-password-rules li, .acct-level-choice span, .child-now, #my-account-password-form label,
+  .dash-sum span:last-child, .dash-day-name, .stat-card-nums .sub, .stat-card-nums .lbl, .dash-goal-desc, .dash-sublabel, .chart-legend span, .insights-hint span, .stats-tab span, .hbar-name, .hbar-pct, #stats-grid .lbl, #reset-progress,
+  .fs-settings-now, .fs-settings-now span, .qz-pick .qz-seg-btn, .fs-seg-txt, .sp-why-title, .tt-chip, .tt-range-quick button, .ttg-tile-desc, .town-name, .town-more, .town-count, .qz-pick-title,
+  .wl-chip, #wordlist-count, #wordlist-grid .wordlist-item .d, .wl-example-text, .wl-example-tail
+) { font-size: max(var(--fs-min), .8rem); }
+
+/* ---- Bigger tap areas (2026-12-22 site check): at least 40x40 to press, same look -------------------------------
+   An invisible ::before/::after reaches past the visible button. */
+html body .wl-speak--example:not(#_)::after { inset: -12px; }   /* 24x24 icon -> 48x48 (:not(#_) outranks the :is(#view-timestable …) rule above) */
+html body #theme-toggle::before { inset: -10px -9px; }                       /* 26 wide -> 44 */
+html body :is(#children-add-btn, [data-start-review]) { position: relative; }
+/* ::after, not ::before: Review's ::before is its tick icon (.ico-review) */
+html body :is(#children-add-btn, [data-start-review])::after { content: ""; position: absolute; inset: -11px -4px; border-radius: inherit; }
+/* Phone bottom menu names (2026-12-22, option A): 11px, full names; 6 tabs still fit one line at 360px */
+html body .bottom-tab-btn { font-size: max(var(--fs-badge), .62rem); letter-spacing: -.02em; padding-left: 0; padding-right: 0; }
+
+/* ---- 2026-12-22 site check, third round (v334) ----------------------------------------------------------------
+   :not(#_) only lifts the specificity over the older per-page rules. */
+/* text floor: 11px at least. Only where the root is 14px (up to 900px); wider screens are already bigger. */
+button.pill.small { font-size: max(var(--fs-badge), .72rem); }
+html body .nap-year small { font-size: max(var(--fs-badge), .64rem); }
+@media (max-width: 900px) {
+  html:root body :is(
+    .mode-tab, .mode-tab span, button.pill.small, .fs-settings-label, .fs-settings-now, .fs-settings-now span, .wordlist-item .mastery,
+    .wordlist-item .edit-btn, .wordlist-item .retry-btn, #view-addword .select-all-toggle, .dash-rec-words-label, .dash-medal-name,
+    .nap-disc, .nap-year small, .adm-vis-stat .adm-muted, .adm-axis span
+  ):not(#_) { font-size: max(var(--fs-badge), .8rem); }
+  html:root:root:root body #timestable-start-overlay #timestable-settings-now:not(#_) { font-size: max(var(--fs-badge), .8rem) !important; }
+  html:root body .admin-tabs .admin-tab:not(#_) { font-size: var(--fs-badge); letter-spacing: -.03em; }
+  html body .admin-tabs .admin-tab:not(#_) { flex: 1 1 auto; } /* long names (Customers) get the room short ones leave */
+  html:root:root:root:root body :is(#typegame-start-overlay, #timestable-start-overlay) .qz-seg-btn:not(#_) { font-size: max(var(--fs-badge), .76rem) !important; }
+}
+
+/* My Progress "Words to review": a plain list of words, not buttons */
+html:root body #view-stats .dash-rec .dash-rec-chips:not(#_) { gap: 2px 0; align-items: center; }
+html:root body #view-stats .dash-rec .dash-rec-chips li:not(.more):not(#_):not(#_) {
+  background: none !important; border: 0 !important; border-radius: 0; box-shadow: none !important; padding: 0; font-size: .92rem; line-height: 1.5;
+}
+html:root body #view-stats .dash-rec .dash-rec-chips li:not(.more):not(#_)::after { content: "·" / ""; margin: 0 7px; font-weight: 800; opacity: .55; }
+html:root body #view-stats .dash-rec .dash-rec-chips li.more:not(#_) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0; margin-left: 2px; }
+/* narrow phones: the button goes under the title so the title keeps one line */
+@media (max-width: 400px) {
+  html:root body #view-stats .dash-rec:not(#_) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "side" "words"; }
+  html:root body #view-stats .dash-rec .dash-rec-side:not(#_) { align-items: stretch; }
+  html:root body #view-stats .dash-rec button.dash-rec-btn:not(#_) { width: 100%; margin: 4px 0 6px; }
+}
+
+/* press areas: at least 40px high */
+html body [data-more-toggle], html body .tap-tick, html body #view-addword :is(.select-all-toggle, .info-icon) { position: relative; }
+html body [data-more-toggle]::after { content: ""; position: absolute; inset: -10px -4px; }
+.tap-tick { display: inline-flex; flex: 0 0 auto; align-self: flex-start; cursor: pointer; }
+.bp-tick .tap-tick, .pw-row-top .tap-tick { align-self: center; }
+.tap-tick::after { content: ""; position: absolute; inset: -10px; }
+html body #view-addword .select-all-toggle::after { content: ""; position: absolute; inset: -8px 0; }
+html body #view-addword .section-title-with-info > .info-icon::before { content: ""; position: absolute; inset: -11px; }
+html:root body #view-addword .select-all-toggle:not(#_) input[type="checkbox"] { width: 22px; height: 22px; }
+html body #view-addword .filter-dropdown-group label { min-height: 40px; }
+html body #view-addword .filter-dropdown-group input[type="checkbox"] { width: 20px; height: 20px; }
+@media (max-width: 480px) {
+  html body .card > .aw-collapse-head, html body .card.is-collapsed > .aw-collapse-head { min-height: 40px; }
+  html body #view-wordlist .wordlist-level-select { flex: 0 0 auto; white-space: nowrap; padding: 0 24px 0 12px; } /* "Years 3–4" on one line */
+  /* Word List filters: two rows, every filter in sight (was a sideways strip that hid "Incorrect") */
+  .wl-filter-chips { flex-wrap: wrap; overflow: visible; }
+}
+
+/* Quiz question types are written out in plain words: two rows of three on phones */
+html:root:root:root body #quiz-start-screen #quiz-category-seg .qz-seg-btn:not(#_) { white-space: normal !important; }
+@media (max-width: 600px) {
+  html:root:root:root body #quiz-start-screen #quiz-settings-body #quiz-category-seg:not(.scope-seg):not(#_):has(button:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 22px; }
+}

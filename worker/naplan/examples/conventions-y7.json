@@ -1,0 +1,299 @@
+[
+  {
+    "id": "ex-col-y7-spelling-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "spelling",
+    "level": "yearlevel",
+    "title": "Choosing -able or -ible",
+    "stem": "Add the suffix to 'rely' to mean 'can be relied on'.",
+    "figure": null,
+    "answerText": "reliable",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The base word 'rely' is a whole word, so the ending is usually -able. (Words like 'visible' and 'possible' are not whole words without the suffix.)",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "'rely' ends in a consonant and y, so change y to i: reli + able = reliable.",
+        "figure": {
+          "kind": "syllables",
+          "props": {
+            "word": "reliable",
+            "parts": [
+              "re",
+              "li",
+              "able"
+            ],
+            "focus": 2,
+            "rule": "rely → reli + able"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Check with a word you know: depend → dependable. Whole word + -able. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "-able을 쓸까, -ible을 쓸까?",
+      "steps": [
+        "기본 낱말 'rely'는 그 자체로 완전한 낱말이니까 끝은 보통 -able이에요. ('visible', 'possible' 같은 낱말은 접미사를 빼면 완전한 낱말이 아니에요.)",
+        "'rely'는 자음 + y로 끝나니까 y를 i로 바꿔요: reli + able = reliable.",
+        "아는 낱말로 확인해 보세요: depend → dependable. 완전한 낱말 + -able. ✓"
+      ],
+      "answerText": "reliable"
+    }
+  },
+  {
+    "id": "ex-col-y7-punctuation-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "punctuation",
+    "level": "yearlevel",
+    "title": "Colon or semicolon?",
+    "stem": "Choose a colon or a semicolon: We had one rule ___ everyone helps pack up.",
+    "figure": null,
+    "answerText": ":",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Look at what comes after the gap. 'everyone helps pack up' explains what the one rule is.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "A colon introduces an explanation or a list after a complete clause. A semicolon joins two related clauses of equal weight.",
+        "figure": {
+          "kind": "punctuation",
+          "props": {
+            "before": "We had one rule everyone helps pack up.",
+            "after": "We had one rule: everyone helps pack up."
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "The colon means 'here it is': the rule is that everyone helps pack up. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "콜론일까, 세미콜론일까?",
+      "steps": [
+        "빈칸 뒤에 오는 말을 보세요. 'everyone helps pack up'은 그 규칙 하나가 무엇인지 설명해요.",
+        "콜론(:)은 완전한 절 뒤에서 설명이나 목록을 이끌어요. 세미콜론(;)은 관련 있고 무게가 같은 두 절을 이어요.",
+        "콜론은 '바로 이거예요'라는 뜻이에요: 규칙은 모두가 정리를 돕는 거예요. ✓"
+      ],
+      "answerText": ":"
+    }
+  },
+  {
+    "id": "ex-col-y7-grammar-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "grammar",
+    "level": "yearlevel",
+    "title": "Finding the real subject",
+    "stem": "Choose is or are: The list of excursion rules ___ on the noticeboard.",
+    "figure": null,
+    "answerText": "is",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Find the main noun. 'of excursion rules' only tells us what kind of list it is.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The subject is 'The list', which is singular, so the verb is 'is'.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "The list of excursion rules is on the noticeboard.",
+            "marks": [
+              {
+                "word": "list",
+                "type": "clue"
+              },
+              {
+                "word": "is",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Cover the 'of' phrase: 'The list is on the noticeboard.' ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "진짜 주어 찾기",
+      "steps": [
+        "중심 명사를 찾아요. 'of excursion rules'는 어떤 목록인지 알려 줄 뿐이에요.",
+        "주어는 단수인 'The list'니까 동사는 'is'예요.",
+        "'of' 부분을 가려 보세요: 'The list is on the noticeboard.' ✓"
+      ],
+      "answerText": "is"
+    }
+  },
+  {
+    "id": "ex-col-y7-wordclass-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "wordclass",
+    "level": "yearlevel",
+    "title": "Adjective or adverb?",
+    "stem": "Choose: The koala climbed (slow / slowly) up the tree.",
+    "figure": null,
+    "answerText": "slowly",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Ask what the word describes. It tells us how the koala climbed, so it describes the verb 'climbed'.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Words that describe verbs are adverbs. Many adverbs are adjective + -ly: slow → slowly.",
+        "figure": {
+          "kind": "posColour",
+          "props": {
+            "words": [
+              {
+                "w": "The",
+                "pos": null
+              },
+              {
+                "w": "koala",
+                "pos": "noun"
+              },
+              {
+                "w": "climbed",
+                "pos": "verb"
+              },
+              {
+                "w": "slowly",
+                "pos": "adverb"
+              },
+              {
+                "w": "up",
+                "pos": null
+              },
+              {
+                "w": "the",
+                "pos": null
+              },
+              {
+                "w": "tree.",
+                "pos": "noun"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Use 'slow' for a noun (a slow koala) and 'slowly' for a verb (climbed slowly). ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "형용사일까, 부사일까?",
+      "steps": [
+        "이 낱말이 무엇을 꾸미는지 물어보세요. 코알라가 어떻게 올라갔는지 알려 주니까 동사 'climbed'를 꾸며요.",
+        "동사를 꾸미는 말은 부사예요. 많은 부사는 형용사 + -ly예요: slow → slowly.",
+        "명사에는 'slow'(a slow koala), 동사에는 'slowly'(climbed slowly)를 써요. ✓"
+      ],
+      "answerText": "slowly"
+    }
+  },
+  {
+    "id": "ex-col-y7-sentence-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "conventions",
+    "strand": "sentence",
+    "level": "yearlevel",
+    "title": "Finding the subordinate clause",
+    "stem": "Find the subordinate clause: We played inside until the rain stopped.",
+    "figure": null,
+    "answerText": "until the rain stopped",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "A subordinate clause has a subject and a verb but cannot stand on its own. It often starts with a word like until, because, when or although.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "'until the rain stopped' has a subject (the rain) and a verb (stopped), but it leaves you waiting for more.",
+        "figure": {
+          "kind": "sentence",
+          "props": {
+            "text": "We played inside until the rain stopped.",
+            "marks": [
+              {
+                "word": "until",
+                "type": "clue"
+              },
+              {
+                "word": "stopped.",
+                "type": "clue"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "'We played inside' makes sense by itself, so it is the main clause. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · conventions Y7 review: 12 fixes"
+    },
+    "ko": {
+      "title": "종속절 찾기",
+      "steps": [
+        "종속절에는 주어와 동사가 있지만 혼자서는 문장이 될 수 없어요. 흔히 until, because, when, although 같은 낱말로 시작해요.",
+        "'until the rain stopped'에는 주어(the rain)와 동사(stopped)가 있지만, 뒷말을 기다리게 해요.",
+        "'We played inside'는 혼자서도 뜻이 통하니까 주절이에요. ✓"
+      ],
+      "answerText": "until the rain stopped"
+    }
+  }
+]

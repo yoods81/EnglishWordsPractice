@@ -11,6 +11,9 @@ const MY_DECK_KEY = "ywp_my_deck_v1";
 // Words picked on the Word List with "Add to My words" (not typed in by the learner) — the Word List's
 // "My words" chip and the practice screens' "My words" scope show them next to the words the account added.
 const WL_MINE_KEY = "ywp_wordlist_mine_v1";
+// Typed-in words taken off the "My words" list with "Remove from My words" — the word itself stays (➕ Add Word);
+// only the My words list / "My words" practice leaves it out. { en: [lower-case words], ko: [...] }.
+const WL_MINE_HIDDEN_KEY = "ywp_wordlist_mine_hidden_v1";
 const GOAL_MIN = 5;
 // Three tiers of question-count ceiling: signed-out visitors are capped at
 // 30 (going further nudges them to sign up), a free account at 100 (going
@@ -66,7 +69,7 @@ const TRANSLATIONS = {
     missionToast: "Mission complete!",
     promoTitle: "📸 From your child's book to a quiz",
     promoSteps: "Snap a page → pick the tricky words → practise them as flashcards, spelling and quizzes.",
-    promoBtn: "TRY !!",
+    promoBtn: "Try it →",
     promoSnap: "Snap",
     promoPick: "Pick",
     promoPractise: "Practise",
@@ -176,6 +179,10 @@ const TRANSLATIONS = {
     landingDescTimesTable: "Practise your times tables",
     landingDescSpelling: "Type each word from memory",
     landingDescTypeGame: "Catch the falling words",
+    navNaplan: "📝 NAPLAN",
+    homeTestPrep: "Test prep",
+    naplanTitle: "NAPLAN Prep",
+    naplanGo: "Start →",
     landingDescFlashcards: "Flip through and review",
     landingDescWordlist: "Browse every word you have",
     statsInsightsTitle: "✨ Premium Insights",
@@ -385,7 +392,7 @@ const TRANSLATIONS = {
     qzNowQuestionsAll: "All Qs",
     qzNowRelaxed: "Easy",
     qzNowTime: "Time Attack",
-    qzShortCat: { vocabulary: "Vocab", meaning: "Meaning", fillblank: "Blank", listening: "Listen", synonyms: "Syn.", homophones: "Homo." },
+    qzShortCat: { vocabulary: "Vocab", meaning: "Meaning", fillblank: "Blank", listening: "Listen", synonyms: "Same meaning", homophones: "Sound-alike" },
     qzShortLevel: { elem_low: "Yr 3–4", elem_high: "Yr 5–6", middle: "Yr 7–9", high: "Yr 10–12" },
     qzModeNoteRelaxed: "Take your time. No clock!",
     qzModeNoteTime: (c, ty) => `Beat the clock: ${c}s a question (${ty}s typing)!`,
@@ -604,7 +611,7 @@ const TRANSLATIONS = {
     removedFromWordlistMine: (removed, picked) =>
       removed === picked
         ? `Took ${removed} word${removed === 1 ? "" : "s"} out of My words.`
-        : `Took ${removed} of ${picked} out — words you typed in yourself are changed on ➕ Add Word.`,
+        : `Took ${removed} of ${picked} words out of My words.`,
     wlScrollLeft: "Scroll left",
     wlScrollRight: "Scroll right",
     wlMineEmpty: "No words here yet. Tick words in All and tap ⭐ Add to My words, or add your own in ➕ Add Word!",
@@ -833,12 +840,12 @@ const TRANSLATIONS = {
     storageNoteLocal: "Not signed in to the server — words you add are saved in this browser only.",
     editBtn: "Edit",
     deleteBtn: "Delete",
-    retryBtn: "🔄 Retry",
+    retryBtn: "Retry",
     deleteConfirm: "Delete this word?",
     deleteConfirmYesBtn: "🗑️ Delete",
     deleteConfirmNoBtn: "Cancel",
     failedWordsBanner: (n) => (n === 1 ? "⚠️ 1 word still needs a meaning." : `⚠️ ${n} words still need a meaning.`),
-    retryAllBtn: "🔄 Retry All",
+    retryAllBtn: "Retry All",
     deleteAllFailedBtn: "🗑️ Delete All Failed",
     deleteAllFailedConfirm: (n) => (n === 1 ? "Delete 1 word that still has no meaning?" : `Delete ${n} words that still have no meaning?`),
     retryingOne: "Retrying...",
@@ -1075,7 +1082,7 @@ const TRANSLATIONS = {
     missionSpelling: (n) => `스펠링 ${n}단어 쓰기`,
     missionQuiz: (n) => `퀴즈 ${n}문제 풀기`,
     missionTT: (n) => `구구단 ${n}문제 연습하기`,
-    missionGo: "GO",
+    missionGo: "시작",
     missionDoneMsg: "🎉 미션 완료! 내일 새로운 미션이 기다려요.",
     missionRetryMsg: "🎉 미션 완료! 미션에 다시 도전하면 코인을 더 벌 수 있어요.",
     missionRetryMsgGuest: "🎉 미션 완료! 새로운 미션에 다시 도전해 보세요.",
@@ -1083,7 +1090,7 @@ const TRANSLATIONS = {
     missionToast: "미션 완료!",
     promoTitle: "📸 아이의 책에서 바로 퀴즈로",
     promoSteps: "책 한 페이지를 찍고 → 어려운 단어를 고르면 → 플래시카드, 스펠링, 퀴즈로 연습해요.",
-    promoBtn: "TRY !!",
+    promoBtn: "해 보기 →",
     promoSnap: "찍기",
     promoPick: "고르기",
     promoPractise: "연습",
@@ -1180,6 +1187,10 @@ const TRANSLATIONS = {
     landingDescTimesTable: "구구단 연습하기",
     landingDescSpelling: "기억으로 단어 철자 쓰기",
     landingDescTypeGame: "떨어지는 단어 받아치기",
+    navNaplan: "📝 NAPLAN",
+    homeTestPrep: "시험 준비",
+    naplanTitle: "NAPLAN 준비",
+    naplanGo: "시작 →",
     landingDescFlashcards: "카드 넘기며 복습하기",
     landingDescWordlist: "가지고 있는 모든 단어 보기",
     statsInsightsTitle: "✨ 프리미엄 인사이트",
@@ -1389,7 +1400,7 @@ const TRANSLATIONS = {
     qzNowQuestionsAll: "전체 문제",
     qzNowRelaxed: "쉽게",
     qzNowTime: "타임어택",
-    qzShortCat: { vocabulary: "어휘", meaning: "뜻", fillblank: "빈칸", listening: "듣기", synonyms: "유의어", homophones: "동음" },
+    qzShortCat: { vocabulary: "어휘", meaning: "뜻", fillblank: "빈칸", listening: "듣기", synonyms: "비슷한 말", homophones: "소리 같은 말" },
     qzShortLevel: { elem_low: "초등(저)", elem_high: "초등(고)", middle: "중등", high: "고등" },
     qzModeNoteRelaxed: "천천히 풀어요. 시간 제한이 없어요!",
     qzModeNoteTime: (c, ty) => `문제당 ${c}초 (쓰기 ${ty}초)! 시계와 승부해요!`,
@@ -1609,7 +1620,7 @@ const TRANSLATIONS = {
     removedFromWordlistMine: (removed, picked) =>
       removed === picked
         ? `${removed}개를 내 단어에서 뺐어요.`
-        : `${picked}개 중 ${removed}개를 뺐어요 — 직접 입력한 단어는 ➕ 단어 추가에서 바꿀 수 있어요.`,
+        : `${picked}개 중 ${removed}개를 내 단어에서 뺐어요.`,
     wlScrollLeft: "왼쪽으로",
     wlScrollRight: "오른쪽으로",
     wlMineEmpty: "아직 내 단어가 없어요. 전체에서 단어를 골라 ⭐ 내 단어에 추가를 누르거나, ➕ 단어 추가에서 직접 넣어 보세요!",
@@ -1833,12 +1844,12 @@ const TRANSLATIONS = {
     storageNoteLocal: "서버에 로그인되지 않아, 추가한 단어가 이 브라우저에만 저장돼요.",
     editBtn: "수정",
     deleteBtn: "삭제",
-    retryBtn: "🔄 다시 찾기",
+    retryBtn: "다시 찾기",
     deleteConfirm: "이 단어를 삭제할까요?",
     deleteConfirmYesBtn: "🗑️ 삭제하기",
     deleteConfirmNoBtn: "취소",
     failedWordsBanner: (n) => `⚠️ 아직 뜻을 찾지 못한 단어 ${n}개가 있어요.`,
-    retryAllBtn: "🔄 전체 다시 찾기",
+    retryAllBtn: "전체 다시 찾기",
     deleteAllFailedBtn: "🗑️ 실패한 단어 전체 삭제",
     deleteAllFailedConfirm: (n) => `뜻을 찾지 못한 단어 ${n}개를 삭제할까요?`,
     retryingOne: "다시 찾는 중...",
@@ -2360,7 +2371,7 @@ function renderNewLeft(mode, total, left, anchor, scopeEn, scopeKo) {
   }
   if (!total) { el.hidden = true; return; }
   const due = reviewDueList().length;
-  const rev = due ? ` <button type="button" class="pill small neutral newleft-review" data-start-review>${rwL(`🔁 Review (${due})`, `🔁 복습하기 (${due})`)}</button>` : "";
+  const rev = due ? ` <button type="button" class="pill small neutral newleft-review ico-review" data-start-review>${rwL(`Review (${due})`, `복습하기 (${due})`)}</button>` : "";
   el.hidden = false;
   el.classList.toggle("is-empty", left === 0);
   // Quiz / Spelling also have a daily limit (guest / free). Show ONE number: whichever runs out first.
@@ -2630,40 +2641,126 @@ function saveMyDeck() {
   }
 }
 
-// Returns how many were actually added, skipping words already in the deck.
-// Word List "My words": { word, definition, example, level, lang } per entry, one list for both language tracks.
-function loadWordlistMine() {
-  try { const v = JSON.parse(localStorage.getItem(WL_MINE_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+// Word List "My words" (words saved with "Add to My words", plus typed-in words taken off the list) lives in
+// progress.wlMine (js/wordlist-mine.js), so it syncs between devices with the rest of the progress (premium/admin)
+// and is kept per child. The old device-only lists (WL_MINE_KEY / WL_MINE_HIDDEN_KEY) are moved in once.
+function importLegacyWordlistMine() {
+  let oldList = null, oldHidden = null;
+  try { oldList = JSON.parse(localStorage.getItem(WL_MINE_KEY) || "null"); } catch (e) { /* ignore */ }
+  try { oldHidden = JSON.parse(localStorage.getItem(WL_MINE_HIDDEN_KEY) || "null"); } catch (e) { /* ignore */ }
+  if (!oldList && !oldHidden) return;
+  const n = WordlistMine.importLegacy(progress, oldList, oldHidden, Date.now());
+  // Straight to storage (no updatedAt bump): the sign-in sync merges these into the server copy either way.
+  try {
+    if (n) localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    localStorage.removeItem(WL_MINE_KEY);
+    localStorage.removeItem(WL_MINE_HIDDEN_KEY);
+  } catch (e) { /* ignore */ }
 }
-function saveWordlistMine() {
-  try { localStorage.setItem(WL_MINE_KEY, JSON.stringify(wordlistMine)); } catch (e) { console.warn("Could not save My words", e); }
+function hiddenMineHere() {
+  return WordlistMine.hidden(progress);
 }
-// The saved words for the language track on screen.
+// Word -> { level, definition, example } in the language on screen (built-in + shared + own words), so a word
+// saved on the other language's screen shows with this language's level and meaning.
+let wlMineIndexCache = null;
+function wordlistLangIndex() {
+  const sig = `${currentLang}|${customWords.length}`;
+  if (wlMineIndexCache && wlMineIndexCache.sig === sig) return wlMineIndexCache.map;
+  const map = new Map();
+  currentSystem().levels.forEach((lv) => {
+    getAllWordsForLevel(lv.id).forEach((w) => {
+      const low = String(w.word || "").toLowerCase();
+      if (low && !map.has(low)) map.set(low, { level: lv.id, definition: w.definition, example: w.example });
+    });
+  });
+  // Words the level lists don't carry (e.g. the built-in bank behind a level the admin now manages): this
+  // language's built-in entry still gives the right meaning and level.
+  const levelIds = new Set(currentSystem().levels.map((lv) => lv.id));
+  Object.values(currentSystem().bank || {}).forEach((list) => {
+    if (!Array.isArray(list)) return;
+    list.forEach((w) => {
+      const low = String((w && w.word) || "").toLowerCase();
+      const def = w && (w.definition || w.tip);
+      if (!low || map.has(low) || !def || !levelIds.has(w.level)) return;
+      map.set(low, { level: w.level, definition: def, example: w.example || "" });
+    });
+  });
+  wlMineIndexCache = { sig, map };
+  return map;
+}
+// The saved words — one list for both screen languages, each shown in the language on screen.
 function wordlistMineHere() {
-  return wordlistMine.filter((w) => (w.lang || "en") === currentLang);
+  const list = WordlistMine.list(progress);
+  if (list.every((w) => w.lang === currentLang)) return list;
+  const idx = wordlistLangIndex();
+  return list.map((w) => {
+    if (w.lang === currentLang) return w;
+    const hit = idx.get(w.word.toLowerCase());
+    return hit ? { ...w, level: hit.level, definition: hit.definition || w.definition, example: hit.example || w.example } : w;
+  });
 }
 // Returns how many were actually added (words already in My words — saved here or added by the account — are skipped).
 function addToWordlistMine(entries) {
-  const have = new Set(wordlistMineHere().map((w) => w.word.toLowerCase()));
-  myCustomWords().forEach((w) => have.add(w.word.toLowerCase()));
-  let added = 0;
+  const now = Date.now();
+  const hidden = hiddenMineHere();
+  const own = new Set(myOwnWords().map((w) => w.word.toLowerCase()));
+  let unhid = 0;
+  const fresh = [];
+  const seen = new Set();
   entries.forEach((e) => {
     const word = (e.word || "").trim();
-    if (!word || have.has(word.toLowerCase())) return;
-    have.add(word.toLowerCase());
-    wordlistMine.push({ word, definition: (e.definition || "").trim(), example: (e.example || "").trim(), level: e.level || currentLevel, lang: currentLang, addedAt: Date.now() });
-    added++;
+    const low = word.toLowerCase();
+    if (!word || seen.has(low)) return;
+    seen.add(low);
+    if (own.has(low)) {
+      // A typed-in word is on the list already — unless it was taken off: then just put it back on.
+      if (hidden.has(low) && WordlistMine.setHidden(progress, currentLang, word, false, now)) unhid++;
+      return;
+    }
+    fresh.push({ word, definition: e.definition, example: e.example, level: e.level || currentLevel });
   });
-  if (added) saveWordlistMine();
+  const added = WordlistMine.add(progress, currentLang, fresh, now) + unhid;
+  if (added) saveProgress();
   return added;
 }
-// Removes saved words only; words the account typed in are managed on the Add Word page.
+// Takes words off the "My words" list: saved ones are dropped; typed-in ones only leave the list
+// (the word itself stays on ➕ Add Word). Returns how many words left the list.
 function removeFromWordlistMine(words) {
-  const drop = new Set(words.map((w) => w.toLowerCase()));
-  const before = wordlistMine.length;
-  wordlistMine = wordlistMine.filter((w) => (w.lang || "en") !== currentLang || !drop.has(w.word.toLowerCase()));
-  if (wordlistMine.length !== before) saveWordlistMine();
-  return before - wordlistMine.length;
+  const now = Date.now();
+  const gone = WordlistMine.remove(progress, currentLang, words, now);
+  const own = new Set(myOwnWords().map((w) => w.word.toLowerCase()));
+  words.forEach((w) => {
+    const low = String(w).trim().toLowerCase();
+    if (!own.has(low)) return;
+    WordlistMine.setHidden(progress, currentLang, w, true, now);
+    gone.add(low);
+  });
+  if (gone.size) saveProgress();
+  return gone.size;
+}
+// Pulls just the server's "My words" into this page (e.g. the tab comes back into view after words were
+// added on a phone) — merged key by key, nothing else in progress is touched.
+let wlMinePullAt = 0;
+async function pullWordlistMine() {
+  if (!progressPulled || !canWriteServerWords() || !currentUser) return;
+  if (Date.now() - wlMinePullAt < 20000) return;
+  wlMinePullAt = Date.now();
+  try {
+    const { progress: server } = await api("/progress");
+    if (server && mergeWordlistMineFrom(server.wlMine)) {
+      saveProgress();
+      renderWordList();
+      try { renderScopeSegs(); } catch (e) { /* settings not built yet */ }
+    }
+  } catch (e) { /* offline: try again next time */ }
+}
+// Merges another copy of wlMine into progress; true when something changed.
+function mergeWordlistMineFrom(other) {
+  if (!other) return false;
+  const merged = WordlistMine.merge(progress.wlMine, other, Date.now());
+  if (WordlistMine.same(merged, progress.wlMine)) return false;
+  progress.wlMine = merged;
+  return true;
 }
 
 function addToMyDeck(entries) {
@@ -2739,6 +2836,14 @@ function saveLang(lang) {
 }
 
 let progress = loadProgress();
+// Sync fix (2026-12-06): start-up itself saves progress (e.g. the first flashcard is marked "seen today"), which
+// bumped updatedAt before the server copy was pulled — so an empty device (new device, child switch) or a stale one
+// looked "newer" and wrote over the account's real progress. The login sync compares the server against the time
+// the data was LOADED, unless the child really answered something since (trackActivity), and nothing is pushed to
+// the server until that pull has happened.
+var progressLoadedAt = progress.updatedAt || 0;
+var progressAnsweredSinceLoad = false;
+var progressPulled = false;
 if (!progress.spellingStatus) progress.spellingStatus = {}; // back-compat for progress saved before this existed
 if (!progress.srs) progress.srs = {}; // back-compat for progress saved before the SRS schedule existed
 if (!progress.updatedAt) progress.updatedAt = 0;
@@ -2754,7 +2859,7 @@ let customWords = normCustomWordLevels(migrateCustomWords(loadCustomWords()).con
   loadSharedWordsCache().filter((w) => !w.ownerId).map((w) => ({ ...w, remote: true }))
 ));
 let myDeck = loadMyDeck();
-let wordlistMine = loadWordlistMine();
+importLegacyWordlistMine();
 let goals = loadGoals();
 let savedLevels = loadLevels();
 let currentLang = loadLang() || "en";
@@ -3063,6 +3168,13 @@ function usageFlush(beacon) {
 }
 window.addEventListener("pagehide", () => usageFlush(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") usageFlush(true); });
+// Phone → tablet/desktop: a change waiting on the sync timer is sent as the page goes to the background, and a
+// page coming back into view picks up "My words" saved on another device meanwhile.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    if (progressSyncTimer) { clearTimeout(progressSyncTimer); progressSyncTimer = null; pushProgressToServer(); }
+  } else pullWordlistMine();
+});
 
 function dailyQuotaCap(mode) {
   const tier = dailyQuotaTier();
@@ -3404,9 +3516,11 @@ function getTownPool() {
 function isNarrowScope() { return isMineScope() || isPlacesScope(); }
 // "My words" at one level: the words the account added, then the ones saved from the Word List.
 function myWordsPool(level, custom) {
-  const own = custom || myCustomWords()
+  const hidden = hiddenMineHere();
+  const own = (custom || myOwnWords()
     .filter((w) => cwLevel(w) === level)
-    .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true }));
+    .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true })))
+    .filter((w) => !hidden.has(w.word.toLowerCase()));
   const seen = new Set(own.map((w) => w.word.toLowerCase()));
   const saved = wordlistMineHere()
     .filter((w) => w.level === level && !seen.has(w.word.toLowerCase()))
@@ -3416,7 +3530,7 @@ function myWordsPool(level, custom) {
 function getVocabPool(level, scoped) {
   if (scoped && isPlacesScope()) return getTownPool();
   const mineOnly = !!scoped && isMineScope();
-  const custom = (mineOnly ? myCustomWords() : customWords)
+  const custom = (mineOnly ? myOwnWords() : customWords)
     .filter((w) => cwLevel(w) === level)
     .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true }));
   // "My words only" practice: just the words this account added (plus the ones it saved from the Word List),
@@ -3804,6 +3918,7 @@ const langToggleBtn = document.getElementById("lang-toggle");
 function switchLanguage(lang) {
   if (window.koalaSupportUI) setTimeout(() => koalaSupportUI.localize(), 0);
   if (window.adminCS) setTimeout(() => adminCS.localize(), 0);
+  if (window.NaplanHub) setTimeout(() => NaplanHub.refresh(currentViewName()), 0);
   currentLang = lang;
   saveLang(lang);
   currentLevel = savedLevels[lang] || currentSystem_levels_default();
@@ -3815,11 +3930,12 @@ function switchLanguage(lang) {
   renderTimesTableInstructions();
   try { renderTrialUI(); } catch (e) { /* trial section not set up yet */ }
 
-  if (savedLevels[lang]) {
-    populateLevelSelects();
-    refreshCurrentView();
-    renderCustomWords();
-  }
+  // Also when no level was ever picked in this language (currentLevel is then the default): skipping this left the
+  // open screen half in the old language and the Word List empty.
+  populateLevelSelects();
+  refreshCurrentView();
+  renderCustomWords();
+  if (lastPhotoAllowance) showPhotoAllowance(lastPhotoAllowance);
 }
 
 // Language dropdown: the button shows the current flag; the menu lists the others.
@@ -4070,8 +4186,9 @@ document.addEventListener("click", (e) => {
 });
 
 function refreshCurrentView() {
-  const active = document.querySelector(".tab-btn.active");
-  if (active) refreshView(active.dataset.view);
+  // The open .view, not the active nav button: My Account has no nav button of its own.
+  const view = currentViewName();
+  if (view) refreshView(view);
 }
 
 // Wide screens with the top nav row (tablet / laptop / Surface): scroll the page
@@ -4118,6 +4235,7 @@ function refreshView(view) {
     if (window.adminCS) adminCS.enter();
   }
   if (view === "myaccount") renderMyAccount();
+  if (window.NaplanHub) { try { NaplanHub.refresh(view); } catch (e) { console.warn("NaplanHub", e); } } // js/naplan-hub.js (loads after this file)
 }
 
 // Phone mode switching (see .mode-tabs and the bottom bar's Study / Game
@@ -4379,6 +4497,7 @@ function scheduleProgressSync() {
 // this device's progress is the newer one, and the save is sent again (at most twice, then the next change retries).
 let progressRev = null;
 async function pushProgressToServer(retry) {
+  if (!progressPulled) return; // the server copy hasn't been compared yet: never write over it blind (see progressLoadedAt)
   if (activeProfileNum() > 0) progress.levels = Object.assign({}, savedLevels); // study level is per child
   try {
     KoalaCore.fitWallet(progress, 80000);
@@ -4388,10 +4507,12 @@ async function pushProgressToServer(retry) {
     if (e && e.status === 409 && e.data && e.data.error === "stale") {
       progressRev = typeof e.data.rev === "number" ? e.data.rev : progressRev;
       const server = e.data.progress;
-      if (server && server.koala && KoalaCore.mergeRewards(progress, server)) {
+      const wlChanged = !!(server && mergeWordlistMineFrom(server.wlMine));
+      if ((server && server.koala && KoalaCore.mergeRewards(progress, server)) || wlChanged) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
         if (typeof renderStreakChip === "function") renderStreakChip();
       }
+      if (wlChanged) { try { renderWordList(); } catch (err) { /* not built yet */ } }
       if ((retry || 0) < 2) return pushProgressToServer((retry || 0) + 1);
       return;
     }
@@ -4567,10 +4688,14 @@ async function syncProgressOnLogin() {
     if (typeof rev === "number") progressRev = rev;
     const localDone = progress.doneToday; // words done today on either device stay done on both
     const localMissionLog = progress.missionLog; // mission days from either device stay on both
-    if (serverProgress && typeof updatedAt === "number" && updatedAt > (progress.updatedAt || 0)) {
+    const localAt = progressAnsweredSinceLoad ? (progress.updatedAt || 0) : progressLoadedAt;
+    progressPulled = true;
+    if (serverProgress && typeof updatedAt === "number" && updatedAt > localAt) {
       // the server copy is newer, but this device's Koala wallet is merged in, never dropped (a child 1-3's wallet lives only here)
       const localWallet = { koala: progress.koala, streak: progress.streak, badges: progress.badges };
+      const localWlMine = progress.wlMine; // words saved on this device stay saved on both
       progress = serverProgress;
+      progress.wlMine = WordlistMine.merge(localWlMine, serverProgress.wlMine, Date.now());
       if (localWallet.koala) KoalaCore.mergeRewards(progress, localWallet);
       progress.doneToday = unionDoneToday(localDone, serverProgress.doneToday);
       progress.missionLog = KoalaCore.unionMissionLog(localMissionLog, serverProgress.missionLog);
@@ -4585,6 +4710,7 @@ async function syncProgressOnLogin() {
       if (serverProgress) {
         progress.doneToday = unionDoneToday(progress.doneToday, serverProgress.doneToday);
         progress.missionLog = KoalaCore.unionMissionLog(progress.missionLog, serverProgress.missionLog);
+        mergeWordlistMineFrom(serverProgress.wlMine);
         // this device looks newer (a fresh device saves at once), but the server's Koala wallet is merged in first —
         // otherwise opening a child on a new device would send an empty wallet over theirs (child 1-3 wallets live only here)
         if (serverProgress.koala && KoalaCore.mergeRewards(progress, serverProgress)) {
@@ -4594,6 +4720,9 @@ async function syncProgressOnLogin() {
       }
       pushProgressToServer();
     }
+    // both sides now agree: a later sign-in in this page compares from here
+    progressLoadedAt = progress.updatedAt || 0;
+    progressAnsweredSinceLoad = false;
   } catch (e) {
     console.warn("Could not check server progress", e);
   }
@@ -4960,6 +5089,7 @@ const signupCancelBtn = document.getElementById("signup-cancel-btn");
 
 function updateAdminUI() {
   if (window.koalaSupportUI) koalaSupportUI.onAuthChange();
+  if (window.NaplanHub) NaplanHub.onAuthChange(); // NAPLAN Prep entrances depend on who is signed in
   // Signed in -> the first-visit landing (js/intro.js) is never needed on this device again.
   if (currentUser && window.introHide) window.introHide();
   // (try: during start-up this can run before the trial section below has been set up)
@@ -5224,7 +5354,7 @@ function closeAuthMenu() {
 // another account) sees nothing of it; it comes straight back when the same
 // account signs in again.
 function userDataKeys() {
-  return [STORAGE_KEY, MY_DECK_KEY, WL_MINE_KEY, TYPEGAME_HIGH_SCORE_KEY, TIMESTABLE_HIGH_SCORE_KEY, SHARED_WORDS_CACHE_KEY];
+  return [STORAGE_KEY, MY_DECK_KEY, WL_MINE_KEY, WL_MINE_HIDDEN_KEY, TYPEGAME_HIGH_SCORE_KEY, TIMESTABLE_HIGH_SCORE_KEY, SHARED_WORDS_CACHE_KEY];
 }
 function snapshotUserData() {
   const box = {};
@@ -5289,6 +5419,8 @@ async function logOut() {
       console.warn("Could not clear local progress on logout", e);
     }
   }
+  // the next account to sign in here starts from an empty device: its server copy wins (see progressLoadedAt)
+  progressLoadedAt = 0; progressAnsweredSinceLoad = false; progressPulled = false;
 
   currentUser = null;
   isAdmin = false;
@@ -5422,8 +5554,25 @@ const myAccountPasswordError = document.getElementById("my-account-password-erro
 const myAccountPasswordSuccess = document.getElementById("my-account-password-success");
 const myAccountPasswordSubmitBtn = document.getElementById("my-account-password-submit-btn");
 
+// Every date on the site goes through siteDate, so it follows the site language (not the browser's):
+// en = Australian "22 Sep 2026", ko = "2026. 9. 22.". Takes ms or a Date.
+const DATE_STYLES = {
+  full: { day: "numeric", month: "short", year: "numeric" },
+  short: { day: "numeric", month: "short" },
+  long: { day: "numeric", month: "long" },
+  week: { weekday: "short", day: "numeric", month: "short" },
+  time: { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" },
+  fullTime: { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" },
+};
+function siteDate(when, style = "full") {
+  const ko = currentLang === "ko";
+  const opts = Object.assign({}, DATE_STYLES[style]);
+  if (ko && opts.year) opts.month = "numeric"; // "2026. 9. 22."
+  // Browsers spell September "Sept" in en-AU; every other month is short, so keep it to three letters.
+  return new Date(when).toLocaleString(ko ? "ko-KR" : "en-AU", opts).replace(/\bSept\b/, "Sep");
+}
 function formatDate(ms) {
-  return ms ? new Date(ms).toLocaleDateString() : "—";
+  return ms ? siteDate(ms) : "—";
 }
 
 
@@ -5870,6 +6019,7 @@ billingEl("checkout-close-btn").addEventListener("click", closeEmbeddedCheckout)
 let trialInfo = null;
 async function loadTrialInfo() {
   try { trialInfo = await api("/billing/trial"); } catch (e) { trialInfo = null; }
+  if (trialInfo && trialInfo.me && trialInfo.me.trial) await loadBillingInfo().catch(() => {}); // the monthly price for the reminder
   renderTrialUI();
   return trialInfo;
 }
@@ -5877,7 +6027,7 @@ const trialPromoOn = () => !!(trialInfo && trialInfo.promo && trialInfo.promo.ac
 const trialEligible = () => !!(trialInfo && trialInfo.me && trialInfo.me.eligible);
 const trialActive = () => !!(trialInfo && trialInfo.me && trialInfo.me.trial && trialInfo.me.trial.endsAt > Date.now() && currentUser && currentUser.role === "paid");
 function trialDays() { return (trialInfo && trialInfo.promo && trialInfo.promo.days) || 30; }
-function trialDateText(ms) { return new Date(ms).toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { day: "numeric", month: "long" }); }
+function trialDateText(ms) { return siteDate(ms, "long"); }
 function renderTrialUI() {
   // Sign-up "Premium" card: while the offer is on, Premium starts as the free month (no card).
   const desc = document.querySelector('#signup-plan-premium-btn [data-i18n="signupPlanPremiumDesc"]');
@@ -5893,26 +6043,50 @@ function renderTrialUI() {
   renderTrialBanner();
 }
 // C2 card above Today's Mission: the offer for guests / free accounts that can take it, the countdown during a trial.
+// Days left in this account's trial (rounded up), or 0.
+function trialDaysLeft() {
+  const tr = trialInfo && trialInfo.me && trialInfo.me.trial;
+  return tr ? Math.max(1, Math.ceil((tr.endsAt - Date.now()) / 86400000)) : 0;
+}
+// The monthly price from Stripe (/billing/prices), written like the rest of the site ("AU$5.99") — "" until loaded.
+function trialMonthlyPrice() {
+  const p = billingInfo && billingInfo.prices && billingInfo.prices.month;
+  if (!p || !(p.amount > 0)) return "";
+  const cur = String(p.currency || "aud").toUpperCase();
+  return (cur === "AUD" ? "AU$" : cur + " ") + (p.amount / 100).toFixed(2);
+}
 function renderTrialBanner() {
   const box = billingEl("trial-banner");
   if (!box) return;
   const title = billingEl("trial-banner-title"), sub = billingEl("trial-banner-sub"), btn = billingEl("trial-banner-btn");
   const me = trialInfo && trialInfo.me, endTxt = trialInfo && trialInfo.promo ? trialDateText(Date.parse(trialInfo.promo.end + "T12:00:00+11:00")) : "";
   let mode = "";
-  if (trialActive()) mode = "trial";
+  // A trial the parent cancelled shows no "keep Premium" reminder (My Account still says when it ends).
+  if (trialActive()) mode = me.trial.cancelled ? "" : "trial";
   else if (trialPromoOn() && !currentUser) mode = "guest";
   else if (trialPromoOn() && me && me.wanted && !me.emailVerified) mode = "wanted";
   else if (trialEligible()) mode = "offer";
   box.hidden = !mode;
   box.dataset.mode = mode;
+  // The same two reminders as the emails (worker/trial.js): 3 days before the end, and the last day.
+  const left = mode === "trial" ? trialDaysLeft() : 0;
+  box.classList.toggle("trial-banner--soon", mode === "trial" && left <= 3);
   if (!mode) return;
   btn.hidden = mode === "wanted";
   if (mode === "trial") {
-    const left = Math.max(1, Math.ceil((me.trial.endsAt - Date.now()) / 86400000));
-    title.textContent = rwL(`Free Premium month: ${left} ${left === 1 ? "day" : "days"} left`, `프리미엄 무료 체험: ${left}일 남음`);
-    sub.textContent = rwL(`Add a card by ${trialDateText(me.trial.endsAt)} to keep it. No card = back to Free, no charge.`,
-      `${trialDateText(me.trial.endsAt)}까지 카드를 등록하면 계속 쓸 수 있어요. 등록 안 하면 무료로 돌아가고 결제 없음.`);
-    btn.textContent = rwL("Keep Premium", "계속 쓰기");
+    const date = trialDateText(me.trial.endsAt), price = trialMonthlyPrice();
+    if (left <= 3) {
+      title.textContent = left <= 1 ? rwL("Your free Premium month ends today", "프리미엄 무료 체험이 오늘 끝나요")
+        : rwL(`Your free Premium month ends in ${left} days`, `프리미엄 무료 체험이 ${left}일 남았어요`);
+      sub.textContent = rwL(`Add a card by ${date} to keep Premium${price ? ` (then ${price}/month, cancel any time)` : ""}. No card = back to Free, nothing charged, progress kept.`,
+        `${date}까지 카드를 등록하면 프리미엄을 계속 써요${price ? `(그 뒤 월 ${price}, 언제든 해지)` : ""}. 등록 안 하면 무료로 돌아가고 결제 없음, 기록은 그대로.`);
+      btn.textContent = price ? rwL(`Continue at ${price}/month`, `월 ${price}로 계속하기`) : rwL("Keep Premium", "계속 쓰기");
+    } else {
+      title.textContent = rwL(`Free Premium month: ${left} days left`, `프리미엄 무료 체험: ${left}일 남음`);
+      sub.textContent = rwL(`Add a card by ${date} to keep it. No card = back to Free, no charge.`,
+        `${date}까지 카드를 등록하면 계속 쓸 수 있어요. 등록 안 하면 무료로 돌아가고 결제 없음.`);
+      btn.textContent = rwL("Keep Premium", "계속 쓰기");
+    }
   } else {
     title.textContent = rwL("Premium free for 1 month — no card needed", "프리미엄 1개월 무료 — 카드 필요 없음");
     sub.textContent = mode === "guest" ? rwL("Sign up and confirm your email to start.", "가입하고 이메일을 인증하면 시작돼요.")
@@ -6050,7 +6224,22 @@ async function renderSubscriptionCard(account) {
   const ends = sub && sub.currentPeriodEnd ? formatDate(sub.currentPeriodEnd) : "";
   const planName = sub && sub.plan === "year" ? rwL("Yearly", "연간") : rwL("Monthly", "월간");
   let text;
-  if (managed && sub.cancelAtPeriodEnd) {
+  const inTrial = managed && sub.status === "trialing";
+  if (inTrial) await loadBillingInfo().catch(() => {});
+  // The trial's own end date, written like the banner ("14 December").
+  const trEnd = inTrial && trialInfo && trialInfo.me && trialInfo.me.trial ? trialDateText(trialInfo.me.trial.endsAt) : ends;
+  if (inTrial && sub.cancelAtPeriodEnd) {
+    text = rwL(`Your free Premium month ends on ${trEnd}. After that your account goes back to Free — nothing is charged and nothing is deleted.`,
+      `프리미엄 무료 체험이 ${trEnd}에 끝나요. 그 뒤 무료 계정으로 돌아가요. 결제는 되지 않고 데이터도 삭제되지 않아요.`);
+  } else if (inTrial) {
+    const left = trialDaysLeft(), price = trialMonthlyPrice();
+    const head = left && left <= 3
+      ? (left <= 1 ? rwL(`Your free Premium month ends today (${trEnd}).`, `프리미엄 무료 체험이 오늘(${trEnd}) 끝나요.`)
+        : rwL(`Your free Premium month ends in ${left} days (${trEnd}).`, `프리미엄 무료 체험이 ${left}일 남았어요(${trEnd}까지).`))
+      : rwL(`Free Premium month until ${trEnd}.`, `${trEnd}까지 프리미엄 무료 체험 중이에요.`);
+    text = head + " " + rwL(`To keep Premium, add a card${price ? ` — it then continues monthly at ${price}` : " — it then continues on the monthly plan"}. No card = back to Free, nothing charged.`,
+      `계속 쓰려면 카드를 등록해 주세요${price ? `(그 뒤 월 ${price}로 이어져요)` : "(그 뒤 월간 요금제로 이어져요)"}. 등록하지 않으면 무료로 돌아가고 결제되지 않아요.`);
+  } else if (managed && sub.cancelAtPeriodEnd) {
     text = rwL(`Your subscription is cancelled. You keep Premium until ${ends}; after that your account becomes a free account (nothing is deleted).`,
       `구독이 해지되었어요. ${ends}까지는 프리미엄이 유지되고, 그 뒤에는 무료 계정으로 바뀌어요. (데이터는 삭제되지 않아요)`);
   } else if (managed && sub.status === "past_due") {
@@ -6065,7 +6254,8 @@ async function renderSubscriptionCard(account) {
   const portal = billingEl("my-account-sub-portal-btn");
   const cancel = billingEl("my-account-sub-cancel-btn");
   resume.textContent = rwL("Keep my Premium", "프리미엄 계속 유지하기");
-  portal.textContent = rwL("Payment & invoices", "결제 수단 · 영수증");
+  portal.textContent = inTrial && !sub.cancelAtPeriodEnd ? rwL("💳 Add a card to keep Premium", "💳 카드 등록하고 계속 쓰기") : rwL("Payment & invoices", "결제 수단 · 영수증");
+  portal.dataset.trial = inTrial && !sub.cancelAtPeriodEnd ? "1" : "";
   cancel.textContent = rwL("Switch to free plan", "무료 회원으로 전환");
   resume.hidden = !(managed && sub.cancelAtPeriodEnd);
   portal.hidden = !managed;
@@ -6082,6 +6272,7 @@ billingEl("my-account-sub-resume-btn").addEventListener("click", async () => {
 billingEl("my-account-sub-portal-btn").addEventListener("click", async () => {
   const err = billingEl("my-account-sub-error");
   err.hidden = true;
+  if (billingEl("my-account-sub-portal-btn").dataset.trial === "1") { trialAddCard(); return; }
   try {
     const { url } = await api("/billing/portal", { method: "POST", body: JSON.stringify({ lang: currentLang === "ko" ? "ko" : "en" }) });
     location.href = url;
@@ -6521,7 +6712,7 @@ async function loadAdminEmail() {
       const row = document.createElement("div");
       row.className = "admin-email-log-row";
       const when = document.createElement("span");
-      when.textContent = new Date(r.createdAt).toLocaleString();
+      when.textContent = siteDate(r.createdAt, "fullTime");
       const to = document.createElement("span");
       to.className = "to";
       to.textContent = `${(kinds && kinds[r.kind]) || r.kind} → ${r.to}`;
@@ -6751,6 +6942,21 @@ const flashcardEl = document.getElementById("flashcard");
 const flashWordEl = document.getElementById("flash-word");
 const flashDefEl = document.getElementById("flash-definition");
 const flashExampleEl = document.getElementById("flash-example");
+// Picture on the back of the card (only for words that have one — see js/word-images.js).
+const flashPicEl = document.getElementById("flash-pic");
+function setFlashPicture(word, definition) {
+  if (!flashPicEl) return;
+  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word, definition) : "";
+  flashcardEl.classList.toggle("has-pic", !!url);
+  flashPicEl.hidden = !url;
+  if (url) { if (flashPicEl.getAttribute("src") !== url) flashPicEl.src = url; }
+  else flashPicEl.removeAttribute("src");
+}
+// Fetch the next card's picture early so flipping it never waits.
+function preloadFlashPicture(word, definition) {
+  const url = word && typeof window.wordImageUrl === "function" ? window.wordImageUrl(word, definition) : "";
+  if (url) { const im = new Image(); im.decoding = "async"; im.src = url; }
+}
 const flashSpeakBtn = document.getElementById("flash-speak");
 const flashKnowBtn = document.getElementById("flash-know");
 const flashDontKnowBtn = document.getElementById("flash-dont-know");
@@ -6807,6 +7013,18 @@ function finishFlashRound() {
   flashReport.dataset.check = "1"; flashReport.hidden = false;
   renderFlashCheck();
 }
+// Answer choices (2026-12-08): when any choice is long, lay them out one per row (1×4) instead of 2×2 so the
+// sentences wrap as little as possible. Width units: CJK / Hangul count 2, everything else 1; markdown marks ignored.
+function longOptions(texts, max) {
+  return (texts || []).some((t) => {
+    const s = String(t == null ? "" : t).replace(/__|\*\*/g, "");
+    let n = 0;
+    for (const ch of s) n += /[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 2 : 1;
+    return n > max;
+  });
+}
+window.longOptions = longOptions;
+
 function renderFlashCheck() {
   const box = document.getElementById("flash-check");
   const c = flashCheck;
@@ -6815,7 +7033,7 @@ function renderFlashCheck() {
   box.innerHTML = `<p class="fc-note">${rwL("Quiz time on the cards you just flipped — right answers earn Coins!", "방금 본 카드로 퀴즈 — 맞히면 코인이 쌓여요!")}</p>
     <div class="fc-prog">${c.i + 1} / ${c.qs.length}</div>
     <div class="fc-q">${escapeHtml(q.card.definition)}</div>
-    <div class="fc-opts">${q.opts.map((o) => `<button type="button" class="pill neutral fc-opt" data-fc="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}</div>`;
+    <div class="fc-opts${longOptions(q.opts, 14) ? " one-col" : ""}">${q.opts.map((o) => `<button type="button" class="pill neutral fc-opt" data-fc="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join("")}</div>`;
 }
 document.getElementById("flash-check")?.addEventListener("click", (e) => {
   const b = e.target.closest("[data-fc]");
@@ -7097,6 +7315,7 @@ function renderFlashcard() {
     flashWordEl.textContent = usingMyDeck() ? t("myDeckEmptyCard") : t("flashEmptyWord");
     flashDefEl.textContent = usingMyDeck() ? t("myDeckEmptyHint") : t("flashEmptyDef", levelLabel(currentLevel));
     flashExampleEl.textContent = "";
+    setFlashPicture("");
     const fpl0 = document.getElementById("flash-progress-label");
     if (fpl0) fpl0.textContent = "";
     fitFlashWord();
@@ -7119,6 +7338,8 @@ function renderFlashcard() {
   flashWordEl.textContent = meaningFirst ? item.definition : item.word;
   flashDefEl.textContent = meaningFirst ? item.word : item.definition;
   flashExampleEl.textContent = item.example;
+  setFlashPicture(item.word, item.definition);
+  if (flashDeck[flashIndex + 1]) preloadFlashPicture(flashDeck[flashIndex + 1].word, flashDeck[flashIndex + 1].definition);
   fitFlashWord();
 }
 
@@ -7950,6 +8171,7 @@ function renderQuizQuestion() {
 
   quizOptionsEl.innerHTML = "";
   quizOptionsEl.hidden = q.kind !== "choice";
+  quizOptionsEl.classList.toggle("one-col", q.kind === "choice" && longOptions(q.options, 20));
   quizTypingBox.hidden = q.kind !== "typing";
   if (q.kind === "choice") {
     q.options.forEach((opt, i) => {
@@ -8290,7 +8512,7 @@ function showQuizResult() {
           ${quizMissed.length ? `<button type="button" class="pill accent new-quiz-btn sp-report-restart qz-result-retry" data-qz-act="retry">${retryIcon}<span>${escapeHtml(String(t("qzRetryBtn", quizMissed.length)).replace(/^[↻▶]\s*/, ""))}</span></button>` : ""}
           ${allDone ? "" : `<button type="button" class="pill accent new-quiz-btn sp-report-restart qz-result-new" data-qz-act="again">${newQuizIcon}<span>${escapeHtml(String(t("qzAgainBtn")).replace(/^[↻▶]\s*/, ""))}</span></button>`}
           ${allDone ? `<p class="qz-result-note">${rwL("🎉 You finished all the new questions here for today! Change the level or category, or come back tomorrow.", "🎉 오늘 이 설정의 새 문제를 모두 풀었어요! 레벨·카테고리를 바꾸거나 내일 다시 만나요.")}</p>` : ""}
-          ${dueForReview ? `<button type="button" class="pill neutral small" data-start-review>${rwL(`🔁 Review (${dueForReview})`, `🔁 복습하기 (${dueForReview})`)}</button>` : ""}
+          ${dueForReview ? `<button type="button" class="pill neutral small ico-review" data-start-review>${rwL(`Review (${dueForReview})`, `복습하기 (${dueForReview})`)}</button>` : ""}
         </div>
         <div class="sp-report-next">
           <button type="button" class="pill neutral small qz-report-btn" data-qz-act="settings">${escapeHtml(String(t("qzSettingsBtn")))}</button>
@@ -9422,7 +9644,7 @@ function renderSpellingReport() {
   if (!sNote) { sNote = document.createElement("p"); sNote.id = "spelling-report-note"; sNote.className = "qz-result-note"; spellingReportRestartBtn.parentElement.appendChild(sNote); }
   sNote.hidden = leftNow !== 0;
   const dueRev = reviewDueList().length;
-  sNote.innerHTML = leftNow === 0 ? `${rwL("🎉 You finished all the new words for this level today! Try another level or come back tomorrow.", "🎉 오늘 이 레벨의 새 단어를 모두 끝냈어요! 다른 레벨에 도전하거나 내일 다시 만나요.")}${dueRev ? ` <button type="button" class="pill small neutral" data-start-review>${rwL(`🔁 Review (${dueRev})`, `🔁 복습하기 (${dueRev})`)}</button>` : ""}` : "";
+  sNote.innerHTML = leftNow === 0 ? `${rwL("🎉 You finished all the new words for this level today! Try another level or come back tomorrow.", "🎉 오늘 이 레벨의 새 단어를 모두 끝냈어요! 다른 레벨에 도전하거나 내일 다시 만나요.")}${dueRev ? ` <button type="button" class="pill small neutral ico-review" data-start-review>${rwL(`Review (${dueRev})`, `복습하기 (${dueRev})`)}</button>` : ""}` : "";
   const newLab = spellingReportRestartBtn.querySelector("span:last-child");
   if (newLab) newLab.textContent = rwL("New words", "새로운 단어 풀기");
   spellingReport.classList.toggle("sr-big", state === "perfect" && big);
@@ -12833,11 +13055,19 @@ function updateSelectAllCheckboxState(checkbox, grid) {
 // can be refreshed from a single checkbox toggle without redoing the whole
 // filter/search pass just to know the total again.
 let wordlistLastTotal = 0;
+// The word list draws WORDLIST_PAGE rows at a time ("Load More" adds the next ones) so the page stays light;
+// filters, search, the count and "select all" still work on the whole filtered list (wordlistAllWords).
+const WORDLIST_PAGE = 100;
+let wordlistShown = WORDLIST_PAGE;
+let wordlistAllWords = [];
+let wordlistViewKey = "";
 
 // The total sits on the select-all line; how many are ticked lives in the chip
 // beside it (hidden at zero) and, on phones, in the bottom action bar.
 function updateWordlistCountLabel() {
-  wordlistCountEl.textContent = t("customWordsCount", wordlistLastTotal);
+  const shownNow = Math.min(wordlistShown, wordlistLastTotal);
+  // "Showing 100 of 4408 words" … "Showing 4408 of 4408 words" once all are drawn (the count line never changes shape)
+  wordlistCountEl.textContent = wordlistLastTotal > 0 ? t("customWordsShowing", shownNow, wordlistLastTotal) : t("customWordsCount", 0);
   const picked = selectedWordlistWords.size;
   wordlistSelectedChip.hidden = picked === 0;
   wordlistSelectedChip.textContent = picked > 0 ? t("wordlistSelectedChip", picked) : "";
@@ -12909,8 +13139,13 @@ wordlistChipsWrap.querySelectorAll("[data-wlnav]").forEach((b) => {
 function updateWordlistSelectionButtons() {
   const none = selectedWordlistWords.size === 0;
   wordlistAddDeckBtn.disabled = none;
-  updateSelectAllCheckboxState(wordlistSelectAllCheckbox, wordlistGrid);
+  updateWordlistSelectAllState();
   updateWordlistCountLabel();
+}
+
+// "Select all" is ticked when every word of the whole filtered list is picked, drawn yet or not.
+function updateWordlistSelectAllState() {
+  wordlistSelectAllCheckbox.checked = wordlistAllWords.length > 0 && wordlistAllWords.every((w) => selectedWordlistWords.has(w.word));
 }
 
 // tone drives the tag colour on the word list (see .wl-tag--* in style.css):
@@ -13105,6 +13340,10 @@ function renderWordList() {
     words = words.filter((w) => masteryLabel(w.word).tone === toneFor);
   }
 
+  // A new search / filter / level starts again from the first page; a re-render after adding or removing keeps it.
+  const viewKey = [query, wordlistLevelSelect.value, wordlistMasteryFilter, currentLang].join("|");
+  if (viewKey !== wordlistViewKey) { wordlistViewKey = viewKey; wordlistShown = WORDLIST_PAGE; }
+  wordlistAllWords = words;
   wordlistLastTotal = words.length;
   updateWordlistCountLabel();
   requestAnimationFrame(updateWordlistChipArrows);
@@ -13114,12 +13353,13 @@ function renderWordList() {
     p.className = "muted";
     p.textContent = t(wordlistMasteryFilter === "all" ? "wordlistEmpty" : wordlistMasteryFilter === "mine" && !query ? "wlMineEmpty" : "wlFilterEmpty");
     wordlistGrid.appendChild(p);
-    updateSelectAllCheckboxState(wordlistSelectAllCheckbox, wordlistGrid);
+    updateWordlistSelectAllState();
+    syncWordlistLoadMore();
     requestAnimationFrame(syncWordlistScrollbarGap);
     return;
   }
-  words.forEach((w) => wordlistGrid.appendChild(buildWordRow(w)));
-  updateSelectAllCheckboxState(wordlistSelectAllCheckbox, wordlistGrid);
+  appendWordlistRows(0, wordlistShown);
+  updateWordlistSelectAllState();
   requestAnimationFrame(syncWordlistScrollbarGap);
 }
 
@@ -13149,7 +13389,9 @@ function addWordlistSelectionToDeck() {
   if (picked.length === 0) return;
   let msg;
   if (wordlistMasteryFilter === "mine") {
-    const removed = removeFromWordlistMine(picked.filter((w) => w.saved).map((w) => w.word));
+    // Every ticked word leaves the list: saved ones are dropped, typed-in ones are only hidden from it
+    // (the word itself stays on ➕ Add Word; "Add to My words" puts it back).
+    const removed = removeFromWordlistMine(picked.map((w) => w.word));
     msg = t("removedFromWordlistMine", removed, picked.length);
   } else {
     const added = addToWordlistMine(picked.map((w) => ({ ...w, level: w.srcLevel })));
@@ -13171,9 +13413,34 @@ wordlistAddDeckBtn.addEventListener("click", addWordlistSelectionToDeck);
 wordlistBarAddBtn.addEventListener("click", addWordlistSelectionToDeck);
 window.addEventListener("resize", updateWordlistActionBar);
 
+function appendWordlistRows(from, to) {
+  const frag = document.createDocumentFragment();
+  wordlistAllWords.slice(from, to).forEach((w) => frag.appendChild(buildWordRow(w)));
+  wordlistGrid.appendChild(frag);
+  syncWordlistLoadMore();
+}
+function syncWordlistLoadMore() {
+  // looked up here, not in a top-level const: renderWordList() can run before this part of the file
+  const btn = document.getElementById("wordlist-load-more-btn"), label = document.getElementById("wordlist-load-more-label");
+  if (!btn) return;
+  const remaining = wordlistAllWords.length - Math.min(wordlistShown, wordlistAllWords.length);
+  btn.hidden = remaining <= 0;
+  if (remaining > 0 && label) label.textContent = t("loadMoreWords", Math.min(WORDLIST_PAGE, remaining));
+}
+// Adds the next rows under the ones already drawn (no re-render, so the page does not jump).
+document.getElementById("wordlist-load-more-btn").addEventListener("click", () => {
+  const from = Math.min(wordlistShown, wordlistAllWords.length);
+  wordlistShown = from + WORDLIST_PAGE;
+  appendWordlistRows(from, wordlistShown);
+  updateWordlistCountLabel();
+});
+
 wordlistSelectAllCheckbox.addEventListener("change", () => {
   if (wordlistSelectAllCheckbox.checked) {
-    selectAllInGrid(wordlistGrid, updateWordlistSelectionButtons);
+    // every word of the filtered list, also the ones below "Load More"
+    wordlistAllWords.forEach((w) => selectedWordlistWords.set(w.word, w));
+    wordlistGrid.querySelectorAll(".cw-select").forEach((cb) => { cb.checked = true; });
+    updateWordlistSelectionButtons();
   } else {
     selectedWordlistWords.clear();
     renderWordList();
@@ -13192,6 +13459,14 @@ const manualSaveBtn = document.getElementById("manual-save-btn");
 const manualCancelBtn = document.getElementById("manual-cancel-btn");
 const manualAddStatus = document.getElementById("manual-add-status");
 const customWordsGrid = document.getElementById("custom-words-grid");
+// Wraps a tick box in a <label> whose invisible edge (.tap-tick::after) makes it at least 40x40 to press.
+function tapTick(box) {
+  const l = document.createElement("label");
+  l.className = "tap-tick";
+  l.addEventListener("click", (e) => e.stopPropagation()); // cards that open on a tap must not open
+  l.appendChild(box);
+  return l;
+}
 const customWordsEmpty = document.getElementById("custom-words-empty");
 const customWordsLoadMoreBtn = document.getElementById("custom-words-load-more-btn");
 const customWordsLoadMoreLabel = document.getElementById("custom-words-load-more-label");
@@ -13436,7 +13711,7 @@ function renderBulkPreview() {
     tick.checked = r.tick && !bpLocked(r);
     tick.disabled = bpLocked(r);
     tick.addEventListener("change", () => { r.tick = tick.checked; updateBulkPreviewFooter(); });
-    tickCell.appendChild(tick);
+    tickCell.appendChild(tapTick(tick));
     row.appendChild(tickCell);
 
     const wordCell = mkCell("bp-wordcell");
@@ -14194,6 +14469,12 @@ document.getElementById("custom-bar-delete-btn").addEventListener("click", () =>
 function myCustomWords() {
   return customWords.filter(isMyCustomWord);
 }
+// The account's own typed-in words for "My words" (word list chip, "My words only" practice).
+// Unlike myCustomWords(), an admin's shared words don't count: they are the whole site bank, so
+// counting them made every word "already in My words" and nothing could be taken back out.
+function myOwnWords() {
+  return customWords.filter((w) => !w.remote || (!!w.ownerId && !!currentUser && w.ownerId === currentUser.id));
+}
 
 // The current search + level-filter view of a word set — shared by the grid
 // render below and any action (like "Select Incomplete") that should only
@@ -14316,7 +14597,7 @@ function renderCustomWords({ resetPaging = true } = {}) {
           updateCustomSelectAllState();
         }
       });
-      row.appendChild(checkbox);
+      row.appendChild(tapTick(checkbox));
 
       const left = document.createElement("div");
       left.className = "wordlist-item-main";
@@ -14380,7 +14661,7 @@ function renderCustomWords({ resetPaging = true } = {}) {
 
       if (cwNoDefinition(w)) {
         const retryBtn = document.createElement("button");
-        retryBtn.className = "retry-btn";
+        retryBtn.className = "retry-btn ico-redo";
         retryBtn.textContent = t("retryBtn");
         retryBtn.addEventListener("click", () => {
           retryBtn.disabled = true;
@@ -15215,14 +15496,18 @@ const addwordPhoneMq = window.matchMedia("(max-width: 480px)");
 function setAddwordCardOpen(card, open) {
   card.classList.toggle("is-collapsed", !open);
   const head = card.querySelector(":scope > .aw-collapse-head");
-  if (head) head.setAttribute("aria-expanded", String(open));
+  if (!head) return;
+  // Only phones can fold these cards; on wider screens the title is a plain heading, not a button.
+  if (addwordPhoneMq.matches) {
+    head.setAttribute("role", "button");
+    head.tabIndex = 0;
+    head.setAttribute("aria-expanded", String(open));
+  } else ["role", "tabindex", "aria-expanded"].forEach((a) => head.removeAttribute(a));
 }
 [addwordExtractCard, addwordManualCard].forEach((card) => {
   const head = card.querySelector(":scope > h3");
   if (!head) return;
   head.classList.add("aw-collapse-head");
-  head.setAttribute("role", "button");
-  head.tabIndex = 0;
   const toggle = () => setAddwordCardOpen(card, card.classList.contains("is-collapsed"));
   head.addEventListener("click", (e) => {
     if (!addwordPhoneMq.matches || e.target.closest(".info-icon")) return;
@@ -15564,7 +15849,7 @@ async function loadPaidWords() {
 function formatPaidWordDate(ms) {
   if (!ms) return "";
   try {
-    return new Date(ms).toLocaleString(currentLang === "ko" ? "ko-KR" : "en-AU", { dateStyle: "medium", timeStyle: "short" });
+    return siteDate(ms, "fullTime");
   } catch (e) {
     return new Date(ms).toISOString().slice(0, 16).replace("T", " ");
   }
@@ -15608,7 +15893,7 @@ function buildPaidWordRow(w) {
     else selectedPaidIds.delete(w.id);
     updatePaidSelectionUI();
   });
-  top.appendChild(cb);
+  top.appendChild(tapTick(cb));
   const word = document.createElement("span");
   word.className = "pw-word";
   word.textContent = w.word;
@@ -16045,7 +16330,9 @@ async function extractWordsWithVision(file) {
   return Array.isArray(data.words) ? data.words : [];
 }
 // "Photos left" line on the photo card: free = 10 in total, trial = 10 a day, Premium = 30 a day (worker/photo.js).
+let lastPhotoAllowance = null; // kept so a language switch can redraw the line
 function showPhotoAllowance(p) {
+  lastPhotoAllowance = p;
   const card = document.getElementById("addword-extract-card");
   if (!card) return;
   let el = document.getElementById("ocr-allowance");
@@ -16599,6 +16886,7 @@ function ensureRewardData() {
 
 const WRONG_TRIAL_MAX = QuizCore.WRONG_TRIAL_MAX;
 function trackActivity(word, isCorrect, mode) {
+  progressAnsweredSinceLoad = true; // real learning on this device: see progressLoadedAt
   ensureRewardData();
   mode = mode || "flash";
   const day = localDateKey(new Date());
@@ -17061,7 +17349,7 @@ window.addEventListener("resize", hideBadgeTip);
 // Windows and older Android fonts and shows up as an empty box. Sizes with the text.
 const FLASH_ICON_SVG = '<svg class="fl-svg" viewBox="0 0 44 36" width="1.15em" height="1em" fill="none" aria-hidden="true" focusable="false"><rect x="4" y="9" width="26" height="20" rx="5" fill="#d9f3ea" stroke="#0b6b57" stroke-width="2.5" transform="rotate(-9 17 19)"/><rect x="12" y="5" width="27" height="21" rx="5" fill="#fff" stroke="#0b6b57" stroke-width="2.5"/><path d="M19 15.5h13M19 20h8" stroke="#02c39a" stroke-width="2.6" stroke-linecap="round"/><path d="M33 29c3-1 5-4 4.5-7.5" stroke="#f5a623" stroke-width="2.8" stroke-linecap="round"/></svg>';
 const PIG_SVG = '<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" focusable="false" style="vertical-align:-.2em"><path d="M4.2 8.2L3.4 3.6 8 5.4z M19.8 8.2l.8-4.6L16 5.4z" fill="#ff9fb8"/><circle cx="12" cy="13" r="9" fill="#ffb8cb"/><ellipse cx="12" cy="15.4" rx="4.2" ry="3.1" fill="#ff8fae"/><circle cx="10.5" cy="15.4" r=".9" fill="#c9456f"/><circle cx="13.5" cy="15.4" r=".9" fill="#c9456f"/><circle cx="8.3" cy="10.8" r="1.15" fill="#3b2a30"/><circle cx="15.7" cy="10.8" r="1.15" fill="#3b2a30"/></svg>';
-const COIN_SVG = '<svg class="koala-coin" viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#f6c343" stroke="#c98a12" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#e0a21a" stroke-width="1.2"/><path d="M12 7.2v9.6M9.3 9.6c0-1.2 1.2-1.9 2.7-1.9s2.7.7 2.7 1.9c0 2.7-5.4 1.5-5.4 4.2 0 1.2 1.2 2 2.7 2s2.7-.8 2.7-2" fill="none" stroke="#a86f0c" stroke-width="1.3" stroke-linecap="round"/></svg>';
+const COIN_SVG = '<svg class="koala-coin" viewBox="0 0 64 64" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="32" cy="34" r="29" fill="#b97a10"/><circle cx="32" cy="31" r="29" fill="#f6c343" stroke="#c98a12" stroke-width="2"/><circle cx="27" cy="25" r="20" fill="#ffd86b" opacity=".55"/><circle cx="32" cy="31" r="22.5" fill="none" stroke="#e0a21a" stroke-width="1.6" stroke-dasharray="2 2.4"/><g fill="#c98a12"><circle cx="17" cy="23" r="9.5"/><circle cx="47" cy="23" r="9.5"/><ellipse cx="32" cy="34" rx="13.5" ry="12.5"/></g><g fill="#f0b733"><circle cx="17" cy="23" r="5"/><circle cx="47" cy="23" r="5"/></g><ellipse cx="32" cy="36" rx="5" ry="6.3" fill="#8a5a08"/><circle cx="26.5" cy="30" r="1.7" fill="#8a5a08"/><circle cx="37.5" cy="30" r="1.7" fill="#8a5a08"/><path d="M14 18a22 22 0 0 1 14-9" stroke="#fff6c9" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
 
 const KOALA_REASON_LABELS = () => ({
   quiz: rwL("Quiz", "퀴즈"),
@@ -17074,7 +17362,17 @@ const KOALA_REASON_LABELS = () => ({
   badge: rwL("New badge", "새 배지"),
   adminGift: rwL("Gift from Koala Study Mate", "코알라 스터디 메이트의 선물"),
   adminAdjust: rwL("Coins adjusted", "코인 조정"),
+  naplan: rwL("NAPLAN Prep practice", "NAPLAN 연습"),
+  naplanTest: rwL("NAPLAN Full Test finished", "NAPLAN 실전 시험 완료"),
 });
+// NAPLAN Prep coins (Phase 6): the server decides each amount once (naplan_coins); the wallet key ("nap:<slot>:<what>")
+// makes a re-sent answer or a reopened result pay only once. Returns the coins added now.
+window.naplanCoins = function (c, why) {
+  if (!c || !c.n || !c.key || !canUseAccountFeatures()) return 0;
+  const n = KoalaCore.awardCoins(progress, c.n, why || "naplan", Object.assign({ key: c.key }, koalaOpts()));
+  if (n) { saveProgress(); try { checkLevelUp(); } catch (e) { /* reward UI not ready */ } }
+  return n;
+};
 const KOALA_SLOT_EMOJI = { headwear: "🎩", face: "👓", clothing: "👕", bottoms: "👖", jewelry: "💍", shoes: "👟", accessory: "🎒", wallpaper: "🎨", rug: "🟡", poster: "🖼️", desk: "📚", lamp: "💡", shelf: "📖", plant: "🌿", window: "🌅", garland: "🎏", pet: "🐾", toy: "🧸" };
 let koalaDim = "3d"; // 2026-11-15: the 2D Sticker Koala is gone — the 3D (Pop-out) Koala is the only one, free for everyone
 let koalaTab = "character"; // "character" | "room" | "coins" | "badges"
@@ -17139,7 +17437,7 @@ function koalaEarnHtml() {
     else if (!lp.capped) text = rwL(`${lp.have} / ${lp.goal} correct${lp.roundsDone ? ` · ${lp.roundsDone} of ${lp.roundsMax} rounds done today` : ""}`, `${lp.have} / ${lp.goal} 정답${lp.roundsDone ? ` · 오늘 ${lp.roundsDone}/${lp.roundsMax}회 완료` : ""}`);
     else if (lp.bonusAll) text = rwL("✓ Done! All bonuses collected today", "✓ 완료됨! 오늘 보너스도 모두 받았어요");
     else text = rwL(`✓ Done! Bonus +${lp.bonusCoins}: ${lp.have} / ${lp.goal} correct`, `✓ 완료됨! 보너스 +${lp.bonusCoins}: ${lp.have} / ${lp.goal} 정답`);
-    const btn = !lp.capped ? `<button type="button" class="pill small koala-earn-go" data-koala-go="${e.view}">${rwL("Go", "GO")}</button>` : lp.bonusAll ? doneBtnHtml() : moreBtnHtml(e.view);
+    const btn = !lp.capped ? `<button type="button" class="pill small koala-earn-go" data-koala-go="${e.view}">${rwL("Go", "시작")}</button>` : lp.bonusAll ? doneBtnHtml() : moreBtnHtml(e.view);
     return `<li class="koala-earn-row${lp.capped ? " koala-earn-row--done" : ""}"><span class="koala-earn-emoji" aria-hidden="true">${e.emoji}</span>
       <span class="koala-earn-main"><span class="koala-earn-name">${labels[e.why]} <b>+${lp.coins}</b> ${COIN_SVG}</span>
       <span class="koala-level-bar" aria-hidden="true"><span style="width:${barPct}%"></span></span>
@@ -17158,7 +17456,7 @@ function koalaEarnHtml() {
     <ul class="koala-earn-list">${rows}
       <li class="koala-earn-row${missionDone ? " koala-earn-row--done" : ""}"><span class="koala-earn-emoji" aria-hidden="true">🎯</span><span class="koala-earn-main"><span class="koala-earn-name">${labels.dailyMission} <b>+${mRound.n ? missionRetryCfg().coins : cfg.coins.dailyMission}</b> ${COIN_SVG}</span>
         <small>${missionDone ? (missionMore ? rwL(`✓ Completed! Retry for a new mission (+${missionRetryCfg().coins})`, `✓ 완료됨! 재도전하면 +${missionRetryCfg().coins}코인`) : rwL("✓ Completed! All missions done today", "✓ 완료됨! 오늘 미션을 모두 끝냈어요")) : rwL("Finish all 3 mission tasks", "미션 3개를 모두 끝내요")}</small></span>
-        ${missionDone ? (missionMore ? moreBtnHtml("landing") : doneBtnHtml()) : `<button type="button" class="pill small koala-earn-go" data-koala-go="landing">${rwL("Go", "GO")}</button>`}</li>
+        ${missionDone ? (missionMore ? moreBtnHtml("landing") : doneBtnHtml()) : `<button type="button" class="pill small koala-earn-go" data-koala-go="landing">${rwL("Go", "시작")}</button>`}</li>
       <li class="koala-earn-row"><span class="koala-earn-emoji" aria-hidden="true">🏆</span><span class="koala-earn-main"><span class="koala-earn-name">${labels.badge} <b>+${cfg.badgeDefault}</b> ${COIN_SVG}</span>
         <small>${rwL("Every new badge pays a bonus", "새 배지를 받을 때마다 보너스")}</small></span>
         <button type="button" class="pill small koala-earn-go" data-koala-tab="badges">${rwL("Badges", "배지")}</button></li>
@@ -17743,7 +18041,7 @@ function renderAdminKoala({ resetRecentPaging = true } = {}) {
           ? `<span class="admin-koala-log-status completed">🟢 ${rwL("Completed", "완료")}</span>`
           : `<span class="admin-koala-log-status pending">🟡 ${rwL("Pending", "대기 중")}</span>`;
         return `<li class="admin-koala-log-row">
-        <span class="admin-koala-log-date">${new Date(g.createdAt).toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { day: "numeric", month: "short" })}</span>
+        <span class="admin-koala-log-date">${siteDate(g.createdAt, "short")}</span>
         <span class="admin-koala-log-user">${escapeHtml(g.username)}</span>
         <span class="admin-koala-log-amount${g.amount < 0 ? " spent" : ""}">${g.amount < 0 ? "−" : "+"}${Math.abs(g.amount)} ${COIN_SVG}</span>
         <span class="admin-koala-log-reason">${g.note ? escapeHtml(g.note) : rwL("Admin Manual", "관리자 직접 조정")}</span>
@@ -17887,7 +18185,7 @@ function findWordInfo(word) {
   return null;
 }
 
-let wrongSubTab = "en"; // "en" | "math" — which Wrong-notes list is showing
+let wrongSubTab = "en"; // "en" | "math" | "naplan" — which Wrong-notes list is showing
 
 function wrongEntries() {
   return Object.entries(progress.wrong)
@@ -17904,20 +18202,29 @@ function renderWrongPanel() {
   }
   const view = QuizCore.wrongNotebookView(progress.wrong, wrongTrial, WRONG_TRIAL_MAX);
   const all = view.visible;
-  if (!all.length) {
-    el.innerHTML = `<div class="wrong-empty"><div class="wrong-empty-koala"><span class="kface" aria-hidden="true"></span>✨</div><p>${rwL(
-      "No mistakes to review. Great job!", "복습할 오답이 없어요. 잘했어요!")}</p></div>`;
-    return;
-  }
   // English = vocabulary / spelling / typing words. Math = times-table facts
   // (and any future maths activity — extend reviewKindMatch / isMath for it).
   const enItems = all.filter((it) => reviewKindMatch(it.key, "en"));
   const mathItems = all.filter((it) => reviewKindMatch(it.key, "math"));
-  const items = wrongSubTab === "math" ? mathItems : enItems;
+  // NAPLAN Prep mistakes (Phase 6) come from the server: their own sub-tab, shown once NAPLAN Prep is open for this account.
+  const napOn = !!(window.NaplanRecords && NaplanRecords.available());
+  if (!napOn && wrongSubTab === "naplan") wrongSubTab = "en";
   const subTabs = `<div class="wrong-subtabs" role="tablist">
     <button type="button" class="wrong-subtab${wrongSubTab === "en" ? " on" : ""}" role="tab" aria-selected="${wrongSubTab === "en"}" data-wrong-tab="en">${rwL("English", "영어")}<span class="wrong-subtab-count">${enItems.length}</span></button>
     <button type="button" class="wrong-subtab${wrongSubTab === "math" ? " on" : ""}" role="tab" aria-selected="${wrongSubTab === "math"}" data-wrong-tab="math">${rwL("Math", "수학")}<span class="wrong-subtab-count">${mathItems.length}</span></button>
+    ${napOn ? `<button type="button" class="wrong-subtab${wrongSubTab === "naplan" ? " on" : ""}" role="tab" aria-selected="${wrongSubTab === "naplan"}" data-wrong-tab="naplan">NAPLAN</button>` : ""}
   </div>`;
+  if (wrongSubTab === "naplan") {
+    el.innerHTML = `${subTabs}<div id="nap-mistakes"></div>`;
+    NaplanRecords.renderMistakes(document.getElementById("nap-mistakes"));
+    return;
+  }
+  if (!all.length) {
+    el.innerHTML = `${napOn ? subTabs : ""}<div class="wrong-empty"><div class="wrong-empty-koala"><span class="kface" aria-hidden="true"></span>✨</div><p>${rwL(
+      "No mistakes to review. Great job!", "복습할 오답이 없어요. 잘했어요!")}</p></div>`;
+    return;
+  }
+  const items = wrongSubTab === "math" ? mathItems : enItems;
   if (!items.length) {
     el.innerHTML = `${subTabs}<div class="wrong-empty"><div class="wrong-empty-koala"><span class="kface" aria-hidden="true"></span>✨</div><p>${wrongSubTab === "math"
       ? rwL("No maths mistakes to review. Great job!", "복습할 수학 오답이 없어요. 잘했어요!")
@@ -17956,7 +18263,7 @@ function renderWrongPanel() {
 statsPanels.wrong.addEventListener("click", (e) => {
   const sub = e.target.closest("[data-wrong-tab]");
   if (sub) {
-    wrongSubTab = sub.dataset.wrongTab === "math" ? "math" : "en";
+    wrongSubTab = ["math", "naplan"].includes(sub.dataset.wrongTab) ? sub.dataset.wrongTab : "en";
     renderWrongPanel();
     return;
   }
@@ -18196,7 +18503,7 @@ function dayLabel(ts) {
   const k = localDateKey(d);
   if (k === localDateKey(today)) return rwL("Today", "오늘");
   if (k === localDateKey(y)) return rwL("Yesterday", "어제");
-  return d.toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { weekday: "short", day: "numeric", month: "short" });
+  return siteDate(d, "week");
 }
 
 let dashActivityExpanded = false;
@@ -18335,6 +18642,7 @@ document.getElementById("stats-panel-overview").addEventListener("click", (e) =>
 function renderStatsCharts() {
   ensureRewardData();
   renderSkillsCard();
+  if (window.NaplanRecords) NaplanRecords.renderProgress(document.getElementById("nap-progress")); // NAPLAN card (Phase 6)
 }
 
 /* ---- Tap a stat card → a friendly chart sheet (replaces the old "Last 7 days"
@@ -18549,6 +18857,7 @@ function renderStats() {
 
 resetProgressBtn.addEventListener("click", () => {
   if (!confirm(t("resetConfirm"))) return;
+  progressAnsweredSinceLoad = true; // a deliberate reset is real news for the server copy
   progress = {
     wordStats: {},
     flashKnown: {},
@@ -18800,7 +19109,12 @@ function renderHome() {
   window.__koalaUiReady = true; // the reward UI above is defined from here on
   // The tile icon already carries the emoji, so drop it from the title text.
   document.querySelectorAll(".landing-tile-title").forEach((el) => {
-    el.textContent = el.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+    // Change only the element that carries the translation key: Flashcards keeps it on an inner <span>, and writing
+    // to the outer title would delete that span, so the name would stay in the old language after a switch.
+    const label = el.querySelector("[data-i18n]") || el;
+    label.textContent = label.textContent.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+    const ico = el.querySelector(".fl-ico");
+    if (ico) ico.remove();
   });
   // Each part is isolated: one failing must never stop the rest of start-up.
   [renderHomeYears, renderMission, renderReviewCard].forEach((fn) => {
@@ -19162,8 +19476,7 @@ function parentDays(prev) {
 }
 function parentRangeLabel() {
   const b = parentBounds();
-  const loc = currentLang === "ko" ? "ko-KR" : "en-AU";
-  const fmt = (d) => d.toLocaleDateString(loc, { day: "numeric", month: "short" });
+  const fmt = (d) => siteDate(d, "short");
   return `${fmt(b.from)} – ${fmt(b.to)}`;
 }
 function parentWeekData(offsetDays) {
@@ -19485,7 +19798,7 @@ function openRangePicker() {
   let from = new Date(b.from), to = new Date(b.to), picking = false;
   let view = new Date(to.getFullYear(), to.getMonth(), 1);
   const loc = currentLang === "ko" ? "ko-KR" : "en-AU";
-  const fmt = (d) => d.toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" });
+  const fmt = (d) => siteDate(d);
   const same = (a, c) => a.getTime() === c.getTime();
   const el = showPrModal(`<div class="pr-modal-head"><span class="pr-modal-ico" aria-hidden="true">📅</span><h3>${rwL("Report dates", "리포트 기간")}</h3></div>
     <div class="pr-presets"><button type="button" data-pr-preset="7">${rwL("Last 7 days", "최근 7일")}</button><button type="button" data-pr-preset="prev7">${rwL("Week before", "그 전 주")}</button><button type="button" data-pr-preset="30">${rwL("Last 30 days", "최근 30일")}</button><button type="button" data-pr-preset="month">${rwL("This month", "이번 달")}</button></div>

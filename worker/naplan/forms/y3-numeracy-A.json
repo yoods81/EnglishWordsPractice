@@ -1,0 +1,50 @@
+{
+  "id": "y3-numeracy-A",
+  "title": "Test A",
+  "year": 3,
+  "domain": "numeracy",
+  "version": 6,
+  "rulesVersion": "2026-1",
+  "parts": [
+    {
+      "id": "main",
+      "items": [
+        "num-y3-placevalue-010",
+        "num-y3-addition-011",
+        "num-y3-multiplication-010",
+        "num-y3-fractions-009",
+        "num-y3-money-009",
+        "num-y3-time-010",
+        "num-y3-measurement-009",
+        "num-y3-shape-009",
+        "num-y3-location-008",
+        "num-y3-data-008",
+        "num-y3-patterns-009",
+        "num-y3-placevalue-011",
+        "num-y3-placevalue-012",
+        "num-y3-addition-012",
+        "num-y3-addition-013",
+        "num-y3-multiplication-011",
+        "num-y3-multiplication-013",
+        "num-y3-fractions-010",
+        "num-y3-money-010",
+        "num-y3-time-011",
+        "num-y3-measurement-010",
+        "num-y3-shape-010",
+        "num-y3-location-009",
+        "num-y3-data-009",
+        "num-y3-placevalue-013",
+        "num-y3-addition-014",
+        "num-y3-multiplication-012",
+        "num-y3-fractions-011",
+        "num-y3-money-011",
+        "num-y3-time-012",
+        "num-y3-measurement-011",
+        "num-y3-shape-011",
+        "num-y3-location-010",
+        "num-y3-data-010",
+        "num-y3-patterns-008"
+      ]
+    }
+  ]
+}

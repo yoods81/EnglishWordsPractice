@@ -10,7 +10,7 @@
   const CS = window.koalaCS;
   const esc = (s) => escapeHtml(s == null ? "" : s);
 
-  const TABS = ["overview", "customers", "inbox", "coins", "system"];
+  const TABS = ["overview", "customers", "inbox", "coins", "system", "naplan"];
   let tab = "overview";
   let overview = null;
   let inboxFilter = "open";
@@ -107,6 +107,7 @@
     document.querySelectorAll("[data-admin-pane]").forEach((p) => (p.hidden = p.dataset.adminPane !== name));
     if (name === "inbox") loadInbox();
     if (name === "system") { fillNoticeCard(); loadHouseCard(); loadPromoCard(); loadPhotoCard(); }
+    if (name === "naplan" && window.NaplanAdmin) window.NaplanAdmin.load();
   }
 
   function jump(name, opts = {}) {
@@ -125,7 +126,7 @@
   /* ---------- localisation of the static bits ---------- */
 
   function localize() {
-    const tabs = { overview: L("Overview", "개요"), customers: L("Customers", "고객"), inbox: L("Inbox", "문의함"), coins: L("Coins", "코인"), system: L("System", "설정") };
+    const tabs = { overview: L("Overview", "개요"), customers: L("Customers", "고객"), inbox: L("Inbox", "문의함"), coins: L("Coins", "코인"), system: L("System", "설정"), naplan: "NAPLAN" };
     document.querySelectorAll("[data-admin-label]").forEach((el) => (el.textContent = tabs[el.dataset.adminLabel] || ""));
     $("adm-range-days").textContent = L("30 days", "최근 30일");
     $("adm-range-months").textContent = L("12 months", "최근 12개월");
@@ -342,7 +343,7 @@
     const codesUsed = Math.max(0, T.codes - T.codesUnused);
     const rate = T.codes ? Math.round((codesUsed / T.codes) * 100) : 0;
 
-    const coin = '<svg class="koala-coin" viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#f6c343" stroke="#c98a00" stroke-width="1.5"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#8a5a00">$</text></svg>';
+    const coin = '<svg class="koala-coin" viewBox="0 0 64 64" width="1.1em" height="1.1em" aria-hidden="true" focusable="false"><circle cx="32" cy="34" r="29" fill="#b97a10"/><circle cx="32" cy="31" r="29" fill="#f6c343" stroke="#c98a12" stroke-width="2"/><circle cx="27" cy="25" r="20" fill="#ffd86b" opacity=".55"/><circle cx="32" cy="31" r="22.5" fill="none" stroke="#e0a21a" stroke-width="1.6" stroke-dasharray="2 2.4"/><g fill="#c98a12"><circle cx="17" cy="23" r="9.5"/><circle cx="47" cy="23" r="9.5"/><ellipse cx="32" cy="34" rx="13.5" ry="12.5"/></g><g fill="#f0b733"><circle cx="17" cy="23" r="5"/><circle cx="47" cy="23" r="5"/></g><ellipse cx="32" cy="36" rx="5" ry="6.3" fill="#8a5a08"/><circle cx="26.5" cy="30" r="1.7" fill="#8a5a08"/><circle cx="37.5" cy="30" r="1.7" fill="#8a5a08"/><path d="M14 18a22 22 0 0 1 14-9" stroke="#fff6c9" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
 
     grid.innerHTML = visitorCard(o) + `
       <section class="adm-card adm-card-users">
@@ -1046,7 +1047,7 @@
     (promo.log || []).forEach((x) => {
       const li = document.createElement("li");
       const f = (p) => `${p.on ? L("on", "켬") : L("off", "끔")} ${p.start}~${p.end} ${p.days}${L("d", "일")}`;
-      li.textContent = `${new Date(x.at).toLocaleString()} · ${f(x.before)} → ${f(x.after)}`;
+      li.textContent = `${siteDate(x.at, "fullTime")} · ${f(x.before)} → ${f(x.after)}`;
       ul.appendChild(li);
     });
   }
@@ -1088,7 +1089,7 @@
     (photoL.log || []).forEach((x) => {
       const li = document.createElement("li");
       const f = (p) => `${p.freeTotal}/${p.trialDaily}/${p.paidDaily}/${p.siteDaily}`;
-      li.textContent = `${new Date(x.at).toLocaleString()} · ${f(x.before)} → ${f(x.after)}`;
+      li.textContent = `${siteDate(x.at, "fullTime")} · ${f(x.before)} → ${f(x.after)}`;
       ul.appendChild(li);
     });
   }

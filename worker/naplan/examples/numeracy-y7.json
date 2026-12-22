@@ -1,0 +1,499 @@
+[
+  {
+    "id": "ex-num-y7-placevalue-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "placevalue",
+    "level": "yearlevel",
+    "title": "Rounding to two decimal places",
+    "stem": "Round 8.2639 to two decimal places.",
+    "figure": null,
+    "answerText": "8.26",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Two decimal places means keep two digits after the point: 8.26… Look at the next digit to decide.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "The next digit is 3, which is less than 5, so the 6 stays. 8.2639 → 8.26.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": 8.26,
+            "to": 8.27,
+            "tick": 0.01,
+            "minor": 0.001,
+            "jumps": [
+              {
+                "from": 8.2639,
+                "to": 8.26,
+                "label": "round down"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "8.2639 is 0.0039 from 8.26 but 0.0061 from 8.27, so 8.26 is nearer. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "소수 둘째 자리까지 반올림하기",
+      "steps": [
+        "소수 둘째 자리까지란 소수점 뒤 두 자리를 남긴다는 뜻이에요: 8.26… 그다음 숫자를 보고 정해요.",
+        "다음 숫자가 3으로 5보다 작으니까 6은 그대로예요. 8.2639 → 8.26.",
+        "8.2639는 8.26과 0.0039 차이, 8.27과는 0.0061 차이라서 8.26이 더 가까워요. ✓"
+      ],
+      "answerText": "8.26"
+    }
+  },
+  {
+    "id": "ex-num-y7-integers-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "integers",
+    "level": "yearlevel",
+    "title": "Subtracting a negative number",
+    "stem": "Work out −2 − (−7).",
+    "figure": null,
+    "answerText": "5",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Subtracting a negative is the same as adding the positive: −2 − (−7) = −2 + 7.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Start at −2 and move 7 to the right: 2 steps to reach 0, then 5 more. The answer is 5.",
+        "figure": {
+          "kind": "numberLine",
+          "props": {
+            "from": -5,
+            "to": 10,
+            "tick": 5,
+            "minor": 1,
+            "jumps": [
+              {
+                "from": -2,
+                "to": 0,
+                "label": "+2"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "label": "+5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Check: 5 + (−7) = −2. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "음수 빼기",
+      "steps": [
+        "음수를 빼는 건 그 양수를 더하는 것과 같아요: −2 − (−7) = −2 + 7.",
+        "−2에서 오른쪽으로 7칸: 2칸 가면 0, 그다음 5칸 더. 답은 5예요.",
+        "확인: 5 + (−7) = −2. ✓"
+      ],
+      "answerText": "5"
+    }
+  },
+  {
+    "id": "ex-num-y7-percentages-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "percentages",
+    "level": "yearlevel",
+    "title": "Finding a sale price",
+    "stem": "A $80 pair of shoes is 25% off. What is the sale price?",
+    "figure": null,
+    "answerText": "$60",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Sale price = original price − discount. 25% is one quarter.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "25% of $80 = $80 ÷ 4 = $20. $80 − $20 = $60.",
+        "figure": {
+          "kind": "barModel",
+          "props": {
+            "rows": [
+              {
+                "parts": [
+                  {
+                    "value": 60,
+                    "label": "$60 sale price"
+                  },
+                  {
+                    "value": 20,
+                    "label": "$20 off"
+                  }
+                ]
+              }
+            ],
+            "total": "$80"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "You pay 75% of $80: 0.75 × 80 = 60. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "할인 가격 구하기",
+      "steps": [
+        "할인 가격 = 원래 가격 − 할인 금액. 25%는 4분의 1이에요.",
+        "$80의 25% = $80 ÷ 4 = $20. $80 − $20 = $60.",
+        "$80의 75%를 내요: 0.75 × 80 = 60. ✓"
+      ],
+      "answerText": "$60"
+    }
+  },
+  {
+    "id": "ex-num-y7-algebra-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "algebra",
+    "level": "yearlevel",
+    "title": "Solving a two-step equation",
+    "stem": "Solve 3x − 4 = 11.",
+    "figure": null,
+    "answerText": "x = 5",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Undo the operations in reverse order: first the − 4, then the × 3. Do the same to both sides.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "3x − 4 = 11 → add 4: 3x = 15 → divide by 3: x = 5.",
+        "figure": {
+          "kind": "barModel",
+          "props": {
+            "rows": [
+              {
+                "parts": [
+                  {
+                    "value": 5,
+                    "label": "x"
+                  },
+                  {
+                    "value": 5,
+                    "label": "x"
+                  },
+                  {
+                    "value": 5,
+                    "label": "x"
+                  }
+                ]
+              }
+            ],
+            "total": "15"
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "3 × 5 − 4 = 11. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "두 단계 일차방정식 풀기",
+      "steps": [
+        "계산을 거꾸로 되돌려요: 먼저 − 4, 그다음 × 3. 양쪽에 똑같이 해요.",
+        "3x − 4 = 11 → 4 더하기: 3x = 15 → 3으로 나누기: x = 5.",
+        "3 × 5 − 4 = 11. ✓"
+      ],
+      "answerText": "x = 5"
+    }
+  },
+  {
+    "id": "ex-num-y7-measurement-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "measurement",
+    "level": "yearlevel",
+    "title": "Volume of a rectangular prism",
+    "stem": "A box is 8 cm long, 5 cm wide and 4 cm high. What is its volume?",
+    "figure": null,
+    "answerText": "160 cm³",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Volume = length × width × height. It counts the 1 cm cubes that fit inside.",
+        "figure": {
+          "kind": "shape",
+          "props": {
+            "items": [
+              {
+                "kind": "prism",
+                "label": "8 × 5 × 4"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "solve",
+        "text": "One layer: 8 × 5 = 40 cubes. 4 layers: 40 × 4 = 160 cm³.",
+        "figure": null
+      },
+      {
+        "phase": "check",
+        "text": "Another order: 5 × 4 × 8 = 20 × 8 = 160. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "직육면체의 부피",
+      "steps": [
+        "부피 = 가로 × 세로 × 높이. 한 변이 1 cm인 정육면체가 몇 개 들어가는지 세는 거예요.",
+        "한 층: 8 × 5 = 40개. 4층: 40 × 4 = 160 cm³.",
+        "다른 순서: 5 × 4 × 8 = 20 × 8 = 160. ✓"
+      ],
+      "answerText": "160 cm³"
+    }
+  },
+  {
+    "id": "ex-num-y7-shape-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "shape",
+    "level": "yearlevel",
+    "title": "Base angles of an isosceles triangle",
+    "stem": "An isosceles triangle has a 50° angle between its two equal sides. Find each of the other angles.",
+    "figure": null,
+    "answerText": "65°",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "The two angles opposite the equal sides are equal, and all three angles add to 180°.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "180 − 50 = 130. 130 ÷ 2 = 65°. Each base angle is 65°.",
+        "figure": {
+          "kind": "shape",
+          "props": {
+            "items": [
+              {
+                "kind": "triangle",
+                "label": "50°, 65°, 65°",
+                "hl": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "50 + 65 + 65 = 180. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "이등변삼각형의 밑각",
+      "steps": [
+        "같은 두 변의 맞은편에 있는 두 각은 크기가 같고, 세 각을 모두 더하면 180°예요.",
+        "180 − 50 = 130. 130 ÷ 2 = 65°. 밑각은 각각 65°예요.",
+        "50 + 65 + 65 = 180. ✓"
+      ],
+      "answerText": "65°"
+    }
+  },
+  {
+    "id": "ex-num-y7-location-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "location",
+    "level": "yearlevel",
+    "title": "Plotting a point in any quadrant",
+    "stem": "Describe how to plot the point (−3, −2).",
+    "figure": null,
+    "answerText": "3 left, then 2 down",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Start at the origin (0, 0). The first number moves across, the second moves up or down. Negative means left or down.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Go 3 units left (x = −3), then 2 units down (y = −2). The point is in the third quadrant.",
+        "figure": {
+          "kind": "plane",
+          "props": {
+            "xmin": -4,
+            "xmax": 4,
+            "ymin": -4,
+            "ymax": 4,
+            "points": [
+              {
+                "x": -3,
+                "y": -2,
+                "label": "(−3, −2)"
+              }
+            ],
+            "lines": [
+              [
+                0,
+                0,
+                -3,
+                0
+              ],
+              [
+                -3,
+                0,
+                -3,
+                -2
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Both coordinates are negative, so the point is bottom left. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "어느 사분면에나 점 찍기",
+      "steps": [
+        "원점 (0, 0)에서 시작해요. 첫 번째 수는 가로로, 두 번째 수는 위아래로 움직여요. 음수는 왼쪽이나 아래쪽이에요.",
+        "왼쪽으로 3칸(x = −3), 그다음 아래로 2칸(y = −2) 가요. 이 점은 제3사분면에 있어요.",
+        "두 좌표가 모두 음수니까 점은 왼쪽 아래에 있어요. ✓"
+      ],
+      "answerText": "왼쪽으로 3, 그다음 아래로 2"
+    }
+  },
+  {
+    "id": "ex-num-y7-data-yearlevel",
+    "version": 1,
+    "status": "reviewed",
+    "year": 7,
+    "domain": "numeracy",
+    "strand": "data",
+    "level": "yearlevel",
+    "title": "Mean and median of a data set",
+    "stem": "Find the mean and the median of 4, 10, 6, 8, 2.",
+    "figure": null,
+    "answerText": "mean 6, median 6",
+    "steps": [
+      {
+        "phase": "understand",
+        "text": "Mean = total ÷ how many values. Median = the middle value once the data are in order.",
+        "figure": null
+      },
+      {
+        "phase": "solve",
+        "text": "Total: 4 + 10 + 6 + 8 + 2 = 30, so the mean is 30 ÷ 5 = 6. In order: 2, 4, 6, 8, 10, so the median is 6.",
+        "figure": {
+          "kind": "table",
+          "props": {
+            "head": [
+              "position",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "rows": [
+              [
+                "value",
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ]
+            ],
+            "hl": [
+              0,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "phase": "check",
+        "text": "Both are 6 because the values are spread evenly around 6. ✓",
+        "figure": null
+      }
+    ],
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · numeracy Y7 review: 21 fixes"
+    },
+    "ko": {
+      "title": "자료의 평균과 중앙값",
+      "steps": [
+        "평균 = 합 ÷ 값의 개수. 중앙값 = 자료를 순서대로 놓았을 때 가운데 값.",
+        "합: 4 + 10 + 6 + 8 + 2 = 30이니까 평균은 30 ÷ 5 = 6. 순서대로: 2, 4, 6, 8, 10이니까 중앙값은 6.",
+        "값들이 6을 중심으로 고르게 퍼져 있어서 둘 다 6이에요. ✓"
+      ],
+      "answerText": "평균 6, 중앙값 6"
+    }
+  }
+]

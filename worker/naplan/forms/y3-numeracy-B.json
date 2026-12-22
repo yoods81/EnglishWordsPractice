@@ -1,0 +1,50 @@
+{
+  "id": "y3-numeracy-B",
+  "title": "Test B",
+  "year": 3,
+  "domain": "numeracy",
+  "version": 1,
+  "rulesVersion": "2026-1",
+  "parts": [
+    {
+      "id": "main",
+      "items": [
+        "num-y3-placevalue-201",
+        "num-y3-addition-201",
+        "num-y3-multiplication-201",
+        "num-y3-fractions-201",
+        "num-y3-money-201",
+        "num-y3-time-201",
+        "num-y3-measurement-201",
+        "num-y3-shape-201",
+        "num-y3-location-201",
+        "num-y3-data-201",
+        "num-y3-placevalue-202",
+        "num-y3-placevalue-203",
+        "num-y3-addition-202",
+        "num-y3-addition-203",
+        "num-y3-multiplication-202",
+        "num-y3-multiplication-203",
+        "num-y3-fractions-202",
+        "num-y3-money-202",
+        "num-y3-time-202",
+        "num-y3-measurement-202",
+        "num-y3-shape-202",
+        "num-y3-location-202",
+        "num-y3-data-202",
+        "num-y3-patterns-201",
+        "num-y3-placevalue-204",
+        "num-y3-addition-204",
+        "num-y3-multiplication-204",
+        "num-y3-fractions-203",
+        "num-y3-money-203",
+        "num-y3-time-203",
+        "num-y3-measurement-203",
+        "num-y3-shape-203",
+        "num-y3-location-203",
+        "num-y3-data-203",
+        "num-y3-patterns-202"
+      ]
+    }
+  ]
+}
