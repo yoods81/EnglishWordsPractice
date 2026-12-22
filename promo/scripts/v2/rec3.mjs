@@ -12,6 +12,12 @@ const payload = `${U[ROLE]}.${ROLE}.${Date.now() + 6 * 3600e3}`; const sig = cry
 await ctx.addCookies([{ name: "ywp_session", value: encodeURIComponent(`${payload}.${sig}`), url: BASE }]);
 await ctx.addInitScript(() => { try { localStorage.setItem("ywp_levels_v1", JSON.stringify({ en: "elem_low", ko: "elem_low" })); localStorage.setItem("ywp_intro_done", "1"); localStorage.setItem("ywp_scope_v1", "mine"); } catch (e) {} });
 await installMocks(ctx);
+// promo only: hide the house app's short-lived placement warnings while a drag is still in progress
+await ctx.addInitScript(() => {
+  const bad = /^(It goes outside the room|Put it inside a room|It overlaps something else)$/;
+  const hide = () => document.querySelectorAll("div,span,p").forEach((el) => { if (el.childElementCount === 0 && bad.test((el.textContent || "").trim())) { const box = el.closest("[class]") || el; box.style.visibility = "hidden"; } });
+  new MutationObserver(hide).observe(document, { childList: true, subtree: true, characterData: true });
+});
 const p = await ctx.newPage(); p.on("pageerror", (e) => console.log("PAGEERR", e.message));
 const cdp = await ctx.newCDPSession(p);
 let seg = null;
@@ -94,7 +100,8 @@ async function place(name, tx, ty) {
   await it.scrollIntoViewIfNeeded(); const bb = await it.boundingBox(); const x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
   seg.taps.push({ t: now(), x: x * DSF, y: y * DSF, drag: [tx * DSF, ty * DSF] });
   await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(150);
-  await p.mouse.move(tx, ty, { steps: 22 }); await p.waitForTimeout(200); await p.mouse.up(); await p.waitForTimeout(900);
+  // jump straight over the yard into the room, then settle (no "outside the room" warning on the way)
+  await p.mouse.move(tx, ty + 12, { steps: 2 }); await p.mouse.move(tx, ty, { steps: 8 }); await p.waitForTimeout(200); await p.mouse.up(); await p.waitForTimeout(900);
 }
 // reset from earlier takes: everything back into the box
 await box(true);
