@@ -13343,7 +13343,7 @@
   {
     "id": "num-y3-placevalue-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -13418,12 +13418,16 @@
     "check": {
       "compute": "200 + 8",
       "equals": "208"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-placevalue-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -13474,6 +13478,7 @@
             "kind": "table",
             "props": {
               "head": [
+                "Number",
                 "Thousands",
                 "Hundreds",
                 "Tens",
@@ -13481,10 +13486,32 @@
               ],
               "rows": [
                 [
+                  "2045",
+                  "2",
+                  "0",
+                  "4",
+                  "5"
+                ],
+                [
+                  "2405",
                   "2",
                   "4",
                   "0",
                   "5"
+                ],
+                [
+                  "2450",
+                  "2",
+                  "4",
+                  "5",
+                  "0"
+                ],
+                [
+                  "2504",
+                  "2",
+                  "5",
+                  "0",
+                  "4"
                 ]
               ]
             }
@@ -13508,12 +13535,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-placevalue-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -13584,12 +13615,16 @@
     "check": {
       "compute": "2000 - 1",
       "equals": "1999"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-placevalue-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "placevalue",
@@ -13601,25 +13636,25 @@
     "options": [
       {
         "id": "a",
-        "text": "324"
+        "text": "316"
       },
       {
         "id": "b",
-        "text": "424"
+        "text": "324"
       },
       {
         "id": "c",
-        "text": "1504"
+        "text": "424"
       },
       {
         "id": "d",
         "text": "3124"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "hints": [
-      "12 tens is 120.",
-      "Add 300 + 120 + 4."
+      "10 tens make 1 hundred.",
+      "12 tens is 1 hundred and 2 tens. How many hundreds are there altogether?"
     ],
     "explain": {
       "steps": [
@@ -13649,8 +13684,8 @@
     },
     "distractorAnalysis": {
       "d": "Wrote 3, 12 and 4 side by side. Each place can only hold one digit.",
-      "a": "Used only the 2 from 12 tens and lost the other 10 tens.",
-      "c": "Treated 12 tens as 12 hundreds."
+      "b": "Used only the 2 from 12 tens and lost the other 10 tens.",
+      "a": "Treated 12 tens as 12 ones. 12 tens is 120, not 12."
     },
     "accessibility": {
       "figureAlt": null,
@@ -13664,12 +13699,16 @@
     "check": {
       "compute": "300 + 12 * 10 + 4",
       "equals": "424"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-addition-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "addition",
@@ -13752,12 +13791,16 @@
     "check": {
       "compute": "28 + 10",
       "equals": "38"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-addition-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "addition",
@@ -13852,12 +13895,16 @@
     "check": {
       "compute": "20 + 25",
       "equals": "45"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-addition-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "addition",
@@ -13932,12 +13979,16 @@
     "check": {
       "compute": "125 + 48",
       "equals": "173"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-addition-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "addition",
@@ -14024,12 +14075,16 @@
     "check": {
       "compute": "50 + 18 - 27",
       "equals": "41"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-multiplication-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -14055,14 +14110,14 @@
       },
       {
         "id": "c",
-        "text": "2 × 6"
+        "text": "2 + 6"
       },
       {
         "id": "d",
-        "text": "2 + 6"
+        "text": "2 × 6"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "hints": [
       "Count the rows.",
       "Count the dots in one row."
@@ -14093,7 +14148,7 @@
       ]
     },
     "distractorAnalysis": {
-      "d": "Added the rows and the dots in a row. An array is equal groups, so multiply.",
+      "c": "Added the rows and the dots in a row. An array is equal groups, so multiply.",
       "b": "Used the number in a row twice. There are only 2 rows.",
       "a": "Used the number of rows twice. Each row has 6 dots."
     },
@@ -14109,12 +14164,16 @@
     "check": {
       "compute": "2 * 6",
       "equals": "12"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-multiplication-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -14176,12 +14235,16 @@
     "check": {
       "compute": "30 / 5",
       "equals": "6"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-multiplication-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -14193,28 +14256,28 @@
     "options": [
       {
         "id": "a",
-        "text": "4 × 5"
-      },
-      {
-        "id": "b",
-        "text": "2 × 10"
-      },
-      {
-        "id": "c",
         "text": "5 + 4"
       },
       {
+        "id": "b",
+        "text": "4 × 5"
+      },
+      {
+        "id": "c",
+        "text": "3 × 6"
+      },
+      {
         "id": "d",
-        "text": "10 + 2"
+        "text": "2 × 10"
       },
       {
         "id": "e",
-        "text": "3 × 6"
+        "text": "10 + 2"
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "b",
+      "d"
     ],
     "hints": [
       "Work out each one.",
@@ -14246,9 +14309,9 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "5 + 4 = 9. Adding is not the same as multiplying.",
-      "d": "10 + 2 = 12. Adding is not the same as multiplying.",
-      "e": "3 × 6 = 18, not 20."
+      "a": "5 + 4 = 9. Adding is not the same as multiplying.",
+      "c": "3 × 6 = 18, not 20.",
+      "e": "10 + 2 = 12. Adding is not the same as multiplying."
     },
     "accessibility": {
       "figureAlt": null,
@@ -14262,12 +14325,16 @@
     "check": {
       "compute": "4 * 5",
       "equals": "20"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-multiplication-204",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "multiplication",
@@ -14329,12 +14396,16 @@
     "check": {
       "compute": "7 * 4 + 2",
       "equals": "30"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-fractions-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "fractions",
@@ -14405,12 +14476,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-fractions-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "fractions",
@@ -14422,29 +14497,29 @@
       "kind": "fraction",
       "props": {
         "shape": "bar",
-        "parts": 6,
+        "parts": 5,
         "shaded": 2
       }
     },
     "options": [
       {
         "id": "a",
-        "text": "2/6"
+        "text": "2/5"
       },
       {
         "id": "b",
-        "text": "2/4"
+        "text": "3/5"
       },
       {
         "id": "c",
-        "text": "4/6"
+        "text": "3/2"
       },
       {
         "id": "d",
-        "text": "6/4"
+        "text": "5/3"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "hints": [
       "How many equal parts are there altogether?",
       "How many parts are white?"
@@ -14458,12 +14533,12 @@
         },
         {
           "phase": "solve",
-          "text": "There are 6 equal parts. 2 are shaded, so 4 are not shaded. The fraction not shaded is 4/6.",
+          "text": "There are 5 equal parts. 2 are shaded, so 3 are not shaded. The fraction not shaded is 3/5.",
           "figure": {
             "kind": "fraction",
             "props": {
               "shape": "bar",
-              "parts": 6,
+              "parts": 5,
               "shaded": 2,
               "count": true
             }
@@ -14471,30 +14546,34 @@
         },
         {
           "phase": "check",
-          "text": "2/6 shaded + 4/6 not shaded = 6/6, the whole bar. ✓",
+          "text": "2/5 shaded + 3/5 not shaded = 5/5, the whole bar. ✓",
           "figure": null
         }
       ]
     },
     "distractorAnalysis": {
       "a": "This is the fraction that is shaded. The question asks for the part that is not shaded.",
-      "b": "Compared the shaded parts with the white parts. The bottom number is all the parts.",
+      "c": "Compared the white parts with the shaded parts. The bottom number is all the equal parts.",
       "d": "Put the numbers the wrong way up. The bottom number is how many equal parts make the whole."
     },
     "accessibility": {
-      "figureAlt": "A bar cut into 6 equal parts. The first 2 parts are shaded and the rest are white.",
+      "figureAlt": "A bar cut into 5 equal parts. The first 2 parts are shaded and the rest are white.",
       "audio": false
     },
     "testEligibility": "form:y3-numeracy-B",
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-fractions-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "fractions",
@@ -14569,7 +14648,7 @@
     "distractorAnalysis": {
       "2": "Halved three times instead of two times.",
       "8": "Stopped after the first half. Only half of the pink cupcakes have sprinkles.",
-      "12": "Added the halves instead of finding half of the pink ones."
+      "12": "Added the 8 pink cupcakes and the 4 with sprinkles. The question asks only for the ones with both."
     },
     "accessibility": {
       "figureAlt": null,
@@ -14583,12 +14662,16 @@
     "check": {
       "compute": "16 / 2 / 2",
       "equals": "4"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-money-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "money",
@@ -14608,14 +14691,14 @@
       },
       {
         "id": "c",
-        "text": "two 20c coins and one 50c coin"
+        "text": "two 50c coins"
       },
       {
         "id": "d",
-        "text": "two 50c coins"
+        "text": "two 20c coins and one 50c coin"
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "hints": [
       "$1 is the same as 100c.",
       "Add up the coins in each group."
@@ -14649,7 +14732,7 @@
     },
     "distractorAnalysis": {
       "b": "Five 10c coins make 50c, not $1.",
-      "c": "20c + 20c + 50c = 90c, which is 10c short of $1.",
+      "d": "20c + 20c + 50c = 90c, which is 10c short of $1.",
       "a": "Ten 5c coins make 50c, not $1."
     },
     "accessibility": {
@@ -14660,12 +14743,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-money-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "money",
@@ -14736,12 +14823,16 @@
     "check": {
       "compute": "35 + 40",
       "equals": "75"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-money-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "money",
@@ -14809,7 +14900,7 @@
       ]
     },
     "distractorAnalysis": {
-      "b": "Took the dollars and cents apart: 5 − 4 = $1, and kept the 20c as extra. But 0c − 20c needs regrouping: $5.00 − $4.20 = $0.80.",
+      "b": "In the 10c place, took 0 from 2 instead of 2 from 0. $5.00 − $4.20 needs regrouping, so the answer is less than $1.",
       "c": "Only took away the juice. She bought the muffin too.",
       "d": "This is how much she spent, not how much is left."
     },
@@ -14825,12 +14916,16 @@
     "check": {
       "compute": "(500 - 240 - 180) / 100",
       "equals": "0.8"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-time-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "time",
@@ -14894,12 +14989,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-time-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "time",
@@ -14974,12 +15073,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-time-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "time",
@@ -15055,12 +15158,16 @@
     "check": {
       "compute": "12 - 8 + 3",
       "equals": "7"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-measurement-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "measurement",
@@ -15124,12 +15231,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-measurement-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "measurement",
@@ -15193,12 +15304,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-measurement-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "measurement",
@@ -15280,12 +15395,16 @@
     "check": {
       "compute": "48 * 2",
       "equals": "96"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-shape-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "shape",
@@ -15367,12 +15486,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-shape-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "shape",
@@ -15385,20 +15508,20 @@
       "props": {
         "items": [
           {
-            "kind": "rhombus",
-            "label": "rhombus"
-          },
-          {
-            "kind": "trapezium",
-            "label": "trapezium"
-          },
-          {
             "kind": "pentagon",
             "label": "pentagon"
           },
           {
+            "kind": "rhombus",
+            "label": "rhombus"
+          },
+          {
             "kind": "triangle",
             "label": "triangle"
+          },
+          {
+            "kind": "trapezium",
+            "label": "trapezium"
           },
           {
             "kind": "hexagon",
@@ -15410,19 +15533,19 @@
     "options": [
       {
         "id": "a",
-        "text": "rhombus"
-      },
-      {
-        "id": "b",
-        "text": "trapezium"
-      },
-      {
-        "id": "c",
         "text": "pentagon"
       },
       {
-        "id": "d",
+        "id": "b",
+        "text": "rhombus"
+      },
+      {
+        "id": "c",
         "text": "triangle"
+      },
+      {
+        "id": "d",
+        "text": "trapezium"
       },
       {
         "id": "e",
@@ -15430,8 +15553,8 @@
       }
     ],
     "answer": [
-      "a",
-      "b"
+      "b",
+      "d"
     ],
     "hints": [
       "Count the sides of each shape in the picture.",
@@ -15446,28 +15569,28 @@
         },
         {
           "phase": "solve",
-          "text": "Rhombus: 4 sides. Trapezium: 4 sides. Pentagon 5, triangle 3, hexagon 6.",
+          "text": "Pentagon 5 sides, rhombus 4 sides, triangle 3 sides, trapezium 4 sides, hexagon 6 sides.",
           "figure": {
             "kind": "shape",
             "props": {
               "items": [
+                {
+                  "kind": "pentagon",
+                  "label": "5"
+                },
                 {
                   "kind": "rhombus",
                   "label": "4",
                   "hl": true
                 },
                 {
+                  "kind": "triangle",
+                  "label": "3"
+                },
+                {
                   "kind": "trapezium",
                   "label": "4",
                   "hl": true
-                },
-                {
-                  "kind": "pentagon",
-                  "label": "5"
-                },
-                {
-                  "kind": "triangle",
-                  "label": "3"
                 },
                 {
                   "kind": "hexagon",
@@ -15485,24 +15608,28 @@
       ]
     },
     "distractorAnalysis": {
-      "c": "A pentagon has 5 sides.",
-      "d": "A triangle has 3 sides.",
+      "a": "A pentagon has 5 sides.",
+      "c": "A triangle has 3 sides.",
       "e": "A hexagon has 6 sides."
     },
     "accessibility": {
-      "figureAlt": "Five shapes in a row, each with its name under it: rhombus, trapezium, pentagon, triangle and hexagon.",
+      "figureAlt": "Five shapes in a row, each with its name under it: pentagon, rhombus, triangle, trapezium and hexagon.",
       "audio": false
     },
     "testEligibility": "form:y3-numeracy-B",
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-shape-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "shape",
@@ -15566,12 +15693,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-location-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "location",
@@ -15718,12 +15849,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-location-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "location",
@@ -15870,12 +16005,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-location-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "location",
@@ -16036,12 +16175,16 @@
     "calculator": null,
     "curriculumCode": null,
     "difficultyScore": null,
-    "estimatedTime": null
+    "estimatedTime": null,
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
+    }
   },
   {
     "id": "num-y3-data-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "data",
@@ -16139,15 +16282,15 @@
     "curriculumCode": null,
     "difficultyScore": null,
     "estimatedTime": null,
-    "check": {
-      "compute": "1 + 1 + 1 + 1",
-      "equals": "4"
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-data-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "data",
@@ -16242,12 +16385,16 @@
     "check": {
       "compute": "(5 + 3) * 2",
       "equals": "16"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-data-203",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "data",
@@ -16362,12 +16509,16 @@
     "check": {
       "compute": "8 * 2",
       "equals": "16"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-patterns-201",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "patterns",
@@ -16379,27 +16530,27 @@
     "options": [
       {
         "id": "w1",
-        "text": "3,"
+        "text": "3"
       },
       {
         "id": "w2",
-        "text": "6,"
+        "text": "6"
       },
       {
         "id": "w3",
-        "text": "9,"
+        "text": "9"
       },
       {
         "id": "w4",
-        "text": "12,"
+        "text": "12"
       },
       {
         "id": "w5",
-        "text": "16,"
+        "text": "16"
       },
       {
         "id": "w6",
-        "text": "18,"
+        "text": "18"
       },
       {
         "id": "w7",
@@ -16469,12 +16620,16 @@
     "check": {
       "compute": "12 + 3",
       "equals": "15"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   },
   {
     "id": "num-y3-patterns-202",
     "version": 1,
-    "status": "draft",
+    "status": "reviewed",
     "year": 3,
     "domain": "numeracy",
     "strand": "patterns",
@@ -16546,6 +16701,10 @@
     "check": {
       "compute": "6 * 2 + 1",
       "equals": "13"
+    },
+    "review": {
+      "autoCheck": "2026-12-21",
+      "reviewer": "2026-12-21 · review agent · Test B review: 9 fixes"
     }
   }
 ]

@@ -3,7 +3,7 @@
   "title": "Test B",
   "year": 5,
   "domain": "numeracy",
-  "version": 1,
+  "version": 2,
   "rulesVersion": "2026-1",
   "parts": [
     {
@@ -27,6 +27,7 @@
         "num-y5-multiplication-202",
         "num-y5-multiplication-203",
         "num-y5-fractions-202",
+        "num-y5-fractions-203",
         "num-y5-money-202",
         "num-y5-time-202",
         "num-y5-time-203",
@@ -39,7 +40,6 @@
         "num-y5-placevalue-204",
         "num-y5-addition-204",
         "num-y5-multiplication-204",
-        "num-y5-fractions-203",
         "num-y5-fractions-204",
         "num-y5-money-203",
         "num-y5-time-204",
