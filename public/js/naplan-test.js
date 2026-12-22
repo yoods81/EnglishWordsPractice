@@ -15,6 +15,8 @@
   if (!box || !hub || !window.NaplanHub || !window.NaplanUI) return;
   const U = window.NaplanUI;
   const L = (en, ko) => (currentLang === "ko" ? ko : en);
+  // form titles are stored as "Test A" / "Test B"; the Korean screen says 시험지 A / 시험지 B
+  const formTitle = (t) => (currentLang === "ko" ? String(t || "").replace(/^Test ([A-Z])$/, "시험지 $1") : String(t || ""));
   const esc = U.esc, md = U.md;
   const PART = { spelling: ["Spelling", "철자"], "grammar-punctuation": ["Grammar & punctuation", "문법·문장 부호"], main: ["Questions", "문제"], nocalc: ["No calculator", "계산기 없이"], calc: ["Calculator allowed", "계산기 사용"] };
   const partName = (id) => (PART[id] ? L(PART[id][0], PART[id][1]) : id);
@@ -61,11 +63,11 @@
     if (forms === null) return paint(`<div class="np">${backLink()}<div class="np-card nt-intro"><p class="nt-p">${esc(L("Couldn't reach the server. Check the internet and try again.", "서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해 보세요."))}</p><button type="button" class="np-btn wide" data-nt-retry>${esc(L("Try again", "다시 해 보기"))}</button></div></div>`);
     if (!forms.length) return paint(`<div class="np">${backLink()}<div class="np-card nt-intro"><h2 class="nt-h">⏱️ ${esc(L("Full Test", "실전 시험"))}</h2><p class="nt-p">${esc(L(`The Year ${T.year} ${domainName(T.domain)} test is still being checked. Please come back soon!`, `${T.year}학년 ${domainName(T.domain)} 실전 시험은 아직 검토 중이에요. 곧 다시 와 주세요!`))}</p></div></div>`);
     const f = T.form = forms.find((x) => x.id === (T.form && T.form.id)) || forms[0];
-    const picker = forms.length > 1 ? `<div class="nt-forms" role="radiogroup">${forms.map((x) => `<button type="button" class="np-seg-btn${x.id === f.id ? " on" : ""}" role="radio" aria-checked="${x.id === f.id}" data-nt-form="${esc(x.id)}">${esc(x.title)}</button>`).join("")}</div>` : "";
+    const picker = forms.length > 1 ? `<div class="nt-forms" role="radiogroup">${forms.map((x) => `<button type="button" class="np-seg-btn${x.id === f.id ? " on" : ""}" role="radio" aria-checked="${x.id === f.id}" data-nt-form="${esc(x.id)}">${esc(formTitle(x.title))}</button>`).join("")}</div>` : "";
     const parts = f.parts.map((p, i) => `<li><b>${esc(partName(p.id))}</b> (${p.count})${p.audio ? ` — ${esc(L("listen with 🔊", "🔊로 듣고 풀어요"))}` : ""}${p.locksOnExit ? `. ${esc(L("When you finish it, it locks.", "끝내면 잠겨요."))}` : ""}</li>`).join("");
     const resume = f.open;
     paint(`<div class="np">${backLink()}<div class="np-card nt-intro">
-      <h2 class="nt-h">${esc(L(`Year ${f.year} ${domainName(f.domain)}`, `${f.year}학년 ${domainName(f.domain)}`))} · ${esc(f.title)}</h2>
+      <h2 class="nt-h">${esc(L(`Year ${f.year} ${domainName(f.domain)}`, `${f.year}학년 ${domainName(f.domain)}`))} · ${esc(formTitle(f.title))}</h2>
       ${picker}
       <div class="nt-stats"><div><b>${f.minutes}</b>${esc(L("minutes", "분"))}</div><div><b>${f.itemCount}</b>${esc(L("questions", "문제"))}</div><div><b>${f.parts.length}</b>${esc(L(f.parts.length === 1 ? "part" : "parts", "파트"))}</div></div>
       <ol class="nt-rules">${f.parts.length > 1 ? parts : ""}</ol>
@@ -88,7 +90,7 @@
   function lockMsg(why) {
     return why === "retake"
       ? L("You've taken this test. Premium lets you take it again and try every other test too.", "이 시험은 이미 쳤어요. 프리미엄이면 다시 칠 수 있고 다른 시험도 모두 칠 수 있어요.")
-      : L("This test is part of Premium. With a free account you can take Test A once.", "이 시험은 프리미엄용이에요. 무료 계정은 Test A를 한 번 칠 수 있어요.");
+      : L("This test is part of Premium. With a free account you can take Test A once.", "이 시험은 프리미엄용이에요. 무료 계정은 시험지 A를 한 번 칠 수 있어요.");
   }
 
   /* ---------- sitting ---------- */
@@ -282,7 +284,7 @@
     const fl = flagged(it.id);
     paint(`<div class="np nt">
       <div class="np-top"><button type="button" class="np-x" data-nt-close aria-label="${esc(L("Leave the test", "시험 나가기"))}">✕</button>
-        <span class="nt-title">${esc(L(`Year ${T.st.year} ${domainName(T.st.domain)}`, `${T.st.year}학년 ${domainName(T.st.domain)}`))} · ${esc(T.st.title)}</span>
+        <span class="nt-title">${esc(L(`Year ${T.st.year} ${domainName(T.st.domain)}`, `${T.st.year}학년 ${domainName(T.st.domain)}`))} · ${esc(formTitle(T.st.title))}</span>
         <span class="nt-timer" id="nt-timer" role="timer" aria-label="${esc(L("Time left", "남은 시간"))}">${fmt(remaining())}</span></div>
       <div class="np-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${c.answered}" aria-label="${esc(L("Answered", "답한 문제"))}"><i style="width:${total ? (c.answered / total) * 100 : 0}%"></i></div>
       <div class="nt-meta"><button type="button" class="nt-boardbtn" data-nt-sheet aria-haspopup="dialog">${T.st.parts.length > 1 ? esc(partName(p.id)) + " · " : ""}<b>${x.no} / ${total}</b> <span aria-hidden="true">▾</span></button><span class="nt-save ${T.saving || "saved"}" id="nt-save" aria-live="polite"></span></div>
@@ -473,7 +475,7 @@
     const bonusHtml = r.bonus ? U.coinHtml(r.bonus.n, L("", "시험을 끝내서 "), L(" Koala Coins for finishing this test!", " 코알라 코인!")) : "";
     const prev = r.previous ? ` · ${esc(L(`last time ${r.previous.score} / ${r.previous.total}`, `지난번 ${r.previous.score} / ${r.previous.total}`))}` : "";
     paint(`<div class="np nt">${backLink()}
-      <div class="np-card nt-score"><p class="nt-sub">${esc(L(`Year ${r.year} ${domainName(r.domain)}`, `${r.year}학년 ${domainName(r.domain)}`))} · ${esc(r.title)}</p>
+      <div class="np-card nt-score"><p class="nt-sub">${esc(L(`Year ${r.year} ${domainName(r.domain)}`, `${r.year}학년 ${domainName(r.domain)}`))} · ${esc(formTitle(r.title))}</p>
         <div class="np-big">${r.score}<small> / ${r.total}</small></div>
         <p class="nt-sub">${esc(L(`${r.answered} answered · ${mins} min ${secs} s`, `${r.answered}문제 답함 · ${mins}분 ${secs}초`))}${prev}</p>${status}${bonusHtml}</div>
       <h3 class="np-sec-title">${esc(L("By topic", "주제별"))}</h3>

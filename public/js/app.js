@@ -13047,7 +13047,8 @@ let wordlistViewKey = "";
 // beside it (hidden at zero) and, on phones, in the bottom action bar.
 function updateWordlistCountLabel() {
   const shownNow = Math.min(wordlistShown, wordlistLastTotal);
-  wordlistCountEl.textContent = shownNow < wordlistLastTotal ? t("customWordsShowing", shownNow, wordlistLastTotal) : t("customWordsCount", wordlistLastTotal);
+  // "Showing 100 of 4408 words" … "Showing 4408 of 4408 words" once all are drawn (the count line never changes shape)
+  wordlistCountEl.textContent = wordlistLastTotal > 0 ? t("customWordsShowing", shownNow, wordlistLastTotal) : t("customWordsCount", 0);
   const picked = selectedWordlistWords.size;
   wordlistSelectedChip.hidden = picked === 0;
   wordlistSelectedChip.textContent = picked > 0 ? t("wordlistSelectedChip", picked) : "";

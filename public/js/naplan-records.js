@@ -9,6 +9,8 @@
 (function () {
   "use strict";
   const L = (en, ko) => (currentLang === "ko" ? ko : en);
+  // form titles are stored as "Test A" / "Test B"; the Korean screen says 시험지 A / 시험지 B
+  const formTitle = (t) => (currentLang === "ko" ? String(t || "").replace(/^Test ([A-Z])$/, "시험지 $1") : String(t || ""));
   const esc = (s) => escapeHtml(String(s == null ? "" : s));
   const STEPS = {
     starting: { n: 1, en: "Starting out", ko: "첫걸음" },
@@ -66,7 +68,7 @@
     }).join("");
     const tests = d.tests.filter((t) => t.year === y);
     const testsHtml = tests.length ? `<h4 class="nr-dh">${esc(L("Recent full tests", "최근 실전 시험"))}</h4><div class="nr-tests">${tests.map((t) =>
-      `<div><span>${esc(domainName(t.domain))} · ${esc(t.title)}</span><b>${t.score} / ${t.total}</b></div>`).join("")}</div>` : "";
+      `<div><span>${esc(domainName(t.domain))} · ${esc(formTitle(t.title))}</span><b>${t.score} / ${t.total}</b></div>`).join("")}</div>` : "";
     let extra = "";
     if (premium) {
       const rec = (d.recommend || []).filter((r) => r.year === y);
@@ -118,7 +120,7 @@
     };
     const cards = d.items.map((x, k) => {
       const it = x.item;
-      const src = x.source.mode === "test" ? `${x.source.title} · ${domainName(it.domain)}` : `${L("Practice", "연습")} · ${strandName(it.strand)}`;
+      const src = x.source.mode === "test" ? `${formTitle(x.source.title)} · ${domainName(it.domain)}` : `${L("Practice", "연습")} · ${strandName(it.strand)}`;
       const stem = ui ? ui.plain(it.stem).replace(/\s+/g, " ") : it.stem;
       const mine = ui ? ui.givenText(it, x.myAnswer) : x.myAnswer;
       const right = ui ? ui.answerText(it, x) : "";
