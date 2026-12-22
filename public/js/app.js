@@ -6041,6 +6041,7 @@ function renderTrialUI() {
     or.textContent = rwL("1 month free, no card needed. Or pay now:", "1개월 무료, 카드 필요 없음. 또는 바로 결제:");
   }
   renderTrialBanner();
+  renderAddwordLockTrial();
 }
 // C2 card above Today's Mission: the offer for guests / free accounts that can take it, the countdown during a trial.
 // Days left in this account's trial (rounded up), or 0.
@@ -15438,6 +15439,23 @@ statsInsightsCard.addEventListener("keydown", (e) => {
 // catchers only. My Added Words additionally hides the admin-style
 // bulk-maintenance tools unless this is genuinely an admin account — a paid
 // account manages only its own words and never needs them.
+// Add Word lock banner during the free-month offer: guests (and accounts that can still take the free month)
+// see "Try it free for 1 month — no card needed" and START FREE instead of "sign up and upgrade".
+// Looked up by id (not the consts below) because renderTrialUI can run before this part of the file.
+function renderAddwordLockTrial() {
+  const desc = document.querySelector('#addword-lock-banner [data-i18n="premiumGateDesc"]');
+  const tdesc = document.getElementById("addword-lock-trial"), btn = document.getElementById("addword-lock-trial-btn");
+  if (!desc || !tdesc || !btn) return;
+  const on = trialPromoOn() && (!currentUser || trialEligible());
+  desc.hidden = on; tdesc.hidden = !on; btn.hidden = !on;
+  if (on) tdesc.textContent = rwL("Try it free for 1 month — no card needed.", "1개월 무료로 써 보세요 — 카드 필요 없음.");
+}
+document.getElementById("addword-lock-trial-btn").addEventListener("click", (e) => {
+  e.stopPropagation(); // the banner itself opens the upgrade prompt
+  if (!currentUser) { openAuthOverlay("signup"); setSignupPlan("premium"); }
+  else startTrialNow(null);
+});
+
 function updatePaidFeatureGates() {
   const locked = !canUsePaidFeatures();
   // Free accounts get the manual form + their trial words list unlocked (10-word taste).
@@ -15464,6 +15482,7 @@ function updatePaidFeatureGates() {
   // Free accounts can use the manual form (10-word trial), so the viewport-centred
   // lock banner must not sit on top of it; the dimmed photo card still prompts on tap.
   addwordLockBanner.hidden = !locked || trialOpen;
+  renderAddwordLockTrial();
   setPremiumGate(statsInsightsCard, statsPremiumOverlay, locked);
 
   // The premium-gate overlay blocks a mouse/touch click on everything under

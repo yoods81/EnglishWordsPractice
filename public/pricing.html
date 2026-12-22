@@ -99,7 +99,7 @@
       <span><span class="t-en">Pay securely with Stripe</span><span class="t-ko">Stripe 안전 결제</span></span>
       <span><span class="t-en">Cancel any time</span><span class="t-ko">언제든 해지</span></span>
     </div>
-    <p class="p-note"><span class="t-en">Prices in Australian dollars. Premium renews automatically until you cancel.</span><span class="t-ko">가격은 호주 달러 기준이에요. 프리미엄은 해지할 때까지 자동으로 갱신돼요.</span></p>
+    <p class="p-note"><span class="t-en">Prices in Australian dollars. <span class="p-renew">Premium renews automatically until you cancel.</span><span class="p-renew-trial" hidden>The free month never charges you. If you add a card to continue, Premium renews until you cancel.</span></span><span class="t-ko">가격은 호주 달러 기준이에요. <span class="p-renew">프리미엄은 해지할 때까지 자동으로 갱신돼요.</span><span class="p-renew-trial" hidden>무료 체험은 자동으로 결제되지 않아요. 카드를 등록해 계속 이용하면 해지할 때까지 갱신돼요.</span></span></p>
 
     <section class="p-faq">
       <h2><span class="t-en">Questions parents ask</span><span class="t-ko">부모님이 자주 묻는 질문</span></h2>
@@ -164,6 +164,9 @@
         if (!d || !d.promo || !d.promo.active) return;
         if (d.me && !d.me.eligible) return;
         document.getElementById("p-trial").hidden = false;
+        // while START FREE is offered, the note under it explains the free month; the paid renewal line stays in it
+        document.querySelectorAll(".p-renew").forEach(function (el) { el.hidden = true; });
+        document.querySelectorAll(".p-renew-trial").forEach(function (el) { el.hidden = false; });
         var end = Date.parse(d.promo.end + "T12:00:00+11:00");
         document.querySelectorAll(".p-trial-end").forEach(function (el) { el.textContent = new Date(end).toLocaleDateString(el.closest(".t-ko") ? "ko-KR" : "en-AU", { day: "numeric", month: "long", timeZone: "Australia/Sydney" }); });
         document.querySelectorAll(".p-trial-m").forEach(function (el) { el.textContent = money(prices.month); });

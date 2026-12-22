@@ -14968,3 +14968,7 @@ html:root:root:root body #quiz-start-screen #quiz-category-seg .qz-seg-btn:not(#
 @media (max-width: 600px) {
   html:root:root:root body #quiz-start-screen #quiz-settings-body #quiz-category-seg:not(.scope-seg):not(#_):has(button:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 22px; }
 }
+
+/* Add Word lock banner: START FREE during the free-month offer (renderAddwordLockTrial in app.js) */
+.premium-lock-banner .addword-lock-trial-btn { margin-left: 0; align-self: center; }
+.premium-lock-banner .premium-gate-label-desc[hidden] { display: none; }
