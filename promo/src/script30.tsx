@@ -174,6 +174,18 @@ const EndCard: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Mint-band layout: the app screen sits at 88% under a top mint band that holds the captions,
+// so captions never cover the app and can appear with the narration.
+const BAND = 215, SC = 0.88;
+const Screen: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eaf7f2 55%, #d4f1e6 100%)" }}>
+    <div style={{ position: "absolute", left: (1080 - 1080 * SC) / 2, top: BAND, width: 1080 * SC, height: 1920 * SC, borderRadius: 30, overflow: "hidden", boxShadow: "0 10px 30px rgba(11,107,87,0.25)" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${SC})`, transformOrigin: "0 0" }}>{children}</div>
+    </div>
+  </AbsoluteFill>
+);
+const CAP_Y = 62;
+
 // source-second → frame inside a cut
 const at = (src: number, from: number, rate = 1) => Math.round(((src - from) / rate) * FPS);
 
@@ -192,44 +204,64 @@ export const Script30: React.FC = () => {
       <Sequence from={0} durationInFrames={S2}><Hook /></Sequence>
 
       <Sequence from={S2} durationInFrames={S3 - S2}>
+        <Screen>
         <Cut clip="extract.mp4" data={extract} from={0.85} rate={1.18} dur={150} />
         <PhotoLand />
-        <Caption text="*Snap it* — words found!" y={1530} delay={Math.round(((5.4 - 0.85) / 1.18) * 30)} />
+        </Screen>
       </Sequence>
 
       <Sequence from={S3} durationInFrames={48}>
+        <Screen>
         <Cut clip="extract.mp4" data={extract} from={8.2} dur={48} taps="none" />
+        </Screen>
       </Sequence>
       <Sequence from={S3 + 48} durationInFrames={102}>
+        <Screen>
         <Cut clip="flash.mp4" data={flash} from={2.2} dur={102} />
+        </Screen>
       </Sequence>
-      <Sequence from={S3 + 48} durationInFrames={S4 - S3 - 48}><Caption text="Words become *flashcards*" y={1492} delay={2} /></Sequence>
 
       {/* quiz: hold the question for a beat, then the right answer */}
       <Sequence from={qHold} durationInFrames={30}>
+        <Screen>
         <Cut clip="quiz.mp4" data={quiz} from={2.26} rate={0.01} dur={30} taps="none" />
+        </Screen>
       </Sequence>
       <Sequence from={qPlay} durationInFrames={58}>
+        <Screen>
         <Cut clip="quiz.mp4" data={quiz} from={2.27} dur={58} tapFilter={(t) => t.t < 3.5} />
+        </Screen>
       </Sequence>
       <Sequence from={sp} durationInFrames={60}>
+        <Screen>
         <Cut clip="spell.mp4" data={spell} from={2.3} rate={1.15} dur={60} />
+        </Screen>
       </Sequence>
       <Sequence from={res} durationInFrames={S5 - res}>
+        <Screen>
         <Cut clip="quiz.mp4" data={quiz} from={13.75} dur={S5 - res} taps="none" />
         <CoinRain />
         <CoinCounter to={50} />
+        </Screen>
       </Sequence>
-      <Sequence from={sp} durationInFrames={S5 - sp}><Caption text="Quiz it. Spell it. *Earn coins!*" y={1625} delay={2} /></Sequence>
 
       {/* room: buy an outfit with coins, then decorate (time-lapse) */}
       <Sequence from={wd} durationInFrames={45}>
+        <Screen>
         <Cut clip="wardrobe.mp4" data={wardrobe} from={0.9} rate={2.0} dur={45} />
+        </Screen>
       </Sequence>
       <Sequence from={hs} durationInFrames={S6 - hs}>
+        <Screen>
         <Cut clip="house.mp4" data={house} from={HF} rate={HR} dur={S6 - hs} />
+        </Screen>
       </Sequence>
-      <Sequence from={hs} durationInFrames={S6 - hs}><Caption text="Spend coins. *Decorate the room!*" y={148} delay={2} /></Sequence>
+
+      {/* captions in the top band, timed with the narration */}
+      <Sequence from={S2 + 6} durationInFrames={S3 - S2 - 6}><Caption text="*Snap it* — words found!" y={CAP_Y} /></Sequence>
+      <Sequence from={S3 + 2} durationInFrames={S4 - S3 - 2}><Caption text="Words become *flashcards*" y={CAP_Y} /></Sequence>
+      <Sequence from={S4 + 2} durationInFrames={S5 - S4 - 2}><Caption text="Quiz it. Spell it. *Earn coins!*" y={CAP_Y} /></Sequence>
+      <Sequence from={S5 - 3} durationInFrames={S6 - S5 + 3}><Caption text="Spend coins. *Decorate the room!*" y={CAP_Y} /></Sequence>
 
       <Sequence from={S6} durationInFrames={120}><EndCard /></Sequence>
 
