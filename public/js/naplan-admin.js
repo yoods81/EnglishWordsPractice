@@ -281,7 +281,7 @@
     if (!box.hidden) { box.hidden = true; return; }
     try {
       const r = await api("/admin/naplan/edits?itemId=" + encodeURIComponent(id));
-      box.innerHTML = (r.edits.length ? `<ul class="nap-adm-log">${r.edits.map((x) => `<li>${esc(new Date(x.at).toLocaleString())} · v${esc(x.version)} · ${esc(x.toFile ? L("back to the file text", "파일 원문으로 되돌림") : x.note || "")}${x.toFile ? "" : ` <button type="button" class="adm-manage-btn" data-act="edrevert" data-edit="${esc(x.id)}">${esc(L("Use this text again", "이 글로 되돌리기"))}</button>`}</li>`).join("")}</ul>` : `<p class="nap-adm-hint">${esc(L("Not edited yet — this is the file text.", "아직 고친 적 없어요 (파일 원문)."))}</p>`)
+      box.innerHTML = (r.edits.length ? `<ul class="nap-adm-log">${r.edits.map((x) => `<li>${esc(siteDate(x.at, "fullTime"))} · v${esc(x.version)} · ${esc(x.toFile ? L("back to the file text", "파일 원문으로 되돌림") : x.note || "")}${x.toFile ? "" : ` <button type="button" class="adm-manage-btn" data-act="edrevert" data-edit="${esc(x.id)}">${esc(L("Use this text again", "이 글로 되돌리기"))}</button>`}</li>`).join("")}</ul>` : `<p class="nap-adm-hint">${esc(L("Not edited yet — this is the file text.", "아직 고친 적 없어요 (파일 원문)."))}</p>`)
         + (r.edits.length ? `<button type="button" class="adm-manage-btn" data-act="edrevert" data-edit="file">${esc(L("Back to the original file text", "파일 원문으로 되돌리기"))}</button>` : "");
       box.hidden = false;
     } catch (err) { alert(L("Could not load the history.", "기록을 불러오지 못했어요.")); }
@@ -300,7 +300,7 @@
       try {
         const r = await api("/admin/naplan/log?itemId=" + encodeURIComponent(id));
         const K = KIND();
-        ul.innerHTML = r.rows.length ? r.rows.map((x) => `<li>${esc(new Date(x.at).toLocaleString())} · v${esc(x.version)} · ${esc(K[x.kind] || x.kind)}${x.reason ? " — " + esc(x.reason) : ""}</li>`).join("") : `<li>${esc(L("No changes yet.", "아직 변경 기록이 없어요."))}</li>`;
+        ul.innerHTML = r.rows.length ? r.rows.map((x) => `<li>${esc(siteDate(x.at, "fullTime"))} · v${esc(x.version)} · ${esc(K[x.kind] || x.kind)}${x.reason ? " — " + esc(x.reason) : ""}</li>`).join("") : `<li>${esc(L("No changes yet.", "아직 변경 기록이 없어요."))}</li>`;
         ul.hidden = false;
       } catch (err) { alert(L("Could not load the log.", "기록을 불러오지 못했어요.")); }
       return;
@@ -371,7 +371,7 @@
       <p class="nap-adm-note">${esc(L(`Preview: a child reaches today's coin cap after about ${perDay} first-time right answers without hints.`, `미리 보기: 힌트 없이 처음 맞힌 문제 약 ${perDay}개면 오늘 코인 한도에 닿아요.`))}</p>
       ${msg ? `<p class="nap-adm-note" role="status"><b>${esc(msg)}</b></p>` : ""}
       <button type="button" class="pill accent small" id="nap-adm-save">${esc(L("Save", "저장"))}</button>
-      ${d.log.length ? `<details class="nap-adm-setlog"><summary>${esc(L("Change log", "변경 기록"))} (${d.log.length})</summary><ul>${d.log.map((x) => `<li>${esc(new Date(x.at).toLocaleString())} — ${esc(Object.keys(x.after).filter((k) => x.before[k] !== x.after[k]).map((k) => `${k}: ${x.before[k]} → ${x.after[k]}`).join(", ") || L("no change", "변경 없음"))} <button type="button" class="nt-link" data-nap-undo="${encodeURIComponent(JSON.stringify(x.before))}">${esc(L("Restore before", "이전 값으로"))}</button></li>`).join("")}</ul></details>` : ""}`;
+      ${d.log.length ? `<details class="nap-adm-setlog"><summary>${esc(L("Change log", "변경 기록"))} (${d.log.length})</summary><ul>${d.log.map((x) => `<li>${esc(siteDate(x.at, "fullTime"))} — ${esc(Object.keys(x.after).filter((k) => x.before[k] !== x.after[k]).map((k) => `${k}: ${x.before[k]} → ${x.after[k]}`).join(", ") || L("no change", "변경 없음"))} <button type="button" class="nt-link" data-nap-undo="${encodeURIComponent(JSON.stringify(x.before))}">${esc(L("Restore before", "이전 값으로"))}</button></li>`).join("")}</ul></details>` : ""}`;
     $("nap-adm-save").onclick = () => saveSettings(Object.fromEntries([...box.querySelectorAll("[data-nap-set]")].map((i) => [i.dataset.napSet, Number(i.value)])));
     box.querySelectorAll("[data-nap-undo]").forEach((b) => { b.onclick = () => saveSettings(JSON.parse(decodeURIComponent(b.dataset.napUndo))); });
   }

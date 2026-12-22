@@ -637,7 +637,7 @@
       if (!d) { body.innerHTML = `<p class="tp-loading">${esc(L("Couldn't load the leaderboard. Try again in a moment.", "순위표를 불러오지 못했어요. 잠시 뒤 다시 해 보세요."))}</p>`; return; }
       const isWords = kind === "words";
       const val = (r) => (isWords ? r.score.toLocaleString() : `${fmtWpm(r.score / 10)} WPM`);
-      const when = (ms) => new Date(ms).toLocaleString(ko() ? "ko-KR" : "en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+      const when = (ms) => siteDate(ms, "time");
       const medal = (n) => (n === 1 ? "🥇" : n === 2 ? "🥈" : n === 3 ? "🥉" : "");
       const row = (r) => `<tr class="${r.me ? "me" : ""}"><td class="tp-rank">${medal(r.rank)} ${r.rank}</td><td class="tp-name">${esc(r.name)}${r.me ? ` <small>(${esc(L("you", "나"))})</small>` : ""}</td><td class="tp-val">${esc(val(r))}</td><td>${isWords ? "–" : r.accuracy + "%"}</td><td class="tp-when">${esc(when(r.at))}</td></tr>`;
       const rows = d.rows || [];

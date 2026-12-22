@@ -392,7 +392,7 @@ const TRANSLATIONS = {
     qzNowQuestionsAll: "All Qs",
     qzNowRelaxed: "Easy",
     qzNowTime: "Time Attack",
-    qzShortCat: { vocabulary: "Vocab", meaning: "Meaning", fillblank: "Blank", listening: "Listen", synonyms: "Syn.", homophones: "Homo." },
+    qzShortCat: { vocabulary: "Vocab", meaning: "Meaning", fillblank: "Blank", listening: "Listen", synonyms: "Same meaning", homophones: "Sound-alike" },
     qzShortLevel: { elem_low: "Yr 3–4", elem_high: "Yr 5–6", middle: "Yr 7–9", high: "Yr 10–12" },
     qzModeNoteRelaxed: "Take your time. No clock!",
     qzModeNoteTime: (c, ty) => `Beat the clock: ${c}s a question (${ty}s typing)!`,
@@ -1400,7 +1400,7 @@ const TRANSLATIONS = {
     qzNowQuestionsAll: "전체 문제",
     qzNowRelaxed: "쉽게",
     qzNowTime: "타임어택",
-    qzShortCat: { vocabulary: "어휘", meaning: "뜻", fillblank: "빈칸", listening: "듣기", synonyms: "유의어", homophones: "동음" },
+    qzShortCat: { vocabulary: "어휘", meaning: "뜻", fillblank: "빈칸", listening: "듣기", synonyms: "비슷한 말", homophones: "소리 같은 말" },
     qzShortLevel: { elem_low: "초등(저)", elem_high: "초등(고)", middle: "중등", high: "고등" },
     qzModeNoteRelaxed: "천천히 풀어요. 시간 제한이 없어요!",
     qzModeNoteTime: (c, ty) => `문제당 ${c}초 (쓰기 ${ty}초)! 시계와 승부해요!`,
@@ -5552,8 +5552,25 @@ const myAccountPasswordError = document.getElementById("my-account-password-erro
 const myAccountPasswordSuccess = document.getElementById("my-account-password-success");
 const myAccountPasswordSubmitBtn = document.getElementById("my-account-password-submit-btn");
 
+// Every date on the site goes through siteDate, so it follows the site language (not the browser's):
+// en = Australian "22 Sep 2026", ko = "2026. 9. 22.". Takes ms or a Date.
+const DATE_STYLES = {
+  full: { day: "numeric", month: "short", year: "numeric" },
+  short: { day: "numeric", month: "short" },
+  long: { day: "numeric", month: "long" },
+  week: { weekday: "short", day: "numeric", month: "short" },
+  time: { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" },
+  fullTime: { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" },
+};
+function siteDate(when, style = "full") {
+  const ko = currentLang === "ko";
+  const opts = Object.assign({}, DATE_STYLES[style]);
+  if (ko && opts.year) opts.month = "numeric"; // "2026. 9. 22."
+  // Browsers spell September "Sept" in en-AU; every other month is short, so keep it to three letters.
+  return new Date(when).toLocaleString(ko ? "ko-KR" : "en-AU", opts).replace(/\bSept\b/, "Sep");
+}
 function formatDate(ms) {
-  return ms ? new Date(ms).toLocaleDateString() : "—";
+  return ms ? siteDate(ms) : "—";
 }
 
 
@@ -6008,7 +6025,7 @@ const trialPromoOn = () => !!(trialInfo && trialInfo.promo && trialInfo.promo.ac
 const trialEligible = () => !!(trialInfo && trialInfo.me && trialInfo.me.eligible);
 const trialActive = () => !!(trialInfo && trialInfo.me && trialInfo.me.trial && trialInfo.me.trial.endsAt > Date.now() && currentUser && currentUser.role === "paid");
 function trialDays() { return (trialInfo && trialInfo.promo && trialInfo.promo.days) || 30; }
-function trialDateText(ms) { return new Date(ms).toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { day: "numeric", month: "long" }); }
+function trialDateText(ms) { return siteDate(ms, "long"); }
 function renderTrialUI() {
   // Sign-up "Premium" card: while the offer is on, Premium starts as the free month (no card).
   const desc = document.querySelector('#signup-plan-premium-btn [data-i18n="signupPlanPremiumDesc"]');
@@ -6693,7 +6710,7 @@ async function loadAdminEmail() {
       const row = document.createElement("div");
       row.className = "admin-email-log-row";
       const when = document.createElement("span");
-      when.textContent = new Date(r.createdAt).toLocaleString();
+      when.textContent = siteDate(r.createdAt, "fullTime");
       const to = document.createElement("span");
       to.className = "to";
       to.textContent = `${(kinds && kinds[r.kind]) || r.kind} → ${r.to}`;
@@ -13440,6 +13457,14 @@ const manualSaveBtn = document.getElementById("manual-save-btn");
 const manualCancelBtn = document.getElementById("manual-cancel-btn");
 const manualAddStatus = document.getElementById("manual-add-status");
 const customWordsGrid = document.getElementById("custom-words-grid");
+// Wraps a tick box in a <label> whose invisible edge (.tap-tick::after) makes it at least 40x40 to press.
+function tapTick(box) {
+  const l = document.createElement("label");
+  l.className = "tap-tick";
+  l.addEventListener("click", (e) => e.stopPropagation()); // cards that open on a tap must not open
+  l.appendChild(box);
+  return l;
+}
 const customWordsEmpty = document.getElementById("custom-words-empty");
 const customWordsLoadMoreBtn = document.getElementById("custom-words-load-more-btn");
 const customWordsLoadMoreLabel = document.getElementById("custom-words-load-more-label");
@@ -13684,7 +13709,7 @@ function renderBulkPreview() {
     tick.checked = r.tick && !bpLocked(r);
     tick.disabled = bpLocked(r);
     tick.addEventListener("change", () => { r.tick = tick.checked; updateBulkPreviewFooter(); });
-    tickCell.appendChild(tick);
+    tickCell.appendChild(tapTick(tick));
     row.appendChild(tickCell);
 
     const wordCell = mkCell("bp-wordcell");
@@ -14570,7 +14595,7 @@ function renderCustomWords({ resetPaging = true } = {}) {
           updateCustomSelectAllState();
         }
       });
-      row.appendChild(checkbox);
+      row.appendChild(tapTick(checkbox));
 
       const left = document.createElement("div");
       left.className = "wordlist-item-main";
@@ -15469,14 +15494,18 @@ const addwordPhoneMq = window.matchMedia("(max-width: 480px)");
 function setAddwordCardOpen(card, open) {
   card.classList.toggle("is-collapsed", !open);
   const head = card.querySelector(":scope > .aw-collapse-head");
-  if (head) head.setAttribute("aria-expanded", String(open));
+  if (!head) return;
+  // Only phones can fold these cards; on wider screens the title is a plain heading, not a button.
+  if (addwordPhoneMq.matches) {
+    head.setAttribute("role", "button");
+    head.tabIndex = 0;
+    head.setAttribute("aria-expanded", String(open));
+  } else ["role", "tabindex", "aria-expanded"].forEach((a) => head.removeAttribute(a));
 }
 [addwordExtractCard, addwordManualCard].forEach((card) => {
   const head = card.querySelector(":scope > h3");
   if (!head) return;
   head.classList.add("aw-collapse-head");
-  head.setAttribute("role", "button");
-  head.tabIndex = 0;
   const toggle = () => setAddwordCardOpen(card, card.classList.contains("is-collapsed"));
   head.addEventListener("click", (e) => {
     if (!addwordPhoneMq.matches || e.target.closest(".info-icon")) return;
@@ -15818,7 +15847,7 @@ async function loadPaidWords() {
 function formatPaidWordDate(ms) {
   if (!ms) return "";
   try {
-    return new Date(ms).toLocaleString(currentLang === "ko" ? "ko-KR" : "en-AU", { dateStyle: "medium", timeStyle: "short" });
+    return siteDate(ms, "fullTime");
   } catch (e) {
     return new Date(ms).toISOString().slice(0, 16).replace("T", " ");
   }
@@ -15862,7 +15891,7 @@ function buildPaidWordRow(w) {
     else selectedPaidIds.delete(w.id);
     updatePaidSelectionUI();
   });
-  top.appendChild(cb);
+  top.appendChild(tapTick(cb));
   const word = document.createElement("span");
   word.className = "pw-word";
   word.textContent = w.word;
@@ -18008,7 +18037,7 @@ function renderAdminKoala({ resetRecentPaging = true } = {}) {
           ? `<span class="admin-koala-log-status completed">🟢 ${rwL("Completed", "완료")}</span>`
           : `<span class="admin-koala-log-status pending">🟡 ${rwL("Pending", "대기 중")}</span>`;
         return `<li class="admin-koala-log-row">
-        <span class="admin-koala-log-date">${new Date(g.createdAt).toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { day: "numeric", month: "short" })}</span>
+        <span class="admin-koala-log-date">${siteDate(g.createdAt, "short")}</span>
         <span class="admin-koala-log-user">${escapeHtml(g.username)}</span>
         <span class="admin-koala-log-amount${g.amount < 0 ? " spent" : ""}">${g.amount < 0 ? "−" : "+"}${Math.abs(g.amount)} ${COIN_SVG}</span>
         <span class="admin-koala-log-reason">${g.note ? escapeHtml(g.note) : rwL("Admin Manual", "관리자 직접 조정")}</span>
@@ -18470,7 +18499,7 @@ function dayLabel(ts) {
   const k = localDateKey(d);
   if (k === localDateKey(today)) return rwL("Today", "오늘");
   if (k === localDateKey(y)) return rwL("Yesterday", "어제");
-  return d.toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { weekday: "short", day: "numeric", month: "short" });
+  return siteDate(d, "week");
 }
 
 let dashActivityExpanded = false;
@@ -19438,8 +19467,7 @@ function parentDays(prev) {
 }
 function parentRangeLabel() {
   const b = parentBounds();
-  const loc = currentLang === "ko" ? "ko-KR" : "en-AU";
-  const fmt = (d) => d.toLocaleDateString(loc, { day: "numeric", month: "short" });
+  const fmt = (d) => siteDate(d, "short");
   return `${fmt(b.from)} – ${fmt(b.to)}`;
 }
 function parentWeekData(offsetDays) {
@@ -19761,7 +19789,7 @@ function openRangePicker() {
   let from = new Date(b.from), to = new Date(b.to), picking = false;
   let view = new Date(to.getFullYear(), to.getMonth(), 1);
   const loc = currentLang === "ko" ? "ko-KR" : "en-AU";
-  const fmt = (d) => d.toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" });
+  const fmt = (d) => siteDate(d);
   const same = (a, c) => a.getTime() === c.getTime();
   const el = showPrModal(`<div class="pr-modal-head"><span class="pr-modal-ico" aria-hidden="true">📅</span><h3>${rwL("Report dates", "리포트 기간")}</h3></div>
     <div class="pr-presets"><button type="button" data-pr-preset="7">${rwL("Last 7 days", "최근 7일")}</button><button type="button" data-pr-preset="prev7">${rwL("Week before", "그 전 주")}</button><button type="button" data-pr-preset="30">${rwL("Last 30 days", "최근 30일")}</button><button type="button" data-pr-preset="month">${rwL("This month", "이번 달")}</button></div>

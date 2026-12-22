@@ -116,7 +116,7 @@
     const when = (at) => {
       const d0 = new Date(at), now = new Date();
       if (d0.toDateString() === now.toDateString()) return L("Today", "오늘");
-      return d0.toLocaleDateString(currentLang === "ko" ? "ko-KR" : "en-AU", { weekday: "short", day: "numeric", month: "short" });
+      return siteDate(d0, "week");
     };
     const cards = d.items.map((x, k) => {
       const it = x.item;

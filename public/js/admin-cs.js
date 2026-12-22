@@ -1047,7 +1047,7 @@
     (promo.log || []).forEach((x) => {
       const li = document.createElement("li");
       const f = (p) => `${p.on ? L("on", "켬") : L("off", "끔")} ${p.start}~${p.end} ${p.days}${L("d", "일")}`;
-      li.textContent = `${new Date(x.at).toLocaleString()} · ${f(x.before)} → ${f(x.after)}`;
+      li.textContent = `${siteDate(x.at, "fullTime")} · ${f(x.before)} → ${f(x.after)}`;
       ul.appendChild(li);
     });
   }
@@ -1089,7 +1089,7 @@
     (photoL.log || []).forEach((x) => {
       const li = document.createElement("li");
       const f = (p) => `${p.freeTotal}/${p.trialDaily}/${p.paidDaily}/${p.siteDaily}`;
-      li.textContent = `${new Date(x.at).toLocaleString()} · ${f(x.before)} → ${f(x.after)}`;
+      li.textContent = `${siteDate(x.at, "fullTime")} · ${f(x.before)} → ${f(x.after)}`;
       ul.appendChild(li);
     });
   }
