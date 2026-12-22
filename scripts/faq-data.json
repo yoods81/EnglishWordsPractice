@@ -35,8 +35,8 @@
             "ko": "NAPLAN 준비에 도움이 되나요?"
           },
           "a": {
-            "en": "Yes. NAPLAN Prep (Years 3 and 5) has NAPLAN-style Practice for Numeracy and Conventions of Language (spelling, grammar and punctuation), with hints and step-by-step explanations, and a timed Full Test like the online test. All questions are written by us. It is not affiliated with, endorsed by or operated by ACARA or any Australian government education authority, and practice results are not official NAPLAN results.",
-            "ko": "네. NAPLAN 준비(3·5학년)에서 수리력과 언어 규칙(철자·문법·구두점)을 NAPLAN 형식으로 연습할 수 있어요. 힌트와 단계별 해설이 있고, 온라인 시험처럼 시간을 재는 실전 시험도 있어요. 문제는 모두 저희가 직접 만들었어요. ACARA나 호주 정부 교육 기관과 관련이 없고, 연습 결과는 공식 NAPLAN 결과가 아니에요."
+            "en": "Yes. NAPLAN Prep (Years 3, 5, 7 and 9) has NAPLAN-style Practice for Reading, Numeracy and Conventions of Language (spelling, grammar and punctuation), with hints and step-by-step explanations, and timed Full Tests like the online test. All questions are written by us. It is not affiliated with, endorsed by or operated by ACARA or any Australian government education authority, and practice results are not official NAPLAN results.",
+            "ko": "네. NAPLAN 준비(3·5·7·9학년)에서 읽기, 수리력, 언어 규칙(철자·문법·구두점)을 NAPLAN 형식으로 연습할 수 있어요. 힌트와 단계별 해설이 있고, 온라인 시험처럼 시간을 재는 실전 시험도 있어요. 문제는 모두 저희가 직접 만들었어요. ACARA나 호주 정부 교육 기관과 관련이 없고, 연습 결과는 공식 NAPLAN 결과가 아니에요."
           },
           "featured": true
         },
@@ -272,8 +272,8 @@
             "ko": "NAPLAN 준비는 어디에 있나요?"
           },
           "a": {
-            "en": "Tap the Test prep card on the home screen (on a computer it is also in the top menu). Choose Year 3 or Year 5, then Practice or Full Test for Numeracy or Conventions of Language. Reading, Writing and Years 7 and 9 are coming later.",
-            "ko": "홈 화면의 Test prep 카드를 누르세요(컴퓨터에서는 위쪽 메뉴에도 있어요). 3학년이나 5학년을 고른 뒤 수리력 또는 언어 규칙의 연습이나 실전 시험을 고르면 돼요. 읽기·쓰기와 7·9학년은 나중에 나와요."
+            "en": "Tap the Test prep card on the home screen (on a computer it is also in the top menu). Choose Year 3, 5, 7 or 9, then Practice or Full Test for Reading, Numeracy or Conventions of Language. Writing is coming later.",
+            "ko": "홈 화면의 Test prep 카드를 누르세요(컴퓨터에서는 위쪽 메뉴에도 있어요). 3·5·7·9학년 중 하나를 고른 뒤 읽기, 수리력, 언어 규칙 중에서 연습이나 실전 시험을 고르면 돼요. 쓰기는 나중에 나와요."
           }
         },
         {
