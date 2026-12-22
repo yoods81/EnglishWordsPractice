@@ -2653,7 +2653,7 @@ function wordlistMineHere() {
 // Returns how many were actually added (words already in My words — saved here or added by the account — are skipped).
 function addToWordlistMine(entries) {
   const have = new Set(wordlistMineHere().map((w) => w.word.toLowerCase()));
-  myCustomWords().forEach((w) => have.add(w.word.toLowerCase()));
+  myOwnWords().forEach((w) => have.add(w.word.toLowerCase()));
   let added = 0;
   entries.forEach((e) => {
     const word = (e.word || "").trim();
@@ -3420,7 +3420,7 @@ function getTownPool() {
 function isNarrowScope() { return isMineScope() || isPlacesScope(); }
 // "My words" at one level: the words the account added, then the ones saved from the Word List.
 function myWordsPool(level, custom) {
-  const own = custom || myCustomWords()
+  const own = custom || myOwnWords()
     .filter((w) => cwLevel(w) === level)
     .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true }));
   const seen = new Set(own.map((w) => w.word.toLowerCase()));
@@ -3432,7 +3432,7 @@ function myWordsPool(level, custom) {
 function getVocabPool(level, scoped) {
   if (scoped && isPlacesScope()) return getTownPool();
   const mineOnly = !!scoped && isMineScope();
-  const custom = (mineOnly ? myCustomWords() : customWords)
+  const custom = (mineOnly ? myOwnWords() : customWords)
     .filter((w) => cwLevel(w) === level)
     .map((w) => ({ word: w.word, definition: cwDefinition(w) || t("ocrNoDefFound"), example: w.example || "", custom: true }));
   // "My words only" practice: just the words this account added (plus the ones it saved from the Word List),
@@ -13249,7 +13249,9 @@ function addWordlistSelectionToDeck() {
   if (picked.length === 0) return;
   let msg;
   if (wordlistMasteryFilter === "mine") {
-    const removed = removeFromWordlistMine(picked.filter((w) => w.saved).map((w) => w.word));
+    // Every ticked word that was saved here comes out — also one that is shown as typed-in because the
+    // account has the same word on ➕ Add Word (that copy stays; it is managed there).
+    const removed = removeFromWordlistMine(picked.map((w) => w.word));
     msg = t("removedFromWordlistMine", removed, picked.length);
   } else {
     const added = addToWordlistMine(picked.map((w) => ({ ...w, level: w.srcLevel })));
@@ -14293,6 +14295,12 @@ document.getElementById("custom-bar-delete-btn").addEventListener("click", () =>
 // full customWords, unfiltered).
 function myCustomWords() {
   return customWords.filter(isMyCustomWord);
+}
+// The account's own typed-in words for "My words" (word list chip, "My words only" practice).
+// Unlike myCustomWords(), an admin's shared words don't count: they are the whole site bank, so
+// counting them made every word "already in My words" and nothing could be taken back out.
+function myOwnWords() {
+  return customWords.filter((w) => !w.remote || (!!w.ownerId && !!currentUser && w.ownerId === currentUser.id));
 }
 
 // The current search + level-filter view of a word set — shared by the grid
