@@ -136,6 +136,13 @@
     const st = strandsFor(year, domain);
     return Object.keys(st).filter((k) => !strand || k === strand).reduce((a, k) => a + (st[k][level] || 0), 0);
   }
+  // Reading start line: what one round holds at the chosen level (the server serves up to 2 texts, the first 5 questions of each —
+  // worker/naplan.js READING_PASSAGES / READING_PER_PASSAGE), not how many texts the level has in all (that is on the level buttons).
+  function readingRoundText() {
+    const tl = textsFor(S.year, S.level), rt = Math.min(2, tl.texts), q = Math.min(rt * 5, tl.questions);
+    if (!rt) return L(`Year ${S.year}`, `${S.year}학년`);
+    return L(`Year ${S.year} · each round: ${rt === 1 ? "1 text" : `${rt} texts`} · ${q} questions`, `${S.year}학년 · 한 판에 지문 ${rt}개 · ${q}문제`);
+  }
   // Phase 10: the Auto level (adaptive) — shown when the admin switched it on (admins always), not for Reading
   const autoOk = () => !!(NaplanHub.meta && NaplanHub.meta.adaptive) && S && S.domain !== "reading";
   function openStart(req) {
@@ -150,7 +157,7 @@
     const strands = Object.keys(strandsFor(S.year, S.domain));
     const segs = LEVELS.map(([k]) => {
       const n = countFor(S.year, S.domain, k, S.strand), t = reading ? textsFor(S.year, k).texts : 0;
-      const sub = !n ? L("none yet", "준비 중") : reading ? L(t === 1 ? "1 text" : `${t} texts`, `지문 ${t}개`) : L(n === 1 ? "1 question" : `${n} questions`, `${n}문제`);
+      const sub = !n ? L("none yet", "준비 중") : reading ? L(t === 1 ? "1 text in all" : `${t} texts in all`, `전체 지문 ${t}개`) : L(n === 1 ? "1 question" : `${n} questions`, `${n}문제`);
       return `<button type="button" class="np-seg-btn${k === S.level ? " on" : ""}" role="radio" aria-checked="${k === S.level}" data-np-level="${k}"${n ? "" : " disabled"}>${esc(levelName(k))}<small>${esc(sub)}</small></button>`;
     }).join("") + (autoOk() ? `<button type="button" class="np-seg-btn${S.level === "auto" ? " on" : ""}" role="radio" aria-checked="${S.level === "auto"}" data-np-level="auto">${esc(L("Auto", "자동"))}<small>${esc(L("adjusts to you", "실력에 맞춤"))}</small></button>` : "");
     const cats = [`<button type="button" class="np-cat${!S.strand ? " on" : ""}" data-np-strand="">${esc(L("All topics", "전체 주제"))}</button>`]
@@ -160,7 +167,7 @@
       <button type="button" class="np-back" data-np-hub>← ${esc(L("NAPLAN Prep", "NAPLAN 준비"))}</button>
       <div class="np-start">
         <h2 class="np-start-title">✏️ ${esc(L(DOMAIN[S.domain][0] + " Practice", DOMAIN[S.domain][1] + " 연습"))}</h2>
-        <p class="np-start-sub">${esc(reading ? L(`Year ${S.year} · 2 texts · 5 questions on each`, `${S.year}학년 · 지문 2개 · 지문마다 5문제`) : L(`Year ${S.year} · 10 questions · hints and picture answers`, `${S.year}학년 · 10문제 · 힌트와 그림 해설`))}</p>
+        <p class="np-start-sub">${esc(reading ? readingRoundText() : L(`Year ${S.year} · 10 questions · hints and picture answers`, `${S.year}학년 · 10문제 · 힌트와 그림 해설`))}</p>
         ${S.level === "auto" ? `<p class="np-auto-note">${esc(L("Auto: 5 year-level questions first, then 5 more that are easier or harder depending on how you went. This is Koala Study Mate's own rule, not the real NAPLAN test's.", "자동: 먼저 학년 수준 5문제를 풀고, 결과에 따라 더 쉬운 문제나 더 어려운 문제 5개가 나와요. 코알라 스터디 메이트가 정한 규칙이고, 실제 NAPLAN 방식과는 달라요."))}</p>` : ""}
         <p class="np-lbl" id="np-lv-l">${esc(L("Level", "난이도"))}</p>
         <div class="np-seg" role="radiogroup" aria-labelledby="np-lv-l">${segs}</div>

@@ -99,7 +99,7 @@
       <span><span class="t-en">Pay securely with Stripe</span><span class="t-ko">Stripe 안전 결제</span></span>
       <span><span class="t-en">Cancel any time</span><span class="t-ko">언제든 해지</span></span>
     </div>
-    <p class="p-note"><span class="t-en">Prices in Australian dollars. <span class="p-renew">Premium renews automatically until you cancel.</span><span class="p-renew-trial" hidden>The free month never charges you. If you add a card to continue, Premium renews until you cancel.</span></span><span class="t-ko">가격은 호주 달러 기준이에요. <span class="p-renew">프리미엄은 해지할 때까지 자동으로 갱신돼요.</span><span class="p-renew-trial" hidden>무료 체험은 자동으로 결제되지 않아요. 카드를 등록해 계속 이용하면 해지할 때까지 갱신돼요.</span></span></p>
+    <p class="p-note"><span class="t-en">Prices in Australian dollars. <span class="p-renew" hidden>Premium renews automatically until you cancel.</span><span class="p-renew-trial" hidden>The free month never charges you. If you add a card to continue, Premium renews until you cancel.</span></span><span class="t-ko">가격은 호주 달러 기준이에요. <span class="p-renew" hidden>프리미엄은 해지할 때까지 자동으로 갱신돼요.</span><span class="p-renew-trial" hidden>무료 체험은 자동으로 결제되지 않아요. 카드를 등록해 계속 이용하면 해지할 때까지 갱신돼요.</span></span></p>
 
     <section class="p-faq">
       <h2><span class="t-en">Questions parents ask</span><span class="t-ko">부모님이 자주 묻는 질문</span></h2>
@@ -160,9 +160,11 @@
         if (d && d.prices && d.prices.month && d.prices.year) { prices = d.prices; render(); }
       }).catch(function () {});
       // Free-month offer (worker/trial.js): note on the Premium card and START FREE for whoever can take it.
+      // The renewal note stays hidden until this answers (no paid line flashing before the trial line); any other answer shows the paid line.
+      var showRenew = function () { document.querySelectorAll(".p-renew").forEach(function (el) { el.hidden = false; }); };
       fetch("/api/billing/trial", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
-        if (!d || !d.promo || !d.promo.active) return;
-        if (d.me && !d.me.eligible) return;
+        if (!d || !d.promo || !d.promo.active) return showRenew();
+        if (d.me && !d.me.eligible) return showRenew();
         document.getElementById("p-trial").hidden = false;
         // while START FREE is offered, the note under it explains the free month; the paid renewal line stays in it
         document.querySelectorAll(".p-renew").forEach(function (el) { el.hidden = true; });
@@ -174,7 +176,7 @@
         p.href = "/?join=trial";
         p.innerHTML = "START FREE";
         p.classList.add("caps");
-      }).catch(function () {});
+      }).catch(showRenew);
       // Signed-in visitors: a free member goes straight to the plan picker; Premium sees that it is already on.
       fetch("/api/auth/me", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var u = d && d.user;
