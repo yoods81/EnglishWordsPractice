@@ -14,7 +14,7 @@ import wardrobe from "./data/wardrobe.json";
 import house from "./data/house.json";
 
 const FPS = 30;
-type Tap = { t: number; x: number; y: number; drag?: number[] };
+export type Tap = { t: number; x: number; y: number; drag?: number[] };
 type Clip = { taps: Tap[] };
 type Cam = { t: number; s: number; x: number; y: number };
 
@@ -23,8 +23,8 @@ const INK = "#103a30";
 
 // ---------- one cut of a recorded clip ----------
 // from: source second the cut starts at · rate: playback speed · dur: frames · cam: zoom keyframes in source seconds.
-export const Cut: React.FC<{ clip: string; data?: Clip; from: number; rate?: number; dur: number; cam?: Cam[]; taps?: "all" | "drag" | "none"; tapFilter?: (t: Tap) => boolean }> = ({
-  clip, data, from, rate = 1, dur, cam, taps = "all", tapFilter,
+export const Cut: React.FC<{ clip: string; data?: Clip; from: number; rate?: number; dur: number; cam?: Cam[]; taps?: "all" | "drag" | "none"; tapFilter?: (t: Tap) => boolean; ring?: number }> = ({
+  clip, data, from, rate = 1, dur, cam, taps = "all", tapFilter, ring = 1,
 }) => {
   const f = useCurrentFrame();
   const srcNow = from + (f / FPS) * rate;
@@ -41,24 +41,25 @@ export const Cut: React.FC<{ clip: string; data?: Clip; from: number; rate?: num
     <AbsoluteFill style={{ overflow: "hidden", background: "#eaf7f2" }}>
       <div style={{ position: "absolute", inset: 0, transform: `scale(${s})`, transformOrigin: `${x}px ${y}px` }}>
         <OffthreadVideo src={staticFile(`clips30/${clip}`)} startFrom={Math.round(from * FPS)} playbackRate={rate} muted style={{ width: 1080, height: 1920 }} />
-        {taps !== "none" && list.map((t, i) => <TapMark key={i} tap={t} at={((t.t - from) / rate) * FPS} rate={rate} />)}
+        {taps !== "none" && list.map((t, i) => <TapMark key={i} tap={t} at={((t.t - from) / rate) * FPS} rate={rate} k={ring} />)}
       </div>
     </AbsoluteFill>
   );
 };
 
 // A finger-press marker: a soft dot that presses down and a ring that spreads out. Drags show the dot travelling.
-const TapMark: React.FC<{ tap: Tap; at: number; rate: number }> = ({ tap, at, rate }) => {
+// k enlarges the marker when the app screen itself is shown small (4:5, 16:9).
+const TapMark: React.FC<{ tap: Tap; at: number; rate: number; k?: number }> = ({ tap, at, rate, k: ring = 1 }) => {
   const f = useCurrentFrame() - at;
   // finger dot: white rim + dark-green outline so it reads on light mint, cream and dark buttons alike
   const Dot: React.FC<{ x: number; y: number; o: number; sc?: number }> = ({ x, y, o, sc = 1 }) => (
     <div style={{ position: "absolute", left: x - 46, top: y - 46, width: 92, height: 92, borderRadius: 46, background: "rgba(2,195,154,0.38)", border: "8px solid #ffffff",
-      boxShadow: "0 0 0 6px #0b4f41, 0 10px 24px rgba(0,0,0,0.38)", opacity: o, transform: `scale(${sc})`, boxSizing: "border-box" }} />
+      boxShadow: "0 0 0 6px #0b4f41, 0 10px 24px rgba(0,0,0,0.38)", opacity: o, transform: `scale(${sc * ring})`, boxSizing: "border-box" }} />
   );
   const Pulse: React.FC<{ x: number; y: number; g: number }> = ({ x, y, g }) => {
     if (g < 0 || g > 18) return null;
     const r = interpolate(g, [0, 18], [46, 150]); const o = interpolate(g, [0, 18], [1, 0]);
-    return <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: r, border: "10px solid #f5a623", boxShadow: "0 0 0 4px rgba(11,79,65,0.55)", opacity: o, boxSizing: "border-box" }} />;
+    return <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: r, border: "10px solid #f5a623", boxShadow: "0 0 0 4px rgba(11,79,65,0.55)", opacity: o, transform: `scale(${ring})`, boxSizing: "border-box" }} />;
   };
   if (tap.drag) {
     const travel = (0.6 / rate) * FPS;

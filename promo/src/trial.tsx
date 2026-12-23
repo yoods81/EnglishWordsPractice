@@ -11,20 +11,20 @@ import spell from "./data/spell.json";
 import wardrobe from "./data/wardrobe.json";
 import house from "./data/house.json";
 
-const BG = "radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eaf7f2 55%, #d4f1e6 100%)";
-const INK = "#16312b", MINT = "#0b7a62";
+export const BG = "radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eaf7f2 55%, #d4f1e6 100%)";
+export const INK = "#16312b", MINT = "#0b7a62";
 
-const usePop = (delay = 0, damping = 12) => {
+export const usePop = (delay = 0, damping = 12) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   return spring({ frame: f - delay, fps, config: { damping, mass: 0.7 } });
 };
 
-const Pill: React.FC<{ children: React.ReactNode; size?: number; pad?: number }> = ({ children, size = 84, pad = 60 }) => (
+export const Pill: React.FC<{ children: React.ReactNode; size?: number; pad?: number }> = ({ children, size = 84, pad = 60 }) => (
   <div style={{ background: "linear-gradient(180deg, #ffbd3a 0%, #f5a623 100%)", color: "#3b2500", fontSize: size, fontWeight: 700, padding: `18px ${pad}px`, borderRadius: 36, boxShadow: "0 10px 0 #d98a0b", whiteSpace: "nowrap" }}>{children}</div>
 );
 
 // Summer-holiday hook: a sunny backdrop, the koala and the headline.
-const Holiday: React.FC = () => {
+export const Holiday: React.FC<{ koala?: number }> = ({ koala = 520 }) => {
   const f = useCurrentFrame();
   const t = usePop(4), k = usePop(10, 9);
   const sun = 1 + Math.sin(f / 9) * 0.04;
@@ -39,13 +39,13 @@ const Holiday: React.FC = () => {
         <div style={{ fontSize: 104, fontWeight: 700, color: INK, letterSpacing: -1 }}>Summer holidays?</div>
         <div style={{ fontSize: 84, fontWeight: 700, color: MINT, marginTop: 14 }}>Keep their words sharp</div>
       </div>
-      <Img src={staticFile("img/koala.webp")} style={{ position: "absolute", top: 820, width: 520, transform: `scale(${k}) rotate(${Math.sin(f / 7) * 3}deg)`, transformOrigin: "50% 100%" }} />
+      <Img src={staticFile("img/koala.webp")} style={{ position: "absolute", top: 820, width: koala, transform: `scale(${k}) rotate(${Math.sin(f / 7) * 3}deg)`, transformOrigin: "50% 100%" }} />
     </AbsoluteFill>
   );
 };
 
 // The offer card (scene 2 of Trial30, scene 1 of Trial15).
-const Offer: React.FC = () => {
+export const Offer: React.FC = () => {
   const a = usePop(2), b = usePop(10, 10), c = usePop(18), d = usePop(24);
   return (
     <AbsoluteFill style={{ background: BG, fontFamily: FONT, alignItems: "center", color: INK }}>
@@ -58,7 +58,7 @@ const Offer: React.FC = () => {
   );
 };
 
-const TrialEnd: React.FC = () => (
+export const TrialEnd: React.FC = () => (
   <AbsoluteFill style={{ background: BG, fontFamily: FONT, color: INK, alignItems: "center" }}>
     <Img src={staticFile("img/koala.webp")} style={{ position: "absolute", top: 230, width: 360 }} />
     <div style={{ position: "absolute", top: 740, fontSize: 104, fontWeight: 700, letterSpacing: -1 }}>Koala Study Mate</div>
@@ -71,7 +71,7 @@ const TrialEnd: React.FC = () => (
 
 const VO: React.FC<{ id: string; from: number }> = ({ id, from }) => <Sequence from={from}><Audio src={staticFile(`audio/trial/${id}.wav`)} /></Sequence>;
 const Sfx: React.FC<{ s: string; from: number; v?: number }> = ({ s, from, v = 0.5 }) => <Sequence from={from}><Audio src={staticFile(`audio/${s}.wav`)} volume={v} /></Sequence>;
-const Music: React.FC<{ end: number; loud: number }> = ({ end, loud }) => (
+export const Music: React.FC<{ end: number; loud: number }> = ({ end, loud }) => (
   <Audio src={staticFile("audio/music.mp3")} volume={(f) => (f < 6 ? f / 6 : 1) * (f > loud ? 0.42 : 0.24) * interpolate(f, [end - 30, end - 18], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
 );
 // furniture-placing sounds for a house cut starting at `start` (source HF, speed HR)

@@ -18,6 +18,11 @@
 | 방학 30초판 | KoalaStudyMate-Trial-30s.mp4 | `Trial30` (`promo/src/trial.tsx`) | 0~1초 방학 화면 |
 | 혜택 15초판 | KoalaStudyMate-Trial-15s.mp4 | `Trial15` | 0~1초 혜택 카드 |
 | 기본 30초판 | KoalaStudyMate-30s.mp4 | `Script30` | 엔드카드 |
+| 방학 30초판 4:5 / 16:9 | KoalaStudyMate-Trial-30s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial30.md` | 0~1초 방학 화면 |
+| 혜택 15초판 4:5 / 16:9 | KoalaStudyMate-Trial-15s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial15.md` | 0~1초 혜택 카드 |
+| 6초 범퍼 4:5 / 16:9 | KoalaStudyMate-Trial-6s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial6.md` | 엔드카드 |
+
+4:5는 인스타 피드, 16:9는 유튜브 일반 영상·광고용이다. 게시글은 같은 길이의 아래 문구를 그대로 쓴다(16:9에서는 `#Shorts`를 뺀다).
 
 ---
 

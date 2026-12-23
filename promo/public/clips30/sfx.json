@@ -1,0 +1,14 @@
+{
+ "extract": [{ "s": "pop", "at": "found", "v": 0.5, "repeat": [0, 5, 10] }],
+ "flash": [{ "s": "flip", "at": "tap3", "v": 0.6 }],
+ "quiz": [{ "s": "success", "at": "tap2", "v": 0.55, "delay": 2 }],
+ "spell": [{ "s": "success", "at": "tap2", "v": 0.55, "delay": 2 }],
+ "wardrobe": [{ "s": "coin", "at": "tap2", "v": 0.5 }],
+ "house": [
+  { "s": "place", "at": "p1", "v": 0.8, "shift": -0.15 },
+  { "s": "place", "at": "p2", "v": 0.8, "shift": -0.15 },
+  { "s": "place", "at": "p3", "v": 0.8, "shift": -0.15 },
+  { "s": "place", "at": "p4", "v": 0.8, "shift": -0.15 },
+  { "s": "place", "at": "p5", "v": 0.8, "shift": -0.15 }
+ ]
+}
