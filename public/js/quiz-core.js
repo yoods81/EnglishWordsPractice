@@ -112,6 +112,41 @@
     return shuffle([correct, ...picked]);
   }
 
+  // Wrong answers only need a handful of candidates. Several levels together make thousands of words, and shuffling
+  // all of them for every question froze the start screen — so a big pool gives a random sample instead.
+  const SAMPLE_SIZE = 40;
+  function samplePool(pool) {
+    if (pool.length <= SAMPLE_SIZE * 2) return pool;
+    const picked = new Set();
+    while (picked.size < SAMPLE_SIZE) picked.add(Math.floor(Math.random() * pool.length));
+    return Array.from(picked, (i) => pool[i]);
+  }
+
+  // Takes turns between the lists (one from each, round and round) until `count` items, never the same key twice.
+  // A list that runs out just drops out, and the others fill the rest.
+  function interleave(lists, count, keyFn) {
+    const at = lists.map(() => 0);
+    const seen = new Set();
+    const out = [];
+    const key = keyFn || ((x) => x.word);
+    let moved = true;
+    while (moved && out.length < count) {
+      moved = false;
+      for (let g = 0; g < lists.length && out.length < count; g++) {
+        while (at[g] < lists[g].length) {
+          const item = lists[g][at[g]++];
+          const k = norm(key(item));
+          if (seen.has(k)) continue;
+          seen.add(k);
+          out.push(item);
+          moved = true;
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
   /* ---------- Building questions ---------- */
   // ctx: { shuffle?, prompts: { synonym(word), homophone(word) } }
   function vocabQuestion(type, item, pool, ctx) {
@@ -119,8 +154,8 @@
     const word = item.word;
     const definition = item.definition || "";
     const example = item.example || "";
-    const others = pool.filter((p) => norm(p.word) !== norm(word));
-    const base = { type, target: word, definition, example };
+    const others = samplePool(pool).filter((p) => norm(p.word) !== norm(word));
+    const base = { type, target: word, definition, example, level: item.level };
 
     if (type === "meaning") {
       if (!definition) return null;
@@ -162,7 +197,7 @@
     const options = uniqueOptions(item.synonym, pool.filter((p) => norm(p.word) !== norm(item.word)).map((p) => p.synonym), MIN_CHOICES, shuffle);
     if (!options) return null;
     const prompt = ctx.prompts.synonym(item.word);
-    return { type: "synonyms", kind: "choice", prompt, answer: item.synonym, options, target: item.word, definition: "", example: "", speak: prompt, canFirstLetter: true };
+    return { type: "synonyms", kind: "choice", prompt, answer: item.synonym, options, target: item.word, level: item.level, definition: "", example: "", speak: prompt, canFirstLetter: true };
   }
 
   // A homophone pair becomes two questions (one per spelling).
@@ -175,7 +210,7 @@
       const options = uniqueOptions(correctDef, otherDefs, MIN_CHOICES, shuffle);
       if (!options) return;
       const prompt = ctx.prompts.homophone(word);
-      out.push({ type: "homophones", kind: "choice", prompt, answer: correctDef, options, target: word, definition: correctDef, example: "", speak: prompt, canFirstLetter: false });
+      out.push({ type: "homophones", kind: "choice", prompt, answer: correctDef, options, target: word, level: pairItem.level, definition: correctDef, example: "", speak: prompt, canFirstLetter: false });
     });
     return out;
   }
@@ -200,6 +235,11 @@
     const synonyms = data.synonyms || [];
     const homophones = data.homophones || [];
     let list = [];
+    // Wrong answers come from the word's own level when it has enough words, so with two levels picked together
+    // the odd easy / hard word doesn't give the answer away.
+    const byLevel = new Map();
+    vocab.forEach((v) => { if (!byLevel.has(v.level)) byLevel.set(v.level, []); byLevel.get(v.level).push(v); });
+    const askVocab = (type, item) => vocabQuestion(type, item, byLevel.get(item.level), context) || vocabQuestion(type, item, vocab, context);
 
     if (category === "synonyms") {
       if (synonyms.length < MIN_CHOICES) return [];
@@ -214,14 +254,14 @@
         // (e.g. no example sentence), the next one is tried.
         const order = context.shuffle(MIXED_TYPES);
         for (const type of order) {
-          const q = vocabQuestion(type, item, vocab, context);
+          const q = askVocab(type, item);
           if (q) return q;
         }
         return null;
       });
     } else if (CATEGORIES[category] && CATEGORIES[category].source === "vocab") {
       if (vocab.length < MIN_CHOICES) return [];
-      list = vocab.map((item) => vocabQuestion(category, item, vocab, context));
+      list = vocab.map((item) => askVocab(category, item));
     }
     return dedupeByTarget(list.filter(Boolean));
   }
@@ -340,7 +380,7 @@
   return {
     CATEGORIES, MIXED_TYPES, MIN_CHOICES,
     WRONG_TRIAL_MAX, wrongNotebookView,
-    norm, maskWord, maskExactWord, wrapWord, uniqueOptions, dedupeByTarget,
+    norm, maskWord, maskExactWord, wrapWord, uniqueOptions, dedupeByTarget, interleave,
     buildQuestions, retryQuestions,
     LEAVES_START, LEAVES_MAX, COMBO_LEAF_EVERY, leavesAfterCombo, fiftyFiftyRemovals, letterPattern,
     cleanTyped, editDistance, checkTyped,

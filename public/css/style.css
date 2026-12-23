@@ -14972,3 +14972,9 @@ html:root:root:root body #quiz-start-screen #quiz-category-seg .qz-seg-btn:not(#
 /* Add Word lock banner: START FREE during the free-month offer (renderAddwordLockTrial in app.js) */
 .premium-lock-banner .addword-lock-trial-btn { margin-left: 0; align-self: center; }
 .premium-lock-banner .premium-gate-label-desc[hidden] { display: none; }
+
+/* "Pick one or more" beside Question type / Difficulty (several can be on at once) */
+.qz-pick-multi { margin-left: 6px; font-family: var(--font-body, inherit); font-size: max(var(--fs-min), .75rem); font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .85; }
+.qz-pick:has(> .qz-seg > button:only-child) .qz-pick-multi { display: none; } /* Korean flashcards have one type */
+html body #flash-start-screen #flash-level-seg { --cols: 4; }
+@media (min-width: 640px) { .qz-pick-multi { display: block; margin: 2px 0 0; line-height: 1.2; white-space: nowrap; } } /* label column: under the title, rows stay in line */

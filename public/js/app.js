@@ -26,6 +26,7 @@ const LEVELS_KEY = "ywp_levels_v1"; // { en: "elem_high", ko: "elem_high" }
 const LANG_KEY = "ywp_lang_v1";
 // Practice scope (Quiz / Spelling / Typing Game / Flashcards): "all" = every word of the level,
 // "mine" = only the words this (premium/admin) account added itself. One setting shared by all four.
+const PRACTICE_LEVELS_KEY = "ywp_practice_levels_v1"; // { en: ["elem_low", "middle"] } — levels practised together (this device)
 const SCOPE_KEY = "ywp_scope_v1";
 let practiceScope = (() => { try { const v = localStorage.getItem(SCOPE_KEY); return v === "mine" || v === "places" ? v : "all"; } catch (e) { return "all"; } })();
 // "Places": one of the 19 Koala House town places (js/town-words-data.js), 50 words each. Everyone can use it.
@@ -388,6 +389,7 @@ const TRANSLATIONS = {
     qzModeRelaxed: "Relaxed",
     qzModeTime: "Time Attack",
     qzTypeTitle: "Question type",
+    pickMulti: "Pick 1 or more",
     qzNowQuestions: (n) => `${n} Qs`,
     qzNowQuestionsAll: "All Qs",
     qzNowRelaxed: "Easy",
@@ -1396,6 +1398,7 @@ const TRANSLATIONS = {
     qzModeRelaxed: "천천히",
     qzModeTime: "타임어택",
     qzTypeTitle: "문제유형",
+    pickMulti: "여러 개 선택 가능",
     qzNowQuestions: (n) => `${n}문제`,
     qzNowQuestionsAll: "전체 문제",
     qzNowRelaxed: "쉽게",
@@ -2877,11 +2880,95 @@ function levelLabel(levelId) {
   return lv ? lv.label : levelId;
 }
 
-// The level after the current one, or null when already at the top.
-function nextLevelId() {
+// The level after the given one (the current one by default), or null when already at the top.
+function nextLevelId(from = currentLevel) {
   const ids = currentSystem().levels.map((lv) => lv.id);
-  const next = ids[ids.indexOf(currentLevel) + 1];
+  const next = ids[ids.indexOf(from) + 1];
   return next || null;
+}
+
+/* Quiz, Spelling and Flashcards can practise several levels together. currentLevel stays the learner's one level
+   (badge, Word List, typing, account); the extra ones live here. A saved choice only counts while it includes
+   currentLevel, so a level picked anywhere else (badge, other device, other child) starts again from that one. */
+let practiceLevelsSaved = (() => { try { return JSON.parse(localStorage.getItem(PRACTICE_LEVELS_KEY) || "{}") || {}; } catch (e) { return {}; } })();
+function practiceLevelIds() {
+  const saved = practiceLevelsSaved[currentLang];
+  if (!Array.isArray(saved) || !saved.includes(currentLevel)) return [currentLevel];
+  return currentSystem().levels.map((lv) => lv.id).filter((id) => saved.includes(id));
+}
+function setPracticeLevels(ids) {
+  practiceLevelsSaved[currentLang] = ids;
+  try { localStorage.setItem(PRACTICE_LEVELS_KEY, JSON.stringify(practiceLevelsSaved)); } catch (e) { /* private mode */ }
+}
+function practiceLevelsLabel() {
+  const ids = practiceLevelIds();
+  return ids.length === 1 ? levelLabel(ids[0]) : ids.map((id) => (t("qzShortLevel") || {})[id] || levelLabel(id)).join(" + ");
+}
+const nextPracticeLevelId = () => nextLevelId(practiceLevelIds().slice(-1)[0]);
+// One pool from every chosen level; each item carries its level, and a word in two levels appears once.
+function practicePool(poolForLevel, keyFn = (w) => w.word) {
+  const seen = new Set();
+  return practiceLevelIds().flatMap((level) => poolForLevel(level).filter((w) => {
+    const k = String(keyFn(w)).trim().toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).map((w) => ({ ...w, level })));
+}
+const practiceSpellingPool = () => practicePool((lv) => getSpellingPool(lv, true));
+function groupByLevel(items) {
+  const m = new Map();
+  items.forEach((it) => { if (!m.has(it.level)) m.set(it.level, []); m.get(it.level).push(it); });
+  return Array.from(m.values());
+}
+// A round with a fair share of every chosen question type / level (a small group just runs out earlier).
+function pickFreshBalanced(groups, count, mode, keyFn) {
+  if (groups.length <= 1) return pickFreshWords(groups[0] || [], count, mode, keyFn);
+  return shuffle(QuizCore.interleave(groups.map((g) => pickFreshWords(g, g.length, mode, keyFn)), count, keyFn));
+}
+
+// Buttons where one OR MORE can be on (question type, difficulty). The last one on can't be switched off.
+// items: [{ id, label, icon? }]; onChange gets the new list of ids, in the order shown.
+function renderMultiSeg(seg, items, chosen, onChange, disabled = false) {
+  if (!seg) return;
+  const on = items.filter((it) => chosen.includes(it.id));
+  // The closed Settings row stays short: "Vocab, Meaning" or "Vocab +2".
+  const summary = on.length > 2 ? `${on[0].label} +${on.length - 1}` : on.map((it) => it.label).join(", ");
+  seg.textContent = "";
+  items.forEach((it, i) => {
+    const isOn = chosen.includes(it.id);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "qz-seg-btn" + (isOn ? " on" : "");
+    b.setAttribute("aria-pressed", String(isOn));
+    b.dataset.now = it === on[0] ? summary : "";
+    b.dataset.pick = it.id;
+    b.disabled = disabled;
+    if (it.icon) b.innerHTML = `<span class="fs-seg-ico" aria-hidden="true">${it.icon}</span><span class="fs-seg-txt">${escapeHtml(it.label)}</span>`;
+    else b.textContent = it.label;
+    b.addEventListener("click", () => {
+      if (isOn && on.length === 1) return;
+      onChange(items.map((x) => x.id).filter((id) => (id === it.id ? !isOn : chosen.includes(id))));
+      const again = seg.children[i]; // redrawn by the change: keep the keyboard where it was
+      if (again) again.focus({ preventScroll: true });
+    });
+    seg.appendChild(b);
+  });
+}
+function renderPracticeLevelSeg(seg, beforeChange) {
+  const items = currentSystem().levels.map((lv) => ({ id: lv.id, label: (t("qzShortLevel") || {})[lv.id] || lv.label }));
+  renderMultiSeg(seg, items, practiceLevelIds(), (ids) => {
+    if (beforeChange) beforeChange();
+    applyLevel(ids.includes(currentLevel) ? currentLevel : ids[0], ids);
+  }, !!seg && seg.id === "flash-level-seg" && !flashUseLevel);
+}
+// The hidden category <select multiple>s are the source of truth for the question types.
+function selectedCategories(sel) {
+  const on = Array.from(sel.options).filter((o) => o.selected && !o.hidden).map((o) => o.value);
+  return on.length ? on : ["vocabulary"];
+}
+function setSelectedCategories(sel, ids) {
+  Array.from(sel.options).forEach((o) => { o.selected = ids.includes(o.value); });
 }
 
 function goalMaxFor() {
@@ -2899,7 +2986,7 @@ function quizPoolSizeForCurrentCategory() {
 }
 
 function spellingPoolSize() {
-  return getSpellingPool(currentLevel, true).length;
+  return practiceSpellingPool().length;
 }
 
 function goalPoolSize(mode) {
@@ -2928,7 +3015,7 @@ function clampGoalsForRole() {
 // than the number just flatly updating.
 
 function updateSpellingStartChips() {
-  renderLevelSeg(document.getElementById("spelling-level-seg"), true);
+  renderPracticeLevelSeg(document.getElementById("spelling-level-seg"));
   // A little scoreboard so there is something to come back for: today's correct
   // spelling answers and the daily streak.
   const stats = document.getElementById("spelling-start-stats");
@@ -3010,22 +3097,15 @@ function bindSettingsNow(bodyId, nowId) {
   new MutationObserver(update).observe(body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "data-now"] });
   update();
 }
-// While the settings are open the demo scene shrinks (see .is-settings-open in style.css); a tap outside closes them.
-function wireSettingsDetails(detailsId, screenId) {
+// While the settings are open the demo scene shrinks (see .is-settings-open in style.css). They close only from
+// their own ⚙️ row — never by a tap on a setting or beside them — or when a round starts.
+function wireSettingsDetails(detailsId, screenId, startBtnId) {
   const d = document.getElementById(detailsId);
   const scr = document.getElementById(screenId);
   if (!d || !scr) return;
-  const closeOutside = (e) => {
-    if (!d.open) { document.removeEventListener("click", closeOutside); return; }
-    // composedPath is read at dispatch time, so a button that was rebuilt by this very tap still counts as inside.
-    if (d.contains(e.target) || e.composedPath().includes(d)) return;
-    d.open = false;
-    document.removeEventListener("click", closeOutside);
-  };
-  d.addEventListener("toggle", () => {
-    scr.classList.toggle("is-settings-open", d.open);
-    if (d.open) setTimeout(() => document.addEventListener("click", closeOutside), 0);
-  });
+  d.addEventListener("toggle", () => scr.classList.toggle("is-settings-open", d.open));
+  const start = document.getElementById(startBtnId);
+  if (start) start.addEventListener("click", () => { d.open = false; });
 }
 
 function renderGoalStepper(mode) {
@@ -3239,10 +3319,10 @@ function promptSignupForMoreQuestions() {
 // Shows the congratulations panel once a round's correct count reaches the
 // target, offering the next level up as the next challenge.
 function showGoalReached(banner, message, nextLevelBtn, score) {
-  const next = nextLevelId();
+  const next = nextPracticeLevelId();
   message.textContent = next
-    ? t("goalReached", score, levelLabel(currentLevel))
-    : t("goalReachedTop", score, levelLabel(currentLevel));
+    ? t("goalReached", score, practiceLevelsLabel())
+    : t("goalReachedTop", score, practiceLevelsLabel());
   nextLevelBtn.hidden = !next;
   banner.hidden = false;
 }
@@ -3720,10 +3800,10 @@ function updateCategoryOptionVisibility() {
   [flashCategorySel, quizCategorySel].forEach((sel) => {
     if (!sel) return;
     Array.from(sel.options).forEach((opt) => {
-      if (opt.value === "synonyms") opt.hidden = !sys.hasSynonyms;
+      if (opt.value === "synonyms" || opt.value === "antonyms") opt.hidden = !sys.hasSynonyms;
       if (opt.value === "homophones") opt.hidden = !sys.hasHomophones;
     });
-    if (sel.selectedOptions[0] && sel.selectedOptions[0].hidden) sel.value = "vocabulary";
+    setSelectedCategories(sel, selectedCategories(sel)); // drops hidden ones; Vocabulary when nothing is left
   });
   if (typeof syncFlashCategorySeg === "function") syncFlashCategorySeg();
 }
@@ -3780,7 +3860,9 @@ function updateLevelBadge() {
   renderAccountLevelChoices();
 }
 
-function applyLevel(level) {
+// practice: every level to practise together (Quiz / Spelling / Flashcards settings); any other picker means just this one.
+function applyLevel(level, practice = [level]) {
+  setPracticeLevels(practice);
   currentLevel = level;
   savedLevels[currentLang] = level;
   saveLevels();
@@ -4121,8 +4203,9 @@ window.addEventListener("resize", closeAllTabGroups);
 window.addEventListener("resize", () => { if (typeof renderScopeSegs === "function") renderScopeSegs(); });
 
 /* ---------- Practice scope line ("All words" / "My words only") ---------- */
-function scopeCounts() {
-  return { all: getVocabPool(currentLevel).length, mine: myWordsPool(currentLevel).length, places: typeof TOWN_PLACES !== "undefined" ? TOWN_PLACES.length : 0 };
+function scopeCounts(single) {
+  const count = (poolFor) => (single ? poolFor(currentLevel) : practicePool(poolFor)).length;
+  return { all: count((lv) => getVocabPool(lv)), mine: count((lv) => myWordsPool(lv)), places: typeof TOWN_PLACES !== "undefined" ? TOWN_PLACES.length : 0 };
 }
 // Fills every ".scope-seg" (first line of the Quiz / Spelling / Flashcards settings and the Typing Game card):
 // All · My words · Places, and — with Places on — the icon grid of places right under it (8 shown, the rest behind "more").
@@ -4144,19 +4227,22 @@ function renderScopeSegs() {
   const segs = document.querySelectorAll(".scope-seg");
   if (!segs.length) return;
   let counts = { all: 0, mine: 0, places: 0 };
+  let countsOne = counts; // the Typing Game plays one level at a time
   let locked = true;
-  try { counts = scopeCounts(); locked = !canUsePaidFeatures(); } catch (e) { /* account state not ready yet */ }
+  try { counts = scopeCounts(); countsOne = scopeCounts(true); locked = !canUsePaidFeatures(); } catch (e) { /* account state not ready yet */ }
   const mine = isMineScope();
   const places = isPlacesScope();
   const num = (n) => `${n.toLocaleString()}${t("scopeUnit")}`;
   const btn = (scope, on, label, small, now) =>
     `<button type="button" class="qz-seg-btn${on ? " on" : ""}" role="radio" aria-checked="${on}" data-scope="${scope}" data-now="${escapeHtml(now)}">${label} <small>${small}</small></button>`;
-  const html =
-    btn("all", !mine && !places, t("scopeAll"), num(counts.all), "") +
-    btn("mine", mine, t("scopeMine"), locked ? "🔒" : num(counts.mine), t("scopeMineShort")) +
+  const htmlFor = (n) =>
+    btn("all", !mine && !places, t("scopeAll"), num(n.all), "") +
+    btn("mine", mine, t("scopeMine"), locked ? "🔒" : num(n.mine), t("scopeMineShort")) +
     (counts.places ? btn("places", places, t("scopePlaces"), String(counts.places), places ? townPlaceName(townPlace()) : "") : "");
   const grid = townGridHtml();
+  const htmlMulti = htmlFor(counts), htmlOne = htmlFor(countsOne);
   segs.forEach((seg) => {
+    const html = seg.closest("#typegame-settings") ? htmlOne : htmlMulti;
     if (seg.dataset.sig !== html) { seg.innerHTML = html; seg.dataset.sig = html; }
     seg.classList.toggle("scope-seg-3", !!counts.places);
     let box = seg.parentElement.querySelector(".town-box");
@@ -4813,7 +4899,7 @@ async function loadChildProfiles() {
   const n = activeProfileNum();
   if (n > 0 && !childProfiles.some((c) => c.slot === n)) {
     setActiveProfileNum(0);
-    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEVELS_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEVELS_KEY); localStorage.removeItem(PRACTICE_LEVELS_KEY); } catch (e) { /* ignore */ }
     location.reload();
     return;
   }
@@ -4835,7 +4921,7 @@ async function switchChild(slot) {
   await pushProgressToServer();
   if (activeProfileNum() === 0) { await pushKoalaData(); await pushKoalaSummary(); }
   setActiveProfileNum(slot);
-  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEVELS_KEY); } catch (e) { /* ignore */ }
+  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEVELS_KEY); localStorage.removeItem(PRACTICE_LEVELS_KEY); } catch (e) { /* ignore */ }
   location.reload();
 }
 
@@ -4862,7 +4948,7 @@ async function removeChild(slot) {
     clearTimeout(progressSyncTimer);
     progressSyncTimer = null;
     setActiveProfileNum(0);
-    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEVELS_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEVELS_KEY); localStorage.removeItem(PRACTICE_LEVELS_KEY); } catch (e) { /* ignore */ }
   }
   childProfiles = childProfiles.filter((x) => x.slot !== slot);
   try { await api(`/profiles/progress?p=${slot}`, { method: "DELETE" }); } catch (e) { /* the slot's data is simply orphaned */ }
@@ -6985,13 +7071,13 @@ let flashRoundSize = 20;
 let flashAutoSpeakOn = false;
 // Cards already looked at in Flashcards today are not dealt again today (a Wrong-notes "Study these words" deck is a
 // deliberate review and ignores that).
-const flashFreshCards = () => (flashWrongOverride ? flashDeckFull.slice() : flashDeckFull.filter((c) => !isDoneToday("flash", c.word)));
+const flashFreshCards = () => (flashWrongOverride ? shuffle(flashDeckFull) : flashDeckFull.filter((c) => !isDoneToday("flash", c.word)));
 function startFlashPlay() {
   resetFlashSession(); flashCheck = null; delete flashReport.dataset.check;
   const avail = flashFreshCards();
   if (!avail.length) { showFlashStart(); return; }
-  flashDeck = shuffle(avail);
-  if (flashRoundSize > 0 && flashDeck.length > flashRoundSize) flashDeck = flashDeck.slice(0, flashRoundSize);
+  // flashDeckFull already takes turns between types and levels: cut first, then mix the round.
+  flashDeck = shuffle(flashRoundSize > 0 ? avail.slice(0, flashRoundSize) : avail);
   flashIndex = 0;
   flashReport.hidden = true;
   flashStartScreen.hidden = true;
@@ -7173,30 +7259,28 @@ function syncFlashSourceSwitches() {
 }
 
 function buildFlashDeck() {
-  const items = [];
-  const seen = new Set();
-  const addAll = (list) =>
-    list.forEach((it) => {
-      const key = String(it.word).trim().toLowerCase();
-      if (seen.has(key)) return;
-      seen.add(key);
-      items.push(it);
-    });
-  // Own cards go in first so a word the kid added themselves wins over the
-  // generated copy of the same word when both switches are on.
+  // One group per source (my cards, each chosen question type at each chosen level). The deck takes turns between
+  // them, so a round (a slice from the front) has a fair share of each; a word comes only once.
+  const key = (it) => String(it.word).trim().toLowerCase();
+  let groups = [];
   if (flashWrongOverride) {
-    addAll(flashWrongOverride);
+    groups.push(flashWrongOverride);
   } else {
-    if (flashUseMine) addAll(myDeck.slice());
-    if (flashUseLevel) addAll(getFlashItems(flashCategorySel.value, currentLevel));
+    // A word the kid added themselves wins over the generated copy of the same word when both switches are on.
+    const mine = new Set(flashUseMine ? myDeck.map(key) : []);
+    if (flashUseMine) groups.push(myDeck);
+    if (flashUseLevel) selectedCategories(flashCategorySel).forEach((cat) => {
+      groups = groups.concat(groupByLevel(practicePool((lv) => getFlashItems(cat, lv)).filter((it) => !mine.has(key(it)))));
+    });
   }
-  flashDeckFull = shuffle(items);
+  flashDeckFull = QuizCore.interleave(groups.map(shuffle), Infinity, key);
   flashDeck = flashDeckFull.slice();
   flashIndex = 0;
   // The category only applies to the generated deck, and the deck editor
   // (with its list of your cards) shows whenever "My cards" is on.
   flashCategorySel.disabled = !flashUseLevel || !!flashWrongOverride;
   if (typeof syncFlashCategorySeg === "function") syncFlashCategorySeg();
+  renderPracticeLevelSeg(document.getElementById("flash-level-seg"), () => { flashWrongOverride = null; });
   myDeckCard.hidden = !flashUseMine;
   syncFlashSourceSwitches();
   if (flashUseMine) renderMyDeck();
@@ -7210,7 +7294,7 @@ function updateFlashCount() {
   if (el) {
     // Say which level the cards come from ("Year 4 · 1009 cards ready"); with
     // nothing to study, explain why Start is off instead of hiding the line.
-    const lvl = n && flashUseLevel && !flashWrongOverride ? levelLabel(currentLevel) : "";
+    const lvl = n && flashUseLevel && !flashWrongOverride ? practiceLevelsLabel() : "";
     el.textContent = "";
     if (n) {
       if (lvl) { const a = document.createElement("span"); a.className = "fs-count-lvl"; a.textContent = lvl; el.append(a); }
@@ -7314,7 +7398,7 @@ function renderFlashcard() {
     flashPrevBtn.disabled = true;
     flashcardEl.classList.remove("front-meaning");
     flashWordEl.textContent = usingMyDeck() ? t("myDeckEmptyCard") : t("flashEmptyWord");
-    flashDefEl.textContent = usingMyDeck() ? t("myDeckEmptyHint") : t("flashEmptyDef", levelLabel(currentLevel));
+    flashDefEl.textContent = usingMyDeck() ? t("myDeckEmptyHint") : t("flashEmptyDef", practiceLevelsLabel());
     flashExampleEl.textContent = "";
     setFlashPicture("");
     const fpl0 = document.getElementById("flash-progress-label");
@@ -7325,7 +7409,8 @@ function renderFlashcard() {
   const item = flashDeck[flashIndex];
   flashPrevBtn.disabled = flashIndex === 0;
   flashSession.seen.add(item.word);
-  if (!flashWrongOverride) { markDoneToday("flash", item.word); saveProgress(); }
+  // Only a card really on screen counts as seen today (this also runs behind the start screen, on every settings change).
+  if (!flashWrongOverride && !flashPractice.hidden) { markDoneToday("flash", item.word); saveProgress(); }
   updateFlashTally();
   { const fb = document.getElementById("flash-bubble"); if (fb) fb.classList.toggle("is-hushed", flashSession.seen.size > 3); }
   const fpl = document.getElementById("flash-progress-label"), fpf = document.getElementById("flash-progress-fill");
@@ -7540,31 +7625,11 @@ const FLASH_CAT_ICONS = { vocabulary: "📚", synonyms: "🤝", antonyms: "↔�
 const flashCategorySeg = document.getElementById("flash-category-seg");
 function syncFlashCategorySeg() {
   if (!flashCategorySeg) return;
-  flashCategorySeg.textContent = "";
-  Array.from(flashCategorySel.options).forEach((opt) => {
-    if (opt.hidden) return;
-    const b = document.createElement("button");
-    const on = opt.value === flashCategorySel.value;
-    b.type = "button";
-    b.className = "qz-seg-btn" + (on ? " on" : "");
-    b.setAttribute("role", "radio");
-    b.setAttribute("aria-checked", on ? "true" : "false");
-    b.disabled = flashCategorySel.disabled;
-    // Icon and label are separate so phones can drop the icon (3 chips on one row).
-    const ico = document.createElement("span");
-    ico.className = "fs-seg-ico";
-    ico.setAttribute("aria-hidden", "true");
-    ico.textContent = FLASH_CAT_ICONS[opt.value] || "";
-    const txt = document.createElement("span");
-    txt.className = "fs-seg-txt";
-    txt.textContent = opt.textContent.trim();
-    b.append(ico, txt);
-    b.addEventListener("click", () => {
-      flashCategorySel.value = opt.value;
-      flashCategorySel.dispatchEvent(new Event("change"));
-    });
-    flashCategorySeg.appendChild(b);
-  });
+  const items = Array.from(flashCategorySel.options).filter((o) => !o.hidden).map((o) => ({ id: o.value, label: o.textContent.trim(), icon: FLASH_CAT_ICONS[o.value] }));
+  renderMultiSeg(flashCategorySeg, items, selectedCategories(flashCategorySel), (ids) => {
+    setSelectedCategories(flashCategorySel, ids);
+    flashCategorySel.dispatchEvent(new Event("change"));
+  }, flashCategorySel.disabled);
 }
 flashCategorySel.addEventListener("change", syncFlashCategorySeg);
 syncFlashCategorySeg();
@@ -7572,20 +7637,7 @@ flashFrontModeSel.addEventListener("change", renderFlashcard);
 flashFrontModeSel.addEventListener("change", syncFlashPreviewFront);
 // While the settings are open the demo card and "Look › Flip" steps step aside
 // (see .is-settings-open in style.css) so Start stays on screen.
-const flashSettingsDetails = document.getElementById("flash-settings");
-function closeFlashSettingsOutside(e) {
-  if (!flashSettingsDetails.open) { document.removeEventListener("click", closeFlashSettingsOutside); return; }
-  if (flashSettingsDetails.contains(e.target)) return;
-  flashSettingsDetails.open = false;
-  document.removeEventListener("click", closeFlashSettingsOutside);
-}
-if (flashSettingsDetails) {
-  flashSettingsDetails.addEventListener("toggle", () => {
-    // The settings drop down over the card (see START SCREENS v2 in style.css), so nothing below needs to move.
-    document.getElementById("flash-start-screen").classList.toggle("is-settings-open", flashSettingsDetails.open);
-    if (flashSettingsDetails.open) setTimeout(() => document.addEventListener("click", closeFlashSettingsOutside), 0);
-  });
-}
+wireSettingsDetails("flash-settings", "flash-start-screen", "flash-start-btn");
 // The collapsed "⚙️" row always shows the current choices, e.g. "📚 Vocabulary · 📝 Word · 🎯 Level words".
 const flashSettingsBody = document.getElementById("flash-settings-body");
 function updateFlashSettingsNow() {
@@ -7617,7 +7669,7 @@ document.querySelectorAll("#flash-front-seg [data-front]").forEach((btn) => {
 // stored: My cards is paid, and the login state is not known yet at load.)
 const FLASH_PREFS_KEY = "ksm_flash_prefs_v1";
 function saveFlashPrefs() {
-  try { localStorage.setItem(FLASH_PREFS_KEY, JSON.stringify({ category: flashCategorySel.value, front: flashFrontModeSel.value, round: flashRoundSize, auto: flashAutoSpeakOn })); } catch (e) { /* storage unavailable */ }
+  try { localStorage.setItem(FLASH_PREFS_KEY, JSON.stringify({ categories: selectedCategories(flashCategorySel), front: flashFrontModeSel.value, round: flashRoundSize, auto: flashAutoSpeakOn })); } catch (e) { /* storage unavailable */ }
 }
 flashCategorySel.addEventListener("change", saveFlashPrefs);
 flashFrontModeSel.addEventListener("change", saveFlashPrefs);
@@ -7635,7 +7687,8 @@ document.getElementById("flash-autospeak").addEventListener("click", () => { set
   let prefs = null;
   try { prefs = JSON.parse(localStorage.getItem(FLASH_PREFS_KEY) || "null"); } catch (e) { /* ignore */ }
   if (!prefs) return;
-  if (Array.from(flashCategorySel.options).some((o) => o.value === prefs.category && !o.hidden)) flashCategorySel.value = prefs.category;
+  setSelectedCategories(flashCategorySel, Array.isArray(prefs.categories) ? prefs.categories : [prefs.category]); // "category" = saved before several could be on
+  setSelectedCategories(flashCategorySel, selectedCategories(flashCategorySel));
   if (prefs.front === "word" || prefs.front === "meaning") {
     flashFrontModeSel.value = prefs.front;
     setFlashFrontSeg(prefs.front);
@@ -7991,14 +8044,27 @@ function saveQuizKoMeaning() {
   try { localStorage.setItem(QUIZ_KO_MEANING_KEY, quizKoMeaningShown ? "1" : "0"); } catch (e) { /* private mode */ }
 }
 
-// Every question the current category and level can make (one per word, so a
-// word can never be asked twice in a round).
-function buildQuizPool() {
-  return QuizCore.buildQuestions(
-    quizCategorySel.value,
-    { vocab: getVocabPool(currentLevel, true), synonyms: isNarrowScope() ? [] : getSynonymPool(currentLevel), homophones: isNarrowScope() ? [] : getHomophonePool(currentLevel) },
-    { shuffle, prompts: { synonym: (w) => t("quizSynonymPrompt", w), homophone: (w) => t("quizHomophonePrompt", w) } }
-  );
+// Every question the chosen types and levels can make: one group per type and level.
+// One screen draw asks for the pool several times: within the same tick it is built once.
+let quizGroupsMemo = null;
+function buildQuizGroups() {
+  const cats = selectedCategories(quizCategorySel);
+  const sig = [currentLang, practiceLevelIds(), cats, isMineScope(), isPlacesScope() && townPlaceId, customWords.length].join("|");
+  if (quizGroupsMemo && quizGroupsMemo.sig === sig) return quizGroupsMemo.groups;
+  if (!quizGroupsMemo) setTimeout(() => { quizGroupsMemo = null; }, 0);
+  const none = isNarrowScope();
+  const data = {
+    vocab: practicePool((lv) => getVocabPool(lv, true)),
+    synonyms: none ? [] : practicePool(getSynonymPool),
+    homophones: none ? [] : practicePool(getHomophonePool, (p) => p.pair.join("/")),
+  };
+  const ctx = { shuffle, prompts: { synonym: (w) => t("quizSynonymPrompt", w), homophone: (w) => t("quizHomophonePrompt", w) } };
+  quizGroupsMemo = { sig, groups: cats.flatMap((cat) => groupByLevel(QuizCore.buildQuestions(cat, data, ctx))) };
+  return quizGroupsMemo.groups;
+}
+// The same as one list, one question per word (so a word can never be asked twice in a round).
+function buildQuizPool(groups = buildQuizGroups()) {
+  return QuizCore.interleave(groups, Infinity, (q) => q.target);
 }
 
 const quizEarnedCoins = () => (progress.koala && progress.koala.earned) || 0;
@@ -8018,27 +8084,16 @@ function showQuizStart() {
 function renderQuizCategorySeg() {
   const seg = document.getElementById("quiz-category-seg");
   if (!seg) return;
-  seg.textContent = "";
-  Array.from(quizCategorySel.options).forEach((opt) => {
-    if (opt.hidden) return;
-    const on = opt.value === quizCategorySel.value;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "qz-seg-btn" + (on ? " on" : "");
-    b.setAttribute("role", "radio");
-    b.setAttribute("aria-checked", on ? "true" : "false");
-    b.textContent = (t("qzShortCat") || {})[opt.value] || opt.textContent.trim();
-    b.addEventListener("click", () => {
-      if (quizCategorySel.value === opt.value) return;
-      quizCategorySel.value = opt.value;
-      quizCategorySel.dispatchEvent(new Event("change"));
-    });
-    seg.appendChild(b);
+  const items = Array.from(quizCategorySel.options).filter((o) => !o.hidden)
+    .map((o) => ({ id: o.value, label: (t("qzShortCat") || {})[o.value] || o.textContent.trim() }));
+  renderMultiSeg(seg, items, selectedCategories(quizCategorySel), (ids) => {
+    setSelectedCategories(quizCategorySel, ids);
+    quizCategorySel.dispatchEvent(new Event("change"));
   });
 }
 
 function renderQuizStart() {
-  renderLevelSeg(quizLevelSeg, true);
+  renderPracticeLevelSeg(quizLevelSeg);
 
   quizModeSeg.querySelectorAll(".qz-seg-btn").forEach((b) => {
     const on = b.dataset.mode === quizMode;
@@ -8062,7 +8117,7 @@ function renderQuizStart() {
   const poolSize = quizPoolAll.length;
   const newLeft = freshLeft(quizPoolAll, "quiz", (q) => q.target);
   quizStartWarn.hidden = poolSize > 0;
-  quizStartWarn.textContent = poolSize > 0 ? "" : t(isMineScope() ? "quizNotEnoughMine" : "quizNotEnough", levelLabel(currentLevel));
+  quizStartWarn.textContent = poolSize > 0 ? "" : t(isMineScope() ? "quizNotEnoughMine" : "quizNotEnough", practiceLevelsLabel());
   // (The daily limit is folded into the one "You can do N more questions today" line — renderNewLeft.)
   quizStartBtn.disabled = poolSize === 0 || newLeft === 0;
   renderNewLeft("quiz", poolSize, newLeft, quizStartBtn.parentElement, "questions here", "설정");
@@ -8094,7 +8149,8 @@ function startQuizRound(retryList, opts = {}) {
     quizIsRetry = true;
     list = list.slice(0, dailyQuotaLeft("quiz"));
   } else {
-    const pool = buildQuizPool();
+    const groups = buildQuizGroups();
+    const pool = buildQuizPool(groups);
     if (!pool.length) { showQuizStart(); return; }
     // The stepper can't be dragged past what's actually available, but the
     // pool itself can shrink out from under a stored preference (switching
@@ -8105,7 +8161,7 @@ function startQuizRound(retryList, opts = {}) {
     const left = freshLeft(pool, "quiz", (q) => q.target);
     if (left === 0) { showQuizStart(); return; } // everything here was done today — the start screen says so
     const want = Math.min(effectiveGoal("quiz", pool.length), left);
-    list = pickFreshWords(pool, want, "quiz", (q) => q.target);
+    list = pickFreshBalanced(groups, want, "quiz", (q) => q.target);
     quizIsRetry = false;
     list = list.slice(0, dailyQuotaLeft("quiz"));
   }
@@ -8478,7 +8534,7 @@ function showQuizResult() {
 
   const nextReward = showCoins ? KoalaCore.nextReward(progress, Object.assign({ kind: "character" }, koalaOpts())) : null;
   const missedOverflow = quizMissed.length - Math.min(quizMissed.length, QUIZ_RESULT_MISSED_SHOWN);
-  const nextLevelHtml = !quizIsRetry && !quizEndedEarly && quizScore === total && total >= GOAL_MIN && nextLevelId() ? "yes" : "";
+  const nextLevelHtml = !quizIsRetry && !quizEndedEarly && quizScore === total && total >= GOAL_MIN && nextPracticeLevelId() ? "yes" : "";
   // Laid out like the Spelling report (same cards, chips, word rows and buttons).
   const state = quizMissed.length === 0 ? "perfect" : quizScore > 0 ? "some" : "none";
   const pct = total ? Math.round((quizScore / total) * 100) : 0;
@@ -8767,7 +8823,7 @@ quizResultEl.addEventListener("click", (e) => {
   if (btn.dataset.qzAct === "retry") startQuizRound(quizMissed.slice());
   else if (btn.dataset.qzAct === "again") startQuizRound(undefined, { fresh: true });
   else if (btn.dataset.qzAct === "settings") showQuizStart();
-  else if (btn.dataset.qzAct === "nextlevel") { const next = nextLevelId(); if (next) applyLevel(next); }
+  else if (btn.dataset.qzAct === "nextlevel") { const next = nextPracticeLevelId(); if (next) applyLevel(next); }
   else if (btn.dataset.qzAct === "opengift") quizOpenGift();
 });
 
@@ -8810,15 +8866,15 @@ bindSettingsNow("spelling-settings-body", "spelling-settings-now");
 bindSettingsNow("typegame-settings-body", "typegame-settings-now");
 wireSettingsDetails("typegame-settings", "tp-hub");
 wireSettingsDetails("timestable-settings", "timestable-start-overlay");
-wireSettingsDetails("quiz-settings", "quiz-start-screen");
-wireSettingsDetails("spelling-settings", "spelling-start-screen");
+wireSettingsDetails("quiz-settings", "quiz-start-screen", "quiz-start-btn");
+wireSettingsDetails("spelling-settings", "spelling-start-screen", "spelling-start-btn");
 
 quizGoalDismissBtn.addEventListener("click", () => {
   quizGoalBanner.hidden = true;
 });
 
 quizGoalNextLevelBtn.addEventListener("click", () => {
-  const next = nextLevelId();
+  const next = nextPracticeLevelId();
   if (!next) return;
   applyLevel(next);
   goToTab("quiz");
@@ -8879,7 +8935,7 @@ let spellingCurrentChecked = false; // has the current word passed a "Check Answ
 // whichever screen (start / practice) was already showing instead of
 // bouncing back to "Start the first word".
 function renderSpellingNewLeft() {
-  const pool = getSpellingPool(currentLevel, true);
+  const pool = practiceSpellingPool();
   const left = freshLeft(pool, "spelling");
   spellingStartBtn.disabled = pool.length > 0 && left === 0;
   renderNewLeft("spelling", pool.length, left, spellingStartBtn.parentElement, "words for this level", "레벨");
@@ -8887,7 +8943,7 @@ function renderSpellingNewLeft() {
 function buildSpellingDeck({ resetScreen = true, list = null } = {}) {
   spellingGoalBanner.hidden = true;
   spellingGoalCelebrated = false;
-  const pool = getSpellingPool(currentLevel, true);
+  const pool = practiceSpellingPool();
 
   // Overdue-for-review words first (most overdue first), then never-seen
   // words, then words not due yet — see pickWordsForSession(). This
@@ -8896,7 +8952,7 @@ function buildSpellingDeck({ resetScreen = true, list = null } = {}) {
   // whatever else already reads it (e.g. the mastery badge).
   const goalN = effectiveGoal("spelling", pool.length);
   // Only words not met in Spelling today; a retry of missed words (list) is the child's own choice.
-  spellingDeck = list ? list : pickFreshWords(pool, Math.min(goalN, freshLeft(pool, "spelling")), "spelling");
+  spellingDeck = list ? list : pickFreshBalanced(groupByLevel(pool), Math.min(goalN, freshLeft(pool, "spelling")), "spelling");
   spellingRoundToken++;
   spellingIndex = 0;
   spellingMissedIdx.clear();
@@ -9194,7 +9250,7 @@ function loadSpellingWord(speakAloud = true) {
   spellingNextBtn.disabled = true;
   syncSpellingState();
   if (spellingDeck.length === 0) {
-    spellingFeedback.textContent = t("spellingEmpty", levelLabel(currentLevel));
+    spellingFeedback.textContent = t("spellingEmpty", practiceLevelsLabel());
     spellingBackBtn.disabled = true;
     renderSpellingLetterHints(null);
     return;
@@ -9639,7 +9695,7 @@ function renderSpellingReport() {
     const lab = retryBtn.querySelector("span:last-child");
     if (lab) lab.textContent = rwL(`Retry missed (${words.length})`, `틀린 단어 다시 풀기 (${words.length})`);
   }
-  const leftNow = freshLeft(getSpellingPool(currentLevel, true), "spelling");
+  const leftNow = freshLeft(practiceSpellingPool(), "spelling");
   spellingReportRestartBtn.hidden = leftNow === 0;
   let sNote = document.getElementById("spelling-report-note");
   if (!sNote) { sNote = document.createElement("p"); sNote.id = "spelling-report-note"; sNote.className = "qz-result-note"; spellingReportRestartBtn.parentElement.appendChild(sNote); }
@@ -9691,7 +9747,7 @@ document.getElementById("spelling-report-game")?.addEventListener("click", () =>
 // Report buttons start the next round straight away (no detour via the start screen).
 function startSpellingRoundNow(opts) {
   if (dailyQuotaLeft("spelling") <= 0) { promptDailyCap("spelling"); return; }
-  if (!opts || !opts.list) { if (freshLeft(getSpellingPool(currentLevel, true), "spelling") === 0) { renderSpellingReport(); return; } }
+  if (!opts || !opts.list) { if (freshLeft(practiceSpellingPool(), "spelling") === 0) { renderSpellingReport(); return; } }
   buildSpellingDeck(opts);
   if (!spellingDeck.length) return;
   spellingStartScreen.hidden = true;
@@ -9702,7 +9758,7 @@ function startSpellingRoundNow(opts) {
 spellingReportRestartBtn.addEventListener("click", () => startSpellingRoundNow());
 document.getElementById("spelling-report-retry")?.addEventListener("click", () => {
   const missed = new Set(Array.from(spellingSessionWrongWords.keys()));
-  const list = shuffle(getSpellingPool(currentLevel, true).filter((w) => missed.has(w.word)));
+  const list = shuffle(practiceSpellingPool().filter((w) => missed.has(w.word)));
   if (!list.length) return;
   startSpellingRoundNow({ list: list.slice(0, Math.max(1, dailyQuotaLeft("spelling"))) });
 });
@@ -9712,7 +9768,7 @@ spellingGoalDismissBtn.addEventListener("click", () => {
 });
 
 spellingGoalNextLevelBtn.addEventListener("click", () => {
-  const next = nextLevelId();
+  const next = nextPracticeLevelId();
   if (!next) return;
   applyLevel(next);
   goToTab("spelling");

@@ -862,8 +862,8 @@
           <div class="sp-start-card qz-start-card">
             <h3 class="fs-title"><span class="fs-title-ico"><svg viewBox="0 0 44 36" width="40" height="33" fill="none" aria-hidden="true"><rect x="4" y="9" width="26" height="20" rx="5" fill="#d9f3ea" stroke="#fff" stroke-width="2.5" transform="rotate(-9 17 19)"/><rect x="12" y="5" width="27" height="21" rx="5" fill="#fff" stroke="#0b6b57" stroke-width="2.5"/><path d="M19 15.5h13M19 20h8" stroke="#02c39a" stroke-width="2.6" stroke-linecap="round"/><path d="M33 29c3-1 5-4 4.5-7.5" stroke="#ffd166" stroke-width="2.8" stroke-linecap="round"/><path d="M38.5 19.8l-1 3.2-3.2-1" stroke="#ffd166" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="flashStartTitle">Flashcards</span></h3>
         <div class="flash-hidden-selects" hidden>
-          <select id="flash-category">
-            <option value="vocabulary" data-i18n="optVocabulary">Vocabulary</option>
+          <select id="flash-category" multiple>
+            <option value="vocabulary" selected data-i18n="optVocabulary">Vocabulary</option>
             <option value="synonyms" data-i18n="optSynonyms">Synonyms</option>
             <option value="antonyms" data-i18n="optAntonyms">Antonyms</option>
           </select>
@@ -879,8 +879,12 @@
           <p class="qz-pick-note scope-note" hidden></p>
         </div>
         <div class="qz-pick">
-          <div class="qz-pick-title" data-i18n="qzTypeTitle">Question type</div>
-          <div class="qz-seg" id="flash-category-seg" role="radiogroup" data-i18n-aria-label="qzTypeTitle" aria-label="Question type"></div>
+          <div class="qz-pick-title"><span data-i18n="qzTypeTitle">Question type</span> <small class="qz-pick-multi" data-i18n="pickMulti">Pick 1 or more</small></div>
+          <div class="qz-seg" id="flash-category-seg" role="group" data-i18n-aria-label="qzTypeTitle" aria-label="Question type"></div>
+        </div>
+        <div class="qz-pick">
+          <div class="qz-pick-title"><span data-i18n="setDifficultyTitle">Difficulty</span> <small class="qz-pick-multi" data-i18n="pickMulti">Pick 1 or more</small></div>
+          <div class="qz-seg" id="flash-level-seg" role="group" data-i18n-aria-label="setDifficultyTitle" aria-label="Difficulty"></div>
         </div>
         <div class="qz-pick">
           <div class="qz-pick-title" data-i18n="flashFrontTitle">Card front</div>
@@ -1133,8 +1137,8 @@ to Flip!</span></div>
           <div class="sp-start-card qz-start-card">
             <h3 data-i18n="qzStartTitle">💡 Quiz</h3>
             <div class="flash-hidden-selects" hidden>
-              <select id="quiz-category" data-i18n-aria-label="categoryLabel" aria-label="Category">
-            <option value="vocabulary" data-i18n="optVocabulary">Vocabulary</option>
+              <select id="quiz-category" multiple data-i18n-aria-label="categoryLabel" aria-label="Category">
+            <option value="vocabulary" selected data-i18n="optVocabulary">Vocabulary</option>
             <option value="meaning" data-i18n="optMeaning">Word → Meaning</option>
             <option value="fillblank" data-i18n="optFillBlank">Fill in the Blank</option>
             <option value="listening" data-i18n="optListening">Listen &amp; Choose</option>
@@ -1149,12 +1153,12 @@ to Flip!</span></div>
           <p class="qz-pick-note scope-note" hidden></p>
         </div>
         <div class="qz-pick">
-              <div class="qz-pick-title" data-i18n="qzTypeTitle">Question type</div>
-              <div class="qz-seg" id="quiz-category-seg" role="radiogroup" data-i18n-aria-label="qzTypeTitle" aria-label="Question type"></div>
+              <div class="qz-pick-title"><span data-i18n="qzTypeTitle">Question type</span> <small class="qz-pick-multi" data-i18n="pickMulti">Pick 1 or more</small></div>
+              <div class="qz-seg" id="quiz-category-seg" role="group" data-i18n-aria-label="qzTypeTitle" aria-label="Question type"></div>
             </div>
             <div class="qz-pick">
-              <div class="qz-pick-title" data-i18n="setDifficultyTitle">Difficulty</div>
-              <div class="qz-seg" id="quiz-level-seg" role="radiogroup" data-i18n-aria-label="setDifficultyTitle" aria-label="Difficulty"></div>
+              <div class="qz-pick-title"><span data-i18n="setDifficultyTitle">Difficulty</span> <small class="qz-pick-multi" data-i18n="pickMulti">Pick 1 or more</small></div>
+              <div class="qz-seg" id="quiz-level-seg" role="group" data-i18n-aria-label="setDifficultyTitle" aria-label="Difficulty"></div>
             </div>
             <div class="qz-pick">
               <div class="qz-pick-title" data-i18n="qzCountTitle">Questions</div>
@@ -1324,8 +1328,8 @@ to Flip!</span></div>
           <p class="qz-pick-note scope-note" hidden></p>
         </div>
                       <div class="qz-pick">
-                <div class="qz-pick-title" data-i18n="setDifficultyTitle">Difficulty</div>
-                <div class="qz-seg" id="spelling-level-seg" role="radiogroup" data-i18n-aria-label="setDifficultyTitle" aria-label="Difficulty"></div>
+                <div class="qz-pick-title"><span data-i18n="setDifficultyTitle">Difficulty</span> <small class="qz-pick-multi" data-i18n="pickMulti">Pick 1 or more</small></div>
+                <div class="qz-seg" id="spelling-level-seg" role="group" data-i18n-aria-label="setDifficultyTitle" aria-label="Difficulty"></div>
               </div>
               <div class="qz-pick">
                 <div class="qz-pick-title" data-i18n="qzCountTitle">Questions</div>

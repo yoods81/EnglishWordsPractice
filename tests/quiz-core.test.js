@@ -201,3 +201,27 @@ test("place word sets: 19 places x 50 words, each with an English definition", (
     }
   }
 });
+
+test("interleave takes turns between groups, never repeats a word, and lets a short group run out", () => {
+  const a = ["one", "two", "three", "four"].map((word) => ({ word, g: "a" }));
+  const b = ["Two", "five"].map((word) => ({ word, g: "b" }));
+  assert.deepEqual(Q.interleave([a, b], Infinity).map((x) => x.word), ["one", "Two", "three", "five", "four"]);
+  assert.deepEqual(Q.interleave([a, b], 2).map((x) => x.g), ["a", "b"]);
+  assert.deepEqual(Q.interleave([], 5), []);
+});
+
+test("with two levels together, wrong answers come from the word's own level", () => {
+  const mk = (level) => Array.from({ length: 100 }, (_, i) => ({ word: `${level}${"abcdefghij"[i % 10]}${"abcdefghij"[Math.floor(i / 10)]}`, definition: `${level} meaning ${i}`, example: "", level }));
+  const qs = Q.buildQuestions("meaning", { vocab: [...mk("low"), ...mk("mid")] }, {});
+  assert.equal(qs.length, 200);
+  qs.forEach((q) => {
+    assert.equal(new Set(q.options).size, 4);
+    assert.ok(q.options.every((o) => o.startsWith(q.level)));
+  });
+});
+
+test("a level with too few words borrows wrong answers from the other chosen level", () => {
+  const low = vocab.slice(0, 2).map((w) => ({ ...w, level: "low" }));
+  const mid = vocab.slice(2).map((w) => ({ ...w, level: "mid" }));
+  assert.equal(Q.buildQuestions("vocabulary", { vocab: [...low, ...mid] }, {}).length, vocab.length);
+});
