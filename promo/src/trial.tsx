@@ -1,15 +1,8 @@
-// 1-month free trial promos (offer runs to 31 Jan 2027): Trial30 (summer-holiday hook) and Trial15 (offer first).
-// Reuses the recorded clips and the mint-band layout from script30.tsx.
+// Cards and music of the 1-month free trial promos (offer runs to 31 Jan 2027).
+// The videos themselves are the script tables promo/storyboards/trial*.md, drawn by storyboard.tsx.
 import React from "react";
-import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT, FontFace } from "./kit";
-import { Caption, CAP_Y, CoinCounter, CoinRain, Cut, Screen, at } from "./script30";
-import extract from "./data/extract.json";
-import flash from "./data/flash.json";
-import quiz from "./data/quiz.json";
-import spell from "./data/spell.json";
-import wardrobe from "./data/wardrobe.json";
-import house from "./data/house.json";
 
 export const BG = "radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eaf7f2 55%, #d4f1e6 100%)";
 export const INK = "#16312b", MINT = "#0b7a62";
@@ -69,79 +62,6 @@ export const TrialEnd: React.FC = () => (
   </AbsoluteFill>
 );
 
-const VO: React.FC<{ id: string; from: number }> = ({ id, from }) => <Sequence from={from}><Audio src={staticFile(`audio/trial/${id}.wav`)} /></Sequence>;
-const Sfx: React.FC<{ s: string; from: number; v?: number }> = ({ s, from, v = 0.5 }) => <Sequence from={from}><Audio src={staticFile(`audio/${s}.wav`)} volume={v} /></Sequence>;
 export const Music: React.FC<{ end: number; loud: number }> = ({ end, loud }) => (
   <Audio src={staticFile("audio/music.mp3")} volume={(f) => (f < 6 ? f / 6 : 1) * (f > loud ? 0.42 : 0.24) * interpolate(f, [end - 30, end - 18], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
 );
-// furniture-placing sounds for a house cut starting at `start` (source HF, speed HR)
-const PlaceSfx: React.FC<{ start: number; HF: number; HR: number }> = ({ start, HF, HR }) => (
-  <>{["p1", "p2", "p3", "p4", "p5"].map((k) => <Sfx key={k} s="place" v={0.8} from={start + at((house as any).marks[k] - 0.15, HF, HR)} />)}</>
-);
-
-// ---------- 30 s: summer holidays ----------
-export const Trial30: React.FC = () => {
-  const S2 = 90, S3 = 222, S4 = 360, S5 = 510, S6 = 660, S7 = 780;
-  const fl = S4, qh = S4 + 77, qp = qh + 15, sp = S5, res = S5 + 60, wd = S6, hs = S6 + 45;
-  const HF = 12.9, HR = 6.0;
-  return (
-    <AbsoluteFill style={{ background: "#000", fontFamily: FONT }}>
-      <FontFace />
-      <Sequence from={0} durationInFrames={S2}><Holiday /></Sequence>
-      <Sequence from={S2} durationInFrames={S3 - S2}><Offer /></Sequence>
-      <Sequence from={S3} durationInFrames={S4 - S3}><Screen><Cut clip="extract.mp4" data={extract} from={0.85} rate={1.25} dur={S4 - S3} /></Screen></Sequence>
-      <Sequence from={fl} durationInFrames={77}><Screen><Cut clip="flash.mp4" data={flash} from={2.2} dur={77} /></Screen></Sequence>
-      <Sequence from={qh} durationInFrames={15}><Screen><Cut clip="quiz.mp4" data={quiz} from={2.26} rate={0.01} dur={15} taps="none" /></Screen></Sequence>
-      <Sequence from={qp} durationInFrames={S5 - qp}><Screen><Cut clip="quiz.mp4" data={quiz} from={2.27} dur={S5 - qp} tapFilter={(t) => t.t < 3.5} /></Screen></Sequence>
-      <Sequence from={sp} durationInFrames={60}><Screen><Cut clip="spell.mp4" data={spell} from={2.3} rate={1.15} dur={60} /></Screen></Sequence>
-      <Sequence from={res} durationInFrames={S6 - res}><Screen><Cut clip="quiz.mp4" data={quiz} from={13.75} dur={S6 - res} taps="none" /><CoinRain /><CoinCounter to={50} /></Screen></Sequence>
-      <Sequence from={wd} durationInFrames={45}><Screen><Cut clip="wardrobe.mp4" data={wardrobe} from={0.9} rate={2.0} dur={45} /></Screen></Sequence>
-      <Sequence from={hs} durationInFrames={S7 - hs}><Screen><Cut clip="house.mp4" data={house} from={HF} rate={HR} dur={S7 - hs} /></Screen></Sequence>
-      <Sequence from={S7} durationInFrames={120}><TrialEnd /></Sequence>
-
-      <Sequence from={S3 + 6} durationInFrames={S4 - S3 - 6}><Caption text="*Snap* any word list" y={CAP_Y} /></Sequence>
-      <Sequence from={S4 + 4} durationInFrames={S5 - S4 - 4}><Caption text="Flashcards & *quizzes*" y={CAP_Y} /></Sequence>
-      <Sequence from={S5 + 2} durationInFrames={S6 - S5 - 2}><Caption text="Learn it. *Earn coins!*" y={CAP_Y} /></Sequence>
-      <Sequence from={S6} durationInFrames={S7 - S6}><Caption text="Spend coins. *Decorate the room!*" y={CAP_Y} /></Sequence>
-
-      <Music end={900} loud={S7} />
-      <VO id="tr1" from={8} /><VO id="tr2" from={S2 + 4} /><VO id="tr3" from={S3 + 6} /><VO id="tr4" from={S4 + 4} />
-      <VO id="tr5" from={S5 + 50} /><VO id="tr6" from={S7 + 10} />
-      {[0, 5, 10].map((d) => <Sfx key={d} s="pop" from={S3 + at(4.06, 0.85, 1.25) + d} />)}
-      <Sfx s="flip" v={0.6} from={fl + at(3.82, 2.2)} />
-      <Sfx s="success" v={0.55} from={qp + at(2.31, 2.27) + 2} />
-      <Sfx s="success" v={0.55} from={sp + at(3.87, 2.3, 1.15) + 2} />
-      {[0, 8, 16, 24, 32].map((d) => <Sfx key={d} s="coin" v={0.45} from={res + 4 + d} />)}
-      <Sfx s="coin" from={wd + at(2.02, 0.9, 2.0)} />
-      <PlaceSfx start={hs} HF={HF} HR={HR} />
-    </AbsoluteFill>
-  );
-};
-
-// ---------- 15 s: offer first ----------
-export const Trial15: React.FC = () => {
-  const S2 = 60, S3 = 150, S4 = 300, S5 = 360;
-  const qp = S3, res = S3 + 58, HF = 12.9, HR = 7.5;
-  return (
-    <AbsoluteFill style={{ background: "#000", fontFamily: FONT }}>
-      <FontFace />
-      <Sequence from={0} durationInFrames={S2}><Offer /></Sequence>
-      <Sequence from={S2} durationInFrames={S3 - S2}><Screen><Cut clip="extract.mp4" data={extract} from={0.85} rate={1.8} dur={S3 - S2} /></Screen></Sequence>
-      <Sequence from={qp} durationInFrames={58}><Screen><Cut clip="quiz.mp4" data={quiz} from={2.27} dur={58} tapFilter={(t) => t.t < 3.5} /></Screen></Sequence>
-      <Sequence from={res} durationInFrames={S4 - res}><Screen><Cut clip="quiz.mp4" data={quiz} from={13.75} dur={S4 - res} taps="none" /><CoinRain /><CoinCounter to={50} /></Screen></Sequence>
-      <Sequence from={S4} durationInFrames={S5 - S4}><Screen><Cut clip="house.mp4" data={house} from={HF} rate={HR} dur={S5 - S4} /></Screen></Sequence>
-      <Sequence from={S5} durationInFrames={90}><TrialEnd /></Sequence>
-
-      <Sequence from={S2 + 4} durationInFrames={S3 - S2 - 4}><Caption text="*Snap* their word list" y={CAP_Y} /></Sequence>
-      <Sequence from={S3} durationInFrames={S4 - S3}><Caption text="Quiz it. *Earn coins!*" y={CAP_Y} /></Sequence>
-      <Sequence from={S4} durationInFrames={S5 - S4}><Caption text="*Decorate* the room" y={CAP_Y} /></Sequence>
-
-      <Music end={450} loud={S5} />
-      <VO id="bf1" from={4} /><VO id="bf2" from={S2 + 10} /><VO id="tr6" from={S5 + 8} />
-      {[0, 5, 10].map((d) => <Sfx key={d} s="pop" from={S2 + at(4.06, 0.85, 1.8) + d} />)}
-      <Sfx s="success" v={0.55} from={qp + at(2.31, 2.27) + 2} />
-      {[0, 8, 16, 24, 32].map((d) => <Sfx key={d} s="coin" v={0.45} from={res + 4 + d} />)}
-      <PlaceSfx start={S4} HF={HF} HR={HR} />
-    </AbsoluteFill>
-  );
-};

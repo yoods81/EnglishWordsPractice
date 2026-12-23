@@ -1,7 +1,7 @@
 // node record.mjs extract,flash,quiz,spell [--coins 100] [--install]     films scenes from the local app into promo/out/rec
 // Add a new scene: write a function below (one start()…end() per clip), press things only with tap()/drag(), mark() the moments.
 import fs from "fs"; import path from "path";
-import { OUT, PROMO, PUB } from "./storyboard.mjs";
+import { OUT, PROMO, PUB, ROOT } from "./storyboard.mjs";
 import { BASE, PHOTO, api, openApp } from "./recorder.mjs";
 import { DICT, WORDS } from "../../../../promo/scripts/v2/mocks.mjs";
 const install = process.argv.includes("--install"), names = (process.argv[2] || "").split(",");
@@ -50,6 +50,23 @@ const SCENES = {
     const word = await r.p.evaluate(() => spellingDeck[spellingIndex].word); await r.p.focus("#spelling-input"); r.mark("typing");
     await r.p.keyboard.type(word, { delay: 170 }); await r.wait(300); await r.tap("#spelling-check", 2200); r.mark("checked"); await r.end();
   },
+  // one real NAPLAN-style question: read it, answer it, open the picture explanation
+  async naplan(r) {
+    const ID = "num-y3-data-003", [year, strand] = [3, "data"];
+    const bank = JSON.parse(fs.readFileSync(path.join(ROOT, `worker/naplan/items/numeracy-y${year}.json`), "utf8")); const item = (bank.items || bank).find((x) => x.id === ID);
+    // the server picks the round; only the order is changed so that this question comes first
+    await r.ctx.route("**/api/naplan/practice/start", async (route) => {
+      const res = await route.fetch(), d = await res.json(); const i = (d.items || []).findIndex((x) => x.id === ID);
+      if (i < 0) throw new Error(`${ID} was not in the round (already answered today?)`); d.items.unshift(...d.items.splice(i, 1)); await route.fulfill({ response: res, json: d });
+    });
+    // parents see this: the coin line under the explanation is left out (owner's rule: no coins in promos)
+    await r.ctx.route("**/api/naplan/practice/answer", async (route) => { const res = await route.fetch(), d = await res.json(); delete d.coins; await route.fulfill({ response: res, json: d }); });
+    await r.p.evaluate(([y, s]) => { progress.naplanYear = y; (progress.naplanExamples = progress.naplanExamples || {})[`${y}:numeracy:${s}`] = 1; (progress.naplanPrefs = progress.naplanPrefs || {}).level = "yearlevel"; saveProgress(); }, [year, strand]);
+    await r.view("naplan"); await r.start("naplan"); await r.wait(900);
+    await r.tap('[data-nap-start="practice"][data-domain="numeracy"]', 1000); r.mark("start");
+    await r.tap(`[data-np-strand="${strand}"]`, 600); await r.tap("[data-np-go]", 1500); r.mark("question"); await r.wait(500);
+    await r.tap(`[data-np-opt="${item.answer}"]`, 600); await r.tap("[data-np-check]", 300); r.mark("answered"); await r.wait(3500); await r.end();
+  },
   // buy a cap with coins and wear it
   async wardrobe(r) {
     await r.view("koala"); await r.wait(2500); await r.start("wardrobe"); await r.wait(800);
@@ -74,7 +91,7 @@ const SCENES = {
       await r.wait(1200);
     }
     await closePop(); await box(false); r.mark("empty"); await r.wait(1200);
-    console.log(`coins on screen: ${(await f.locator("body").innerText()).match(/\d[\d,]*/)?.[0]} (must match the other scenes, 50 in the trial videos)`);
+    console.log(`coins on screen: ${(await f.locator("body").innerText()).match(/\d[\d,]*/)?.[0]} (small in the corner is fine; keep it the same in every scene)`);
     for (const [i, [name, x, y]] of [["Round rug", 200, 385], ["Sofa", 135, 330], ["Bookcase", 270, 315], ["Big plant", 320, 395], ["Floor lamp", 75, 385]].entries()) {
       await closePop(); await box(true); const ok = f.locator(".coach-ok:visible"); if (await ok.count()) await r.tap(ok, 400);
       const it = f.locator(".kh-item", { hasText: name }).first(); if (!(await it.count())) throw new Error(`no "${name}" in the furniture box`);

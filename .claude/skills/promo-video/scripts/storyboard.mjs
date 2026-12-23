@@ -8,8 +8,8 @@ const fr = (s) => Math.round(s * FPS);
 export const wavLength = (f) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString());
 export const estimate = (text) => text.length / 20; // seconds, for lines that have no recording yet
 
-// Wording the owner has ruled out (auto-billing, "free until", gambling emoji).
-const BANNED = [/auto[- ]?(renew|bill|charge|pay)/i, /cancel (any ?time|before)/i, /unless you cancel/i, /자동\s*결제/, /해지.*결제/, /free until/i, /[\u{1F3B4}\u{1F3B2}\u{1F0CF}\u{1F3B0}\u2660-\u2667]/u];
+// Wording the owner has ruled out (auto-billing, "free until", coins: parents see these ads, gambling emoji).
+const BANNED = [/auto[- ]?(renew|bill|charge|pay)/i, /cancel (any ?time|before)/i, /unless you cancel/i, /자동\s*결제/, /해지.*결제/, /free until/i, /\bcoins?\b/i, /코인/, /[\u{1F3B4}\u{1F3B2}\u{1F0CF}\u{1F3B0}\u2660-\u2667]/u];
 
 const load = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const offset = (s) => { const m = s.match(/^\+([\d.]+)\s+(.*)$/s); return m ? [Number(m[1]), m[2]] : [0.1, s]; };
@@ -46,7 +46,6 @@ export function parse(file) {
           else if (o === "hold") { c.rate = 0.01; hold = true; }
           else if (o === "taps=none") c.taps = [];
           else if ((x = o.match(/^taps<([\d.]+)$/))) c.taps = c.taps.filter((t) => t.t < Number(x[1]));
-          else if ((x = o.match(/^coins=(\d+)$/))) c.coins = Number(x[1]);
           else no(`unknown option "${o}"`);
         }
         if (len === undefined) { if (i < parts.length - 1) no(`"${p}" needs for=seconds (only the last cut may fill the rest)`); len = dur - at; }
@@ -60,7 +59,6 @@ export function parse(file) {
           const t = base + (e.shift || 0); if (t < c.from || t > end) continue;
           for (const r of e.repeat || [0]) sfx.push({ src: e.s, volume: e.v, start: start + c.start + fr((t - c.from) / c.rate) + (e.delay || 0) + r });
         }
-        if (c.coins) { if (c.dur < 40) no("a coins= cut needs 1.34s or more, or the counter stops early"); for (const d of [0, 8, 16, 24, 32]) sfx.push({ src: "coin", volume: 0.45, start: start + c.start + 4 + d }); }
         return c;
       });
       if (at !== dur) no(`its cuts add up to ${(at / FPS).toFixed(2)}s, the scene is ${(dur / FPS).toFixed(2)}s`);
@@ -71,8 +69,6 @@ export function parse(file) {
       lines.push({ id: m[1], text: m[3], start: start + fr(m[2] ?? 0.1), scene: name });
     }
   }
-  const coins = [...new Set(scenes.flatMap((s) => s.cuts || []).map((c) => c.coins).filter(Boolean))];
-  if (coins.length > 1) bad(`coin numbers do not match between scenes: ${coins.join(", ")}`);
   // narration: reuse a recording only when its text is the same
   const dir = path.join(PUB, "audio", meta.voice), book = path.join(dir, "lines.json"); const have = fs.existsSync(book) ? load(book) : {};
   let free = 0;

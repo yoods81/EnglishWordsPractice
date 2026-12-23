@@ -6,7 +6,7 @@ const run = async (cmd, args, o = {}) => { try { return await promisify(execFile
 const args = process.argv.slice(2); const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
 const names = (args[0] || "").startsWith("--") ? [] : (args[0] || "").split(",").filter(Boolean);
 const formats = opt("--formats", "9x16").split(","); const only = args.includes("--check"), draft = args.includes("--draft");
-if (!names.length || formats.some((f) => !FORMATS.includes(f))) { console.log(`usage: make.mjs <table,table> --formats ${FORMATS.join(",")} [--check] [--draft] [--sheet name]`); process.exit(1); }
+if ((!names.length && !args.includes("--comp")) || formats.some((f) => !FORMATS.includes(f))) { console.log(`usage: make.mjs <table,table> --formats ${FORMATS.join(",")} [--check] [--draft] [--sheet name]`); process.exit(1); }
 const TARGET = -14, PEAK = -1.0;
 const TMP = path.join(OUT, ".tmp"); fs.mkdirSync(TMP, { recursive: true });
 
@@ -25,6 +25,7 @@ async function level(raw, out, seconds) {
   await run("ffmpeg", ["-y", "-v", "error", "-i", raw, "-c:v", "copy", "-af", af.slice(0, -1), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", String(seconds), "-movflags", "+faststart", out]);
 }
 
+const frameCount = async (f) => Number((await run("ffprobe", ["-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", f])).stdout.trim().replace(/,$/, ""));
 async function check(b, format, file) {
   const bad = [], secs = b.frames / FPS;
   const j = JSON.parse((await run("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", file])).stdout);
@@ -47,7 +48,8 @@ async function check(b, format, file) {
   return { bad, note: `${Number(j.format.duration).toFixed(2)}s ${v.width}x${v.height} ${l.i} LUFS peak ${l.peak} tail ${tail.toFixed(2)}s ${(j.format.size / 1e6).toFixed(1)}MB` };
 }
 
-const jobs = [];
+// --comp Script30:KoalaStudyMate-30s   a hand-written composition instead of a table
+const jobs = []; const comp = opt("--comp"); if (comp) { const [id, out] = comp.split(":"); jobs.push({ comp: id, f: "9x16", b: { name: id, out, lines: [], scenes: [] }, file: path.join(OUT, `${out}-9x16.mp4`) }); }
 for (const n of names) {
   const b = parse(boardFile(n)); const missing = b.lines.filter((l) => !l.ready);
   console.log(`${b.name}: ${b.frames / FPS}s, ${b.scenes.length} scenes, narration ${b.lines.length - missing.length}/${b.lines.length} ready`);
@@ -57,13 +59,15 @@ for (const n of names) {
 }
 if (!only) {
   const site = path.join(TMP, "site"); await run("npx", ["remotion", "bundle", "src/index.ts", "--out-dir", site, "--log=error"], { cwd: PROMO });
-  for (const { b, f, file } of jobs) {
-    const t = Date.now(), base = path.join(TMP, `${b.name}-${f}`); fs.writeFileSync(`${base}.json`, JSON.stringify(props(b, f)));
-    await run("npx", ["remotion", "render", site, "Storyboard", `${base}.mp4`, `--props=${base}.json`, "--browser-executable=/opt/pw-browsers/chromium", "--crf=17", "--concurrency=100%", "--log=error"], { cwd: PROMO });
+  for (const { b, f, file, comp } of jobs) {
+    const t = Date.now(), base = path.join(TMP, `${b.name}-${f}`); if (!comp) fs.writeFileSync(`${base}.json`, JSON.stringify(props(b, f)));
+    await run("npx", ["remotion", "render", site, comp || "Storyboard", `${base}.mp4`, ...(comp ? [] : [`--props=${base}.json`]), "--browser-executable=/opt/pw-browsers/chromium", "--crf=17", "--concurrency=100%", "--log=error"], { cwd: PROMO });
+    if (comp) b.frames = await frameCount(`${base}.mp4`);
     await level(`${base}.mp4`, file, b.frames / FPS); console.log(`rendered ${path.relative(PROMO, file)} (${((Date.now() - t) / 1000).toFixed(0)}s)`);
   }
 }
 let failed = 0;
+for (const j of jobs) if (j.comp) { if (!j.b.frames && fs.existsSync(j.file)) j.b.frames = await frameCount(j.file); j.b.scenes = Array.from({ length: 10 }, (_, i) => ({ card: "x", start: Math.floor((i * j.b.frames) / 10), dur: Math.floor(j.b.frames / 10) })); }
 const results = await Promise.all(jobs.map(async (j) => (fs.existsSync(j.file) ? check(j.b, j.f, j.file) : { bad: ["not rendered"] })));
 results.forEach((r, i) => { if (r.bad.length) failed++; console.log(`${r.bad.length ? "✗" : "✓"} ${path.basename(jobs[i].file)} ${r.note || ""}${r.bad.length ? "\n    " + r.bad.join("\n    ") : ""}`); });
 
@@ -71,7 +75,7 @@ results.forEach((r, i) => { if (r.bad.length) failed++; console.log(`${r.bad.len
 const rows = [];
 for (const [r, { b, f, file }] of jobs.entries()) {
   if (!fs.existsSync(file)) continue;
-  const at = b.scenes.flatMap((s) => (s.card ? [s.start + s.dur - 8] : s.cuts.map((c) => { const t = c.taps.map((x) => Math.round(((x.t - c.from) / c.rate) * FPS)).find((x) => x >= 8 && x < c.dur - 3); return s.start + c.start + (c.coins ? Math.min(c.dur - 3, 44) : t !== undefined ? t + 3 : Math.floor(c.dur / 2)); })));
+  const at = b.scenes.flatMap((s) => (s.card ? [s.start + s.dur - 8] : s.cuts.map((c) => { const t = c.taps.map((x) => Math.round(((x.t - c.from) / c.rate) * FPS)).find((x) => x >= 8 && x < c.dur - 3); return s.start + c.start + (t !== undefined ? t + 3 : Math.floor(c.dur / 2)); })));
   const row = path.join(TMP, `row${r}.png`), W = { "9x16": 240, "4x5": 300, "16x9": 480 }[f], cols = Math.min(at.length, Math.floor(2500 / (W + 12)));
   const time = "%{eif\\:floor(t)\\:d}.%{eif\\:mod(floor(t*10)\\,10)\\:d}s";
   await run("ffmpeg", ["-y", "-v", "error", "-i", file, "-vf", [`select='${at.map((x) => `eq(n,${x})`).join("+")}'`, `scale=${W}:-2`, "pad=iw+12:ih+34:6:28:white",
@@ -79,7 +83,7 @@ for (const [r, { b, f, file }] of jobs.entries()) {
   rows.push(row);
 }
 if (rows.length) {
-  const sheet = path.join(OUT, `${opt("--sheet", names.join("-"))}-check.png`);
+  const sheet = path.join(OUT, `${opt("--sheet", names.join("-") || jobs[0].b.name)}-check.png`);
   const w = Math.max(...await Promise.all(rows.map(async (r) => Number((await run("ffprobe", ["-v", "error", "-show_entries", "stream=width", "-of", "csv=p=0", r])).stdout))));
   const pads = rows.map((_, i) => `[${i}]pad=${w}:ih:0:0:white[p${i}]`).join(";");
   await run("ffmpeg", ["-y", "-v", "error", ...rows.flatMap((r) => ["-i", r]), "-filter_complex", rows.length > 1 ? `${pads};${rows.map((_, i) => `[p${i}]`).join("")}vstack=${rows.length}` : "[0]null", "-frames:v", "1", sheet]);

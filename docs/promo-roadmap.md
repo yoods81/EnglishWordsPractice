@@ -5,7 +5,7 @@
 
 - 소스: `promo/` (브랜치 `claude/serene-cori-em9a67`), 출처는 `promo/CREDITS.md`
 - 진행 (2026-12-22): 30초판 민트 띠·빨간 안내 수정 완료, 체험 홍보판(방학 30초·혜택 15초)과 게시글 문구 완료 → 다음은 실제 사이트 점검(1-4)과 업로드(1-5)
-- 2-1·2-2 완료 (2026-12-23): 스킬 `.claude/skills/promo-video`(대본 표 → 녹화·음성·렌더·검사·확인 캡처, 공통 규칙 포함), 대본 표 `promo/storyboards/trial30.md`·`trial15.md`·`trial6.md`. 4:5·16:9와 6초 범퍼는 `node .claude/skills/promo-video/scripts/make.mjs trial30,trial15,trial6 --formats 4x5,16x9`로 다시 만든다. 새 영상은 `trial.tsx`를 복사하지 말고 대본 표를 추가한다
+- 2-1·2-2 완료 (2026-12-23): 스킬 `.claude/skills/promo-video`(대본 표 → 녹화·음성·렌더·검사·확인 캡처, 공통 규칙 포함), 대본 표 `promo/storyboards/trial30.md`·`trial15.md`·`trial6.md`. 4:5·16:9와 6초 범퍼는 `node .claude/skills/promo-video/scripts/make.mjs trial30,trial15,trial6 --formats 4x5,16x9`로 다시 만든다. 새 영상은 대본 표를 추가해서 만든다(9:16 체험판도 이제 표에서 나온다)
 - 순서: 1단계(12/22–12/28) 체험 홍보판 + 30초판 마무리 → 2단계 `promo-video` 스킬·비율 변형·Back to school → 3단계 기능 시리즈·도입부 A/B → 4단계 한국어판·UTM
 - 담당: 대본·문구는 Claude 채팅, 녹화·렌더는 Claude Code 클라우드 세션, 실제 사이트 점검은 koala-site-check, 업로드·최종 승인은 사용자
-- 꼭 지킬 것: 앱 화면 자르지 않기, 자막이 버튼·입력칸·뜻풀이를 가리지 않기, 누를 때마다 커서 링, 실제 아이 등장 금지, 자동 결제 문구 금지, 음악 CC BY 출처 표기, 로컬 DB에서만 녹화
+- 꼭 지킬 것: 홍보 문구·내레이션·게시글에 coin/coins 금지(2026-12-23, 대신 NAPLAN-style practice·방 꾸미기), 앱 화면 자르지 않기, 자막이 버튼·입력칸·뜻풀이를 가리지 않기, 누를 때마다 커서 링, 실제 아이 등장 금지, 자동 결제 문구 금지, 음악 CC BY 출처 표기, 로컬 DB에서만 녹화

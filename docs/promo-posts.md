@@ -4,6 +4,8 @@
 대상: 호주 학부모 · 언어: 호주식 영어 · 마지막 수정: 2026-12-22
 
 ## 모든 게시글 공통 규칙
+- **coin/coins(코인)를 쓰지 않는다** (2026-12-23 사용자: 부모가 보면 거부감이 생긴다). 대신 NAPLAN-style practice(Years 3, 5, 7, 9)와 코알라 방 꾸미기를 말한다.
+- NAPLAN을 말하는 글에는 `Independent practice, not affiliated with ACARA.`를 넣고, 성적을 보장하는 말은 쓰지 않는다.
 - 음악 출처 줄을 반드시 넣는다(CC BY 4.0 조건): `Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0`
 - 혜택은 "Premium FREE for 1 month · No card needed · Start by 31 January"로만 쓴다.
   - "자동 결제", "해지 안 하면 결제" 같은 말은 쓰지 않는다. 카드를 등록하지 않으면 결제가 없다.
@@ -15,12 +17,12 @@
 ## 영상 파일
 | 영상 | 파일 (`promo/out/`, 렌더 결과물이라 저장소에는 없음) | Remotion 구성 | 추천 커버 |
 |---|---|---|---|
-| 방학 30초판 | KoalaStudyMate-Trial-30s.mp4 | `Trial30` (`promo/src/trial.tsx`) | 0~1초 방학 화면 |
-| 혜택 15초판 | KoalaStudyMate-Trial-15s.mp4 | `Trial15` | 0~1초 혜택 카드 |
-| 기본 30초판 | KoalaStudyMate-30s.mp4 | `Script30` | 엔드카드 |
+| 방학 30초판 | KoalaStudyMate-Trial-30s-9x16.mp4 | `promo/storyboards/trial30.md` | 0~1초 방학 화면 |
+| 혜택 15초판 | KoalaStudyMate-Trial-15s-9x16.mp4 | `promo/storyboards/trial15.md` | 0~1초 혜택 카드 |
+| 기본 30초판 | KoalaStudyMate-30s-9x16.mp4 | `Script30` (`promo/src/script30.tsx`) | 엔드카드 |
 | 방학 30초판 4:5 / 16:9 | KoalaStudyMate-Trial-30s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial30.md` | 0~1초 방학 화면 |
 | 혜택 15초판 4:5 / 16:9 | KoalaStudyMate-Trial-15s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial15.md` | 0~1초 혜택 카드 |
-| 6초 범퍼 4:5 / 16:9 | KoalaStudyMate-Trial-6s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial6.md` | 엔드카드 |
+| 6초 범퍼 9:16 / 4:5 / 16:9 | KoalaStudyMate-Trial-6s-9x16.mp4 / -4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial6.md` | 엔드카드 |
 
 4:5는 인스타 피드, 16:9는 유튜브 일반 영상·광고용이다. 게시글은 같은 길이의 아래 문구를 그대로 쓴다(16:9에서는 `#Shorts`를 뺀다).
 
@@ -37,7 +39,7 @@ Summer holidays? Keep their spelling sharp 🐨 Premium free for 1 month
 ```
 Don't let spelling slide over the summer holidays.
 
-Koala Study Mate turns your child's own word list into flashcards, quizzes and spelling practice. Snap a photo of the homework list and the words are ready to learn. Every right answer earns coins to dress up their koala and decorate its room.
+Koala Study Mate turns your child's own word list into flashcards, quizzes and spelling practice. Snap a photo of the homework list and the words are ready to learn. There is NAPLAN-style practice for Years 3, 5, 7 and 9, too, plus a koala to dress up and a room to decorate.
 
 🎁 Try Premium FREE for 1 month
 ✓ No card needed
@@ -46,6 +48,7 @@ Koala Study Mate turns your child's own word list into flashcards, quizzes and s
 
 For Australian primary and high school students (Years 3–12).
 
+Independent practice, not affiliated with ACARA.
 Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #KoalaStudyMate #SpellingPractice #SummerHolidays #AustralianParents #HomeLearning #Vocabulary #PrimarySchool #Shorts
@@ -55,11 +58,12 @@ Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 ```
 Summer holidays = no spelling slide 🐨☀️
 
-Snap their word list → flashcards, quizzes and spelling, all from their own words. Right answers earn coins to decorate their koala's room.
+Snap their word list → flashcards, quizzes and spelling, all from their own words. Plus NAPLAN-style practice for Years 3, 5, 7 and 9, and a koala's room to decorate.
 
 🎁 Premium FREE for 1 month: no card needed, start by 31 Jan.
 Link in bio 👉 koalastudymate.com
 
+Independent practice, not affiliated with ACARA.
 Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #KoalaStudyMate #SpellingPractice #SummerHolidays #AustralianParents #AussieMums #HomeLearning #Vocabulary #PrimarySchool #LearningIsFun #KidsLearning
@@ -67,7 +71,8 @@ Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ### TikTok
 ```
-Keep their spelling sharp these holidays 🐨☀️ Snap the word list, learn it, earn coins, decorate the room. Premium free for 1 month, no card needed, start by 31 Jan. koalastudymate.com
+Keep their spelling sharp these holidays 🐨☀️ Snap the word list, learn it, try NAPLAN-style practice, decorate the koala's room. Premium free for 1 month, no card needed, start by 31 Jan. koalastudymate.com
+Independent practice, not affiliated with ACARA.
 Music: "Carefree" by Kevin MacLeod, CC BY 4.0
 #KoalaStudyMate #SpellingPractice #SummerHolidays #AustralianParents #HomeLearning #LearnOnTikTok
 ```
@@ -83,13 +88,14 @@ Premium FREE for 1 month, no card 🐨 Koala Study Mate
 
 ### YouTube Shorts 설명
 ```
-Snap their word list, quiz it, spell it, earn coins and decorate the koala's room.
+Snap their word list, quiz it, spell it, try NAPLAN-style practice, and decorate the koala's room.
 
 🎁 Premium FREE for 1 month
 ✓ No card needed
 ✓ Start by 31 January
 👉 koalastudymate.com
 
+Independent practice, not affiliated with ACARA.
 Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #KoalaStudyMate #SpellingPractice #AustralianParents #HomeLearning #Vocabulary #Shorts
@@ -99,9 +105,10 @@ Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 ```
 1 month of Premium, free. No card. 🐨🎁
 
-Snap → quiz → spell → earn coins → decorate the room.
+Snap → quiz → spell → NAPLAN-style practice → decorate the koala's room.
 Start by 31 Jan 👉 link in bio (koalastudymate.com)
 
+Independent practice, not affiliated with ACARA.
 Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 
 #KoalaStudyMate #SpellingPractice #AustralianParents #HomeLearning #Vocabulary #KidsLearning
@@ -109,7 +116,8 @@ Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0
 
 ### TikTok
 ```
-Premium free for 1 month, no card 🐨 Snap their word list, quiz it, spell it, earn coins, decorate the room. Start by 31 Jan. koalastudymate.com
+Premium free for 1 month, no card 🐨 Snap their word list, quiz it, spell it, try NAPLAN-style practice, decorate the koala's room. Start by 31 Jan. koalastudymate.com
+Independent practice, not affiliated with ACARA.
 Music: "Carefree" by Kevin MacLeod, CC BY 4.0
 #KoalaStudyMate #SpellingPractice #AustralianParents #HomeLearning
 ```
@@ -119,7 +127,7 @@ Music: "Carefree" by Kevin MacLeod, CC BY 4.0
 ## 영상 내레이션 원문 (참고)
 | 영상 | 내레이션 |
 |---|---|
-| 방학 30초판 | Summer holidays are here. Don't let their spelling slide. / Try Koala Study Mate Premium free for a whole month. No card needed. / Snap any word list, and the words are ready to learn. / Flashcards, quizzes and spelling, all from their own words. / Every right answer earns coins, to dress up their koala and decorate the room. / Start free by the thirty-first of January. |
-| 혜택 15초판 | Premium, free for a month. No card. / Snap their word list, quiz it, spell it, earn coins, and decorate the koala's room. / Start free by the thirty-first of January. |
+| 방학 30초판 | Summer holidays are here. Don't let their spelling slide. / Try Koala Study Mate Premium free for a whole month. No card needed. / Snap any word list, and the words are ready to learn. / Flashcards, quizzes and spelling, all from their own words. / Dress up their koala and decorate the room. / Start free by the thirty-first of January. |
+| 혜택 15초판 | Premium, free for a month. No card. / Snap their word list, quiz it, spell it. / Decorate the koala's room. / Start free by the thirty-first of January. |
 
 내레이션 원본 목록은 `promo/scripts/v2/trial-lines.json`이고, 생성은 `node promo/scripts/v2/tts.mjs <lines.json> <outdir>`로 한다(ElevenLabs 'Koala - Aussie Mum', 키는 클라우드 환경 비밀값).

@@ -12,6 +12,7 @@ import quiz from "./data/quiz.json";
 import spell from "./data/spell.json";
 import wardrobe from "./data/wardrobe.json";
 import house from "./data/house.json";
+import naplan from "./data/naplan.json";
 
 const FPS = 30;
 export type Tap = { t: number; x: number; y: number; drag?: number[] };
@@ -86,35 +87,6 @@ export const Caption: React.FC<{ text: string; y?: number; delay?: number; size?
         {parts.map((p, i) => (p.startsWith("*") ? <span key={i} style={{ color: GOLD }}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>))}
       </div>
     </div>
-  );
-};
-
-// ---------- coin counter for the quiz result (never cut short) ----------
-export const CoinCounter: React.FC<{ to: number }> = ({ to }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig();
-  const v = Math.round(interpolate(f, [6, 40], [0, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }));
-  const s = spring({ frame: f, fps, config: { damping: 10, mass: 0.6 } });
-  return (
-    <div style={{ position: "absolute", top: 1336, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${s})` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 22, background: "#fff8e6", borderRadius: 40, padding: "6px 34px 6px 18px", boxShadow: "0 6px 0 #e2a000, 0 12px 24px rgba(0,0,0,0.2)", fontFamily: FONT, fontWeight: 700, fontSize: 70, color: "#b77600" }}>
-        <CoinDot size={78} /> +{v}
-      </div>
-    </div>
-  );
-};
-export const CoinDot: React.FC<{ size: number }> = ({ size }) => (
-  <div style={{ width: size, height: size, borderRadius: size / 2, background: "radial-gradient(circle at 35% 30%, #fff3b0 0%, #ffd23f 40%, #e2a000 100%)", border: `${size / 13}px solid #c98a00`, boxSizing: "border-box", boxShadow: `0 ${size / 16}px 0 #a06d00` }} />
-);
-export const CoinRain: React.FC<{ n?: number }> = ({ n = 16 }) => {
-  const f = useCurrentFrame();
-  return (
-    <>
-      {Array.from({ length: n }).map((_, i) => {
-        const x = 60 + ((i * 397) % 960), d = (i % 5) * 4, sp = 28 + (i % 4) * 7;
-        const y = -120 + (f - d) * sp; const o = interpolate(f - d, [0, 4, 40, 50], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-        return <div key={i} style={{ position: "absolute", left: x, top: y, opacity: o, transform: `rotate(${(f + i * 20) * 6}deg) scaleX(${0.6 + 0.4 * Math.abs(Math.sin((f + i) / 4))})` }}><CoinDot size={70} /></div>;
-      })}
-    </>
   );
 };
 
@@ -240,13 +212,11 @@ export const Script30: React.FC = () => {
       </Sequence>
       <Sequence from={res} durationInFrames={S5 - res}>
         <Screen>
-        <Cut clip="quiz.mp4" data={quiz} from={13.75} dur={S5 - res} taps="none" />
-        <CoinRain />
-        <CoinCounter to={50} />
+        <Cut clip="naplan.mp4" data={naplan} from={4.5} rate={1.5} dur={S5 - res} />
         </Screen>
       </Sequence>
 
-      {/* room: buy an outfit with coins, then decorate (time-lapse) */}
+      {/* room: try on an outfit, then decorate (time-lapse) */}
       <Sequence from={wd} durationInFrames={45}>
         <Screen>
         <Cut clip="wardrobe.mp4" data={wardrobe} from={0.9} rate={2.0} dur={45} />
@@ -261,8 +231,9 @@ export const Script30: React.FC = () => {
       {/* captions in the top band, timed with the narration */}
       <Sequence from={S2 + 6} durationInFrames={S3 - S2 - 6}><Caption text="*Snap it* — words found!" y={CAP_Y} /></Sequence>
       <Sequence from={S3 + 2} durationInFrames={S4 - S3 - 2}><Caption text="Words become *flashcards*" y={CAP_Y} /></Sequence>
-      <Sequence from={S4 + 2} durationInFrames={S5 - S4 - 2}><Caption text="Quiz it. Spell it. *Earn coins!*" y={CAP_Y} /></Sequence>
-      <Sequence from={S5 - 3} durationInFrames={S6 - S5 + 3}><Caption text="Spend coins. *Decorate the room!*" y={CAP_Y} /></Sequence>
+      <Sequence from={S4 + 2} durationInFrames={res - S4 - 2}><Caption text="Quiz it. *Spell it!*" y={CAP_Y} /></Sequence>
+      <Sequence from={res} durationInFrames={S5 - 3 - res}><Caption text="*NAPLAN-style* practice" y={CAP_Y} /></Sequence>
+      <Sequence from={S5 - 3} durationInFrames={S6 - S5 + 3}><Caption text="Dress up. *Decorate the room!*" y={CAP_Y} /></Sequence>
 
       <Sequence from={S6} durationInFrames={120}><EndCard /></Sequence>
 
@@ -271,8 +242,8 @@ export const Script30: React.FC = () => {
       <Sequence from={9}><Audio src={staticFile("audio/vo1.wav")} /></Sequence>
       <Sequence from={S2 + 6}><Audio src={staticFile("audio/vo2.wav")} /></Sequence>
       <Sequence from={S3 + 2}><Audio src={staticFile("audio/vo3.wav")} /></Sequence>
-      <Sequence from={S4 + 2}><Audio src={staticFile("audio/vo4.wav")} /></Sequence>
-      <Sequence from={S5 - 3}><Audio src={staticFile("audio/vo5.wav")} /></Sequence>
+      <Sequence from={S4 + 2}><Audio src={staticFile("audio/trial/tr4.wav")} /></Sequence>
+      <Sequence from={S5 + 4}><Audio src={staticFile("audio/trial/tr5b.wav")} /></Sequence>
       <Sequence from={726}><Audio src={staticFile("audio/vo6.wav")} /></Sequence>
       {/* effects */}
       <Sequence from={90}><Audio src={staticFile("audio/shutter.wav")} volume={0.9} /></Sequence>
@@ -282,8 +253,8 @@ export const Script30: React.FC = () => {
       <Sequence from={S3 + 48 + at(3.82, 2.2)}><Audio src={staticFile("audio/flip.wav")} volume={0.6} /></Sequence>
       <Sequence from={qPlay + at(2.31, 2.27) + 2}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
       <Sequence from={sp + at(3.87, 2.3, 1.15) + 2}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
-      {[0, 8, 16, 24, 32].map((d) => <Sequence key={d} from={res + 4 + d}><Audio src={staticFile("audio/coin.wav")} volume={0.45} /></Sequence>)}
-      <Sequence from={wd + at(2.02, 0.9, 2.0)}><Audio src={staticFile("audio/coin.wav")} volume={0.5} /></Sequence>
+      <Sequence from={res + at(5.878, 4.5, 1.5)}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
+      <Sequence from={wd + at(2.02, 0.9, 2.0)}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>
       {["p1", "p2", "p3", "p4", "p5"].map((k) => {
         const t = (house as any).marks[k] - 0.15;
         return <Sequence key={k} from={hs + at(t, HF, HR)}><Audio src={staticFile("audio/place.wav")} volume={0.8} /></Sequence>;

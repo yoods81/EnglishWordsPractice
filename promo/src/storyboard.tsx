@@ -3,12 +3,12 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, Audio, Img, Sequence, cancelRender, continueRender, delayRender, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT, FontFace } from "./kit";
-import { CoinCounter, CoinRain, Cut, Tap } from "./script30";
+import { Cut, Tap } from "./script30";
 import { BG, INK, MINT, Music } from "./trial";
 import { Card } from "./cards";
 import { Format, LAYOUTS, Layout } from "./layout";
 
-export type CutSpec = { clip: string; from: number; rate: number; start: number; dur: number; taps: Tap[]; coins?: number };
+export type CutSpec = { clip: string; from: number; rate: number; start: number; dur: number; taps: Tap[] };
 export type SceneSpec = { start: number; dur: number; card?: string; cuts?: CutSpec[]; caption?: { text: string; start: number } };
 export type Board = {
   format: Format; frames: number; scenes: SceneSpec[]; loud: number;
@@ -75,7 +75,6 @@ export const Storyboard: React.FC<any> = (props) => {
                 <Sequence key={j} from={c.start} durationInFrames={c.dur}>
                   <AppScreen L={L}>
                     <Cut clip={`${c.clip}.mp4`} data={{ taps: c.taps }} from={c.from} rate={c.rate} dur={c.dur} ring={L.ring} />
-                    {c.coins ? <><CoinRain /><CoinCounter to={c.coins} /></> : null}
                   </AppScreen>
                 </Sequence>
               ))}
