@@ -19,7 +19,7 @@
     gotit: { n: 4, en: "Got it!", ko: "익혔어요" },
   };
   const DOMAINS = ["numeracy", "conventions", "reading"];
-  const domainName = (d) => (d === "numeracy" ? L("Numeracy", "수리력") : L("Conventions of Language", "언어 규칙"));
+  const domainName = (d) => (d === "numeracy" ? L("Numeracy", "수리력") : d === "reading" ? L("Reading", "읽기") : L("Conventions of Language", "언어 규칙"));
   const U = () => window.NaplanUI;
   const strandName = (k) => (U() ? U().strandName(k) : k);
   const slot = () => (U() ? U().slot() : 0);
