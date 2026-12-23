@@ -163,13 +163,13 @@ export const CAP_Y = 62;
 export const at = (src: number, from: number, rate = 1) => Math.round(((src - from) / rate) * FPS);
 
 export const Script30: React.FC = () => {
-  // Scene starts (frames): 1 hook 0 · 2 extract 120 · 3 cards 270 · 4 quiz 420 · 5 room 630 · 6 end 780
-  const S2 = 120, S3 = 270, S4 = 420, S5 = 630, S6 = 780;
+  // Scene starts (frames): 1 hook 0 · 2 extract 120 · 3 cards 270 · 4 quiz 420 · 5 room 655 · 6 end 780
+  const S2 = 120, S3 = 270, S4 = 420, S5 = 655, S6 = 780;
   // scene 4 cuts
-  const qHold = S4, qPlay = S4 + 30, sp = qPlay + 58, res = sp + 60;
+  const qPlay = S4, sp = qPlay + 38, res = sp + 42;
   // scene 5 cuts
   const wd = S5, hs = S5 + 45;
-  const HF = 13.2, HR = 4.7; // house time-lapse
+  const HF = 13.2, HR = 5.3; // house time-lapse
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: FONT }}>
       <FontFace />
@@ -194,25 +194,20 @@ export const Script30: React.FC = () => {
         </Screen>
       </Sequence>
 
-      {/* quiz: hold the question for a beat, then the right answer */}
-      <Sequence from={qHold} durationInFrames={30}>
+      {/* quiz: the right answer */}
+      <Sequence from={qPlay} durationInFrames={38}>
         <Screen>
-        <Cut clip="quiz.mp4" data={quiz} from={2.26} rate={0.01} dur={30} taps="none" />
+        <Cut clip="quiz.mp4" data={quiz} from={2.27} dur={38} tapFilter={(t) => t.t < 3.5} />
         </Screen>
       </Sequence>
-      <Sequence from={qPlay} durationInFrames={58}>
+      <Sequence from={sp} durationInFrames={42}>
         <Screen>
-        <Cut clip="quiz.mp4" data={quiz} from={2.27} dur={58} tapFilter={(t) => t.t < 3.5} />
-        </Screen>
-      </Sequence>
-      <Sequence from={sp} durationInFrames={60}>
-        <Screen>
-        <Cut clip="spell.mp4" data={spell} from={2.3} rate={1.15} dur={60} />
+        <Cut clip="spell.mp4" data={spell} from={2.3} rate={1.6} dur={42} />
         </Screen>
       </Sequence>
       <Sequence from={res} durationInFrames={S5 - res}>
         <Screen>
-        <Cut clip="naplan.mp4" data={naplan} from={4.5} rate={1.5} dur={S5 - res} />
+        <Cut clip="naplan.mp4" data={naplan} from={4.4} dur={S5 - res} />
         </Screen>
       </Sequence>
 
@@ -243,6 +238,7 @@ export const Script30: React.FC = () => {
       <Sequence from={S2 + 6}><Audio src={staticFile("audio/vo2.wav")} /></Sequence>
       <Sequence from={S3 + 2}><Audio src={staticFile("audio/vo3.wav")} /></Sequence>
       <Sequence from={S4 + 2}><Audio src={staticFile("audio/trial/tr4.wav")} /></Sequence>
+      <Sequence from={res + 8}><Audio src={staticFile("audio/trial/np1.wav")} /></Sequence>
       <Sequence from={S5 + 4}><Audio src={staticFile("audio/trial/tr5b.wav")} /></Sequence>
       <Sequence from={726}><Audio src={staticFile("audio/vo6.wav")} /></Sequence>
       {/* effects */}
@@ -252,8 +248,8 @@ export const Script30: React.FC = () => {
       <Sequence from={S3 + 48 + at(2.47, 2.2)}><Audio src={staticFile("audio/word.wav")} volume={0.9} /></Sequence>
       <Sequence from={S3 + 48 + at(3.82, 2.2)}><Audio src={staticFile("audio/flip.wav")} volume={0.6} /></Sequence>
       <Sequence from={qPlay + at(2.31, 2.27) + 2}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
-      <Sequence from={sp + at(3.87, 2.3, 1.15) + 2}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
-      <Sequence from={res + at(5.878, 4.5, 1.5)}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
+      <Sequence from={sp + at(3.87, 2.3, 1.6) + 2}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
+      <Sequence from={res + at(5.878, 4.4)}><Audio src={staticFile("audio/success.wav")} volume={0.55} /></Sequence>
       <Sequence from={wd + at(2.02, 0.9, 2.0)}><Audio src={staticFile("audio/pop.wav")} volume={0.5} /></Sequence>
       {["p1", "p2", "p3", "p4", "p5"].map((k) => {
         const t = (house as any).marks[k] - 0.15;

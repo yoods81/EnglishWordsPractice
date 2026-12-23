@@ -6,7 +6,7 @@ export const FPS = 30, FORMATS = ["9x16", "4x5", "16x9"], CARDS = ["holiday", "o
 export const TAIL = 0.55; // every sound stops this long before the end
 const fr = (s) => Math.round(s * FPS);
 export const wavLength = (f) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString());
-export const estimate = (text) => text.length / 20; // seconds, for lines that have no recording yet
+export const estimate = (text) => text.length / 20 + (text.match(/\d+/g) || []).length * 0.55; // seconds, for lines that have no recording yet
 
 // Wording the owner has ruled out (auto-billing, "free until", coins: parents see these ads, gambling emoji).
 const BANNED = [/auto[- ]?(renew|bill|charge|pay)/i, /cancel (any ?time|before)/i, /unless you cancel/i, /자동\s*결제/, /해지.*결제/, /free until/i, /\bcoins?\b/i, /코인/, /[\u{1F3B4}\u{1F3B2}\u{1F0CF}\u{1F3B0}\u2660-\u2667]/u];

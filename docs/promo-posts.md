@@ -127,7 +127,7 @@ Music: "Carefree" by Kevin MacLeod, CC BY 4.0
 ## 영상 내레이션 원문 (참고)
 | 영상 | 내레이션 |
 |---|---|
-| 방학 30초판 | Summer holidays are here. Don't let their spelling slide. / Try Koala Study Mate Premium free for a whole month. No card needed. / Snap any word list, and the words are ready to learn. / Flashcards, quizzes and spelling, all from their own words. / Dress up their koala and decorate the room. / Start free by the thirty-first of January. |
-| 혜택 15초판 | Premium, free for a month. No card. / Snap their word list, quiz it, spell it. / Decorate the koala's room. / Start free by the thirty-first of January. |
+| 방학 30초판 | Summer holidays are here. Don't let their spelling slide. / Try Koala Study Mate Premium free for a whole month. No card needed. / Snap any word list, and the words are ready to learn. / Flashcards, quizzes and spelling, all from their own words. / Plus NAPLAN-style practice for Years 3, 5, 7 and 9. / Dress up their koala and decorate the room. / Start free by the thirty-first of January. |
+| 혜택 15초판 | Premium, free for a month. No card. / Snap their word list, quiz it, spell it. / Plus NAPLAN-style practice for Years 3, 5, 7 and 9. / Decorate the koala's room. / Start free by the thirty-first of January. |
 
 내레이션 원본 목록은 `promo/scripts/v2/trial-lines.json`이고, 생성은 `node promo/scripts/v2/tts.mjs <lines.json> <outdir>`로 한다(ElevenLabs 'Koala - Aussie Mum', 키는 클라우드 환경 비밀값).
