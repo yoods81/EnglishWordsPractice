@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
 import { createHash } from "node:crypto";
+import { naplanPages } from "./naplan-pages.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://koalastudymate.com";
@@ -123,10 +124,13 @@ PAGES.push({
   }
 }
 
-// ---- hub ----
-const hubItems = PAGES.map((p) => `<a class="hub-card" href="/${p.slug}"><b>${esc(p.name)}</b><span>${esc(p.h1)}</span></a>`).join("");
+// ---- NAPLAN pages (scripts/naplan-pages.mjs) ----
+const NAPLAN = naplanPages(root, esc);
 
-const footer = `<footer class="site"><a href="/">Home</a><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/learn">Free lists</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>`;
+// ---- hub ----
+const hubItems = `<a class="hub-card" href="/naplan-practice"><b>NAPLAN practice</b><span>Sample questions and test times for Years 3, 5, 7 and 9</span></a>` + PAGES.map((p) => `<a class="hub-card" href="/${p.slug}"><b>${esc(p.name)}</b><span>${esc(p.h1)}</span></a>`).join("");
+
+const footer = `<footer class="site"><a href="/">Home</a><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/learn">Free lists</a><a href="/naplan-practice">NAPLAN practice</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>`;
 const head = (slug, title, desc) => `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -179,6 +183,32 @@ ${p.body}
 `);
 }
 
+for (const p of NAPLAN) {
+  const url = `${SITE}/${p.slug}`;
+  const trail = [["Free lists", `${SITE}/learn`], ["NAPLAN practice", `${SITE}/naplan-practice`], ...(p.slug === "naplan-practice" ? [] : [[p.crumb, url]])];
+  const ld = JSON.stringify([
+    { "@context": "https://schema.org", "@type": "LearningResource", name: p.title, description: p.desc, url, inLanguage: "en-AU",
+      isAccessibleForFree: true, educationalLevel: p.level, learningResourceType: "Practice questions",
+      provider: { "@type": "Organization", name: "Koala Study Mate", url: SITE } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
+  ]);
+  writeFileSync(join(root, "public", `${p.slug}.html`), `${head(p.slug, p.title, p.desc)}
+  <link rel="stylesheet" href="/css/naplan-page.css" />
+  <script type="application/ld+json">${ld}</script>
+</head>
+<body>
+${generated}
+  ${headerHtml}
+  <main class="wrap learn nx">
+    ${p.main}
+  </main>
+  ${footer}
+  <script src="/js/naplan-page.js" defer></script>
+</body>
+</html>
+`);
+}
+
 writeFileSync(join(root, "public", "learn.html"), `${head("learn", "Free Word Lists and Times Tables Chart for Years 4–6", "Free spelling, vocabulary, homophone and synonym lists plus a times tables chart for Australian primary students in Years 4 to 6, from Koala Study Mate.")}
 </head>
 <body>
@@ -195,7 +225,7 @@ ${generated}
 </html>
 `);
 
-const urls = [["", "weekly", "1.0"], ["learn", "monthly", "0.8"], ...PAGES.map((p) => [p.slug, "monthly", "0.7"]),
+const urls = [["", "weekly", "1.0"], ["learn", "monthly", "0.8"], ...NAPLAN.map((p) => [p.slug, "weekly", "0.9"]), ...PAGES.map((p) => [p.slug, "monthly", "0.7"]),
   ["about", "monthly", "0.8"], ["pricing", "monthly", "0.8"], ["faq", "monthly", "0.8"], ["privacy", "yearly", "0.3"], ["terms", "yearly", "0.3"]];
 // <lastmod> = the day the page's HTML last really changed (Sydney). scripts/sitemap-dates.json remembers each page's
 // content hash and date, so a deploy that changes nothing keeps the old dates.
@@ -211,4 +241,4 @@ writeFileSync(datesPath, `${JSON.stringify(dates, null, 2)}\n`);
 writeFileSync(join(root, "public", "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([s, f, pr]) =>
     `  <url><loc>${SITE}/${s}</loc><lastmod>${dates[s || "index"].date}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
-console.log(`Learn pages: ${PAGES.length + 1}, sitemap URLs: ${urls.length}`);
+console.log(`Learn pages: ${PAGES.length + 1}, NAPLAN pages: ${NAPLAN.length}, sitemap URLs: ${urls.length}`);

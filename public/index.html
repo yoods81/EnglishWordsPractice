@@ -42,7 +42,7 @@
   <!-- First-visit landing (#intro): show it only to someone who has never used the app on this device and didn't
        arrive from an email/checkout link. Anything stored by the app (ywp_* besides theme/language) means "been here";
        ywp_intro_pending keeps showing it to a new visitor until they go in (ywp_intro_done, js/intro.js). -->
-  <script>try{(function(){var L=localStorage,d=document.documentElement;if(L.getItem("ywp_lang_v1")==="ko")d.lang="ko";if(L.getItem("ywp_intro_done"))return;if(/[?&](join|verify|reset|checkout|closed|tts|trial)=/.test(location.search)||location.hash)return;if(!L.getItem("ywp_intro_pending")){for(var i=0;i<L.length;i++){var k=L.key(i);if(/^ywp_/.test(k)&&!/^ywp_(theme|lang)_/.test(k))return;}L.setItem("ywp_intro_pending","1");}d.classList.add("intro-on");})();}catch(e){}</script>
+  <script>try{(function(){var L=localStorage,d=document.documentElement;if(L.getItem("ywp_lang_v1")==="ko")d.lang="ko";if(L.getItem("ywp_intro_done"))return;if(/[?&](join|verify|reset|checkout|closed|tts|trial|naplan)=/.test(location.search)||location.hash)return;if(!L.getItem("ywp_intro_pending")){for(var i=0;i<L.length;i++){var k=L.key(i);if(/^ywp_/.test(k)&&!/^ywp_(theme|lang)_/.test(k))return;}L.setItem("ywp_intro_pending","1");}d.classList.add("intro-on");})();}catch(e){}</script>
   <link rel="stylesheet" href="css/intro.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/koala-house.css" />
@@ -135,7 +135,7 @@
       </div>
       <p class="intro-more"><a href="/pricing"><span class="t-en">Compare all plans →</span><span class="t-ko" lang="ko">요금제 자세히 보기 →</span></a></p>
       <div class="intro-end"><button type="button" class="intro-cta intro-cta-caps intro-end-trial" data-intro-trial>START FREE</button><button type="button" class="intro-cta intro-end-std" data-intro-start><span class="t-en">Start free — no card needed</span><span class="t-ko" lang="ko">무료로 시작하기 — 카드 필요 없음</span></button></div>
-      <footer class="intro-foot"><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/learn">Free lists</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+      <footer class="intro-foot"><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/learn">Free lists</a><a href="/naplan-practice">NAPLAN practice</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
     </div>
   </div>
   <noscript>

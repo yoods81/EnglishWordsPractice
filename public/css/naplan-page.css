@@ -1,0 +1,52 @@
+/* Public NAPLAN search pages (scripts/naplan-pages.mjs). Loaded after pages.css + about.css + learn.css. */
+:root{--nx-opt:#e2f5ee;--nx-opt-sh:#b5e0d2;--nx-ok:#bff3d6;--nx-ok-sh:#6fcf9b;--nx-no:#ffe0d9;--nx-no-sh:#f0b3a5;--nx-gold:#fff1c4;--nx-gold-tx:#6b4700}
+@media (prefers-color-scheme: dark){:root{--nx-opt:#29433b;--nx-opt-sh:#16302a;--nx-ok:#1f6b4b;--nx-ok-sh:#124a33;--nx-no:#6b352b;--nx-no-sh:#4a221b;--nx-gold:#4a3a10;--nx-gold-tx:#ffe6a3}}
+main.learn.nx{max-width:980px}
+.nx h2{font-size:23px;margin:44px 0 12px}
+.nx h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+.nx-go{margin:14px 0 0}
+.nx-cta{display:inline-block;background:#22c9a3;color:#06382d;font:700 18px var(--font);padding:13px 26px;border-radius:14px;text-decoration:none;box-shadow:0 4px 0 #0b7e65}
+.nx-small{font-size:13px;color:var(--muted);margin:10px 0 0}
+.nx-koala{display:none}
+.nx-dday{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;background:var(--nx-gold);color:var(--nx-gold-tx);border-radius:18px;padding:14px 18px;margin:22px 0 0;font-size:16px}
+.nx-dday[hidden]{display:none}
+.nx-dday b{font:700 28px/1.3 var(--font)}
+.nx-grid{display:grid;gap:14px}
+.nx-grid>*{min-width:0}
+.nx-card{background:var(--card);border-radius:18px;box-shadow:0 3px 0 var(--mint);padding:18px}
+.nx-card p{margin:0}
+.nx-card ul{margin:6px 0 0;padding-left:20px}
+.nx-year{display:block;color:var(--text);text-decoration:none}
+.nx-year b{display:block;font:700 22px/1.3 var(--font);color:var(--accent-dark)}
+.nx-year span{display:block;color:var(--muted);font-size:15px;line-height:1.5}
+.nx-year i{display:block;font-style:normal;font-weight:700;color:var(--accent-dark);margin-top:8px}
+.nx-table{border-collapse:collapse;width:100%;background:var(--card);border-radius:18px;box-shadow:0 3px 0 var(--mint);overflow:hidden;font-size:15px}
+.nx-table th,.nx-table td{padding:12px 6px;text-align:center}
+.nx-table th:first-child{text-align:left;padding-left:16px}
+.nx-table thead th{background:#22c9a3;color:#06382d;font-family:var(--font)}
+.nx-table tbody tr:nth-child(even)>*{background:rgba(34,201,163,.08)}
+.nx .nx-area{color:var(--accent-dark);font-weight:700;font-size:14px;margin:0 0 6px}
+.nx .nx-text{background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:16px}
+.nx .nx-stem{font:600 18px/1.5 "Segoe UI","Trebuchet MS",Verdana,sans-serif;margin:0 0 12px}
+.nx-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.nx-opts.nx-one{grid-template-columns:1fr}
+.nx-opts button{font:600 17px/1.35 "Segoe UI","Trebuchet MS",Verdana,sans-serif;color:var(--text);background:var(--nx-opt);border:0;border-radius:12px;padding:12px 14px;min-height:50px;text-align:left;cursor:pointer;box-shadow:0 3px 0 var(--nx-opt-sh)}
+.nx-opts .nx-ok{background:var(--nx-ok);box-shadow:0 3px 0 var(--nx-ok-sh)}
+.nx-opts .nx-no{background:var(--nx-no);box-shadow:0 3px 0 var(--nx-no-sh)}
+.nx-opts button:focus-visible,.nx-cta:focus-visible,.nx-year:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
+.nx-exp p{margin-top:12px;font-size:16px}
+.nx-after{margin:26px 0 0}
+.nx-faq{margin:0}
+.nx-faq dt{font-weight:700;margin-top:18px}
+.nx-faq dd{margin:4px 0 0;color:var(--muted)}
+.nx-links{list-style:none;padding:0;margin:0}
+.nx-links a{display:inline-block;padding:8px 0;font-weight:700}
+.nx .nx-disc{font-size:13px;color:var(--muted);margin:36px 0 0}
+@media (min-width:700px){
+  .nx h2{font-size:28px}
+  .nx-hero{display:grid;grid-template-columns:1fr 200px;gap:28px;align-items:center}
+  .nx-koala{display:block;width:200px;height:auto}
+  .nx-g3{grid-template-columns:repeat(3,1fr)}
+  .nx-g4{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){.nx-g4{grid-template-columns:repeat(4,1fr)}}

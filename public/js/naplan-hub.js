@@ -26,13 +26,19 @@
     try { lv = (savedLevels && savedLevels.en) || currentLevel; } catch (e) { /* app.js not ready */ }
     return LEVEL_YEAR[lv] || 3;
   }
+  // Year from a public NAPLAN page (/?naplan=5): used for this visit and this child only, until a year is tapped.
+  // Not saved for members, so the link can't change the year a child has chosen.
+  let link = null; // { year, who }
+  const who = () => `${(typeof currentUser !== "undefined" && currentUser && currentUser.id) || ""}:${typeof activeProfileNum === "number" ? activeProfileNum : 0}`;
   function targetYear() {
+    if (link && link.who === who()) return link.year;
     let y = null;
     try { y = progress && progress.naplanYear; } catch (e) { /* ignore */ }
     return ALL_YEARS.includes(y) ? y : defaultYear();
   }
   function setTargetYear(y) {
     if (!ALL_YEARS.includes(y)) return;
+    link = null;
     try { progress.naplanYear = y; saveProgress(); } catch (e) { /* storage unavailable: keep for this visit only */ }
   }
   const liveYears = () => (meta && Array.isArray(meta.years) ? meta.years : [3, 5]);
@@ -184,6 +190,13 @@
     },
     targetYear,
     setTargetYear,
+    openLink(year) {
+      if (ALL_YEARS.includes(year)) {
+        if (typeof currentUser !== "undefined" && currentUser) link = { year, who: who() };
+        else setTargetYear(year);
+      }
+      loadMeta().then(() => { if (isOpen()) { goToTab("naplan"); window.scrollTo(0, 0); } });
+    },
     // Phase 3 (Practice) and Phase 5 (Full Test) set this: ({ mode, year, domain }) => void
     onStart: null,
     get meta() { return meta; },

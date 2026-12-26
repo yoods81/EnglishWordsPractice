@@ -6987,6 +6987,7 @@ async function restoreSession() {
   koalaAfterLogin();
   handleJoinLink();
   restoreViewAfterReload(true);
+  handleNaplanLink();
 }
 
 // The /pricing page links to /?join=free or /?join=premium. Signed out: open
@@ -7003,6 +7004,14 @@ function handleJoinLink() {
     return;
   }
   if (join !== "free" && currentUser.role === "free") document.getElementById("auth-menu-premium-btn").click();
+}
+// The public NAPLAN pages link to /?naplan=3|5|7|9 (that year) or /?naplan=open.
+function handleNaplanLink() {
+  const v = new URLSearchParams(location.search).get("naplan");
+  if (!v) return;
+  history.replaceState(history.state, "", location.pathname + location.hash);
+  const go = () => { if (window.NaplanHub) NaplanHub.openLink(Number(v)); }; // js/naplan-hub.js loads after this file
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 }
 // Links in the trial emails: /?trial=continue (add a card) and Stripe's return /?trial=card.
 function handleTrialLink() {
