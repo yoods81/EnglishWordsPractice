@@ -1,6 +1,7 @@
 {
  "extract": [{ "s": "pop", "at": "found", "v": 0.5, "repeat": [0, 5, 10] }],
  "flash": [{ "s": "flip", "at": "tap3", "v": 0.6 }],
+ "flash2": [{ "s": "flip", "at": "tap3", "v": 0.6 }],
  "quiz": [{ "s": "success", "at": "tap2", "v": 0.55, "delay": 2 }],
  "spell": [{ "s": "success", "at": "tap2", "v": 0.55, "delay": 2 }],
  "wardrobe": [{ "s": "pop", "at": "tap2", "v": 0.5 }],

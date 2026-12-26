@@ -61,12 +61,85 @@ const EndWide: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Back to school (Term 1, 2027). Hook A: yellow to mint, a notebook and a pencil, the koala bounces in.
+const SCHOOL_BG = "linear-gradient(180deg, #fff3c4 0%, #f3f8d8 45%, #cdefe2 100%)";
+const Notebook: React.FC<{ x: number; y: number; w: number; s: number; r: number }> = ({ x, y, w, s, r }) => (
+  <svg viewBox="0 0 200 240" style={{ position: "absolute", left: x, top: y, width: w, transform: `scale(${s}) rotate(${r}deg)`, filter: "drop-shadow(0 12px 14px rgba(11,107,87,0.28))" }}>
+    <rect x="18" y="8" width="174" height="224" rx="16" fill="#0b7a62" />
+    <rect x="30" y="16" width="156" height="208" rx="10" fill="#fffdf4" />
+    {[62, 92, 122, 152, 182].map((l) => <line key={l} x1="62" x2="172" y1={l} y2={l} stroke="#bfe3d7" strokeWidth="5" strokeLinecap="round" />)}
+    <line x1="52" x2="52" y1="16" y2="224" stroke="#f7a58c" strokeWidth="3" />
+    {[40, 80, 120, 160, 200].map((h) => <g key={h}><circle cx="38" cy={h} r="6" fill="#d4e8e0" /><rect x="4" y={h - 5} width="36" height="10" rx="5" fill="#f5a623" /></g>)}
+  </svg>
+);
+const Pencil: React.FC<{ x: number; y: number; w: number; s: number; r: number }> = ({ x, y, w, s, r }) => (
+  <svg viewBox="0 0 60 300" style={{ position: "absolute", left: x, top: y, width: w, transform: `scale(${s}) rotate(${r}deg)`, filter: "drop-shadow(0 10px 12px rgba(120,80,0,0.28))" }}>
+    <rect x="8" y="6" width="44" height="40" rx="12" fill="#f58f7c" /><rect x="8" y="36" width="44" height="22" fill="#c9d6d1" />
+    <rect x="8" y="58" width="44" height="172" fill="#ffc73a" /><rect x="8" y="58" width="13" height="172" fill="#ffdc7d" /><rect x="39" y="58" width="13" height="172" fill="#eda51c" />
+    <path d="M8 230 L52 230 L30 292 Z" fill="#f8dfb4" /><path d="M22.5 271 L37.5 271 L30 292 Z" fill="#16312b" />
+  </svg>
+);
+const School: React.FC<{ koala?: number }> = ({ koala = 520 }) => {
+  const f = useCurrentFrame(); const t = usePop(2), n = usePop(6, 10), k = usePop(9, 7);
+  return (
+    <AbsoluteFill style={{ background: SCHOOL_BG, fontFamily: FONT, color: INK, overflow: "hidden" }}>
+      <div style={{ position: "absolute", top: 400, width: "100%", textAlign: "center", opacity: t, transform: `translateY(${(1 - t) * 40}px)`, whiteSpace: "nowrap" }}>
+        <div style={{ fontSize: 108, fontWeight: 700, letterSpacing: -1 }}>New school year?</div>
+        <div style={{ fontSize: 74, fontWeight: 700, color: MINT, marginTop: 14 }}>Start strong with their words</div>
+      </div>
+      <Notebook x={60} y={960} w={270} s={n} r={-10 + Math.sin(f / 11) * 2} />
+      <Pencil x={850} y={890} w={92} s={n} r={18 + Math.sin(f / 9) * 3} />
+      <Koala x={(1080 - koala) / 2} y={760 + (1 - k) * 160} w={koala} s={k} sway={3} />
+    </AbsoluteFill>
+  );
+};
+const SchoolWide: React.FC = () => {
+  const f = useCurrentFrame(); const t = usePop(2), n = usePop(6, 10), k = usePop(9, 7);
+  return (
+    <AbsoluteFill style={{ background: SCHOOL_BG, fontFamily: FONT, color: INK, overflow: "hidden" }}>
+      <Notebook x={50} y={630} w={210} s={n} r={-10 + Math.sin(f / 11) * 2} />
+      <Pencil x={620} y={590} w={72} s={n} r={18 + Math.sin(f / 9) * 3} />
+      <Koala x={175} y={270 + (1 - k) * 160} w={480} s={k} sway={3} />
+      <Right>
+        <div style={{ opacity: t, transform: `translateY(${(1 - t) * 40}px)` }}>
+          <div style={{ fontSize: 128, fontWeight: 700, letterSpacing: -1 }}>New school year?</div>
+          <div style={{ fontSize: 74, fontWeight: 700, color: MINT, marginTop: 14 }}>Start strong with their words</div>
+        </div>
+      </Right>
+    </AbsoluteFill>
+  );
+};
+// Hook C: big words and the koala only, everything on screen within 0.3 s (9 frames).
+const useQuick = () => { const f = useCurrentFrame(); const x = Math.min(1, (f + 3) / 9); return 1 - (1 - x) ** 3; };
+const Term1: React.FC = () => {
+  const f = useCurrentFrame(); const q = useQuick();
+  return (
+    <AbsoluteFill style={{ background: BG, fontFamily: FONT, color: INK }}>
+      <div style={{ position: "absolute", top: 370, width: "100%", textAlign: "center", opacity: q, transform: `scale(${0.8 + 0.2 * q})`, fontSize: 164, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, whiteSpace: "nowrap" }}>
+        <div>Start Term 1</div><div><span style={{ color: MINT }}>ahead</span> 🐨</div>
+      </div>
+      <Koala x={300} y={840} w={480} s={0.8 + 0.2 * q} sway={f > 9 ? 3 : 0} />
+    </AbsoluteFill>
+  );
+};
+const Term1Wide: React.FC = () => {
+  const f = useCurrentFrame(); const q = useQuick();
+  return (
+    <AbsoluteFill style={{ background: BG, fontFamily: FONT, color: INK }}>
+      <Koala x={190} y={250} w={520} s={0.8 + 0.2 * q} sway={f > 9 ? 3 : 0} />
+      <Right><div style={{ opacity: q, transform: `scale(${0.8 + 0.2 * q})`, fontSize: 176, fontWeight: 700, lineHeight: 1.1, letterSpacing: -2 }}><div>Start Term 1</div><div><span style={{ color: MINT }}>ahead</span> 🐨</div></div></Right>
+    </AbsoluteFill>
+  );
+};
+
 // `cut` = how many pixels of the 1920-tall card are hidden above the 4:5 window (the card's content must stay inside);
 // `short` = a slightly smaller version for 4:5 when it does not.
 // To add a card: add it here and to CARDS in .claude/skills/promo-video/scripts/storyboard.mjs.
 const CARDS: Record<string, { tall: React.FC; short?: React.FC; wide: React.FC; cut: number }> = {
   holiday: { tall: Holiday, short: () => <Holiday koala={430} />, wide: HolidayWide, cut: 140 },
   offer: { tall: Offer, wide: OfferWide, cut: 92 },
+  school: { tall: School, short: () => <School koala={440} />, wide: SchoolWide, cut: 260 },
+  term1: { tall: Term1, wide: Term1Wide, cut: 260 },
   end: { tall: TrialEnd, wide: EndWide, cut: 110 },
 };
 

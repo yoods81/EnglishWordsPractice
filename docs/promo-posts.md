@@ -25,6 +25,10 @@
 | 방학 30초판 4:5 / 16:9 | KoalaStudyMate-Trial-30s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial30.md` | 0~1초 방학 화면 |
 | 혜택 15초판 4:5 / 16:9 | KoalaStudyMate-Trial-15s-4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial15.md` | 0~1초 혜택 카드 |
 | 6초 범퍼 9:16 / 4:5 / 16:9 | KoalaStudyMate-Trial-6s-9x16.mp4 / -4x5.mp4 / -16x9.mp4 | `promo/storyboards/trial6.md` | 엔드카드 |
+| Back to school 30초 9:16 / 4:5 / 16:9 | KoalaStudyMate-BackToSchool-30s-9x16.mp4 / -4x5.mp4 / -16x9.mp4 | `promo/storyboards/bts30.md` | 1~2초 새 학년 카드 |
+| Back to school 15초 9:16 / 4:5 / 16:9 | KoalaStudyMate-BackToSchool-15s-9x16.mp4 / -4x5.mp4 / -16x9.mp4 | `promo/storyboards/bts15.md` | 0.5~1초 Term 1 카드 |
+
+Back to school 게시글 문구는 공유 문서의 '2-4 Back to school판 대본' 아래에 있다. 게시 시점은 1월 중순(체험 시작 마감 1월 31일 전).
 
 4:5는 인스타 피드, 16:9는 유튜브 일반 영상·광고용이다. 게시글은 같은 길이의 아래 문구를 그대로 쓴다(16:9에서는 `#Shorts`를 뺀다).
 

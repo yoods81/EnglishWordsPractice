@@ -26,11 +26,16 @@ const SCENES = {
     await r.p.evaluate(() => { const h = [...document.querySelectorAll("h3, h2, summary")].find((x) => /My added words/i.test(x.textContent)); if (h) window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 20, behavior: "smooth" }); });
     r.mark("list"); await r.wait(2500); await r.end();
   },
-  async flash(r) {
-    await needWords(r); await r.view("flashcards"); await r.start("flash"); await r.wait(600);
+  async flash(r, name = "flash") {
+    await needWords(r); await r.view("flashcards"); await r.start(name); await r.wait(600);
     await r.tap("#flash-start-btn", 1500); r.mark("card1"); await r.tap("#flash-speak", 1300); r.mark("speak");
     await r.tap("#flashcard", 2600); r.mark("flipped"); await r.tap("#flash-next", 1200); r.mark("card2");
     await r.tap("#flashcard", 2000); r.mark("flipped2"); await r.end();
+  },
+  // the same as flash, without "earns Coins" in the tip under the card (owner's rule: no coins in promos). Use this one in new videos.
+  async flash2(r) {
+    await r.p.evaluate(() => { const el = document.querySelector("#flash-info-note"), cut = () => { const s = el.textContent.split(" · ")[0]; if (el.textContent !== s) el.textContent = s; }; cut(); new MutationObserver(cut).observe(el, { childList: true, characterData: true, subtree: true }); });
+    await SCENES.flash(r, "flash2");
   },
   // every answer right, to the result page
   async quiz(r) {

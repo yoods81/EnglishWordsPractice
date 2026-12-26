@@ -2,7 +2,7 @@
 import fs from "fs"; import path from "path"; import { execFileSync } from "child_process"; import { fileURLToPath } from "url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 export const PROMO = path.join(ROOT, "promo"), PUB = path.join(PROMO, "public"), OUT = path.join(PROMO, "out");
-export const FPS = 30, FORMATS = ["9x16", "4x5", "16x9"], CARDS = ["holiday", "offer", "end"];
+export const FPS = 30, FORMATS = ["9x16", "4x5", "16x9"], CARDS = ["holiday", "offer", "school", "term1", "end"];
 export const TAIL = 0.55; // every sound stops this long before the end
 const fr = (s) => Math.round(s * FPS);
 export const wavLength = (f) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString());
