@@ -29,9 +29,9 @@ html[data-theme="dark"] .intro-login { background: #0b7a62; }
 
 .intro-wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 36px; }
 .intro-split { display: grid; gap: 18px; align-items: center; }
-@media (min-width: 860px) { .intro-split { grid-template-columns: 1.05fr 1fr; } #intro .intro-hero, #intro .intro-hero h1, #intro .intro-hero p { text-align: left; } .intro-hero p { margin-left: 0; } #intro .intro-safe { justify-content: flex-start; } }
+@media (min-width: 860px) { .intro-split { grid-template-columns: 1.05fr 1fr; } #intro .intro-hero, #intro .intro-hero .intro-std-h, #intro .intro-hero p { text-align: left; } .intro-hero p { margin-left: 0; } #intro .intro-safe { justify-content: flex-start; } }
 .intro-hero { text-align: center; padding: 10px 0 4px; }
-.intro-hero h1 { font-size: 2rem; line-height: 1.2; margin: 22px 0 10px; }
+.intro-hero .intro-std-h { font-size: 2rem; line-height: 1.2; margin: 6px 0 10px; }
 .intro-hero p { color: var(--i-muted); max-width: 560px; margin: 0 auto 16px; }
 .intro-cta { display: inline-block; border: 0; cursor: pointer; padding: 14px 28px; min-height: 52px; border-radius: 16px; background: linear-gradient(#ffc04d, #f29a1f); color: #4a2c00; font: inherit; font-weight: 800; font-size: 1.05rem; box-shadow: 0 4px 0 #c97a0c, inset 0 2px 0 rgba(255, 255, 255, .6); }
 .intro-cta:active { transform: translateY(2px); box-shadow: 0 2px 0 #c97a0c; }
@@ -100,7 +100,7 @@ html[data-theme="dark"] .intro-tiles button { background: #3d3626; color: #ffe8b
 #intro.is-promo .intro-hero-promo { display: block; }
 #intro.is-promo .intro-end-trial { display: inline-block; }
 #intro.is-promo .intro-trial-note { display: block; }
-.intro-eyebrow { color: var(--i-ad); font-weight: 800; font-size: .95rem; margin: 22px auto 0 !important; }
+.intro-eyebrow { color: var(--i-ad); font-weight: 800; font-size: .95rem; line-height: 1.55; margin: 22px auto 0 !important; }
 @media (min-width: 860px) { #intro .intro-eyebrow { margin-left: 0 !important; } }
 #intro .intro-promo-h { font-size: 2.15rem; line-height: 1.15; margin: 6px 0 10px; }
 .intro-cta-caps { letter-spacing: .06em; font-size: 1.15rem; min-width: 220px; }

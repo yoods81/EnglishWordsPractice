@@ -2,10 +2,11 @@
 // The word lists come straight from the app's built-in WORD_BANK (public/js/words.js), so the pages
 // never drift from what the app teaches. Only built-in words are used - never a user's own words.
 // Run with `npm run gen:learn` (npm run deploy does it too).
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://koalastudymate.com";
@@ -114,7 +115,7 @@ PAGES.push({
     PAGES.push({
       slug: "town-words", name: "Town words",
       title: "Town Words: Places Around Town Vocabulary with Korean Meanings",
-      desc: "Everyday English words for places around town — school, library, hospital, post office, bakery, café and more — with Korean meanings. Build each place in the Koala House town by learning its words.",
+      desc: "Everyday English words for places around town — school, library, hospital, post office, bakery, café and more — with Korean meanings. Practise them in Koala Study Mate.",
       h1: "Town words: places around town",
       intro: "Every building in the Koala House town has 50 words to learn. Read the words for a place, then build it in your town by passing its word quiz and spelling test in the app.",
       body: `<p class="more-lists">Buildings: ${toc(buildings)}</p><p class="more-lists">Shops: ${toc(shops)}</p>\n${TW.places.map(sec).join("\n")}`,
@@ -178,7 +179,7 @@ ${p.body}
 `);
 }
 
-writeFileSync(join(root, "public", "learn.html"), `${head("learn", "Free Word Lists and Times Tables Chart for Years 4–6", "Free spelling, vocabulary, homophone and synonym lists plus a times tables chart for Australian primary students in Years 4 to 6.")}
+writeFileSync(join(root, "public", "learn.html"), `${head("learn", "Free Word Lists and Times Tables Chart for Years 4–6", "Free spelling, vocabulary, homophone and synonym lists plus a times tables chart for Australian primary students in Years 4 to 6, from Koala Study Mate.")}
 </head>
 <body>
 ${generated}
@@ -196,7 +197,18 @@ ${generated}
 
 const urls = [["", "weekly", "1.0"], ["learn", "monthly", "0.8"], ...PAGES.map((p) => [p.slug, "monthly", "0.7"]),
   ["about", "monthly", "0.8"], ["pricing", "monthly", "0.8"], ["faq", "monthly", "0.8"], ["privacy", "yearly", "0.3"], ["terms", "yearly", "0.3"]];
+// <lastmod> = the day the page's HTML last really changed (Sydney). scripts/sitemap-dates.json remembers each page's
+// content hash and date, so a deploy that changes nothing keeps the old dates.
+const datesPath = join(root, "scripts", "sitemap-dates.json");
+const dates = existsSync(datesPath) ? JSON.parse(readFileSync(datesPath, "utf8")) : {};
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney" }).format(new Date());
+for (const [s] of urls) {
+  const name = s || "index";
+  const hash = createHash("sha256").update(readFileSync(join(root, "public", `${name}.html`), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 16);
+  if (!dates[name] || dates[name].hash !== hash) dates[name] = { hash, date: today };
+}
+writeFileSync(datesPath, `${JSON.stringify(dates, null, 2)}\n`);
 writeFileSync(join(root, "public", "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([s, f, pr]) =>
-    `  <url><loc>${SITE}/${s}</loc><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
+    `  <url><loc>${SITE}/${s}</loc><lastmod>${dates[s || "index"].date}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
 console.log(`Learn pages: ${PAGES.length + 1}, sitemap URLs: ${urls.length}`);

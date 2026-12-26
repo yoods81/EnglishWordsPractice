@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,7 +22,7 @@
 <body>
   <header class="site">
     <a class="brand" href="/"><img src="/favicon.svg?v=4" alt="" width="34" height="34" /> Koala Study Mate</a>
-    <div class="langs"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ko" aria-pressed="false">한국어</button></div>
+    <div class="langs"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ko" lang="ko" aria-pressed="false">한국어</button></div>
   </header>
   <main>
     <div class="card">
@@ -103,7 +103,7 @@
       try { lang = localStorage.getItem(KEY) === "ko" ? "ko" : "en"; } catch (e) {}
       function apply(l) {
         document.body.classList.toggle("ko", l === "ko");
-        document.documentElement.lang = l;
+        document.documentElement.lang = l === "ko" ? "ko" : "en-AU";
         document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.l === l)); });
       }
       document.querySelectorAll(".langs button").forEach(function (b) {

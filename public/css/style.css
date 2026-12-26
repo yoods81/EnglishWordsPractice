@@ -237,17 +237,19 @@ header {
   border-top: 1px solid #eef0f6;
 }
 
-header h1 {
+/* The app title: a level-1 heading for screen readers; the page's one <h1> is in #intro. div:where() keeps the weight of "header h1". */
+header div:where(.site-title) {
+  font-weight: 700;
   margin: 0;
   font-family: var(--font-heading);
   font-size: 1.3rem;
 }
 
-header h1 .emoji {
+header div:where(.site-title) .emoji {
   font-size: 1.2rem;
 }
 
-header h1 .brand-logo {
+header div:where(.site-title) .brand-logo {
   width: 34px;
   height: 34px;
   vertical-align: -9px;
@@ -2073,7 +2075,7 @@ button.speak-btn-hero.speak-btn-active {
     padding-right: 92px;
   }
 
-  header h1 {
+  header div:where(.site-title) {
     font-size: 0.98rem;
   }
 
@@ -3591,7 +3593,7 @@ button.kid-modal-btn {
 
 /* English labels ("Sign me up!", "Not now") read as too cramped at the
    Korean-tuned -0.02em tracking; only Korean needs it pulled in. */
-html[lang="en"] button.kid-modal-btn {
+html[lang^="en"] button.kid-modal-btn {
   letter-spacing: 0.02em;
 }
 
@@ -4401,12 +4403,12 @@ html[data-theme="dark"] .file-picker-name { color: var(--accent); }
 .flash-end-row { display: flex; justify-content: flex-end; margin-top: 10px; }
 
 /* ===== Home header: bigger title + logo, roomier spacing ===== */
-header h1 {
+header div:where(.site-title) {
   font-size: clamp(1.4rem, 6.4vw, 2rem);
   line-height: 1.15;
 }
 
-header h1 .brand-logo {
+header div:where(.site-title) .brand-logo {
   width: 1.6em;
   height: 1.6em;
   vertical-align: -0.45em;
@@ -4629,7 +4631,7 @@ main {
 /* Phone header: buttons sit on their own row so the big title gets full width. */
 @media (max-width: 480px) {
   header { padding: 46px 12px 4px; }
-  header h1 { white-space: nowrap; }
+  header div:where(.site-title) { white-space: nowrap; }
 }
 
 /* ===== Home menu cards: icon + text scale with the (square) card ===== */
@@ -5722,7 +5724,7 @@ body.review-open { overflow: hidden; }
 .hero-sub { max-width: 520px; margin: 0 auto; font-size: .95rem; line-height: 1.4; }
 
 /* ===== Hero fixes + bigger brand title ===== */
-header h1 { font-size: clamp(1.7rem, 7.6vw, 2.7rem); }
+header div:where(.site-title) { font-size: clamp(1.7rem, 7.6vw, 2.7rem); }
 .hero-lines { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(1.2rem, 5.9vw, 1.9rem); gap: 0 .3em; }
 #app-subtitle { visibility: hidden; height: 1.2em; overflow: hidden; margin: 0; }
 
@@ -10294,8 +10296,8 @@ html body #flash-practice .flash-end-row .flash-auto .flash-auto-pill { width: 4
   #view-typegame .card:has(#timestable-start-overlay:not([hidden])) #typegame-stage,
   #view-typegame .card:has(#typegame-start-overlay:not([hidden])) #typegame-stage { height: clamp(300px, calc(100dvh - 470px), 440px); }
   /* A slimmer app title on the game screens leaves more height for the game. */
-  body:has(#view-typegame.active) header h1 { font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
-  body:has(#view-typegame.active) header h1 .brand-logo { width: 26px; height: 26px; }
+  body:has(#view-typegame.active) header div:where(.site-title) { font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
+  body:has(#view-typegame.active) header div:where(.site-title) .brand-logo { width: 26px; height: 26px; }
 }
 #view-typegame .typegame-overlay.tg-start-overlay { padding-top: 12px; }
 #view-typegame .tg-start-card { padding: 8px 18px 16px; gap: 6px; }

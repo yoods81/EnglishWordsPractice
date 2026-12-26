@@ -45,7 +45,7 @@
   $("intro-lang").addEventListener("click", () => {
     const next = ko() ? "en" : "ko";
     if (typeof switchLanguage === "function") switchLanguage(next);
-    root.lang = next;
+    root.lang = next === "ko" ? "ko" : "en-AU";
     renderWord();
   });
 

@@ -3782,7 +3782,7 @@ function applyStaticTranslations() {
   document.getElementById("level-overlay-title").textContent = t("levelOverlayTitle");
   document.getElementById("level-overlay-desc").textContent = t("levelOverlayDesc");
   updateAdminUI();
-  document.documentElement.lang = currentLang === "ko" ? "ko" : "en";
+  document.documentElement.lang = currentLang === "ko" ? "ko" : "en-AU";
   renderGoalStepper("quiz");
   renderGoalStepper("spelling");
   if (typeof renderQuizStart === "function" && quizPhase === "start") renderQuizStart();
